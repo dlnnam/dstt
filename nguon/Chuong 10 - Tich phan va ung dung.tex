@@ -1,0 +1,1101 @@
+\chapter{Nguyên hàm, tích phân và ứng dụng}
+\section{Nguyên hàm - Phương pháp xác định nguyên hàm}
+\bddoan
+\subsection{Định nghĩa và một số định lý cơ bản}
+\begin{dn}
+	Cho hàm số $y=f(x)$ xác định trên $D$. Hàm số $F(x)$ được gọi là \textit{nguyên hàm} của hàm số $f(x)$ trên $D$ nếu 
+	$$F'(x)=f(x)~\text{với mọi}~x\in D.$$
+\end{dn}
+Định lý sau đây mô tả tập hợp các nguyên hàm của hàm số $f(x)$ trên $D$.
+\begin{dl}
+	Nếu $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên $D$, khi đó:
+	\begin{enumerate}
+		\item Hàm số $G(x)=F(x)+C$ với $C\in\R$ cũng là một nguyên hàm của $f(x)$ trên $D$.
+		\item Nếu $H(x)$ là một nguyên hàm của $f(x)$ trên $D$ thì tồn tại hằng số $C$ sao cho $H(x)=F(x)+C$ với mọi $x\in D$.
+	\end{enumerate} 
+\end{dl}
+\begin{proof}
+	Xét hàm số $f(x)$ xác định trên $D$ có $F(x)$ là một nguyên hàm của $f(x)$.
+	\begin{enumerate}
+		\item Thật vậy, với mỗi $C\in\R$, khi đó
+		$$G'(x)=\left(F(x)+C\right)'=F'(x)+C'=f(x).$$
+		Vậy $G(x)$ cũng là một nguyên hàm của $f(x)$.
+		\item Gọi $H(x)$ là một nguyên hàm của $f(x)$, để chứng minh $H(x)=F(x)+C$ với $C$ bất kỳ, ta cần chứng minh rằng $H(x)-F(x)=C$.
+		Thật vậy, vì $H(x),F(x)$ là nguyên hàm của hàm số $f(x)$ nên $\he{H'(x)=f(x)\\G'(x)=f(x)}$.
+		Ta có
+		$$\left(H(x)-F(x)\right)'=H'(x)-F'(x)=f(x)-f(x)=0.$$
+		Nhận thấy $\left(H(x)-F(x)\right)'=0$ nên tồn tại $C\in\R$ sao cho
+		$$H(x)-F(x)=C\Leftrightarrow H(x)=F(x)+C.$$
+	\end{enumerate}
+	Định lý được chứng minh.
+\end{proof}
+\begin{dn}
+	Nếu $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên $D$ thì $F(x)+C$ với $C\in\R$ được gọi là \textit{họ các nguyên hàm} của $f(x)$ trên $D$, ký hiệu $\nh f(x)dx$. Vậy
+	$$\nh f(x)dx=F(x)+C.$$
+	Hàm số $f(x)$ được gọi là \textit{hàm dưới dấu nguyên hàm}, $x$ là \textit{biến số lấy nguyên hàm} và $f(x)dx$ là \textit{biểu thức lấy nguyên hàm}.
+\end{dn}
+Biểu thức $f(x)dx$ được gọi là vi phân của nguyên hàm $F(x)$, ký hiệu $dF(x)$. Từ đó ta được
+	$$dF(x)=F'(x)dx=f(x)dx.$$
+Vậy nguyên hàm có thể được viết lại dạng
+	$$\nh dF(x)=F(x)+C.$$
+	
+Định lý sau cho ta điều kiện cần để hàm số $f(x)$ có nguyên hàm trên $D$.
+\begin{dl}
+	Hàm số $f(x)$ có nguyên hàm trên $D$ khi $f(x)$ liên tục trên $D$.
+\end{dl}
+\subsection{Tính chất của nguyên hàm}
+\begin{dl}
+Nếu hàm số $f(x)$ có nguyên hàm trên $D$ thì $\nh f(x)dx$ không phụ thuộc vào biến số lấy nguyên hàm trên $D$, tức
+$$\nh f(x)dx=\nh f(u)du=\nh f(v)dv=\cdots$$
+trong đó $x,u,v,\cdots$ là các biến xác định trên $D$.
+\end{dl}
+Định lý sau cho ta một số tính chất cơ bản của nguyên hàm của hàm số $y=f(x)$ trên $D$. Phép chứng minh được suy ra trực tiếp từ Định nghĩa 10.1.1.
+\begin{dl}
+	Cho các hàm số $f(x),g(x)$ có nguyên hàm $F(x), G(x)$ trên $D$. Khi đó
+	\begin{enumerate}
+		\item Nếu $f(x)$ có đạo hàm $f'(x)$ trên $D$ thì $$\nh f'(x)dx=f(x)+C.$$
+		\item $\nh kf(x)dx=k\nh f(x)dx=kF(x)+C$ với mọi $k\neq 0$.\vspace*{.15cm}
+		\item $\nh\left(f(x)\pm g(x)\right)dx=\nh f(x)dx\pm\nh g(x)dx=F(x)\pm G(x)+C$.
+	\end{enumerate}
+\end{dl}
+\subsection{Phương pháp xác định nguyên hàm - bảng nguyên hàm cơ bản}
+ Ta có một số nguyên hàm cơ bản sau 
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\nh0dx=C$.
+	\item $\nh dx=x+C$.
+	\item $\nh x^{\alpha}dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C$.
+	\item $\nh\dfrac{1}{x}dx=\ln|x|+C$.
+	\item $\nh\cos xdx=\sin x+C$.
+	\item $\nh\sin xdx=-\cos x+C$. 	
+	\item $\nh\dfrac{1}{\cos^2x}dx=\tan x+C$. 	
+	\item $\nh\dfrac{1}{\sin^2x}dx=-\cot x+C$. 	
+	\item $\nh e^xdx=e^x+C$. 	
+	\item $\nh\alpha^xdx=\dfrac{\alpha^x}{\ln\alpha}+C$.
+\end{enumerate}
+\end{multicols}
+Bảng nguyên hàm có thể mở rộng cho các hàm số dạng $f(ax+b)$ như sau
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\nh (ax+b)^{\alpha}dx=\dfrac{(ax+b)^{\alpha+1}}{a(\alpha+1)}+C$.
+	\item $\nh\dfrac{1}{ax+b}dx=\dfrac{1}{a}\ln|ax+b|+C$.
+	\item $\nh\cos(ax+b)dx=\dfrac{1}{a}\sin(ax+b)+C$.
+	\item $\nh\sin(ax+b)dx=-\dfrac{1}{a}\cos(ax+b)+C$.
+	\item {\fontsize{10pt}{10pt}\selectfont$\nh\dfrac{1}{\cos^2(ax+b)}dx=\dfrac{1}{a}\tan(ax+b)+C$.}
+	\item {\fontsize{10pt}{10pt}\selectfont$\nh\dfrac{1}{\sin^2(ax+b)}dx=-\dfrac{1}{a}\cot(ax+b)+C$.}
+	\item $\nh e^{ax+b}dx=\dfrac{1}{a}e^{ax+b}+C$.
+	\item $\nh\alpha^{ax+b}dx=\dfrac{\alpha^{ax+b}}{a\ln\alpha}+C$.
+\end{enumerate}
+\end{multicols}
+Để xác định nguyên hàm của hàm đa thức và hàm lượng giác, ta thực hiện một trong các phương pháp sau
+\begin{enumerate}
+	\item Tích của các đa thức hoặc luỹ thừa $~\xrightarrow{\text{Phương pháp}}~$ Khai triển đa thức.
+	\item Tích của các hàm mũ $~\xrightarrow{\text{Phương pháp}}~$ Khai triển theo công thức mũ.
+	\item Đa thức chứa căn $~\xrightarrow{\text{Phương pháp}}~$ Khai triển theo công thức luỹ thừa.
+	\item Dạng tích lượng giác $~\xrightarrow{\text{Phương pháp}}~$ Biến đổi tích thành tổng.
+	\item Dạng lượng giác mũ chẵn $~\xrightarrow{\text{Phương pháp}}~$ Sử dụng công thức hạ bậc.
+\end{enumerate}
+
+Để xác định nguyên hàm của hàm phân thức $\dfrac{P(x)}{Q(x)}$ với $Q(x)$ có thể phân tích thành nhân tử, ta thực hiện chia đa thức.
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $f(x)=2{x^2}$.
+	\item $f(x)=\dfrac{1}{2}x$.
+	\item $f(x)=x^2+5x+3$.
+	\item $f(x)=(x-1)(x^2+2)$.
+	\item $f(x)=x^2+\dfrac{1}{x^2}+2$
+	\item $f(x)=x(x^2+1)^2$.		
+	\item $f(x)=(3-4x)^{n}~n\in\N^*$. 
+	\item $f(x)=x(x+1)^{n}~n\in\N^*$.		
+	\item $f(x)=\dfrac{1}{x}-x^4+3x^2$.		
+	\item $f(x)=\dfrac{1}{x^5}+\dfrac{1}{2x^2}+\dfrac{1}{x}$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item $\nh f(x)dx=\nh2x^2dx=2\nh x^2dx=\dfrac{2}{3}x^3+C.$
+\item $\nh f(x)dx=\nh\dfrac{1}{2}xdx=\dfrac{1}{2}\nh xdx=\dfrac{1}{4}x^2+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh(x^2+5x+3)dx&=\nh x^2dx+\nh5xdx+\nh3dx\\
+	&=\dfrac{x^3}{3}+\dfrac{5}{2}x^2+3x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh(x-1)(x^2+2)dx&=\nh(x^3-x^2+2x-2)dx\\
+	&=\dfrac{x^4}{4}-\dfrac{1}{3}x^3+x^2-2x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(x^2+\dfrac{1}{x^2}+2\right)dx
+	&=\nh(x^2+x^{-2}+2)dx\\
+	&=\dfrac{x^3}{3}-\dfrac{1}{x}+2x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]\nh f(x)dx=\nh x(x^2+1)^2dx
+	&=\nh x(x^4+2x^2+1)dx\\
+	&=\nh(x^5+2x^3+x)dx=\dfrac{x^6}{6}+\dfrac{x^4}{2}+\dfrac{x^2}{2}+C.
+\end{aligned}$
+\item $\nh f(x)dx=\nh(3-4x)^ndx=-\dfrac{(3-4x)^{n+1}}{4(n+1)}+C.$ với $n\in\N^*$.
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh x(x+1)^ndx&=\nh(x+1-1)(x+1)^ndx\\
+	&=\nh\left[(x+1)^{n+1}-(x+1)^n\right]dx\\
+	&=\dfrac{(x+1)^{n+1}}{n+2}-\dfrac{(x+1)^{n+1}}{n+1}+C.~\text{với}~n\in\N^*.
+\end{aligned}$
+\item $\nh f(x)dx=\nh\left(\dfrac{1}{x}-x^4+3x^2\right)dx
+=\ln|x|-\dfrac{x^5}{5}+x^3+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx
+	=\nh\left(\dfrac{1}{x^5}+\dfrac{1}{2x^2}+\dfrac{1}{x}\right)dx
+	&=\nh\left(x^{-5}+\dfrac{1}{2}x^{-2}+\dfrac{1}{x}\right)dx\\
+	&=-\dfrac{x^{-4}}{4}-\dfrac{1}{2}x^{-1}+\ln|x|+C.\\
+	&=-\dfrac{1}{4x^4}-\dfrac{1}{2x}+\ln|x|+C.
+\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $f(x)=2^x$.
+	\item $f(x)=e^{2x+3}+1$.	
+	\item $f(x)=2^{x+1}+e^{4x+3}+x^2+\dfrac{1}{x^4}$
+	\item $f(x)=2^{2x}.3^{3x}$.
+	\item $f(x)=\left(2^x-\dfrac{1}{2^x}\right)^2$.
+	\item $f(x)=e^x(1-e^x)$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item $\nh f(x)dx=\nh2^xdx=\dfrac{2^x}{\ln2}+C.$
+\item $\nh f(x)dx=\nh\left(e^{2x+3}+1\right)dx=\dfrac{e^{2x+3}}{2}+x+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(2^{x+1}+e^{4x+3}+x^2+\dfrac{1}{x^4}\right)xd
+	&=\nh\left(2^{x+1}+e^{4x+3}+x^2+x^{-4}\right)dx\\
+	&=\dfrac{2^{x+1}}{\ln2}+\dfrac{e^{4x+3}}{4}+\dfrac{x^3}{3}-\dfrac{1}{3x^3}+C.
+\end{aligned}$
+\item $\nh f(x)dx=\nh2^{2x}.3^{3x}=dx\nh4^x.27^xdx
+=\nh108^xdx=\dfrac{108^x}{\ln108}+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(2^x-\dfrac{1}{2^x}\right)^2dx
+	&=\nh\left(4^x-2+\dfrac{1}{4^x}\right)dx\\
+	&=\nh\left(4^x-2+4^{-x}\right)=\dfrac{4^x}{\ln4}-2x-\dfrac{4^{-x}}{\ln4}+C.
+\end{aligned}$
+\item $\nh f(x)dx=\nh e^x(1-e^x)dx
+=\nh\left(e^x-e^{2x}\right)dx=e^x-\dfrac{e^{2x}}{2}+C.$
+\end{enumerate}}
+\begin{bt}
+Xác định nguyên hàm trên tập xác định của các hàm số sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $f(x)=\cos x+2$.		
+	\item $f(x)=3\sin x+x$.
+	\item $f(x)=\cos (2x+1)-\sin 4x+3$.	
+	\item $f(x)=\dfrac{1}{\sin^2x\cos^2x}$
+	\item $f(x)=\cos^2x+\sin x$.
+	\item $f(x)=\sin x.\cos4x$.		
+	\item $f(x)=(2\sin x+\cos x)^2$.
+	\item $f(x)=\dfrac{\cos2x}{\sin^2x\cos^2x}$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item $\nh f(x)dx=\nh(\cos x+2)dx=\sin x+2x+C.$
+\item $\nh f(x)dx=\nh\left(3\sin x+x\right)dx=-3\cos x+\dfrac{x^2}{2}+C.$
+\item $\nh f(x)dx=\nh\left(\cos(2x+1)-\sin4x+3\right)dx=\dfrac{\sin(2x+1)}{2}+2\cos4x+3x+C.$
+\item $\nh f(x)dx
+=\nh\dfrac{1}{\sin^2x\cos^2x}dx=\nh\dfrac{4}{\sin^22x}dx=-2\cot2x+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx&=\nh\left(\cos^2x+\sin x\right)dx
+	=\nh\left(\dfrac{1+\cos2x}{2}+\sin x\right)dx\\
+	&=\dfrac{1}{2}\nh\left(\cos2x+2\sin x+1\right)dx
+	=\dfrac{1}{2}\left(\dfrac{\sin2x}{2}-2\cos x+x\right)+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\sin x\cos4x&=\nh\dfrac{1}{2}\left(\sin5x-\sin3x\right)dx\\
+	&=\dfrac{1}{2}\nh\left(\sin 5x-\sin3x\right)dx
+	=\dfrac{1}{2}\left(\dfrac{\cos3x}{3}-\dfrac{\cos5x}{5}\right)+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(2\sin x+\cos x\right)^2dx
+	&=\nh\left(4\sin^2x+4\sin x\cos x+\cos^2x\right)dx\\
+	&=\nh\left(2(1-\cos2x)+2\sin2x+\dfrac{1+\cos2x}{2}\right)dx\\
+	&=\nh\left(\dfrac{5-3\cos2x+4\sin2x}{2}\right)dx\\
+	&=\dfrac{5}{2}x-\dfrac{3}{4}\sin2x-\cos2x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\dfrac{\cos2x}{\sin^2x\cos^2x}dx
+	&=\nh\dfrac{2\cos^2x-1}{\sin^2x\cos^2x}dx\\
+	&=\nh\left(\dfrac{2}{\sin^2x}-\dfrac{4}{\sin^22x}\right)dx
+	=2\cot2x-2\cot x+C.
+\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Xác định nguyên hàm trên tập xác định của các hàm số sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $f(x)=\sqrt{x}+2x+2$.
+	\item $f(x)=\sqrt{2x+3}+\sqrt{4x+2}$.
+	\item $f(x)=\dfrac{1}{\sqrt{x}}+\dfrac{1}{\sqrt{x+2}}+x$
+	\item $f(x)=\sqrt[3]{(3x+5)^2}$.	
+	\item {\fontsize{10pt}{10pt}\selectfont$f(x)=\sqrt[7]{(4x+3)^{12}}+\sqrt{x+1}+3x^2+2$.}
+	\item $f(x)=\dfrac{1}{\sqrt[5]{(5x)^2}}-\dfrac{2}{\sqrt{(x+6)^6}}+\dfrac{1}{x}$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(\sqrt{x}+2x+2\right)dx
+	&=\nh\left(x^{\frac{1}{2}}+2x+2\right)dx\\
+	&=\dfrac{2}{3}x^{\frac{3}{2}}+x^2+2x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(\sqrt{2x+3}+\sqrt{4x+2}\right)dx
+	&=\nh\left((2x+3)^{\frac{1}{2}}+(4x+2)^{\frac{1}{2}}\right)dx\\
+	&=\dfrac{1}{3}(2x+3)^{\frac{3}{2}}+\dfrac{1}{6}(4x+2)^{\frac{3}{2}}+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx=\nh\left(\dfrac{1}{\sqrt{x}}+\dfrac{1}{\sqrt{x+2}}+x\right)dx
+	&=\nh\left(x^{\frac{1}{2}}+(x+2)^{\frac{1}{2}}+x\right)dx\\
+	&=\dfrac{2}{3}x^{\frac{3}{2}}+\dfrac{2}{3}(x+2)^{\frac{3}{2}}+\dfrac{x^2}{2}+C.
+\end{aligned}$
+\item $\nh f(x)dx=\nh\sqrt[3]{(3x+5)^2}dx
+=\nh(3x+5)^{\frac{2}{3}}dx=\dfrac{1}{5}(3x+5)^{\frac{5}{3}}+C.$
+\item $\begin{aligned}[t]
+	\nh f(x)dx&=\nh\left(\sqrt[7]{(4x+3)^{12}}+\sqrt{x+1}+3x^2+2\right)dx\\
+	&=\nh\left((4x+3)^{\frac{2}{3}}+(x+1)^{\frac{1}{2}}+3x^2+2\right)dx\\
+	&=\dfrac{(4x+3)^{\frac{5}{3}}}{6}+\dfrac{2}{3}(x+1)^{\frac{3}{2}}+x^3+2x+C.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\nh f(x)dx&=\nh\left(\dfrac{1}{\sqrt[5]{(5x)^2}}-\dfrac{2}{\sqrt{(x+6)^6}}+\dfrac{1}{x}\right)dx\\
+	&=\nh\left((5x)^{-\frac{2}{5}}-2(x+6)^{-3}+\dfrac{1}{x}\right)dx\\
+	&=\dfrac{1}{3}(5x)^{\frac{3}{5}}+(x-6)^{-2}+\ln|x|+C
+	=\dfrac{1}{3}\sqrt[5]{(5x)^3}+\dfrac{1}{(x-6)^2}+\ln|x|+C.
+\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Một gia đình sản xuất chiếu cói ở Nga Sơn mỗi ngày sản xuất được $x$ chiếc chiếu $(0\leq x\leq20)$. Biết rằng chi phí cận biên để sản xuất $x$ chiếu chiếu (xác định bởi đạo hàm của hàm chi phí $C(x)$) được cho bởi hàm số
+$$C'(x)=3x^2-4x+10.$$
+Biết rằng chi phí cố định ban đầu để sản xuất là 500 nghìn đồng. Giả sử gia đình này bán hết chiếu mỗi ngày với giá 270 nghìn đồng/chiếc chiếu. Xác định lợi nhuận tối đa theo đơn vị nghìn đồng mà gia đình đó thu được.
+\end{bt}
+\loigiai{Với hàm chi phí cận biên $C'(x)=3x^2-4x+10$, khi đó chi phí sản xuất của hộ gia đình là
+$$C(x)=\nh C'(x)dx=\nh(3x^2-4x+10)dx=x^3-2x^2+10x+C~(\text{nghìn đồng}).$$
+Theo giả thiết, vì chi phí cố định ban đầu để sản xuất là 500 nghìn đồng nên
+$$C(0)=500\Leftrightarrow C=500\Rightarrow C(x)=x^3-2x^2+10x+500~(\text{nghìn đồng}).$$
+Nếu mỗi chiếc chiếu được bán với giá 270 nghìn đồng thì lợi nhuận thu về là
+$$\begin{aligned}[t]
+	P(x)=R(x)-C(x)&=270x-(x^3-2x^2+10x+500)\\
+	&=-x^3+2x^2+260x-500~(\text{nghìn đồng}).
+\end{aligned}$$
+Khảo sát hàm số $P(x)=-x^3+2x^2+260x-500$ trên $[0;20]$ ta được $P_{\max}=1300$ (nghìn đồng) khi sản xuất 10 chiếc chiếu.}
+\begin{bt}
+Một vật chuyển động với hàm gia tốc $a(t)$. Biết rằng\\
+\begin{minipage}{.52\textwidth}
+\vspace*{-1.25cm}đồ thị hàm số $a(t)$ trên đoạn $[0;6]$ được cho như hình vẽ, và vận tốc tại thời điểm $t=0$ là $v(0)=1$ (m/s). Xác định vận tốc của vật tại thời điểm $t=6$.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.6,xscale=.7]\tkzDefPoints{0/0/O, 7/0/t, 0/5/a}
+	\tkzDrawSegments[->](O,t O,a)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\tkzLabelPoints[right](t)\tkzLabelPoints[above](a)
+	\draw[\maudt](0,0)--(2,3)--(6,4);
+	\draw[dashed] (2,0)node[below]{\footnotesize$2$}--(2,3)--(0,3) node[left]{\footnotesize\fontsize{8pt}{10pt}$3$};
+	\draw[dashed] (6,0)node[below]{\footnotesize$6$}--(6,4)--(0,4) node[left]{\footnotesize\fontsize{8pt}{10pt}$4$};}
+\end{minipage}
+\end{bt}
+\loigiai{Từ đồ thị hàm số, ta xác định được phương trình gia tốc $a(t)$ của vật trên đoạn $[0;6]$ có dạng
+$$a(t)=\he{\dfrac{3}{2}t&\text{nếu}~0\leq t\leq 2\\[5pt]\dfrac{1}{4}t+\dfrac{5}{2}&\text{nếu}~2\leq t\leq 4.}$$
+Phương trình vận tốc của vật trên $[0;6]$ xác định bởi
+$$v(t)=\nh a(t)dt=\he{\dfrac{3}{4}t^2+C_1&\text{nếu}~0\leq t\leq 2\\[5pt]\dfrac{1}{8}t^2+\dfrac{5}{2}t+C_2&\text{nếu}~2\leq t\leq 4.}$$
+Theo giả thiết, vận tốc tại $t=0$ là $1$, do đó
+$$v(0)=C_1=1\Rightarrow v(t)=\he{\dfrac{3}{4}t^2+1&\text{nếu}~0\leq t\leq 2\\[5pt]\dfrac{1}{8}t^2+\dfrac{5}{2}t+C_2&\text{nếu}~2\leq t\leq 4.}$$
+Lại có vận tốc là hàm liên tục, do đó $v(t)$ liên tục tại $t=2$, tức
+$$\lim\limits_{t\to 2^-}v(t)=\lim\limits_{t\to 2^+}v(t)\Leftrightarrow 4=\dfrac{11}{2}+C_2\Rightarrow C_2=-\dfrac{3}{2}.$$
+Vậy phương trình vận tốc của vật là 
+$$v(t)=\he{\dfrac{3}{4}t^2+1&\text{nếu}~0\leq t\leq 2\\[5pt]\dfrac{1}{8}t^2+\dfrac{5}{2}t-\dfrac{3}{2}&\text{nếu}~2\leq t\leq 4.}$$
+Vận tốc của vật tại $t=6$ là $v(6)=18$ (m/s).}
+\begin{bt}
+Cường độ dòng điện trong mọt dây dẫn tại thời điểm $t$ giây là $I(t)=Q'(t)=3t^2-6t+5$, với $Q(t)$ là điện lượng truyền trong dây dẫn tại thời điểm $t$. Biết khi $t=1$ giây, điện lượng truyền trong dây dẫn là $4$ (C). Xác định điện lượng truyền trong dây dẫn tại thời điểm $t=3$.
+\end{bt}
+\loigiai{Theo giả thiết, điện lượng truyền trong dây dẫn xác định bởi
+$$Q(t)=\nh I(t)dt=\nh(3t^2-6t+5)dt=t^3-3t^2+5t+C.$$
+Khi $t=1$ giây, điện lượng truyền trong dây dẫn là $4$ (C), do đó
+$$6+C=4\Leftrightarrow C=-2\Rightarrow Q(t)=t^3-3t^2+5t-2.$$
+Vậy điện lượng truyền trong dây dẫn tại $t=3$ là $Q(3)=13$ (C).}
+\begin{bt}
+Một vật chuyển động trong 4 giờ với vận tốc $v(t)$\\
+\begin{minipage}{.484\textwidth}
+\vspace*{-1.6cm}(km/h) phụ thuộc với thời gian $t$ (h) có đồ thị là một nhánh của parabol có đỉnh $I(3;10)$ và trục đối xứng vuông góc với trục hoành như hình vẽ. Tính quãng đường vật di chuyển được trong nửa thời gian sau của chuyển động.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.4, xscale=.9, declare function={f(\x)=-1*(\x)^2+6*\x+1;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 5/0/t, 0/-1/y', 0/11/v}
+	\tkzDrawSegments[->](x',t y',v)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\tkzLabelPoints[right](t)\tkzLabelPoints[above](v)
+	\draw[domain=0:4,\maudt,smooth] plot(\x,{f(\x)});
+	\draw[dashed] (3,0)node[below]{\footnotesize$3$}--(3,10)--(0,10)node[left]{\footnotesize$10$};
+	\node[left] at(0,1) {\footnotesize$1$};
+	\draw[dashed] (4,0)node[below]{\footnotesize$4$}--(4,9);}
+\end{minipage}
+\end{bt}
+\loigiai{Giả sử phương trình vận tốc của vật có dạng 
+$$v(t)=at^2+bt+c,~a,b,c\in\R.$$
+Từ đồ thị, parabol có đỉnh $I(3;10)$ và đi qua $A(0;1)$, do đó ta có hệ phương trình
+$$\he{c=1\\-\dfrac{b}{2a}=3\\9a+3b+c=10}\Leftrightarrow\he{a=-1\\b=6\\c=1.}$$
+Vậy phương trình vận tốc của vật có dạng $v(t)=-t^2+6t+1$.
+
+Quãng đường vật đi được sau thời gian $t$ xác định bởi
+$$S(t)=\nh v(t)dt=\nh(-t^2+6t+1)dt=-\dfrac{1}{3}t^3+3t^2+t+C.$$
+Tại $t=0$ vật chưa chuyển động nên $S(0)=0$, điều này kéo theo $S(t)=-\dfrac{1}{3}t^3+3t^2+t$. Vậy quãng đường vật di chuyển được trong nửa thời gian sau của chuyển động là
+$$S=S(4)-S(2)=42~(\text{km}).$$}
+\hetdoan
+\btap
+\luidong\cau{Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=5x^4$.
+	\item $f(x)=x^3-4x^2+5x+2$.
+	\item $f(x)=\sqrt[3]{x}$. 
+	\item $f(x)=2x\left(1+3x^3\right)$. 
+	\item $f(x)=\dfrac{1}{x^2}-x^2-\dfrac{1}{3}$. 
+	\item $f(x)=\dfrac{1}{\sqrt{1-x}}$.
+	\item $f(x)=\dfrac{1}{x\sqrt{x}}$. 
+	\item $f(x)=\left(\dfrac{5}{x}+\sqrt{x^3}\right)^2$. 
+	\item $f(x)=\dfrac{x\sqrt{x}+\sqrt{x}}{x^2}$. 
+	\item $f(x)=\sqrt[3]{x^2}+\dfrac{4}{x}$.
+	\item $f(x)=x^2+\dfrac{3}{x}-2\sqrt{x}$.
+	\item $f(x)=\dfrac{5}{x^2}+\dfrac{1}{2}\sqrt{x^3}$.
+	\item $f(x)=x^3-\dfrac{2}{x}+\sqrt{x}$.
+	\item $f(x)=x^2-3x+\dfrac{1}{x}$.  
+	\item $f(x)=\dfrac{2x^4+3}{x^2}$.   
+	\item $f(x)=\dfrac{-1}{(x-2)^2}$.
+	\item $f(x)=\dfrac{x^5+1}{x^3}$. 
+	\item $f(x)=\sqrt{x}+\sqrt[3]{x}+\sqrt[4]{x}$.
+	\item $f(x)=\left(2x+1\right)^5$.
+	\item $f(x)=\dfrac{1}{x\sqrt{x}}$. 
+\end{enumerate}}
+\cau{Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=e^{5x-2017}$. 
+	\item $f(x)=3^x+4^x$. 
+	\item $f(x)=3.2^x+\sqrt{x}$. 
+	\item $f(x)=2^{3x}.3^{2x}$.
+	\item $f(x)=\dfrac{3^{x+1}}{4^x}$.   
+	\item $f(x)=\left(3^x-\dfrac{1}{3^x}\right)^2$. 
+	\item $f(x)=e^x\left(1-3e^{-2x}\right)$.
+	\item $f(x)=\left(2+e^3x\right)^2$.    
+	\item $f(x)=\dfrac{2^{x-1}-5^{x-1}}{10^x}$. 
+	\item $f(x)=2^x+x^2+2$.
+\end{enumerate}}
+\cau{Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=\left(1-\sin x\right)^2$.
+	\item $f(x)=\cos x\cos 3x$.   
+	\item $f(x)=\sin 3x\cos 5x$.   
+	\item $f(x)=\tan^2x$.
+	\item $f(x)=2\sin^2\dfrac{x}{2}$.   
+	\item $f(x)=2\sin x+\cos 2x$.   
+	\item $f(x)=\dfrac{4}{\cos^2x}$.   
+	\item $f(x)=\sin ^23x$.   
+	\item $f(x)=\sin^42x$.
+	\item $f(x)=\sin x\cos 2x$.
+	\item $f(x)=2x+\sin\left(\dfrac{2x}{3}+\dfrac{\pi}{4}\right)$.
+	\item $f(x)=\cos 4x\cos x-\sin 4x\sin x$.
+	\item $f(x)=\cos 8x\sin x$.
+	\item $f(x)=\cos^2\dfrac{2x}{3}$.  
+\end{enumerate}}
+\cau{Xác định nguyên hàm trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=\dfrac{2x+1}{x-2}$.
+	\item $f(x)=\dfrac{3x-1}{x+2}$. 
+	\item $f(x)=\dfrac{x^2-x+3}{x+1}$. 
+	\item $f(x)=\dfrac{x^2-2x+3}{x+1}$. 
+	\item $f(x)=\dfrac{2x^3-5x^2-x+3}{2x+1}$. 
+	\item $f(x)=\dfrac{2x^3-5x^2-x+3}{x^2+2x-3}$. 
+	\item $f(x)=\dfrac{2x^3-6x^2+2x-1}{x^2-3x}$. 
+	\item $f(x)=\dfrac{x}{(x+1)^2}$.
+	\item $f(x)=\dfrac{1}{x^2-3x+2}$. 
+	\item $f(x)=\dfrac{1}{x^2-4x+3}$. 
+	\item $f(x)=\dfrac{1}{x^2+2x-3}$. 
+	\item $f(x)=\dfrac{2x+3}{x^2+4x+3}$. 
+	\item $f(x)=\dfrac{1}{x^2-4x+3}$.
+	\item $f(x)=\dfrac{x-2}{x^2-4x+3}$.
+	\item $f(x)=\dfrac{1}{x(x+3)}$. 
+	\item $f(x)=\dfrac{1}{(x-5)(x+2)(x+4)}$.
+	\item $f(x)=\dfrac{1}{x^3-9x}$.
+	\item $f(x)=\dfrac{1}{(x-1)(x+1)^3}$.
+\end{enumerate}}
+\cau{Một viên đạn được bắn thẳng đứng lên trên từ độ cao $2\,\text{m}$ với vận tốc tại thời điểm $t$ cho bởi công thức $v(t)=100-9,8t~(\text{m/s}),$ trong đó $t=0$ là thời điểm viên đạn được bắn lên. Tìm độ cao (tính theo km) của viên đạn so với mặt đất ở thời điểm $1$ giây sau khi viên đạn đã cao lớn nhất (làm tròn đến hàng phần trăm).}
+\cau{Hai công ty, công ty A và công ty B, cùng ra mắt sản phẩm cạnh tranh vào cùng thời điểm. Thị phần của mỗi công ty được đo bằng số lượng khách hàng lũy kế.
+\begin{description}
+\item[\mau \textit{Công ty A}:] Bắt đầu với $0$ khách hàng. Trong giai đoạn đầu, chiến dịch marketing hiệu quả giúp tốc độ thu hút khách hàng mới của họ tăng dần theo thời gian, được mô tả bởi hàm $f(t)=2t+7$ (nghìn khách hàng/tháng), với $t$ là số tháng kể từ khi ra mắt.
+\item[\mau \textit{Công ty B}:] Nhờ có uy tín từ trước, họ bắt đầu với $10$ nghìn khách hàng đặt trước sản phẩm. Sau đó, họ duy trì một tốc độ thu hút khách hàng mới ổn định là $10$ nghìn khách hàng/tháng.
+\end{description}
+Hỏi sau khoảng bao nhiêu tháng kể từ khi ra mắt, tổng số khách hàng lũy kế của công ty A bằng tổng số khách hàng lũy kế của công ty B (tính cả $10$ nghìn khách hàng ban đầu)?}
+\cau{Người ta quan sát một quần thể vi khuẩn đang tăng trưởng, ban đầu gồm $500$ vi khuẩn. Sau một ngày và sau bốn ngày kể từ khi bắt đầu quan sát, số lượng vi khuẩn của quần thể đó tương ứng là $600$ vi khuẩn, $1300$ vi khuẩn. Gọi $P(t)$ là số lượng vi khuẩn của quần thể tại thời điểm $t$ kể từ khi bắt đầu quan sát, $0\leq t\leq10$. Người ta ước tính tốc độ tăng trưởng của quần thể vi khuẩn đó được mô tả bởi hàm
+	$$P'(t)=at+b~(\text{vi khuẩn/ngày}),$$ 
+trong đó $a,b$ là hằng số. Hỏi số lượng vi khuẩn của quần thể đó sau $9$ ngày kể từ khi bắt đầu quan sát là bao nhiêu?}
+\cau{Kí hiệu $h(x)$ là chiều cao của một cây (tính theo mét) sau khi trồng $x$ năm. Biết rằng sau $1$ năm, cây cao $3\,\text{m}$. Trong các năm tiếp theo, cây phát triển với tốc độ
+$$h'(x)=\frac{\sqrt{2}}{x}~(\text{m/năm}).$$ 
+Chiều cao của cây đó sau $5$ năm (làm tròn đến hàng phần mười) bằng bao nhiêu m?}
+\cau{Cá hồi Thái Bình Dương đến mùa sinh sản thường bơi từ biển ngược dòng vào sông và đến thượng nguồn các dòng sông để đẻ trứng. Giả sử cá bơi ngược dòng sông với vận tốc
+	$$v(t)=-\frac{2t}{5}+4~(\text{km/h}).$$	
+Nếu coi thời điểm ban đầu $t=0$ là lúc cá bắt đầu bơi vào dòng sông thì khoảng cách xa nhất mà con cá có thể bơi được là bao nhiêu km?}
+\cau{Chủ một trung tâm thương mại muốn cho thuê một số gian hàng như nhau. Người đó muốn tăng giá cho thuê của mỗi gian hàng thêm $x$ (triệu đồng), với $x \ge 0$. Tốc độ thay đổi doanh thu từ các gian hàng được biểu diễn bởi hàm
+	$$T'(x)=-20x+300,$$
+trong đó $T(x)$ tính bằng triệu đồng. Biết rằng nếu tăng giá thuê mỗi gian hàng thêm $10$ triệu đồng thì doanh thu là $12000$ triệu đồng. Tìm giá trị của $x$ (triệu đồng) để doanh thu cao nhất.}
+\cau{Một vật chuyển động với gia tốc cho bởi hàm số
+	$$a(t)=5\cos t~(\text{m/s}^2).$$
+Lúc bắt đầu chuyển động, vật có vận tốc $2{,}5\,\text{m/s}$. Tính giá trị của vận tốc tại thời điểm vận tốc đạt giá trị lớn nhất trong $\pi$ giây đầu tiên.}
+\cau{Doanh thu bán hàng của một doanh nghiệp khi bán một loại sản phẩm là số tiền $R(x)$ (triệu đồng) thu được khi $x$ đơn vị sản phẩm được bán ra. Tốc độ biến động (thay đổi) của doanh thu khi $x$ đơn vị sản phẩm đã được bán ra là hàm số $M_R(x)=R'(x)$. Đại diện của doanh nghiệp cho biết tốc độ biến đổi của doanh thu khi bán loại sản phẩm này được cho bởi $M_R(x)=500-0,1x,$ trong đó $x$ là số lượng sản phẩm đã bán. Tính doanh thu của doanh nghiệp khi đã bán $2000$ sản phẩm (triệu đồng).}
+\cau{Một xe ô tô sau khi chờ hết đèn đỏ đã bắt đầu chuyển động với vận tốc được biểu thị bằng đồ thị là đường cong parabol như hình dưới.
+\hve{[scale=.5,declare function={f(\x)=-.24*(\x)^2+2.4*\x;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 13/0/x, 0/-1/y',0/7/y}
+	\htd
+	\draw[domain=0:6,smooth,\maudt,line width=.5pt] plot(\x,{f(\x)});
+	\draw[\maudt,line width=.5pt] (6,{f(6)})--(10.5,{f(6)});
+	\draw[dashed] (5,0)node[below]{\footnotesize$5$}--(5,6)-- (0,6)node[left]{\footnotesize$1000$};
+	\draw[dashed] (6,0)node[below]{\footnotesize$6$}--(6,6);
+	\draw[dashed] (10.5,0)node[below]{\footnotesize$10$}--(10.5,6);}
+Biết rằng sau 5 phút thì xe đạt đến vận tốc cao nhất 1000 m/phút và bắt đầu giảm vận tốc, đi được 6 phút thì xe chuyển động đều. Hỏi quãng đường xe đã đi được trong khoảng 10 phút đầu tiên là bao nhiêu mét?}
+\cau{Vi khuẩn HP (Helicobacter pylori) gây đau dạ dày sau ngày thứ $t$ ($t\geq 1$) với số lượng là $F(t)$ nếu phát hiện sớm thì bệnh nhân sẽ được cứu chữa. Biết rằng $$F'(t)=\dfrac{1000}{3t}+1$$
+và sau 1 ngày bệnh nhân có 2000 con vi khuẩn trong dạ dày. Sau 15 ngày bệnh nhân phát hiện ra bị bệnh, khi đó số vi khuẩn trong dạ dày bệnh nhân là bao nhiêu.}
+\hetbt
+%====================================================================
+%====================================================================
+%====================================================================
+\section{Tích phân và ứng dụng}
+\bddoan
+\subsection{Định nghĩa tích phân}
+\begin{dn}
+Cho hàm số $y=f(x)$ liên tục trên $[a;b]$ và $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên đoạn $[a;b]$. Khi đó giá trị $F(b)-F(a)$ được gọi là \textit{tích phân xác định} (hoặc \textit{tích phân}) trên đoạn $[a;b]$ của hàm số $f(x)$. Ký hiệu $\tp_{a}^bf(x)dx$. Vậy
+$$\tp_{a}^bf(x)dx=F(x)\Big|^{b}_{a}=F(b)-F(a)$$
+Giá trị $a,b$ trong định nghĩa được gọi là cận \textit{trên, cận dưới}, $f(x)dx$ là \textit{biểu thức dưới dấu tích phân} và $f(x)$ là \textit{hàm số dưới dấu tích phân}.
+\end{dn}
+Giá trị của tích phân chỉ phụ thuộc vào cận a và b chứ không phụ thuộc vào biến số
+của hàm số dưới dấu tích phân, tức  $$\tp_a^bf(x)dx=\tp_a^bf(t)dt=\tp_a^bf(u)du=\cdots$$
+
+Định lý sau đây cho ta một số tính chất của tích phân. Phép chứng minh được suy ra trực tiếp từ Định nghĩa 10.2.1.
+\begin{dl}
+Cho $f(x),g(x)$ là các hàm số liên tục trên đoạn $[a;b]$. Khi đó
+\begin{enumerate}
+	\item $\tp_a^bkf(x)dx=k\tp_a^bf(x)dx$ với $k$ là hằng số.
+	\item $\tp_a^b\left[f(x)+\pm g(x)\right]dx=\tp_a^bf(x)dx\pm\tp_a^bg(x)dx$.
+	\item $\tp_a^bf(x)dx=\tp_a^cf(x)dx+\tp_c^bf(x)dx$ với mọi $c\in[a;b]$.
+	\item $\tp_a^bf(x)dx=-\tp_b^af(x)dx$.
+\end{enumerate}
+\end{dl}
+\begin{dl}
+Cho $f(x)$ là hàm số liên tục trên đoạn $[a;b]$, khi đó
+$$\left|\tp_a^bf(x)dx\right|\leq\tp_a^b\left|f(x)\right|dx.$$ 
+Dấu "$=$" xảy ra khi $f(x)$ không đổi dấu trên $[a;b]$.
+\end{dl}
+\subsection{Ứng dụng tích phân xác định diện tích hình phẳng}
+\begin{dn}
+\chiad{Cho hàm số $y=f(x)$ liên tục và không âm trên $[a;b]$. Khi đó, \textit{diện tích} $S$ của hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành và hai đường thẳng $x=a$, $x=b$ được xác định bởi
+	$$S=\tp_a^bf(x)dx.$$}
+{\hve{[scale=.7,declare function ={f(\x)=-0.13*(\x)^2+1.53*\x-0.4;}]
+		\tkzDefPoints{0/0/O,-0.5/0/x', 7/0/x,0/-0.5/y',0/4.5/y}
+		\htd
+		\draw[domain=1:6,smooth,\maudt] plot (\x,{-0.13*(\x)^2+1.53*\x-0.4});
+		\node[above,rotate=28]at(3.5,{f(3.5)}){\footnotesize$y=f(x)$};
+		\fill[pattern=north west lines] plot[domain=1:6](\x,{-0.13*(\x)^2+1.53*\x-0.4})-- plot[domain=6:1](\x,{0})--cycle;
+		\foreach \x in {1,6}{\draw[\maudt](\x,0)--(\x,{f(\x)});}
+		\node[below]at(1,0) {$a$};\node[below]at(6,0) {$b$};}}
+\end{dn}
+\begin{dl}
+\chiad{Cho hai hàm số $y=f(x),y=g(x)$ liên tục trên $[a;b]$. Khi đó, diện tích $S$ của hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, $y=g(x)$ và hai đường thẳng $x=a$, $x=b$ được xác định bởi
+	$$S=\tp_a^b\left|f(x)-g(x)\right|dx.$$}
+{\vspace*{-1cm}\hve{[scale=.7,declare function ={f(\x)=-0.13*(\x)^2+1.53*\x-0.4;}]
+		\tkzDefPoints{0/0/O,-3/0/x', 3/0/x,0/-2.5/y',0/3.5/y}
+		\htd
+		\draw[domain=-1.34:3,smooth,\maudt] plot (\x,{(\x)^2-2*\x-1});
+		\draw[domain=-2:2.34,smooth,\maudt] plot (\x,{-(\x)^2+3});
+		\node[above]at(3,2){\footnotesize$y=f(x)$};
+		\node[below]at(2.34,-2.5){\footnotesize$y=g(x)$};
+		\fill[pattern=north west lines] plot[domain=-1:2](
+		\x,{(\x)^2-2*\x-1})-- plot[domain=-1:2](\x,{{-(\x)^2+3}})--cycle;
+		\foreach \x/\y in {-1/2,2/-1}{\draw[dashed](\x,0)--(\x,\y);}
+		\node[below]at(-1,0) {$a$};\node[above]at(2,0){$b$};}}
+\end{dl}
+\subsection{Ứng dụng tích phân xác định thể tích khối tròn xoay}
+\begin{dn}
+Cắt một vật thể bởi hai mặt phẳng vuông góc với trục $Ox$ trong không gian $Oxyz$ tại các điểm $a$ và $b$. Một mặt phẳng tùy ý vuông góc với trục $Ox$ tại $x~(a\leq x\leq b)$ cắt vật thể theo một mặt phẳng có diện tích $S(x)$. Giả sử rằng hàm số $S(x)$ liên tục trên $[a;b]$. Khi đó \textit{thể tích} của vật thể giới hạn bởi hai mặt phẳng trên được xác định bởi công thức
+$$V=\tp_a^bS(x)dx$$
+\end{dn}
+\begin{dl}
+\chiad{Cho hàm số $y=f(x)$ liên tục, không âm trên đoạn $[a;b]$. Xét hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành và hai đường thẳng $x=a,x=b$. Thể tích khối tròn xoay được sinh ra khi quay hình phẳng giới trên quanh trục $Ox$ được xác định theo công thức
+	$$V=\pi\tp_a^bf^2(x)dx.$$}
+{\hve{[scale=.55,declare function ={f(\x)=0.03*(\x)^3+0.03*(\x)^2-0.45*\x+2;}]
+		\fill[color=red!10] plot[domain=-5:3.5](\x,{f(\x)})--plot[domain=3.5:-5](\x,0)--cycle;
+		\draw(3.5,0) ellipse (0.5 and {f(3.5)});
+		\draw(0,{f(0)}) arc[start angle=90,end angle=270,x radius=0.5,y radius={f(0)}];
+		\draw[dashed](0,{-f(0)}) arc[start angle=270,end angle=450,x radius=0.5,y radius={f(0)}];
+		\draw(-5,{f(-5)}) arc[start angle=90,end angle=270,x radius=0.3,y radius={f(-5)}];
+		\draw[dashed](-5,{-f(-5)}) arc[start angle=270,end angle=450,x radius=0.3,y radius={f(-5)}];
+		\draw[domain=-5:3.5,smooth,\maudt] plot (\x,{0.03*(\x)^3+0.03*(\x)^2-0.45*\x+2})node[above]{\footnotesize$f(x)$};
+		\draw[domain=-5:3.5,smooth] plot (\x,{-0.03*(\x)^3-0.03*(\x)^2+0.45*\x-2});
+		\draw (-6,0)--(-5.3,0);\draw[dashed](-5.3,0)--(4,0);
+		\draw[arrows={-latex}](4,0)--(5,0) node[right]{$x$};
+		\draw (-3.63,{-f(-3.63)})--(-3.63,-4);
+		\draw[dashed](-3.63,{-f(-3.63)})--(-3.63,{f(-3.63)});
+		\draw[arrows={-latex}](-3.63,{f(-3.63)})--(-3.63,4.5) node[above]{$y$};
+		\draw[fill](-3.63,0) circle (3pt);\node[below right]at(-3.63,0) {$O$};
+		\foreach \t in {3.5,-5,0}{\draw[dashed] (\t,0)--(\t,{f(\t)});}
+		\node[below]at(-5,0){\footnotesize$a$};
+		\node[below]at(0,0){\footnotesize$x$};
+		\node[below]at(3.5,0){\footnotesize$b$};}}
+\end{dl}
+\subsection{Ứng dụng tích phân trong cơ học}
+Xét một chất điểm chuyển động theo thời gian $t$ với phương trình vận tốc $v(t)$. Khi đó quãng đường mà vật chuyển động trong khoảng thời gian từ $t=a$ đến $t=b$ $(a\leq b)$ được xác định bởi
+$$S=\tp_a^bv(t)dt.$$
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Tính giá trị các tích phân sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\tp_1^2(x^2+3x-5)dx$.
+	\item $\tp_1^2\left(x^3+\dfrac{2}{x^2}\right)dx$.
+	\item $\tp_1^4\dfrac{x^2+2\sqrt{x}+1}{x}dx$.
+	\item $\tp_0^1\dfrac{dx}{x^2-5x+6}$.
+	\item $\tp_0^2\dfrac{x^3-3x^2+4}{x+1}dx$.
+	\item $\tp_1^3(3x+2)^{20}dx$.
+	\item $\tp_1^4\left(\sqrt{2x+3}-\sqrt[3]{5x+4}\right)dx$.
+	\item $\tp_0^1\left(2^x+e^{x-1}\right)dx$.
+	\item $\tp_0^{\frac{\pi}{3}}\dfrac{1+\cos^3x}{\cos^2x}dx$.
+	\item $\tp_{\frac{\pi}{4}}^{\frac{\pi}{2}}\sin^2xdx$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\vspace*{-1.12cm}\begin{enumerate}
+\item $\tp_1^2(x^2+3x-5)dx
+	=\left.\left(\dfrac{1}{3}x^3+\dfrac{3}{2}x^2-5x\right)\right|_1^2
+	=-\dfrac{4}{3}-\left(-\dfrac{19}{6}\right)=\dfrac{11}{6}.$
+\item $\tp_1^2\left(x^3+\dfrac{2}{x^2}\right)dx
+	=\left.\left(\dfrac{1}{4}x^4-\dfrac{2}{x}\right)\right|_1^2
+	=3-\left(-\dfrac{7}{4}\right)=\dfrac{19}{4}.$
+\item $\begin{aligned}[t]
+	\tp_1^4\dfrac{x^2+2\sqrt{x}+1}{x}dx
+	=\tp_1^4\left(x+2x^{-\frac{1}{2}}+\dfrac{1}{x}\right)\\
+	&=\left.\left(\dfrac{1}{2}x^2+4\sqrt{x}+\ln|x|\right)\right|_1^4
+	&=\dfrac{23}{2}+\ln4.
+\end{aligned}$
+\item $\tp_0^1\dfrac{dx}{x^2-5x+6}
+	=\tp_0^1\dfrac{dx}{(x-2)(x-3)}
+	=\tp_0^1\left(\dfrac{1}{x-3}-\dfrac{1}{x-2}\right)
+	=\left.\ln\left|\dfrac{x-3}{x-2}\right|\right|_0^1=\ln\dfrac{4}{3}.$
+\item $\tp_0^2\dfrac{x^3-3x^2+4}{x+1}dx=\tp_0^2\left(x^2-4x+4\right)dx
+	=\left.\left(\dfrac{1}{3}x^3-2x^2+4x\right)\right|_0^2=\dfrac{8}{3}.$
+\item $\tp_1^3(3x+2)^{20}dx=\left.\dfrac{(3x+2)^{21}}{63}\right|_1^3
+	=\dfrac{1}{63}\left(11^{21}-5^{21}\right).$
+\item $\begin{aligned}[t]
+		\tp_1^4\left(\sqrt{2x+3}-\sqrt[3]{5x+4}\right)dx
+		&=\tp_1^4\left((2x+3)^{\frac{1}{2}}-(5x+4)^{\frac{1}{3}}\right)\\
+		&=\left.\left[\dfrac{1}{3}\sqrt{(2x+3)^3}-\dfrac{3}{20}\sqrt[3]{(5x+4)^4}\right]\right|_1^4\\
+		&=\dfrac{1}{3}\left(\sqrt{1331}-\sqrt{125}\right)-\dfrac{3}{20}\left(\sqrt[3]{24^4}-\sqrt[3]{9^4}\right).
+	\end{aligned}$
+\item $\tp_0^1\left(2^x+e^{x-1}\right)dx
+	=\left.\left(\dfrac{2^x}{\ln2}+e^{x-1}\right)\right|_0^1
+	=\dfrac{1}{\ln2}-\dfrac{1}{e}+1.$
+\item $\tp_0^{\frac{\pi}{3}}\dfrac{1+\cos^3x}{\cos^2x}dx
+	=\tp_0^{\frac{\pi}{3}}\left(\dfrac{1}{\cos^2x}+\cos x\right)dx
+	=\left(\tan x+\sin x\right)\Big|_0^{\frac{\pi}{3}}=\dfrac{3\sqrt{3}}{2}$	
+\item $\tp_{\frac{\pi}{4}}^{\frac{\pi}{2}}\sin^2xdx
+	=\tp_{\frac{\pi}{4}}^{\frac{\pi}{2}}\left(\dfrac{1-\cos2x}{2}\right)dx
+	=\left.\dfrac{1}{2}\left(x-\dfrac{\sin2x}{2}\right)\right|_{\frac{\pi}{4}}^{\frac{\pi}{2}}
+	=\dfrac{\pi}{8}+\dfrac{1}{4}$
+\end{enumerate}}
+\begin{bt}
+Cho hàm số $f(x)$ có đạo hàm liên tục trên $[1;2]$ thoả mãn $f(2)=2,f(1)=1$. Tính  $$I=\tp_1^22f'(x)dx.$$
+\end{bt}
+\loigiai{Theo giả thiết, ta có
+$$I=\tp_1^22f'(x)dx=2\tp_1^2f'(x)dx=2f(x)\Big|_1^2
+=2\left[f(2)-f(1)\right]=2.$$}
+\begin{bt}
+Cho hàm số $f(x)$ thoả mãn $\tp_0^2f(x)dx=3$, tính $I=\tp_0^2\left[4x-f(x)\right]dx$.
+\end{bt}
+\loigiai{Ta có
+$$I=\tp_0^2\left[4x-f(x)\right]dx=\tp_0^24xdx-\tp_0^2f(x)dx
+=2x^2\Big|_0^2-\tp_0^2f(x)dx=5.$$}
+\begin{bt}
+Cho hai hàm số $y=f(x),y=g(x)$ liên tục trên $[0;10]$ thoả mãn 
+$$\tp_0^{10}\left[2f(x)+3g(x)\right]dx=13~~\text{và}~
+\tp_0^{10}\left[2f(x)-g(x)\right]dx=1.$$
+Xác định giá trị $\tp_0^{10}\left[3f(x)+5g(x)\right]dx$.
+\end{bt}
+\loigiai{Đặt $\tp_0^{10}f(x)dx=a,\tp_0^{10}g(x)dx=b$, từ giả thiết ta được
+$$\begin{aligned}
+	\he{\tp_0^{10}\left[2f(x)+3g(x)\right]dx=13\\[5pt]
+		\tp_0^{10}\left[2f(x)-g(x)\right]dx=1}
+	\Leftrightarrow\he{2a+3b=13\\2a-b=1}\Leftrightarrow\he{\tp_0^{10}f(x)dx=2\\\tp_0^{10}g(x)dx=3.}
+\end{aligned}$$
+Từ giả thiết ta có
+$$\tp_0^{10}\left[3f(x)+5g(x)\right]dx=3\tp_0^{10}f(x)dx+5\tp_0^{10}g(x)dx
+=21.$$}
+\begin{bt}
+Xác định diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=2^x$, trục $Ox$ và các đường thẳng $x=0,x=2$.
+\end{bt}
+\loigiai{Diện tích hình phẳng giới hạn bởi đồ thị hàm số \\
+\begin{minipage}{.48\textwidth}
+\vspace*{-.35cm}$y=2^x$, trục $Ox$ và các đường thẳng $x=0,x=2$ xác định bởi
+	$$S=\tp_0^2|2^x|dx=\tp_0^22^xdx
+	=\left.\dfrac{2^x}{\ln2}\right|_0^2
+	=\dfrac{3}{\ln2}.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[xscale=.9, yscale=.4,declare function={f(\x)=2^(\x);}]
+	\tkzDefPoints{0/0/O, -3/0/x', 3/0/x, 0/-1/y', 0/9/y}
+	\fill[pattern=north west lines] plot[domain=0:2.5](\x,{f(\x)})--(2.5,0)--(0,0);
+	\htd
+	\draw[domain=-3:3,smooth,\maudt] plot(\x,{f(\x)});
+	\draw[\maudt] (2.5,0)node[below]{\footnotesize\color{black}$2$}--(2.5,{f(2.5)});}
+\end{minipage}
+\hspace*{14cm}}
+\begin{bt}
+Xác định diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=-x^2+4x-3$, trục $Ox$ và các đường thẳng $x=0,x=3$.
+\end{bt}
+\newpage\loigiai{Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=-x^2+4x-3$, trục $Ox$ và các đường thẳng $x=0,x=3$ xác định bởi\\
+\begin{minipage}{.6\textwidth}
+	$$\begin{aligned}
+		S&=\tp_0^3|-x^2+4x-3|dx\\
+		&=\tp_0^1\left|-x^2+4x-3\right|dx+\tp_1^3\left|-x^2+4x-3\right|dx\\
+		&=\left|\tp_0^1(-x^2+4x-3)dx\right|+\left|\tp_1^3(-x^2+4x-3)dx\right|
+		=\dfrac{8}{3}.
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.1\textwidth}
+\hve{[scale=.8,declare function={f(\x)=-1*(\x)^2+4*\x-3;}]
+		\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-4/y', 0/2/y}
+		\fill[pattern=north west lines] plot[domain=0:3](\x,{f(\x)})--(3,0)--(0,0);
+		\htd
+		\draw[domain=-.24:4,smooth,\maudt] plot(\x,{f(\x)});
+		\node[below]at(3,0){\footnotesize$3$};}
+\end{minipage}
+\hspace*{14cm}}\vspace*{.25cm}
+\begin{bt}
+Xác định diện tích hình phẳng giới hạn bởi các đồ thị hàm số $y=2x^2,y=-1$ và các đường thẳng $x=0,x=1$.
+\end{bt}
+\loigiai{Diện tích hình phẳng giới hạn bởi các đồ thị hàm số $y=2x^2,y=-1$ và các đường thẳng $x=0,x=1$\\
+\begin{minipage}{.6\textwidth}
+\vspace*{-1cm}$$\begin{aligned}
+		S&=\tp_0^1\left|2x^2+1\right|dx\\
+		&=\tp_0^2(2x^2+1)dx
+		=\left.\left(\dfrac{2}{3}x^3+x\right)\right|_0^1=\dfrac{5}{3}.
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.1\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.7,scale=.8,declare function={f(\x)=2*(\x)^2;}]
+	\tkzDefPoints{0/0/O, -2/0/x', 2/0/x, 0/-2/y', 0/4/y}
+	\fill[pattern=north west lines] plot[domain=0:1](\x,{f(\x)})--(1,-1)--(0,-1);
+	\htd
+	\draw[domain=-sqrt(2):sqrt(2),smooth,\maudt] plot(\x,{f(\x)});
+	\draw[domain=-2:2,smooth,\maudt] plot(\x,{-1});
+	\node[below right]at(1,0){\footnotesize$1$};
+	\node[below right]at(0,-1){\footnotesize$-1$};
+	\draw[\maudt] (1,2)--(1,-1);}
+\end{minipage}
+\hspace*{14cm}}
+\begin{bt}
+	Xác định diện tích hình phẳng giới hạn bởi các đồ thị hàm số $y=x^2-2x-1$ và $-x^2+3$.
+\end{bt}
+\loigiai{Phương trình hoành độ giao điểm xác định bởi\\
+\begin{minipage}{.5\textwidth}
+	$$\begin{aligned}[t]
+		&x^2-2x-1=-x^2+3\\
+		\Leftrightarrow~&2x^2-2x-4=0\Leftrightarrow\hoac{x=2\\x=-1}
+	\end{aligned}$$
+	Diện tích hình phẳng giới hạn bởi $y=x^2-2x-1$ và $y=-x^2+3$ là
+	$$\tp_{-1}^2\left|2x^2-2x-4\right|dx
+	=\left|\tp_{-1}^2\left(2x^2-2x-4\right)dx\right|=9.$$
+\end{minipage}
+\begin{minipage}{.1\textwidth}
+\vspace*{-.5cm}\hve{[scale=.75, declare function={f(\x)=(\x)^2-2*\x-1;}, declare function={g(\x)=-1*(\x)^2+3;}]
+	\hspace*{.25cm}\tkzDefPoints{0/0/O, -3/0/x', 3/0/x, 0/-3/y', 0/4/y}
+	\fill[pattern=north west lines] plot[domain=-1:2](\x,{f(\x)})--plot[domain=2:-1](\x,{g(\x)});
+	\htd
+	\draw[domain=-1.45:3,smooth,\maudt] plot(\x,{f(\x)})node[above]{\fontsize{8pt}{10pt}$y=x^2-2x-1$};
+	\draw[domain=-2.45:2.45,smooth,\maudt] plot(\x,{g(\x)})node[below]{\fontsize{8pt}{10pt}$y=-x^2+3$};}
+\end{minipage}
+\hspace*{14cm}}\vspace*{.25cm}
+\begin{bt}
+	Cho hình phẳng $(\mathcal{H})$ giới hạn bởi đường cong $y=e^x$, trục hoành và các đường $x=0,x=1$. Xác định thể tích khối tròn xoay khi xoay $(\mathcal{H})$ quanh trục $Ox$.
+\end{bt}
+\loigiai{Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đường cong $y=e^x$, trục hoành, $x=0,x=1$ là\\
+\begin{minipage}{.5\textwidth}
+\vspace*{-.5cm}$$\begin{aligned}
+	V=\pi\tp_0^1\left(e^x\right)^2dx
+	=\pi\tp_0^1e^{2x}dx&=\pi\left.\dfrac{e^{2x}}{2}\right|_0^1\\
+	&=\dfrac{\pi\left(e^2-1\right)}{2}.
+\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.1\textwidth}
+\hve{[xscale=1.5,yscale=.4]\tkzDefPoints{0/0/O, -0.5/0/x', 2/0/x, 0/-4/y', 0/4/y}
+	\fill[pattern=north west lines] plot[domain=0:ln(4)](\x,{exp(\x)}) --plot[domain=ln(4):0](\x,0)--cycle;
+	\htd
+	\draw[domain=0:ln(4),\maudt]plot (\x,{exp(\x)}) node[above]{$y=e^x$};
+	\draw[domain=0:ln(4)]plot (\x,{-exp(\x)});
+	\draw (ln 4,4)--(ln 4,0)node[below]{$1$};
+	\draw[dashed](0,-1) arc[start angle=270,end angle=450,x radius=0.1,y radius=1];
+	\draw(0,1) arc[start angle=90,end angle=270,x radius=0.1,y radius=1];
+	\draw (ln 4,0) ellipse (0.15 and 4);}
+\end{minipage}
+\hspace*{14cm}}
+\begin{bt}
+	Cho hình phẳng $(\mathcal{H})$ giới hạn bởi các đường $y=x^2,y=2x$. Xác định thể tích khối tròn xoay thu được khi quay $(\mathcal{H})$ quanh trục $Ox$.
+\end{bt}
+\loigiai{Phương trình hoành độ giao điểm xác định bởi\\
+\begin{minipage}{.5\textwidth}
+	$$x^2=2x\Leftrightarrow x^2-2x=0\Leftrightarrow \hoac{x=0\\x=2.}$$
+	Nhận thấy hàm số $y=x^2$ và $y=2x$ luôn không âm trên $[0;2]$, do đó thể tích khối tròn xoay thu được khi quay hình $(\mathcal{H})$ quanh trục $Ox$ là
+	$$\begin{aligned}
+		V&=\pi\tp_0^2\left|\left(x^2\right)^2-(2x)^2\right|dx\\
+		&=\pi\tp_0^2\left|x^4-4x^2\right|dx=\dfrac{64\pi}{15}.
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[yscale=.8]\tkzDefPoints{0/0/O, -0.5/0/x', 4/0/x, 0/-4/y', 0/4/y}
+	\fill[pattern=north west lines] plot[domain=0:2](\x,{(\x)^2})--plot[domain=2:0] (\x,{2*\x})--cycle;
+	\htd
+	\draw[domain=0:2,smooth,\maudt] plot (\x,{(\x)^2});
+	\draw[domain=0:2,smooth,\maudt] plot (\x,{2*\x});
+	\draw[domain=0:2,smooth] plot (\x,{-(\x)^2});
+	\draw[domain=0:2,smooth] plot (\x,{-2*\x});
+	\draw[dashed](2,-4) arc[start angle=-90,end angle=90,x radius=0.4,y radius=4];
+	\draw(2,4) arc[start angle=90,end angle=270,x radius=0.4,y radius=4];
+	\draw[dashed](1,-2) arc[start angle=-90,end angle=90,x radius=0.22,y radius=2];
+	\draw(1,2) arc[start angle=90,end angle=270,x radius=0.22,y radius=2];
+	\draw[dashed](1,-1) arc[start angle=-90,end angle=90,x radius=0.1,y radius=1];
+	\draw(1,1) arc[start angle=90,end angle=270,x radius=0.1,y radius=1];}
+\end{minipage}
+\hspace*{14cm}}
+\begin{bt}
+Cho hình phẳng $(\mathcal{H})$ giới hạn bởi các đường $y=2x^2-2,y=1-x^2$. Xác định thể tích khối tròn xoay thu được khi quay $(\mathcal{H})$ quanh trục $Ox$.
+\end{bt}
+\loigiai{Phương trình hoành độ giao điểm xác định bởi\\
+\begin{minipage}{.5\textwidth}
+$$2x^2-2=1-x^2\Leftrightarrow x^2=1\Leftrightarrow x=\pm1$$
+Lấy đối xứng phần đồ thị của hàm số $y=2x^2-2$ qua trục $Ox$, thấy rằng thể tích khối tròn xoay khi quay hình $(\mathcal{H})$ thu được chính là thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y=2x^2-2$ với trục $Ox$, do đó
+$$\begin{aligned}
+	V&=\pi\tp_{-1}^1\left|\left(2x^2-2\right)^2\right|dx
+	=\pi\tp_{-1}^1\left|4x^4-8x^2+4\right|dx=\dfrac{64\pi}{15}.
+\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=1.2]\tkzDefPoints{0/0/O, -1.5/0/x', 1.5/0/x, 0/-2.5/y', 0/2.5/y}
+	\fill[pattern=north west lines] plot[domain=-1:1](\x,{2*(\x)^2-2})--plot[domain=1:-1] (\x,{1-(\x)^2})--cycle;
+	\htd
+	\draw[domain=-1:1,smooth,\maudt] plot (\x,{2*(\x)^2-2});
+	\draw[domain=-1:1,smooth] plot (\x,{-2*(\x)^2+2});
+	\draw[domain=-1:1,smooth,\maudt] plot (\x,{1-(\x)^2});
+	\draw[dashed](0,-2) arc[start angle=270,end angle=450,x radius=0.3,y radius=2];
+	\draw(0,2) arc[start angle=90,end angle=270,x radius=0.3,y radius=2];}
+\end{minipage}
+\hspace*{14cm}}
+\begin{bt}
+Cho một chất điểm chuyển động theo quy luật\\
+\begin{minipage}{.48\textwidth}
+\vspace*{-1.2cm}vận tốc $v(t)$ (m/s) có đồ thị như hình bên, trong đó đồ thị có dạng là đoạn thẳng ứng theo thời gian $t$ khi $0\leq t\leq 3$, $8\leq t\leq 15$, và đồ thị là đường Parabol khi $3\leq t\leq 8$. Xác định quãng đường vật đi được trong 15 giây.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.8,xscale=.9,declare function={f(\x)=2*(\x)^2-8*\x+9;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 6/0/t, 0/-1/y', 0/4.5/v}
+	\tkzDrawSegments[->](x',t y',v)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\tkzLabelPoints[right](t)\tkzLabelPoints[above](v)
+	\draw[domain=1:3.2222222222,\maudt,line width=.5pt,smooth] plot(\x,{f(\x)});
+	\draw[\maudt,line width=.5pt] (0,{f(1)})node[left]{\color{black}$11$}--(1,{f(1)});
+	\draw[\maudt,line width=.5pt] (3.2222222222,{f(3.2222222222)})-- (5.5,0)node[below]{\color{black}\footnotesize$15$};
+	\draw[dashed] (3.2222222222,0)node[below]{\footnotesize$8$}--(3.2222222222,{f(3.2222222222)}) --(0,{f(3.2222222222)})node[left]{\footnotesize$21$};
+	\draw[dashed] (1,0)node[below]{\footnotesize$3$}--(1,{f(1)});
+	\draw[dashed] (2,0)node[below]{\footnotesize$5$}--(2,{f(2)})--(0,{f(2)})node[left]{\footnotesize$3$};}
+\end{minipage}
+\end{bt}
+\loigiai{Từ đồ thị vận tốc của vật, phương trình vận tốc của vật theo thời gian $t$ xác định bởi
+$$v(t)=\he{11&\text{khi}~0\leq t\leq3\\2x^2-20+53&\text{khi}~3\leq t\leq8\\-3x+45&\text{khi}~8\leq t\leq15.}$$
+Vậy quãng đường chuyển động của vật trong 15 giây là
+$$\begin{aligned}
+	S=\tp_0^{15}v(t)dt
+	&=\tp_0^3v(t)dt+\tp_3^8v(t)dt+\tp_8^{15}v(t)dt\\
+	&=\tp_0^311dt+\tp_3^8(2x^2-20t+53)dt+\tp_8^{15}(-3x+45)dt=\dfrac{1417}{6}.
+\end{aligned}$$}
+\begin{bt}
+Một công ty thuê thợ vẽ logo công ty như hình vẽ lên một bức tường lớn. Logo có hình dạng là 1 bông hoa có 6 cánh hoa giống nhau, sắp xếp cách đều nhau như hình vẽ.\\
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.4,declare function={f(\x)=(\x-3)^3/27+1;}, declare function={g(\x)=1/9*(\x)^2-1/3*\x;}]
+		\foreach \x in {0,60,120,180,240,300} {\fill[red!50!black,rotate=\x] plot[domain=0:6,smooth](\x,{f(\x)}) --plot[domain=6:0,smooth](\x,{g(\x)});}}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+	\hve{[declare function={f(\x)=(\x-3)^3/27+1;}, declare function={g(\x)=1/9*(\x)^2-1/3*\x;}]
+		\tkzDefPoints{0/0/O, -1/0/x', 7/0/x, 0/-1/y', 0/3/y}
+		\fill[pattern=north west lines] plot[domain=0:6,smooth](\x,{f(\x)}) --plot[domain=6:0,smooth](\x,{g(\x)});
+		\htd
+		\draw[domain=-.79:6.5,smooth,\maudt] plot(\x,{f(\x)});
+		\draw[domain=-1:6.5,smooth,\maudt] plot(\x,{g(\x)});
+		\node[below] at(3,0){$3$};\node[above] at(3,0){$N$};
+		\draw[dashed] (6,0)node[below]{$6$} --(6,2)node[above]{$M$} --(0,2)node[left]{$2$};}
+\end{minipage}\\
+Để chính xác hóa kích thước và hình dạng khi vẽ, mỗi cạnh hoa được thiết kế như sau: Trong mặt phẳng $Oxy$ (một đơn vị ứng với 1 mét trên thực tế), một cánh hoa được xem là một hình phẳng giới hạn bởi đồ thị hàm số bậc ba $y = \dfrac{(x-3)^3}{27} + 1,~(C)$ và một đường parabol 
+$(P): y = ax^2 + bx + c \quad (a \ne 0).$ $(C)$ và $(P)$ cắt nhau tại hai điểm $O(0;0)$, $M(6;2)$ và $(P)$ đi qua điểm $N(3;0)$. Biết rằng chi phí vẽ logo nói trên được tính dựa trên mỗi mét vuông cánh hoa được vẽ, mỗi mét vuông được báo giá là 210 nghìn đồng. Hãy tính chi phí vẽ logo đó (đơn vị tính: nghìn đồng, làm tròn kết quả đến hàng đơn vị).
+\end{bt}
+\loigiai{Đường parabol $(P)$ đi qua điểm $O(0;0)$, $N(3;0)$ và $M(6;2)$, do đó ta có hệ phương trình
+$$\he{c=0\\9a+3b+c=0\\36a+6b+c=2}\Leftrightarrow\he{a=\dfrac{1}{9}\\b=-\dfrac{1}{3}\\c=0}
+\Rightarrow(P):y=\dfrac{1}{9}x^2-\dfrac{1}{3}x.$$
+Diện tích của mỗi cánh hoa là diện tích hình phẳng giới hạn bởi $(P)$ và hàm bậc ba $(C)$, được xác định bởi
+$$S=\tp_0^6\left[\dfrac{(x-3)^3}{27} + 1-\left(\dfrac{1}{9}x^2-\dfrac{1}{3}x\right)\right]dx=4.$$
+Vậy tổng chi phí để vẽ logo là
+$$T=6S\times210=5040~\text{(nghìn đồng)}.$$}
+\begin{bt}
+Để trang trí bức tường trong một căn phòng, bạn Hoa vẽ lên tường một hình như sau: Đầu tiên bạn vẽ một hình lục giác đều có cạnh bằng 2 dm; sau đó, trên mỗi cạnh của\\
+\newpage\noindent\begin{minipage}{.5\textwidth}
+ hình lục giác vẽ một cánh hoa hình parabol đi qua hai đầu mút của cạnh, đỉnh parabol nằm phía ngoài hình lục giác và cách cạnh tương ứng 3 dm; cuối cùng bạn vẽ một đường tròn đi qua tất cả các đỉnh của sáu parabol ở trên (xem hình vẽ). Bạn Hoa tô màu phần nằm giữa đường tròn và các cánh hoa (phần màu xám trong hình vẽ). Xác định diện tích phần nằm giữa (màu trắng).
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[declare function={f(\x)=3*(\x)^2-5;}, scale=.45]
+	\draw[\maudt,fill=gray!20] (0,-.27)circle(4.73cm);
+	\foreach \x in {0,60,120,180,240,300}{\fill[white] plot[domain=-1:1,rotate around={\x:(0,-.27)}](\x,{f(\x)})--cycle;
+		\fill[white,,rotate around={\x:(0,-.27)}] (0,-.27)--(-1,-2)--(1,-2)--cycle;
+		\draw[domain=-1:1,smooth,rotate around={\x:(0,-.27)},\maudt] plot(\x,{f(\x)});
+		\draw[rotate around={\x:(0,-.27)},\maudt] (-1,-2)--(1,-2);}}
+\end{minipage}\vspace*{.25cm}
+\end{bt}
+\loigiai{Xét một cánh hoa ứng với đường parabol đi qua hai đầu mút của cạnh, đỉnh parabol nằm phía ngoài. Chọn hệ toạ độ $Oxy$ như hình vẽ\\[5pt]
+\begin{minipage}{.5\textwidth}
+Giả sử phương trình parabol có dạng $y=ax^2+bx+c$. Vì $(P)$ đi qua điểm $A(1;0)$ và nhận $I(0;3)$ làm đỉnh nên ta có hệ phương trình
+$$\he{a+b+c=0\\-\dfrac{b}{2a}=0\\c=3}\Leftrightarrow\he{a=-3\\b=0\\c=3}.$$
+Vậy $(P):y=-3x^2+3$ và diện tích phần cánh hoa là
+$$S_{(P)}=\tp_{-1}^1(-3x^2+3)dx=4.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[declare function={f(\x)=-3*(\x)^2+3;}]
+	\tkzDefPoints{0/0/O, -2/0/x', 2/0/x,0/-1/y', 0/4/y}
+	\htd
+	\draw[domain=-1.15:1.15,smooth,\maudt] plot(\x,{f(\x)});
+	\node[above right] at(1,0) {\footnotesize$1$};
+	\node[above left] at(-1,0) {\footnotesize$-1$};
+	\node[above right] at(0,3) {\footnotesize$3$};}
+\end{minipage}\\
+Vì lục giá đều có cạnh bàng 2 nên diện tích của lục giác đều là
+$$S_{LG}=6.\dfrac{2^2\sqrt{3}}{2}=12\sqrt{3}~(\text{dm}^2).$$
+Vậy diện tích phần nằm giữa (màu trắng) là
+$$S=6S_{(P)}+S_{LG}=24+12\sqrt{3}~(\text{dm}^2).$$}
+\hetdoan
+\btap
+\luidong\cau{Tính giá trị các tích phân sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\tp_1^2(x^2+3x-5)dx$. 
+	\item $\tp_1^2\dfrac{x^2-2x+3}{x}dx$.
+	\item $\tp_{-1}^{2} (2x^3-3x^2+4x-1)dx$.
+	\item $\tp_{-2}^{1} (-x^3+2x^2+x-4)dx$.
+	\item $\tp_1^4\left(3\sqrt{x}-\frac{1}{x}\right)dx$. 
+	\item $\tp_1^3\left(x^3-\dfrac{1}{\sqrt{x}}\right)dx$.
+	\item $\tp_{1}^{4}\dfrac{2x^2-3x+1}{x}dx$.
+	\item $\tp_{1}^{3}\dfrac{x^3-2x^2+4}{x^2}dx$.
+	\item $\tp_{1}^{2}\dfrac{3x^2+5x-1}{x^3}dx$.
+	\item $\tp_{1}^{e}\dfrac{2x^2-x+4}{x}dx$.
+	\item $\tp_{2}^{5}\dfrac{x^2-4x+6}{x^2}dx$.
+	\item $\tp_1^2\dfrac{x+3\sqrt{x}+1}{x^2}dx$.  
+	\item $\tp_1^3\dfrac{x+2}{x+1}dx$. 
+	\item $\tp_0^1\dfrac{2x^2-x+3}{x+2}dx$. 
+	\item $\tp_{-1}^0\dfrac{3x^2+5x-1}{x-2}dx$.
+	\item $\tp_0^1e^{3x}dx$.
+	\item $\tp_0^22e^{2x}dx$. 
+	\item $\tp_{0}^{\pi} (2\sin x -\cos x)dx$.
+	\item $\tp_{0}^{\frac{\pi}{2}} (3\cos x+2\sin x)dx$.
+	\item $\tp_{\frac{\pi}{6}}^{\frac{\pi}{3}}(1-2\sin x)dx$.
+	\item $\tp_{1}^{e}\left(\dfrac{3}{x}-2\right)dx$.
+	\item $\tp_0^{\frac{\pi}{3}}\dfrac{1+\cos^3x}{\cos^2x}dx$. 
+	\item $\tp_0^{\frac{\pi}{4}}\dfrac{dx}{1+\cos 2x}$.
+	\item $\tp_0^{\frac{\pi}{4}}\left(\tan x+\tan^2x\right)dx$. 
+\end{enumerate}}
+\cau{Cho hàm số $y=f(x)$ liên tục trên $[0;2]$ thoả mãn $\tp_0^2f(x)dx=3$. Xác định các giá trị: 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\tp_0^23f(x)dx$.
+	\item $\tp_0^2\left[2x-f(x)\right]dx$.
+	\item $\tp_0^5f(x)dx$ biết $\tp_2^5f(x)dx=2$.
+	\item $\tp_0^2\left[f(x)-3g(x)\right]dx$ biết $\tp_0^2g(x)dx=3$.
+\end{enumerate}}
+\cau{Cho hai hàm số $y=f(x),y=g(x)$ liên tục trên $[0;10]$ thoả mãn
+$$\begin{aligned}
+	&\tp_1^3\left[f(x)+3g(x)\right]dx=10\\
+	\text{và}&~\tp_1^3\left[2f(x)-g(x)\right]dx=6.
+\end{aligned}$$
+Xác định giá trị $\tp_1^3\left[3f(x)+5g(x)\right]dx$.}
+\cau{Xác định diện tích hình phẳng giới hạn bởi các đường sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=x^2-2x,y=0,x=-1$ và $x=2$.
+	\item $y=x^3,y=0,x=-1$ và $x=3$.
+	\item $y=-x^3+3x^2-2$, hai trục toạ độ và $x=2$.
+	\item $y=\dfrac{-x-2}{x-1},y=0,x=-1$ và $x=0$.
+	\item $y=\ln x,y=0,x=\dfrac{1}{e}$ và $x=3$.
+	\item $y=\dfrac{\sqrt{1+\ln x}}{x},y=0,x=1$ và $x=e^3$.
+	\item $y=x^2-1$ và $y=x-1$.
+	\item $y=x^2-2$ và $y=3x-2$.
+	\item $y=|x|$ và $y=2-x^2$.
+	\item $y=\left|x^2-4x+3\right|$ và $y=x+3$.
+\end{enumerate}}
+\cau{Xác định thể tích khối tròn xoay thu được khi quay hình phẳng giới hạn bởi các đường sau quanh trục $Ox$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=e^{2x},y=0,x=0$ và $x=1$.
+	\item $y=x^2+3,y=0,x=0$ và $x=2$.
+	\item $y=\sqrt{e^x-x},y=0,x=1$ và $x=2$.
+	\item $y=\sqrt{(2x+1)\ln x},y=0$ và $x=2$.
+	\item $y=\sin x,y=0,x=0$ và $x=\dfrac{\pi}{2}$.
+	\item $y=\sin x+\cos x,y=0,x=0$ và $x=\dfrac{\pi}{2}$.
+	\item $y=\sqrt{x}$ và $y=x$.
+	\item $y=|x|$ và $y=x^2$.
+\end{enumerate}}
+\cau{Xác định diện tích hình phẳng được gạch chéo như hình dưới đây
+\hve{[scale=.9]\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-1/y', 0/3/y}
+	\fill[pattern=north west lines] plot[domain=0:1](\x,{\x})
+	--plot[domain=1:2](\x,{(\x-2)^2})--plot[domain=2:0](\x,0)--cycle;
+	\draw[domain=-1:3,\maudt] plot(\x,{\x})node[above]{$y=x$};
+	\draw[domain=0.27:3.73,\maudt] plot(\x,{(\x-2)^2})node[right]{$y=(x-2)^2$};
+	\htd}}
+\cau{Xác định diện tích hình phẳng được gạch chéo như hình dưới đây
+\hve{[scale=1]\tkzDefPoints{0/0/O, -0.2/0/x', 5/0/x, 0/-1/y', 0/3/y}
+	\fill[pattern=north west lines] plot[domain=0:4](\x,{sqrt(\x)})
+	--plot[domain=4:2](\x,{\x-2})--plot[domain=2:0](\x,0)--cycle;
+	\draw[domain=0:5,samples=500,\maudt] plot(\x,{sqrt(\x)})node[right]{$y=\sqrt{x}$};
+	\draw[domain=1:5,\maudt] plot(\x,{\x-2});
+	\foreach \X/\Y in {4/2}{\draw[dashed](\X,0)--(\X,\Y)--(0,\Y);}
+	\foreach \x in {2,4}{\tdx;}
+	\foreach \y in {2}{\tdy;}
+	\htd}}
+\cau{Cho hàm số $y=f(x)$ có đồ thị trên đoạn $[-1;4]$ là đường gấp khúc $ABC$ như hình bên. Gọi $S$ là diện tích hình phẳng $(\mathcal{H})$ giới hạn bởi đồ thị hàm số, trục $Ox$ và đường thẳng $x=-1,x=4$ và $V$ là thể tích khối tròn xoay thu được khi quay hình $(\mathcal{H})$ quanh trục $Ox$.
+\hve{\tkzDefPoints{-1.5/0/x', 4.5/0/x, 0/-1.5/y', 0/1.5/y,0/0/O, -1/1/A, 2/1/B, 4/-1/C}
+	\htd
+	\draw[shift={(0,1)}] (2pt,0pt)--(-2 pt,0pt) node[above left]{\footnotesize $1$};
+	\draw[shift={(0,-1)}] (2pt,0pt)--(-2 pt,0pt) node[left] {\footnotesize $-1$};
+	\draw[shift={(4,0)}] (0pt,2pt)--(0pt,-2pt) node[above]{\footnotesize $4$};
+	\foreach \x in {-1,2}{\tdx;}
+	\tkzDrawPoints[size=2pt,black](A,B,C)
+	\tkzLabelPoints[above](A,B)\tkzLabelPoints(C)
+	\draw[\maudt] (A)--(B)--(C);
+	\foreach \X/\Y in {-1/1, 2/1, 4/-1}{\draw[dashed](\X,0)--(\X,\Y);}
+	\draw[dashed](4,-1)--(0,-1);}
+Xác định giá trị $V$.}
+\cau{Cho hình phẳng $(\mathcal{H})$ giới hạn bởi đồ thị hàm số $y=\dfrac{\sqrt{3}}{9}x^3$, cung tròn có phương trình $y=\sqrt{4-x^2}$ với $0\leq x\leq2$ và trục tung (phần gạch chéo như hình vẽ).\vs
+\hve{\tkzDefPoints{0/0/O, -1.5/0/x', 2.5/0/x, 0/-0.5/y', 0/2.5/y}
+	\fill[pattern=north west lines] plot[domain=0:sqrt 3](\x,{(sqrt(3)/9)*(\x)^3})-- plot[domain=sqrt 3:2](\x,{sqrt(4-(\x)^2)}) --plot[domain=2:0](\x,0)--cycle;
+	\htd
+	\foreach \x in {2}{\tdx;}
+	\draw[domain=-1.38:2.35,smooth,\maudt] plot (\x,{(sqrt(3)/9)*(\x)^3});
+	\draw[domain=0:2,samples=500,\maudt] plot (\x,{sqrt(4-(\x)^2)});}\vs
+Xác định thể tích khối tròn xoay khi quay hình phẳng $(\mathcal{H})$ quanh trục $Ox$.}
+\cau{Một biển quảng cáo với 4 đỉnh $A,B,C,D$ là các đỉnh của một hình elip (hình vẽ dưới).\vs
+\hve{[scale=.4,declare function={f(\x)=4*sqrt(1-(1/25)*(\x)^2);}]
+	\fill[black!20]plot[domain=-4.33:4.33](\x,{f(\x)})- -plot[domain=4.33:-4.33](\x,{-f(\x)})--cycle;
+	\draw (0,0) ellipse (5 and 4);
+	\draw (-4.33,2)--(4.33,2)--(4.33,-2)--(-4.33,-2)--cycle;
+	\draw[dashed](0,4)--(0,-4);\draw[dashed](5,0)--(-5,0);
+	\node[above]at(0,4){$A$};\node[right]at(5,0){$B$};
+	\node[below]at(0,-4){$C$};\node[left]at(-5,0){$D$};
+	\node[above right] at(4.33,2){$M$};\node[below right] at(4.33,-2){$N$};
+	\node[above left] at(-4.33,2){$Q$};\node[below left] at(-4.33,-2){$P$};}\vs
+Biết chí phí để sơn phần tô đậm là $200.000$ đồng/$m^2$ và phần còn lại là $100.000$ đồng/$m^2$. Biết $AC=8$ m, $BD=10$ m, $MN=4$ m. Xác định số tiền cần dùng để sơn tấm biển.}
+\cau{Một mảnh vườn có dạng hình chữ nhật, chiều dài $16$ m và chiều rộng là $8$ m. Các nhà toán học dùng hai đường parabol có đỉnh là trung điểm của mỗi cạnh và đi qua hai điểm đầu của mỗi cạnh đối diện, phần mảnh vườn nằm trong miền chung của hai parabol (phần tô đậm) được trồng hoa hồng.
+\hve{[scale=.7,declare function={f(\x)=0.25*(\x)^2-2;}]
+	\fill[black!20] plot[domain=-2.83:2.83](\x,{f(\x)})-- plot[domain=2.83:-2.83](\x,{-f(\x)})--cycle;
+	\draw[domain=-4:4,smooth]plot(\x,{f(\x)});
+	\draw[domain=-4:4,smooth]plot(\x,{-f(\x)});
+	\draw(-4,2)--(4,2)--(4,-2)--(-4,-2)--cycle;}\vs
+Biết chi phí trồng hoa là $45.000$ đồng/$m^2$ . Xác định chi phí cần thiết để trồng hoa? (tính theo nghìn đồng).}
+\cau{Để tham gia lễ hội hoá trang, bạn An dự định làm một chiếc mặt nạ nửa mặt bằng chất liệu giấy cứng.
+\hve{[scale=.18]
+	\tkzDefPoints{0/0/O, -18/0/x', 20/0/x, 0/-2/y', 0/20/y}
+	\fill[pattern=north west lines] plot[domain=-15:15,smooth](\x,{0.026*(\x)^2+12})-- plot[domain=15:-15,smooth](\x,{0.08*(\x)^2});
+	\htd
+	\draw[domain=-15:15,smooth] plot(\x,{0.026*(\x)^2+12});
+	\draw[domain=-15:15,smooth] plot(\x,{0.08*(\x)^2});
+	\draw[dashed] (15,0)node[below]{$15$}--(15,18)node[above right]{$M$}--(0,18)node[left]{$18$};
+	\node[above left] at(0,12) {$12$};
+	\draw[fill=white] (2,8)--(3.5,10)--(6,10)--(4.5,8)--cycle;
+	\draw[fill=white] (-2,8)--(-3.5,10)--(-6,10)--(-4.5,8)--cycle;} 
+Hình dạng của chiếc mặt nạ được bạn thiết kế trên mặt phẳng toạ độ $Oxy$ là phần hình phẳng giới hạn bởi hai đường parabol $(P_1),(P_2)$ lần lượt có đỉnh là gốc toạ độ $O$ và điểm $I(0;12)$, cùng nhận trục $Oy$ làm trục đối xứng và đi qua điểm $M(15;18)$. Mỗi đơn vị trên các trục toạ độ có độ dài bằng 1cm. Sau đó, bạn vẽ hai hình thoi bằng nhau và có độ dài các đường chéo là $2\sqrt{2}$cm và $4\sqrt{2}$cm để khoét làm mắt. Cuối cùng là tô màu xám cho một mặt của mặt nạ. Tính diện tích cần tô màu (đơn vị cm$^2$).}
+\cau{Một tấm biển quảng cáo có dạng hình vuông $ABCD$ có cạnh bằng 4m và $I$ là trung điểm của đoạn thẳng $CD$. Trên tấm biển đó có đường parabol đỉnh $I$ đi qua $A,B$ và cắt đường chép $BD$ tại điểm $M$ (tham khảo hình vẽ).
+\hve{[declare function={f(\x)=-(\x)^2+4;}]
+	\tkzDefPoints{-2/0/A, 2/0/B, 2/4/C, -2/4/D}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{I}
+	\fill[gray!20] plot[domain=-2:-1,smooth](\x,{f(\x)})-- plot[domain=1:2,smooth](\x,-\x+2)--cycle;
+	\fill[pattern=north west lines] plot[domain=-1:2,smooth](\x,{f(\x)})-- plot[domain=2:-1,smooth](\x,-\x+2)--cycle;
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(B,D)
+	\draw[domain=-2:2, smooth] plot(\x,{f(\x)});
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[below right](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[above left](D)
+	\tkzLabelPoints[above](I)}
+Chi phí sơn phần tô hình tổ ong (có diện tích $S_1$) là 200 000 đồng/m$^2$, chi phí sơn phần tô đậm (có diện tích $S_2$) là 150 000 đồng/m$^2$ và phần còn lại là 120 000 đồng/m$^2$. Số tiền cần chi trả để sơn tấm biển quảng cáo là bao nhiêu nghìn đồng}
+\cau{Một chiếc trống có dạng như hình vẽ, được sinh ra bằng cách quay nửa dưới của một đường elip có độ dài trục lớn bằng $80$ cm, trục bé bằng $60$ cm và đáy trống là hình tròn có bán kính $60$ cm.
+\hve{[scale=.25]
+	\draw[\maudt](0,6) arc[start angle=-180,end angle=0,x radius=8,y radius=3];
+	\draw(0,-6) arc[start angle=180,end angle=0,x radius=8,y radius=3];
+	\draw(0,6) arc[start angle=90,end angle=270,x radius=1,y radius=6];
+	\draw(0,-6)[dashed]arc[start angle=270,end angle=450,x radius=1,y radius=6];
+	\draw (16,0) ellipse (1 and 6);}
+Xác định thể tích trống.}
+\cau{Để chuẩn bị cho đêm hội diễn văn nghệ thuật chào đón năm mới, bạn An đã làm một chiếc mũ cánh diều cho ông già Noel có dáng một khối tròn xoay. Mặt cắt qua trục của chiếc mũ có dạng như hình vẽ.\vs
+\hve{[scale=1.5]
+	\draw[domain=0:1,\maudt]plot(\x,{2*(\x-1)^2});
+	\draw[domain=-1:0]plot(\x,{2*(\x+1)^2});
+	\draw (-1,0)--(-1,-0.5)--(1,-0.5)--(1,0);
+	\draw[dashed](0,2)--(0,-0.5);\draw[dashed](-1,0)--(1,0);
+	\node[above right] at (0,0){$O$};
+	\node[right] at (1,0){$A$};
+	\node[below] at (0,-0.5){$O'$};
+	\node[above] at (0,2){$B$};}\vs
+Biết rằng $OO'=5$ cm, $OA=10$ cm và $OB=20$ cm. Đường cong $AB$ là một phần của parabol đỉnh $A$. Tính thể tích chiếc mũ mà bạn An đã làm.}
+\cau{Trên cánh cửa được trang trí các núm có dạng một khối tròn xoay được đúc bằng chất liệu đồng, khuôn đúc của nó được tạo thành khi quay miên $(H)$ (phần được gạch chéo trong hình vẽ) quanh trục $AB$.\vs
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 4/4/C, 0/4/D, 0/2/I, 2/0/J, 2/2/O}
+	\fill[pattern=north west lines]
+	(0,0) -- (4,0) arc[start angle=0, end angle=90, radius=2cm]-- 
+	(2,2) arc[start angle=0, end angle=90, radius=2cm] -- (0,4);
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawArc(J,B)(O)\tkzDrawArc(I,O)(D)
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[below right](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[above left](D)
+	\node[centered] at(1.5,1.5) {$(H)$};}\vs
+Miền $(H)$ được giới hạn bởi các cạnh $AB,AD$ của hình vuông $ABCD$ và các cung phần tư của các đường tròn bán kính bằng 1 cm với tâm lần lượt là trung điểm của các cạnh $AD,AB$.}
+\cau{Cho các đồ thị hàm số $y=a^x,y=a^{-x}$, $y=Ax^2+Bx+C$, $a>1,A,B,C\in\R$ và đường tròn $(C)$. Gọi $(D)$ là miền phẳng được tô đậm. 
+\hve{[scale=.5, declare function={f(\x)=-2*(\x)^2+4;}, declare function={g(\x)=2^(\x);}]
+	\tkzDefPoints{0/0/O, -4/0/x', 4/0/x, 0/-1/y', 0/8/y}
+	\draw[pattern=north west lines] (0,4)circle(3cm);
+	\fill[white] plot[domain=1:0,smooth](\x,{f(\x)})-- plot[domain=1:0,smooth](\x,{g(\x)})--  plot[domain=0:-1,smooth](\x,{g(-\x)})--  plot[domain=-1:0,smooth](\x,{f(\x)});
+	\htd
+	\draw[domain=-4:3,smooth] plot(\x,{g(\x)});
+	\draw[domain=-3:4,smooth] plot(\x,{g(-\x)});
+	\draw[domain=-1.57:1.57,smooth] plot(\x,{f(\x)});
+	\draw[dashed] (1,0)node[below]{\footnotesize$1$}-- (1,2)-- (0,2)node[left]{\footnotesize$2$};
+	\node[above left=-3pt]at(0,4){\footnotesize$4$};
+	\node[above left=-3pt]at(0,7){\footnotesize$7$};}
+Quay miền $(D)$ quanh trục $Ox$ ta được một phần thể tròn xoay có thể tích bằng bao nhiêu? (kết quả làm tròn đến hàng đơn vị).}
+\cau{Một chiếc thùng đựng rượu vang như hình vẽ bên được ghép bởi các thanh gỗ uốn cong có dạng là một parabol và được buộc chắc bằng các đai thép hình tròn.\vs
+\hve{[rotate=-90,scale=.4,declare function={f(\x)=-.04*(\x)^2+4;},declare function={g(\x)=-0.02*(\x)^2+2;}, declare function={h(\x)=-0.01*(\x)^2+.2;}]
+	\draw (-5,0)ellipse(.5cm and 3cm);
+	\draw[domain=-5:5] plot(\x,{f(\x)});
+	\draw[domain=-5:5] plot(\x,{-f(\x)});
+	\draw[domain=-4.6:5.4] plot(\x,{g(\x)});
+	\draw[domain=-4.6:5.4] plot(\x,{-g(\x)});
+	\draw[domain=-4.5:5.5] plot(\x,{h(\x)});
+	\draw(3.5,{f(3.5)})arc(90:-90:.6cm and 3.51cm);
+	\draw(3.2,{f(3.2)})arc(90:-90:.6cm and 3.5904cm);
+	\draw(-3.5,{f(3.5)})arc(90:-90:.6cm and 3.51cm);
+	\draw(-3.2,{f(3.2)})arc(90:-90:.6cm and 3.5904cm);
+	%\draw[dashed](5,-3)arc(270:90:.5cm and 3cm);
+	\draw(5,3)arc(90:-90:.5cm and 3cm);}\vs
+Biết hai đáy của thùng rượu là hình tròn có bán kính 30 cm, chiều cao của thùng rượu là 1 m, thiết diện chính giữa thùng song song với hai đáy là hình tròn có bán kính 40 cm. Hỏi thùng rượu chứa được tối đa bao nhiêu lít rượu? (làm tròn đến hàng đơn vị lít).}
+\cau{Một ô tô đang chạy với tốc độ $20$ m/s thì người lái xe  đạp phanh, từ thời điểm đó ô tô chuyển động chậm dần đều với vận tốc $v(t)=20-5t$ m/s, trong đó $t$ là thời gian được tính bằng giây, kể từ lúc đạp phanh. Xác định quãng đường vật chuyển động cho đến khi dừng hẳn.}
+\cau{Một chất điểm bắt đầu chuyển động thẳng đều với vận tốc $v_0$, sau $6$ giây chuyển động thì gặp chướng ngại vật nên bắt đầu giảm tốc độ với vận tốc chuyển động $v(t)=-\dfrac{5}{2}t+a$ (m/s), $t\geq6$ cho đến khi dừng hẳn. Biết rằng kể từ lúc bắt đầu chuyển động đến lúc dừng thì chất điểm đi được quãng đường là $80$ m. Xác định quãng đường vật đi được trong 4 giây cuối cùng.}
+\cau{Một vật chuyển động trong 3 giờ với vận tốc $v$ (km/h) phụ thuộc thời gian $t$ (h) có đồ thị của vận tốc như hình vẽ. 
+\hve{[yscale=.5, declare function={f(\x)=(-1.25)*(\x)^2+5*\x+4;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-1/y', 0/10/y}
+	\draw[domain=0:1,\maudt] plot(\x,{f(\x)});
+	\draw[domain=1:3,dashed] plot(\x,{f(\x)});
+	\draw[domain=1:3,\maudt] plot(\x,{f(1)});
+	\draw[dashed] (1,0)node[below]{\footnotesize$1$}--(1,{f(1)});
+	\draw[dashed] (2,0)node[below]{\footnotesize$2$}--(2,{f(2)})--(0,{f(2)}) node[left]{\footnotesize$9$};
+	\draw[dashed] (3,0)node[below]{\footnotesize$3$}--(3,{f(3)});
+	\htd
+	\node[left] at(0,4) {\footnotesize$4$};}
+Trong khoảng thời gian 1 giờ kể từ khi bắt đầu chuyển động, đồ thị đó là một phần của đường parabol có đỉnh $I(2;9)$ và trục đối xứng song song với trục tung, khoảng thời gian còn lại đồ thị là một đoạn thẳng song song với trục hoành. Tính quãng đường $S$ mà vật di chuyển được trong 3 giờ đó.}
+\cau{Một chất điểm $A$ xuất phát từ $O$, chuyển động thẳng với vận tốc biến thiên theo thời gian bởi quy luật
+$$v(t) = -\dfrac{1}{180}t^{2} + \dfrac{11}{18}t (\text{m/s}),$$
+trong đó $t$ (giây) là khoảng thời gian tính từ lúc bắt đầu chuyển động. Tại trạng thái nghỉ, một chất điểm $B$ cũng xuất phát từ $O$, chuyển động cùng hướng với $A$ nhưng chậm hơn $A$ và có tốc độ không đổi $a$ (m/s) (với $a$ là hằng số). Sau khi $B$ xuất phát được $10$ giây thì đuổi kịp $A$. Vận tốc của $B$ tại thời điểm đuổi kịp là bao nhiêu?}
+\hetbt

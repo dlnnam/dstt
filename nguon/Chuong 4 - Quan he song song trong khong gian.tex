@@ -1,0 +1,1463 @@
+\chapter{Quan hệ song song trong không gian}
+\section{Đại cương về đường thẳng và mặt phẳng}
+\bddoan
+\tl Trong hình học phẳng, ta đã quen với các khái niệm hai đường thẳng song song và những tính chất quan trọng của chúng. Tuy nhiên, khi chuyển sang hình học không gian, các mối quan hệ hình học trở nên phong phú hơn nhiều: hai đường thẳng có thể song song, cắt nhau, hoặc \textit{chéo nhau}; đường thẳng có thể song song với mặt phẳng; và hai mặt phẳng cũng có thể song song với nhau.
+
+Việc nghiên cứu quan hệ song song trong không gian không chỉ giúp ta hiểu rõ cấu trúc của các hình khối mà còn là cơ sở để chứng minh nhiều định lí quan trọng, giải các bài toán về hình học không gian, cũng như ứng dụng trong thực tế như kiến trúc, kỹ thuật và đồ họa.
+\subsection{Các khái niệm cơ bản}
+Để biểu diễn mặt phẳng trong không gian, ta thường sử dụng hình bình hành hay một miền góc và ghi tên của mặt phẳng vào một góc biểu diễn. Một mặt phẳng không có về dày, và không có giới hạn. Để ký hiệu mặt phẳng, ta thường dùng chữ cái in hoa hoặc chữ cái Hy Lạp, như $(\alpha),(P),...$.
+\hve{[yscale=.75, xscale=1.5]\tkzDefPoints{0/0/x, 3/0/y, 1/2.5/z, 7/0/t, 4/0/c, 5/2.5/d, 2/2/A}
+	\tkzDefParallelogram(y,x,z)\tkzGetPoint{D}
+	\tkzDrawSegments(t,c c,d)
+	\tkzDrawPolygon(y,x,z,D)
+	\tkzMarkAngles[size=0.7](y,x,z t,c,d)
+	\tkzLabelAngle[pos=.4](y,x,z){$P$}
+	\tkzLabelAngle[pos=.4](t,c,d){$\alpha$}
+%	\tkzDrawPoints[size=3pt](A)\tkzLabelPoints(A)
+	\node[centered] at (1.5,-.5) {\footnotesize\textit{Mặt phẳng $(P)$}};
+	\node[centered] at (5.5,-.5) {\footnotesize\textit{Mặt phẳng $(\alpha)$}};}
+Điểm, đường thẳng và mặt phẳng là các đối tượng cơ bản trong không gian. Mối quan hệ giữa điểm và mặt phẳng trong không gian được cho trong khái niệm sau.
+\begin{dn}
+Trong không gian, cho điểm $A$ và mặt phẳng $(\alpha)$, vị trí tương đối giữa $A$ và $(\alpha)$ xác định bởi
+\begin{enumerate}
+	\item Điểm $A$ \textit{nằm trên} mặt phẳng $(\alpha)$, hay mặt phẳng $(\alpha)$ \textit{đi qua} $A$, ký hiệu $A\in(\alpha)$.
+	\item Điểm $A$ \textit{không nằm trên} mặt phẳng $(\alpha)$, hay mặt phẳng $(\alpha)$ \textit{không đi qua} $A$, ký hiệu $A\notin(\alpha)$.
+\end{enumerate}
+\end{dn}
+Khi biểu diễn các đối tượng hình học không gian trên mặt phẳng, hình vẽ chỉ mang tính trực quan và tuân theo một số quy tắc nhất định, bao gồm
+\begin{enumerate}[parsep=0cm]
+	\item Hình biểu diễn đường thẳng là đường thẳng, của đoạn thẳng là đoạn thẳng.
+	\item Hình biểu diễn hai đường thẳng song song là hai đường thẳng song song, hai đường thẳng cắt nhau là hai đường thẳng cắt nhau.
+	\item Hình biểu diễn phải giữ nguyên quan hệ liên thuộc giữa điểm và đường thẳng.
+	\item Dùng nét liền để biểu diễn cho đường nhìn thấy và nét đứt biểu diễn cho đường bị che khuất.
+	\item Hình biểu diễn phải bảo toàn tỷ lệ giữa các đoạn thẳng song song, các đoạn thẳng nằm trên một đường thẳng. Hình biểu diễn không bảo toàn về góc
+	\item Một tam giác bất kì đều được coi là hình biểu diễn của tam giác có dạng tuỳ ý (cân, vuông, đều).
+	\item Hình bình hành là hình biểu diễn cho hình bình hành có dạng tuỳ ý (hình bình hành, hình vuông, hình chữ nhật, hình thoi) và kèm theo các kí hiệu vuông, bằng nhau nếu hình đặc biệt.
+	\item Hình thang là hình biểu diễn cho hình thang vuông, cân với ký hiệu góc vuông.
+\end{enumerate}
+\subsection{Các tính chất thừa nhận}
+Đề xây dựng các khái niệm trong không gian, ta thừa nhận các tính chất sau.
+\begin{tinhchat}
+\begin{enumerate}
+	\item Có một và chỉ một đường thẳng đi qua hai điểm phân biệt.
+	\item Có một và chỉ một mặt phẳng đi qua ba điểm không thẳng hàng.
+	\item Nếu một đường thẳng có hai điểm phân biệt thuộc mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó.
+	\item Tồn tại bốn điểm không cùng thuộc một mặt phẳng.
+	\item Nếu hai mặt phẳng phân biệt có một điểm chung thì chung còn có thêm một điểm chung nữa.
+	\item Trên mỗi mặt phẳng, mọi kết quả đã biết ở hình học phẳng đều đúng.
+\end{enumerate}
+\end{tinhchat}
+Áp dụng tính chất 1,4 và 5 trong Tính chất 4.1.1, ta có ngay định lý sau.
+\begin{dl}
+\begin{minipage}{.6\textwidth}
+\vspace*{-1cm}Nếu hai mặt phẳng phân biệt $(\alpha),(\beta)$ có một điểm chung thì chúng sẽ có một đường thẳng chung $\tg$ đi qua điểm ấy. Đường thẳng chung đó là duy nhất và chứa tất cả các điểm chung giữa hai mặt phẳng $(\alpha)$ và $(\beta)$. Ký hiệu $\tg=(\alpha)\cap(\beta)$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.65]\tkzDefPoints{0/0/A, 0/4/B, 3/1/D, 3/5/C, 2.4/3/E, 2.4/-1/F}
+	\tkzInterLL(A,D)(E,F)\tkzGetPoint{x}
+	\draw[-, line width=0.25pt] (B)--(C)--(D)--(x);
+	\tkzDrawSegments[dashed](A,x)
+	\draw (B)--(E)--(F)--(A);
+	\draw[\maudt] ($(A)!1.1!(B)$)node[above]{\footnotesize$\tg$}--($(B)!1.1!(A)$);
+	\tkzMarkAngles[size=0.8](B,C,D)
+	\tkzMarkAngles[size=0.7](B,E,F)
+	\tkzLabelAngle[pos=.5](B,C,D){$\beta$}
+	\tkzLabelAngle[pos=.4](B,E,F){$\alpha$}}\vspace*{-1cm}
+\end{minipage}
+\end{dl}
+\subsection{Định lý xác định một mặt phẳng}
+Định lý sau cho ta điều kiện xác định một mặt phẳng. 
+\begin{dl} 
+ Mặt phẳng hoàn toàn được xác định khi biết nó đi qua ba điểm không thẳng hàng. Giả sử mặt phẳng đi qua ba điểm $A, B, C$, ta sẽ kí hiệu $\text{\rm mp}(ABC)$ hoặc $(ABC)$.
+\end{dl}
+Các hệ quả sau có thể xem là phát biểu tương đương cho Định lý 4.1.2.
+\begin{hqua} 
+Mặt phẳng hoàn toàn được xác định khi biết nó đi qua một điểm và chứa một đường thẳng không đi qua điểm đó. Giả sử cho điểm $A$ và đường thẳng $d$ không đi qua $A$, tồn tại duy nhất một mặt phẳng đi qua $A$ và chứa $d$, kí hiệu $\text{\rm mp}(d,A)$ hoặc $(d,A)$.
+\end{hqua}
+\begin{hqua} 
+Mặt phẳng hoàn toàn được xác định khi biết nó có chứa hai đường thẳng cắt nhau.
+\end{hqua}
+\subsection{Hình chóp và tứ diện}
+\noindent\begin{minipage}{.5\textwidth}
+\tl Trong mặt phẳng $(\alpha)$, cho đa giác lồi $A_1A_2A_3...A_n$. Xét điểm $S$ không nằm trên mặt phẳng $(\alpha)$. Lần lượt nối $S$ với các đỉnh $A_1,A_2,...,A_n$ của đa giác ta được $n$ tam giác $SA_1A_2$, $SA_2A_3,...,SA_nA_1$. Hình gồm đa giác $A_1A_2A_3...A_n$ và $n$ tam giác $SA_1A_2$, $SA_2A_3,...,SA_nA_1$ được gọi là \textit{hình chóp}, ký hiệu $S.A_1A_2...A_n$. Điểm  $S$ được gọi là \textit{đỉnh} và đa giác $A_2A_2...A_n$ được gọi là \textit{đáy} của hình chóp. Các tam giác $SA_1A_2,SA_2A_3,...,SA_nA_1$ là các \textit{mặt bên}, các cạnh $SA_1,SA_2,...,SA_n$ là các \textit{cạnh bên}.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-.5cm}\hve{[scale=.7]\hspace{.3cm}\tkzDefPoints{0/0/A1, 2.4/0.2/A2, 4/-1/A3, 2.5/-2.5/A4, 0.5/-2/A5, 1/4/S, -1/.5/x, -2/-3.5/y, 5.7/-3.5/z}
+	\tkzDrawSegments(S,A1 S,A3 S,A4 S,A5 A1,A5 A5,A4 A4,A3)
+	\tkzDrawSegments[dashed](S,A2 A1,A2 A2,A3)
+	\tkzLabelPoints[above](S)
+	\node[left] at (A1) {$A_1$};
+	\node[below left] at (A5) {$A_2$};
+	\node[below] at (A4) {$A_3$};
+	\node[right] at (A3) {$A_2$};
+	\node[below] at (A2) {$A_5$};
+	\draw (-1,.5)--(-2,-3.5)--(5.7,-3.5);
+	\tkzMarkAngles[size=0.8](z,y,x)
+	\tkzLabelAngle[pos=.5](z,y,x){$\alpha$}}
+\end{minipage}
+
+\noindent\begin{minipage}{.5\textwidth}
+\vspace*{-2cm}\tl Cho bốn điểm $A,B,C,D$ không cùng nằm trên một mặt phẳng. Hình chóp bao gồm bốn tam giác $ABC,ACD,ABD,BCD$ được gọi là \textit{hình tứ diện}, ký hiệu $ABCD$.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-.5cm}\hve{[scale=.95]\tkzDefPoints{0/0/B, 3/0/D, 1/-1.5/C, 1.6/2.6/A}
+	\tkzDrawSegments(A,B A,C A,D B,C C,D)
+	\tkzDrawSegments[dashed](B,D)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[below](C)\tkzLabelPoints[right](D)}
+\end{minipage}
+\vspace*{-1cm}\subsection{Thiết diện của hình chóp bởi mặt phẳng}
+\hve{[scale=.45]
+	\tkzDefPoints{0/0/A, 0.8/-2/B, 4/-3/C, 6.6/0/D, 3/6/S}
+	\coordinate (M) at ($(S)!2/5!(A)$);
+	\coordinate (N) at ($(S)!3/5!(B)$);
+	\coordinate (P) at ($(S)!3/5!(C)$);
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzInterLL(M,P)(S,O)\tkzGetPoint{G}
+	\tkzInterLL(N,G)(S,D)\tkzGetPoint{Q}
+	\coordinate (S1) at ($(S)+(8,2)$);
+	\coordinate (M1) at ($(M)+(8,2)$);
+	\coordinate (Q1) at ($(Q)+(8,2)$);
+	\coordinate (P1) at ($(P)+(8,2)$);
+	\coordinate (N1) at ($(N)+(8,2)$);
+	\coordinate (M2) at ($(M)+(12,-2)$);
+	\coordinate (Q2) at ($(Q)+(12,-2)$);
+	\coordinate (P2) at ($(P)+(12,-2)$);
+	\coordinate (N2) at ($(N)+(12,-2)$);
+	\coordinate (A2) at ($(A)+(12,-2)$);
+	\coordinate (B2) at ($(B)+(12,-2)$);
+	\coordinate (C2) at ($(C)+(12,-2)$);
+	\coordinate (D2) at ($(D)+(12,-2)$);
+	\fill[pattern=north east lines] (M)--(Q)--(P)--(N);
+	\fill[pattern=north east lines] (M1)--(Q1)--(P1)--(N1);
+	\fill[pattern=north east lines] (M2)--(Q2)--(P2)--(N2);
+	\tkzDrawSegments(S,A S,B S,C S,D C,D A,B B,C C,D M,N N,P Q,P)
+	\tkzDrawSegments(S1,M1 S1,Q1 S1,P1 S1,N1 M1,N1 N1,P1 P1,Q1)
+	\tkzDrawSegments(M2,Q2 M2,N2 N2,P2 P2,Q2 M2,A2 N2,B2 P2,C2 Q2,D2 A2,B2 B2,C2 C2,D2)
+	\tkzDrawSegments[dashed](A,D M,Q)
+	\tkzDrawSegments[dashed](M1,Q1 A2,D2)
+	\draw[->] (3.5,4.5)--(9.5,6.2);
+	\draw[->] (5.5,0.5)--(12,-1);}
+	
+Cho hình chóp và một mặt phẳng $(\alpha)$. Khi cắt hình chóp bởi mặt phẳng $(\alpha)$, ta được phần chung của khối đa diện và mặt phẳng $(\alpha)$, đa giác đó được gọi là thiết diện của hình chóp tạo bởi $(\alpha)$. Thiết diện của hình chóp với mặt phẳng có các tính chất sau
+\begin{enumerate}
+	\item Thiết diện là một đa giác kín.
+	\item Các cạnh của thiết diện đều nằm trên các mặt của hình chóp.
+	\item Các cạnh của thiết diện được tạo thành từ các giao tuyến của mặt phẳng cắt và các mặt hình chóp
+	\item Trong hình giới hạn hình chóp thì thiết diện có thể cắt hoặc không cắt tất cả các mặt của hình chóp.
+\end{enumerate}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABCD$, đáy là tứ giác lồi $ABCD$ có các cạnh đối không song song với nhau. Gọi $M$ là điểm nằm trên cạnh $SA$. Tìm giao tuyến giữa các mặt phẳng sau:
+\begin{multicols}{2}
+\begin{enumerate}[parsep=0.2cm]
+	\item $(SAC)$ và $(SBD)$.
+	\item $(SAB)$ và $(SCD)$.
+	\item $(SBC)$ và $(SAD)$.
+	\item $(BCM)$ và $(SAD)$.
+	\item $(CDM)$ và $(SAB)$.
+	\item $(BDM)$ và $(SAC)$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{
+\vspace*{-1cm}\hve{[scale=.55]\tkzDefPoints{0/0/A, 0.5/-2/B, 4/-3.5/C, 6.6/0/D, 3/6.5/S}
+	\coordinate (M) at ($(A)!2/5!(S)$);
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzInterLL(A,B)(C,D)\tkzGetPoint{N}
+	\tkzInterLL(C,B)(A,D)\tkzGetPoint{P}
+	\tkzInterLL(M,N)(S,B)\tkzGetPoint{N1}
+	\tkzDrawSegments(S,A S,B S,C S,D C,D B,N N,C B,P)
+	\tkzDrawSegments[dashed](A,D B,C A,C B,D A,B A,P M,D B,M M,C)
+	\tkzDrawSegments[dashed,\maudt,line width=.5pt](S,O M,P O,M M,N1)
+	\tkzDrawSegments[\maudt,line width=.5pt](S,N S,P N,N1)
+	\tkzLabelPoints[above left](A)\tkzLabelPoints[below left](B)
+	\tkzLabelPoints[below right](C)\tkzLabelPoints[right](D)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left](M)
+	\tkzLabelPoints(O)\tkzLabelPoints[left](P)
+	\tkzLabelPoints(N)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,O,M,N,P)}\vspace*{-.5cm}
+\begin{enumerate}[leftmargin=.5cm]
+\item Dễ thấy $S=(SAC)\cap(SBD)$. Trong mặt phẳng $(ABCD)$, gọi $O$ là giao điểm giữa $AC$ và $BD$, khi đó $$\he{O\in AC\\O\in BD}\Rightarrow\he{O\in(SAC)\\O\in(SBD)}
+	\Rightarrow O=(SAC)\cap(SBD).$$
+	Vậy giao tuyến giữa $(SAC)$ và $(SBD)$ là đường thẳng $SO$.
+\item Dễ thấy $S=(SAB)\cap(SCD)$. Trong mặt phẳng $(ABCD)$, gọi $N$ là giao điểm giữa $AB$ và $BC$.Khi đó $$\he{N\in AB\\N\in CD}\Rightarrow\he{B\in(SAB)\\B\in(SCD)}
+	\Rightarrow N=(SAB)\cap(SCD).$$
+	Vậy giao tuyến giữa $(SAB)$ và $(SBC)$ là đường thẳng $SN$.
+\item Dễ thấy $S=(SBC)\cap(SAD)$. Trong mặt phẳng $(ABCD)$, gọi $P$ là giao điểm giữa $CB$ và $AD$. Khi đó $$\he{P\in BC\\P\in AD}\Rightarrow\he{P\in(SBC)\\P\in(SAD)}
+	\Rightarrow P=(SBC)\cap(SAD).$$
+	Vậy giao tuyến giữa $(SAD)$ và $(SBC)$ là đường thẳng $SP$.
+\item Vì $M\in SA$ nên $M\in(SAD)$, khi đó $M=(SAC)\cap(BMC)$. Vì $P$ là giao điểm giữa $BC$ và $AD$ nên
+	$$\he{P\in BC\\P\in AD}\Rightarrow\he{P\in(MBC)\\P\in(SAD)}\Rightarrow P=(MCD)\cap(SAD).$$
+	Vậy giao tuyến giữa $(MCD)$ và $(SAD)$ là đường thẳng $MP$.
+\item Vì $M\in SA$ nên $M\in(SAD)$, khi đó $M=(SAB)\cap(MCD)$. Với $N$ là giao điểm giữa $AB$ và $CD$ ta có
+	$$\he{N\in AB\\N\in CD}\Rightarrow\he{N\in(MCD)\\N\in(SAB)}\Rightarrow N=(SAB)\cap(MCD).$$
+	Vậy giao tuyến giữa $(MCD)$ và $(SAB)$ là đường thẳng $MN$.
+\item Vì $M\in SA$ nên $M\in(SAC)$, khi đó $M=(SAC)\cap(MBD)$. Lại có $O$ là giao điểm giữa $AC$ và $BD$ nên $O=(SAC)\cap(MBD)$. Vậy giao tuyến giữa $(SAC)$ và $(MBD)$ là đường thẳng $OM$. 
+\end{enumerate}}\vspace*{-.5cm}
+\begin{bt}
+	Cho bốn điểm không đồng phẳng $A,B,C,D$.\\
+\begin{minipage}{.44\textwidth}
+\vspace*{-1.85cm}Trên đoạn $AB$ và $AC$ lấy hai điểm $M$ và $ N$ sao cho $AM=BM,AN=2NC$. Xác định giao tuyến của mặt phẳng $(DMN)$ lần lượt với các mặt phẳng $(ABD)$, $(ACD)$, $(ABC)$ và $(BCD)$.
+\end{minipage}
+\begin{minipage}{.43\textwidth}
+\vspace*{-.5cm}\hve{[scale=.7]\tkzDefPoints{2.2/4/A, 0/.3/B, 4/0/C, 1.2/-2.5/D}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{M}
+	\coordinate (N) at ($(A)!2/3!(C)$);
+	\tkzInterLL(M,N)(B,C)\tkzGetPoint{Q}
+	\tkzDrawSegments(A,B A,C A,D B,D N,Q)
+	\tkzDrawSegments[dashed](B,C Q,C C,D)
+	\tkzDrawSegments[dashed,\maudt,line width=.5pt](M,N)
+	\tkzDrawSegments[\maudt,line width=.5pt](D,M D,N D,Q)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints(C)\tkzLabelPoints(D)
+	\tkzLabelPoints[left](M)\tkzLabelPoints[above right](N)
+	\tkzLabelPoints[right](Q)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,M,N,Q)}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.4cm]
+\item Vì $M\in AB$ và $AB\subset(ABD)$ nên $M\in(ABD)$, do đó $(MBD)\cap(ABD)=M$. Mặt khác, dễ dàng thấy rằng $(MBD)\cap(ABD)=D$. Vậy giao tuyến giữa $(MBD)$ và $(ABD)$ là $MD$.
+\item Vì $N\in AC$ và $AC\subset(ACD)$ nên $N\in(ACD)$, do đó $(MBD)\cap(ACD)=N$. Mặt khác, dễ dàng thấy rằng $(MBD)\cap(ACD)=D$. Vậy giao tuyến giữa $(MBD)$ và $(ACD)$ là $ND$.
+\item Vì $N\in AC$ và $AC\subset(ABC)$ nên $N\in(ABC)$, do đó $(MBD)\cap(ABC)=N$. Tương tự, vì $M\in AB$ và $AB\subset(ABC)$ nên $M\in(ABC)$, hay $(MBD)\cap(ABC)=M$. Vậy giao tuyến giữa  $(MBD)$ và $(ABC)$ là $NM$.
+\item Trong mặt phẳng $(ABC)$, kéo dài $MN$ cắt $BC$ tại $Q$, khi đó $Q\in(MND)$ và $Q\in(BCD)$ nên $Q=(MND)\cap(BCD)$. Mặt khác $D=(BCD)\cap(MND)$, do đó giao tuyến giữa $(BCD)$ và $(MND)$ là $DQ$.
+\end{itemize}}
+\begin{bt}
+Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M,N,P$ lần lượt là trung điểm của $BC,CD$ và $SO$. Tìm giao tuyến của mặt phẳng $(MNP)$ lần lượt với các mặt phẳng $(SAB),(SBC)$. 
+\end{bt}
+\loigiai{
+\vspace*{-.5cm}\hve{[scale=.92]\tkzDefPoints{0/0/A, 4/-.3/B, 2/-2/C, -2/-1.7/D, -.2/3.8/S}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(D,C)\tkzGetPoint{N}
+	\tkzDefMidPoint(S,O)\tkzGetPoint{P}
+	\tkzInterLL(N,M)(A,B)\tkzGetPoint{Q}
+	\tkzInterLL(M,N)(A,C)\tkzGetPoint{O1}
+	\tkzInterLL(O1,P)(S,A)\tkzGetPoint{I}
+	\tkzInterLL(I,Q)(S,B)\tkzGetPoint{E}
+	\tkzDrawSegments(S,E S,C S,D M,C C,D M,Q)
+	\tkzDrawSegments[dashed](S,A A,D A,B A,C B,D S,O M,N N,P P,M O1,I B,Q E,B B,M)
+	\tkzDrawSegments[\maudt,line width=.5pt](E,Q E,M)
+	\tkzDrawSegments[\maudt,line width=.5pt,dashed](E,I)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[above right](B)
+	\tkzLabelPoints[below right](C)\tkzLabelPoints[below left](D)
+	\tkzLabelPoints[above](S)\tkzLabelPoints(O)
+	\tkzLabelPoints[below right](M)\tkzLabelPoints(N)
+	\tkzLabelPoints[left=-1pt](P)\tkzLabelPoints[right](Q)
+	\tkzLabelPoints[below left=-4pt](I)\tkzLabelPoints[above right](E)
+	\tkzLabelPoint[below=-1pt](O1){$O_1$}
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,O,O1,M,N,P,I,E,Q)}
+\begin{itemize}[leftmargin=0.4cm]
+\item Trong mặt phẳng $(ABCD)$, gọi $O_1$ là giao điểm giữa $AC$ và $MN$, $Q$ là giao điểm giữa $MN$ và $AB$. Vì $Q\in AB$ và $Q\in MN$ nên $Q=(MNP)\cap(SAB)$.\\
+	Trong mặt phẳng $(SAC)$, kéo dài $PO_1$ cắt $SA$ tại $I$, khi đó $$\begin{aligned}
+		\he{I\in PO_1\\I\in SA}
+		&\Rightarrow\he{I\in(MNP)\\I\in(SAB)}
+		\Rightarrow I=(MNP)\cap(SAB).
+	\end{aligned}$$
+	Vậy giao tuyến giữa $(MNP)$ và $(SAB)$ là $IQ$.
+\item Trong mặt phẳng $SAB$, gọi $E$ là giao điểm $IQ$ và $SB$, khi đó
+$$\he{E\in IQ\\E\in SB}
+\Rightarrow\he{E\in(MNP)\\E\in(BC)}
+\Rightarrow E=(MNP)\cap(SBC).$$
+Mặt khác, dễ dàng thấy rằng $M=(MNP)\cap (SBC)$. Vậy giao tuyến giữa $(MNP)$ và $(SBC)$ là $EM$.
+\end{itemize}}
+\begin{chuy}
+Trong không gian, cho đường thẳng $d$ và mặt phẳng $(\alpha)$, để xác định điểm chung (giao điểm) giữa $d$ và $(\alpha)$ (nếu có), ta thực hiện theo các bước sau:
+\begin{enumerate}[leftmargin=2cm]
+	\item[\textbf{\itshape\mau Bước 1:}] Xác định mặt phẳng $(\beta)$ chứa đường thẳng $d$.
+	\item[\textbf{\itshape\mau Bước 2:}] Xác định giao tuyến $\tg$ giữa $(\alpha)$ và $(\beta)$.
+	\item[\textbf{\itshape\mau Bước 3:}] Trong mặt phẳng $(\beta)$, xác định giao điểm $I$ giữa đường thẳng $d$ và $\tg$, khi đó
+	$$\begin{aligned}
+		\he{I\in d\\I\in\tg}&\Rightarrow\he{I\in d\\I\in(\alpha)}
+		\Rightarrow I=d\cap(\alpha).
+	\end{aligned}$$
+\end{enumerate}
+\end{chuy}
+\begin{bt}
+Cho tứ diện $ABCD$. Trên $AC$ và $AD$ lần lượt lấy các điểm $M,N$ sao cho $MN$ không song song với $CD$. Gọi $O$ là điểm thuộc miền trong của tam giác $BCD$.
+\begin{enumerate}
+	\item Xác định giao điểm giữa $BD$ và mặt phẳng $(OMN)$.
+	\item Xác định giao điểm giữa $BC$ và mặt phẳng $(OMN)$.
+	\item Xác định giao điểm giữa $MN$ và mặt phẳng $(ABO)$.
+	\item Xác định giao điểm giữa $AO$ và mặt phẳng $(BMN)$.
+\end{enumerate}
+\end{bt}
+\loigiai{
+\luidong\begin{enumerate}[leftmargin=0.5cm]
+\item Vì $O\in(BCD)$ nên $O=(OMN)\cap(BCD)$. Trong mặt phẳng $(ACD)$, kéo dài $MN$ cắt $CD$ tại $Q$, khi đó $Q=(OMN)\cap(BCD)$, hay $OQ$ là giao tuyến giữa $(BCD)$ và $(OMN)$. Trong mặt phẳng $(BCD)$, gọi $H$ là giao điểm giữa $OQ$ và $BD$, ta có
+	$$\begin{aligned}
+		 \he{H\in BD\\H\in OQ}
+		&\Rightarrow\he{H\in BD\\H\in(OMN).}
+	\end{aligned}$$
+	Vậy $H$ là giao điểm giữa $BD$ và $(OMN)$.
+\end{enumerate}
+\hve{\tkzDefPoints{0/0/B, 6/0/D, 2.4/-2.5/C, 2.5/4/A, 3.8/-0.7/O}
+	\coordinate (M) at ($(A)!0.8/3!(C)$);
+	\coordinate (N) at ($(A)!3/4!(D)$);
+	\tkzInterLL(M,N)(C,D)\tkzGetPoint{Q}
+	\tkzInterLL(O,Q)(B,D)\tkzGetPoint{H}
+	\tkzInterLL(O,Q)(B,C)\tkzGetPoint{K}
+	\tkzInterLL(B,O)(C,D)\tkzGetPoint{G}
+	\tkzInterLL(A,G)(M,N)\tkzGetPoint{P}
+	\tkzInterLL(B,P)(A,O)\tkzGetPoint{L}
+%	\fill[red!20] (K)--(M)--(Q);
+%	\fill[black!10,opacity=.5] (A)--(B)--(G);
+%	\fill[cyan!20,opacity=.5] (B)--(M)--(N);
+	\tkzDrawSegments(A,B A,C A,D C,D N,Q D,Q B,M A,G K,M)
+	\tkzDrawSegments[dashed](O,M O,N B,G B,N K,Q B,P)
+	\tkzDrawSegments[\maudt,line width=.5pt](B,C M,N)
+	\tkzDrawSegments[\maudt,line width=.5pt,dashed](B,D A,O)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints(C)\tkzLabelPoints[below right](D)
+	\tkzLabelPoints[above left](M)\tkzLabelPoints[above right](N)
+	\tkzLabelPoints(O)\tkzLabelPoints[above left](H)
+	\tkzLabelPoints[below left](K)\tkzLabelPoints[right](Q)
+	\tkzLabelPoints[above right](P)\tkzLabelPoints(G)
+	\tkzLabelPoints[below right](L)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,Q,K,O,H,N,P,M,L)}
+\begin{enumerate}[leftmargin=0.5cm,start=2]
+\item Từ ý 1, ta có $(BCD)\cap(OMN)=OQ$. Trong mặt phẳng $(BCD)$, gọi $K$ là giao điểm giữa $OQ$ và $BC$, khi đó
+	$$\he{K\in BC\\K\in OQ}
+	\Rightarrow\he{K\in BC\\K\in(OMN).}$$
+	Vậy $K$ là giao điểm giữa $BC$ và $(OMN)$.
+\item Trong mặt phẳng $(BCD)$, kéo dài $BO$ cắt $CD$ tại $G$, khi đó $(ACD)\cap(ABG)=AG$. Trong mẳt phẳng $(ACD)$, gọi $P$ là giao điểm giữa $MN$ và $AG$, khi đó
+	$$\he{P\in MN\\P\in AG}
+	\Rightarrow\he{P\in MN\\P\in(ABO).}$$
+	Vậy $P$ là giao điểm giữa $MN$ và $(ABO)$.
+\item Từ ý 3, ta có $P=(BMN)\cap(ABG)$. Mặt khác $B=(ABG)\cap(BMN)$, do đó $(ABG)\cap(BMN)=BP$. Trong mặt phẳng $(ABG)$, gọi $L$ là giao điểm giữa $BP$ và $AO$, khi đó
+	$$\he{L\in AO\\L\in BP}
+	\Rightarrow\he{L\in AO\\L\in(BMN).}$$
+	Vậy $L$ là giao điểm giữa $AO$ và $(BMN)$.
+\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy là hình thang đáy lớn $AB$. Gọi $I,J,K$ lần lượt là ba điểm bất kỳ nằm trên $SA,AB,BC$.
+\begin{enumerate}
+	\item Xác định giao điểm $IK$ với mặt phẳng $(SBD)$.
+	\item Xác định giao điểm $SD,SC$ lần lượt với mặt phẳng $(IJK)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Trong mặt phẳng $(ABCD)$, gọi $E$ là giao điểm giữa $AK$ và $BD$, khi đó giao tuyến giữa $(SAK)$ và $(SBD)$ và $SE$. Trong mặt phẳng $(SAK)$, gọi $F$ là giao điểm giữa $SE$ và $IK$, ta có
+	$$\begin{aligned}
+		\he{F\in IK\\F\in SE}&\Rightarrow\he{F\in IK\\F\in(SBD).}
+	\end{aligned}$$
+	Vậy $K$ là giao điểm giữa $IK$ và $(SBD)$.
+\end{enumerate}
+\hve{[scale=.92]\tkzDefPoints{0/0/A, 6/0/B, 1/-2/D, 3/-2/C, 2/5/S}
+	\coordinate (J) at ($(A)!4.1/5!(B)$);
+	\coordinate (I) at ($(S)!1.8/4!(A)$);
+	\coordinate (K) at ($(B)!2/3.8!(C)$);
+	\tkzInterLL(A,K)(B,D)\tkzGetPoint{E}
+	\tkzInterLL(S,E)(I,K)\tkzGetPoint{F}
+	\tkzInterLL(A,D)(K,J)\tkzGetPoint{P}
+	\tkzInterLL(C,D)(K,J)\tkzGetPoint{Q}
+	\tkzInterLL(S,D)(I,P)\tkzGetPoint{H}
+	\tkzInterLL(H,Q)(S,C)\tkzGetPoint{N}
+	\tkzDrawSegments(S,A S,B A,D S,K K,P D,P I,P H,Q K,B)
+	\tkzDrawSegments[dashed](A,B B,D A,K I,J J,K S,E D,Q C,K)
+	\tkzDrawSegments[\maudt,dashed,line width=.5pt](I,K)
+	\tkzDrawSegments[\maudt,line width=.5pt](S,D S,C)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[below left](D)
+	\tkzLabelPoints[below](C)\tkzLabelPoints[right](B)
+	\tkzLabelPoints[above](S,J)\tkzLabelPoints[above left](I)
+	\tkzLabelPoints[below right=-2pt](K)\tkzLabelPoints(P)
+	\tkzLabelPoints[left](H)\tkzLabelPoints[right](Q)
+	\tkzLabelPoints[below left=-3pt](N)\tkzLabelPoints[below=-1pt](E)
+	\tkzLabelPoints[above right=-3pt](F)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,Q,K,P,J,E,N,F,H,I)}
+\begin{enumerate}[start=2]
+\item Trong mặt phẳng $(ABCD)$, gọi $P$ là giao điểm giữa $AD$ và $JK$, ta có $P=(IJK)\cap(SAD)$. Mặt khác, vì $I=(IJK)\cap(SAD)$, nên $IP=(SAD)\cap(IJK)$. Trong mặt phẳng $(SAD)$, gọi $H$ là giao điểm giữa $SD$ và $IP$, khi đó
+	$$\begin{aligned}
+		\he{H\in SD\\H\in IP}&\Rightarrow\he{H\in SD\\H\in(IJK).}
+	\end{aligned}$$
+	Vậy $H$ là giao điểm giữa $SD$ và $(IJK)$.
+	
+	Trong mặt phẳng $(ABCD)$, gọi $Q$ là giao điểm giữa $DC$ và $JK$, khi đó 
+	$$(SDC)\cap(IJK)=(SDC)\cap(IJQH)=HQ.$$
+	Trong mặt phẳng $(SDC)$, gọi $N$ là giao điểm giữa $SC$ và $HQ$, khi đó
+	$$\he{N\in SC\\N\in HQ}\Rightarrow\he{N\in SC\\N\in(IJK).}$$
+	Vậy $N$ là giao điểm giữa $SC$ và $(IJK)$.
+\end{enumerate}}
+\begin{bt}
+Cho tứ diện $ABCD$. Gọi $M,N$ lần lượt là trung
+
+\noindent\begin{minipage}{.476\textwidth}
+\vspace*{-2.25cm}điểm $AB,CD$. Mặt phẳng $(\alpha)$ qua $MN$ cắt $AD,BC$ lần lượt tại $P$ và $Q$. Gọi $I$ là giao điểm giữa $MP$ và $NQ$. Chứng minh $I,B,D$ thẳng hàng.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.75cm}\hve{[scale=.7]\tkzDefPoints{1/0/B, 6/-.2/D, 2.8/-2/C, 2.5/4/A}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{M}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{N}
+	\coordinate (P) at ($(A)!1/5!(D)$);
+	\tkzInterLL(M,P)(B,D)\tkzGetPoint{I}
+	\tkzInterLL(I,N)(B,C)\tkzGetPoint{Q}
+	\tkzDrawSegments(A,B A,C A,D B,C C,D I,Q P,N M,I)
+	\tkzDrawSegments[dashed](B,D Q,N M,N M,P I,B)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[above left=-2pt](B)
+	\tkzLabelPoints(C)\tkzLabelPoints[right](D)
+	\tkzLabelPoints[above left](M)\tkzLabelPoints[below right](N)
+	\tkzLabelPoints[left](I)\tkzLabelPoints[above right](P)
+	\tkzLabelPoints[below left](Q)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,I,Q,N,P,M)}
+\end{minipage}
+\end{bt}
+\loigiai{Theo giả thiết, $I=MP\cap NQ$ nên thuộc giao tuyến giữa $(ABD)$ và $(BCD)$. Mặt khác, dễ dàng chứng minh được $(ABD)\cap(BCD)=BD$, do đó $I\in BD$ hay $I,B,D$ thẳng hàng.}\vspace*{.25cm}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, đáy lớn $AD=2BC$ và $AB$ không song song $CD$. Lấy $M,N$ lần lượt là trung điểm $SA,AB$. Gọi $O$ là giao điểm của $AC$ và $BD$. Xác định thiết diện tạo bởi mặt phẳng $(MON)$ với hình chóp.
+\end{bt}
+\loigiai{
+\vspace*{-1cm}\hve{[scale=.7]\tkzDefPoints{0/0/A, 6/0/D, 1/-2.5/B, 4/-2.5/C, 2/5/S}
+	\tkzDefMidPoint(S,A)\tkzGetPoint{M}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{N}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzInterLL(O,N)(A,D)\tkzGetPoint{P}
+	\tkzInterLL(O,N)(C,D)\tkzGetPoint{K}
+	\tkzInterLL(P,M)(S,D)\tkzGetPoint{Q}
+	\fill[color=black!10] (M)--(N)--(K)--(Q);
+	\tkzDrawSegments(S,A S,B S,C S,D A,B B,C C,D N,P K,Q P,M N,M)
+	\tkzDrawSegments[dashed](A,D A,C B,D O,M O,N O,K M,Q P,A)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)
+	\tkzLabelPoints[below left](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints(O)
+	\tkzLabelPoints[above left](M)\tkzLabelPoints[below left](N)
+	\tkzLabelPoints[left](P)\tkzLabelPoints[right](K)
+	\tkzLabelPoints[right](Q)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,N,P,Q,K,O)}
+Trong mặt phẳng $(ABCD)$, kéo dài $ON$ lần lượt cắt $AD$ và $DC$ lần lượt tại $P$ và $K$, khi đó mặt phẳng $(OMN)$ trở thành mặt phẳng $(MNK)$.\\
+Trong mặt phẳng $(SAD)$, gọi $Q$ là giao điểm giữa $PM$ và $SD$. Thiết diện tạo bởi mặt phẳng $(OMN)$ và hình chóp là tứ giác $MQKN$.}
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $M,N,I$ là ba điểm nằm trên $AD,CD$ và $SO$. Xác định thiết diện tạo bởi mặt phẳng $(MNI)$ với hình chóp.
+\end{bt}
+\loigiai{Trong mặt phẳng $(ABCD)$, kéo dài $MN$ lần
+	
+\noindent\begin{minipage}{.45\textwidth}
+\vspace*{-1.5cm}lượt cắt $AB,BC,BD$ tại $K,H,P$. Trong mặt phẳng $(SBD)$, kéo dài $PI$ cắt $SB$ tại $Q$. Mặt phẳng $(MIN)$ trở thành $(MQN)$.\\
+Trong mặt phẳng $(SAB)$, gọi $L$ là giao điểm giữa $SA$ và $KQ$.\\
+Trong mặt phẳng $(SBC)$, gọi $E$ là giao điểm giữa $SC$ và $HQ$.\\
+Vậy thiết diện tạo bởi $(MIN)$ và hình chóp là ngũ giắc $MLQEN$.
+\end{minipage}
+\begin{minipage}{.45\textwidth}
+\vspace*{-.5cm}\hve{[scale=.65]\tkzDefPoints{0/0/A, 5.8/-1/B, -2/-2/D, 3.8/-3/C, 2/6/S}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\coordinate (M) at ($(A)!2/5!(D)$);
+	\coordinate (N) at ($(C)!1.2/5!(D)$);
+	\coordinate (I) at ($(S)!3/4!(O)$);
+	\tkzInterLL(M,N)(B,D)\tkzGetPoint{P}
+	\tkzInterLL(M,N)(A,B)\tkzGetPoint{K}
+	\tkzInterLL(K,A)(S,D)\tkzGetPoint{z}
+	\tkzInterLL(N,K)(S,D)\tkzGetPoint{x}
+	\tkzInterLL(M,N)(B,C)\tkzGetPoint{H}
+	\tkzInterLL(P,I)(S,B)\tkzGetPoint{Q}
+	\tkzInterLL(K,Q)(S,A)\tkzGetPoint{L}
+	\tkzInterLL(K,L)(S,D)\tkzGetPoint{y}
+	\tkzInterLL(Q,H)(S,C)\tkzGetPoint{E}
+	\fill[color=black!10] (M)--(L)--(Q)--(E)--(N);
+	\tkzDrawSegments(S,C S,B S,D N,D B,C x,K K,y N,H H,C H,Q E,N K,z)
+	\tkzDrawSegments[dashed](S,A A,B A,C S,O I,N I,M M,N A,D D,B M,x y,Q P,Q M,L N,C z,A)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above right](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[left](D)\tkzLabelPoints(O)
+	\tkzLabelPoints[below](M)\tkzLabelPoints(N)
+	\tkzLabelPoints(P)\tkzLabelPoints[left](K)
+	\tkzLabelPoints(H)\tkzLabelPoints[above right](Q)
+	\tkzLabelPoints[above left=-3pt](L)\tkzLabelPoints[right](E)
+	\tkzLabelPoints[right](I)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,K,L,Q,H,N,M,P,O,E,I)}
+\end{minipage}\hspace*{15cm}}
+\hetdoan
+\btap
+\luidong\cau{Cho bốn điểm $A, B, C, D$ không đồng phẳng. Gọi $I, K$ lần lượt là trung điểm của hai đoạn thẳng $AD$ và $BC$.	
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tìm giao tuyến của hai mặt phẳng $(IBC)$ và $(KAD)$
+	\item Gọi $M, N$ là hai điểm lần lượt trên hai đường thẳng $AB$ và $AC$. Xác định giao tuyến của hai mặt phẳng $(IBC)$ và $(DMN)$
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$, đáy $ABCD$ có $AB$ cắt $CD$ tại $E$, $AC$ cắt $BD$ tại $F$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao tuyến của các cặp mặt phẳng $(SAB)$ và $(SCD)$, $(SAC)$ và $(SBD)$,
+	\item Tìm giao tuyến của $(SEF)$ với các mặt phẳng $(SAD)$, $(SBC)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$, $M$ là một điểm bên trong tam giác $ABD$, $N$ là điểm bên trong tam giác ACD. Xác định giao tuyến của các cặp mặt phẳng $(AMN)$ và $(BCD)$, $(DMN)$ và $(ABC)$.}
+\cau{ Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M, N$ lần lượt là trung điểm của $SB, SD$. Lấy điểm $P$ trên cạnh $SC$ sao cho $PC<PS$. Xác định giao tuyến của các mặt phẳng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $(SAD)$ và $(SDB)$
+	\item $(MNP)$ và $(SBD)$
+	\item $(MNP)$ và $(SAC)$
+	\item $(MNP)$ và $(SAB)$
+	\item $(SAD)$ và $(MNP)$
+	\item $(MNP)$ và $(ABCD)$
+\end{enumerate}}	
+\cau{Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình bình hành. $I, J, K$ lần lượt là trung điểm của các cạnh $BC, CD, SA$. Xác định giao tuyến của mặt phẳng $(JIK)$ với mặt phẳng $(SAB)$, $(SAD)$, $(SCB)$ và $(SDB)$.}
+\cau{Cho tứ diện $ABCD$ với $I$ là trung điểm cạnh $AD$. Gọi $M, N$ là hai điểm tuỳ ý trên $AB, DC$. Xác định giao tuyến của $(IBC)$ và $(BMN)$.}
+\cau{ Cho tứ diện $ABCD$ và điểm $M$ thuộc miền trong của tam giác $ACD$. Gọi $I, J$ tương ứng là điểm trên $BC$ và $BD$ sao cho $IJ$ không song song với $CD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao tuyến của $(IJM)$ và $(ACD)$.
+	\item Lấy $N$ là điểm thuộc miền trong của tam giác $ABD$ sao cho $JN$ cắt $AB$ tại $L$. Xác định giao tuyến của $(MNJ)$ và $(ABC)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$. Trên $AC$ và $AD$ lần lượt lấy các điểm $M, N$ sao cho $MN$ không song song với $CD$. Gọi $O$ là một điểm trong tam giác $BCD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tìm giao tuyến của $(OMN)$ và $(BCD)$.
+	\item Xác định giao điểm của $BC$ và $BD$ với mặt phẳng $(OMN)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ và $M$ là một điểm trên cạnh $SC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tìm giao điểm của $AM$ và $(SBD)$.
+	\item Gọi $N$ là một điểm trên cạnh $BC$. Tìm giao điểm của $SD$ và $(AMN)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AC$ và $BC$. $K$ là một điểm trên cạnh $BD$ và không trùng với trung điểm $BD$. Xác định giao điểm của $CD$ và $AD$ với mặt phẳng $(MNK)$.}
+\cau{Cho hình chóp $S.ABCD$, đáy $ABCD$ có $AD$ và $BC$ không song song với nhau. Lấy $I$ thuộc $SA$ sao cho $SA=3IA$, $J$ thuộc $SC$ và $M$ là trung điểm của $SB$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tìm giao tuyến của $(SAD)$ và $(SBC)$.
+	\item Tìm giao điểm của $AB$ và $(IJM)$.
+	\item Tìm giao điểm của $BC$ và $(IJM)$.
+	\item Tìm giao điểm của $SD$ và $(IJM)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình hình hành. Lấy $M$ là trung điểm của $SB$, $N$ là trọng tâm tam giác $SCD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao điểm của $MN$ và $(ABCD)$.
+	\item Xác định giao điểm của $MN$ và $(SAC)$.
+	\item Xác định giao điểm của $SC$ và $(AMN)$.
+	\item Xác định giao điểm của $SA$ và $(CMN)$.
+\end{enumerate}}
+\cau{Cho tứ diện $S.ABC$. Trên $SA,SB,SC$ lần lượt lấy các điểm $D,E$ và $F$ sao cho $DE$ cắt $AB$ tại $I$, $EF$ cắt $BC$ tại $J$, $FD$ cắt $CA$ tại $K$. Chứng minh rằng $I,J,K$ thẳng hàng.}
+\cau{Cho tứ diện $S.ABC$ có $D,E$ lần lượt là trung điểm $AC,BC$ và $G$ là trọng tâm tam giác $ABC$. Mặt phẳng $(\alpha)$ qua $AC$ cắt $SE,SB$ lần lượt tại $M,N$. Mặt phẳng $(\beta)$ qua $BC$ cắt $SD,SA$ lần lượt tại $P,Q$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Gọi $I$ là giao điểm giữa $AM$ và $DN$, $J$ là giao điểm giữa $BP$ và $EQ$. Chứng minh rằng bốn điểm $S,I,J,G$ thẳng hàng.
+	\item Gọi $K$ là giao điểm giữa $AN$ và $DM$, $L$ là giao điểm giữa $BQ$ và $EP$. Chứng minh rằng ba điểm $S,K,L$ thẳng hàng.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$. Gọi $H, K$ lần lượt là trung điểm của các cạnh $AC,BC$. Trong mặt phẳng $(BCD)$, lấy điểm $M$ sao cho hai đường thẳng $KM$ và $CD$ cắt nhau tại điểm nằm giữa $CD$. Xác định thiết diện tạo bởi mặt phẳng $(HKM)$ với hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, gọi $M,N,P$ theo thứ tự là trung điểm các cạnh $SB,SD$ và $OC$. Xác định thiết diện tạo bởi mặt phẳng $(MNP)$ với hình chóp.}
+\cau{Cho hình chóp $S.ABCD$, lấy điểm $M$ thuộc cạnh $SC$, gọi $N,P$ lần lượt là trung điểm của $AB$ và $AD$. Xác định thiết diện tạo bởi mặt phẳng $(MNP)$ với hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành $ABCD$. Gọi $M$ là trung điểm $SB$ và $G$ là trọng tâm tam giác $SAD$. Xác định thiết diện lần lượt tạo bởi $(CMG),(AMG)$ với hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ đáy lớn $AB$. Gọi $I,J$ lần lượt là trung điểm $SA,SB$, $M$ là điểm bất kì thuộc $SD$. Xác định thiết diện tạo bởi mặt phẳng $(IJM)$ với hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành, gọi $K$ là trọng tâm tam giác $SAC$ và $I,J$ lần lượt là trung điểm $CD,SD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao điểm $H$ của $IK$ và mặt phẳng $(SAB)$.
+	\item Xác định thiết diện tạo bởi mặt phẳng $(IKJ)$ với hình chóp.
+\end{enumerate}}\hfill
+\hetbt
+%=================================================================
+%=================================================================
+%=================================================================
+\section{Hai đường thẳng song song trong không gian}
+\bddoan
+\subsection{Vị trí tương đối giữa hai đường thẳng}
+\begin{dn}
+Cho hai đường thẳng $a,b$ trong không gian, khi đó
+\begin{enumerate}
+	\item Nếu $a$ và $b$ nằm trong cùng một mặt phẳng và không có điểm chung, thì $a$ và $b$ được gọi là \textit{song song} nhau, ký hiệu $a\ssong b$.
+	\item Nếu $a$ và $b$ nằm trong cùng một mặt phẳng và có điểm chung duy nhất $M$, thì $a$ và $b$ được gọi là \textit{cắt nhau} tại điểm duy nhất $M$, ký hiệu $a\cap b=M$.
+	\item Nếu $a$ và $b$ nằm trong cùng một mặt phẳng và có vô số điểm chung, thì $a$ và $b$ được gọi là \textit{trùng nhau}, ký hiệu $a\equiv b$.
+	\item Nếu $a$ và $b$ không cùng một mặt phẳng và không có điểm chung, thì $a$ và $b$ được gọi là \textit{chéo nhau}, hay $a$ \textit{chéo} $b$.
+\end{enumerate}
+\begin{multicols}{4}
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 3.3/0/B, 2.5/-2/C, -0.8/-2/D, 0/-1/x', 1.5/-0.5/x, 0.9/-1.6/y', 2.4/-1.1/y}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(x',x y',y)
+	\node[right] at (x) {$a$}; \node[right=-2pt] at (y) {$b$};
+	\tkzMarkAngle[size=0.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}}\vspace*{-.1cm}
+\centering\itshape $a$ song song $b$
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 3.3/0/B, 2.5/-2/C, -0.8/-2/D, 0/-0.6/x', 2.2/-1.5/x, 0.2/-1.6/y', 2.5/-0.5/y}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(x',x y',y)
+	\tkzInterLL(x',x)(y',y)\tkzGetPoint{M}
+	\node[right] at (x) {$a$}; \node[right=-2pt] at (y) {$b$};
+	\tkzMarkAngle[size=0.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}
+	\tkzLabelPoints[above](M)
+	\tkzDrawPoints[size=2pt,black](M)}\vspace*{-.1cm}
+\centering\itshape $a\cap b=M$
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 3.3/0/B, 2.5/-2/C, -0.8/-2/D, 0.5/-1.5/x', 2.5/-0.4/x}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(x',x)
+	\node[below] at (x) {$a$}; \node[above] at (x') {$b$};
+	\tkzMarkAngle[size=0.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}}\vspace*{-.1cm}
+\centering\itshape $a$ trùng $b$
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 3.3/0/B, 2.5/-1/C, -0.8/-1/D, 0.5/0.5/x', 0.5/-0.25/x, 0.5/-1/z', 0.5/-1.5/z, 0.9/-0.8/y', 2.4/-0.2/y}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(x',x y',y z',z)
+	\tkzDrawSegments[dashed](x,z')
+	\node[below right] at (x') {$a$}; 
+	\tkzLabelSegment(y',y){$b$}
+	\tkzMarkAngle[size=0.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}}\vspace*{-.1cm}
+\centering\itshape $a$ chéo $b$
+\end{multicols}
+\end{dn}
+\subsection{Một số định lý}
+\begin{dl}
+	Trong không gian, qua một điểm không nằm trên đường thẳng cho trước có một và chỉ một đường thẳng song song với đường thẳng đã cho.
+\end{dl}
+\begin{proof}
+Giả sử $a$ là đường thẳng bất kỳ trong không gian và $M$ là một điểm không nằm trên $a$. Ta sẽ chứng minh có một và chỉ một đường thẳng $b$ qua $M$ và song song với $a$. 
+Thật vậy, vì điểm $M$ không nằm trên $a$, từ Hệ quả 4.1.1, tồn tại duy nhất mặt phẳng $(P)$ chứa $M$ và $d$. Theo $6,$ Tính chất 4.1.1, tồn tại duy nhất đường thẳng $b$ trong $(P)$, qua $M$ và song song với $a$. 
+
+Ta chứng minh tính duy nhất của $b$ trong không gian. Giả sử ngược lại, tồn tại $b'$ khác $b$ thoả mãn định lý, khi đó $b'$ không có điểm chung với $a$ và không nằm trong $(P)$. Điều này kéo theo $a$ chéo $b'$, mâu thuẫn với giả thiết. 
+
+Định lý được chứng minh.
+\end{proof}\vspace*{-.5cm}
+\begin{dl}
+Nếu ba mặt phẳng đôi một giao nhau theo ba giao tuyến phân biệt thì ba giao tuyến ấy hoặc đồng quy hoặc đôi một song song nhau.
+\end{dl}
+Trong không gian, xét ba mặt phẳng $(\alpha)$, $(\beta),(\gamma)$ lần lượt cắt nhau theo các giao tuyến
+$$(\alpha)\cap(\beta)=a,(\beta)\cap(\gamma)=b,(\alpha)\cap(\gamma)=c.$$
+\begin{multicols}{2}
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 2.5/-0.5/B, 2.5/-4.5/C, 0/-4/D, -2.2/-1/E, -2.2/-5/F, 0/-1.5/x, -1.1/-4.5/y, 1.5/-4.3/z}
+	\tkzDrawSegments(A,x x,y y,z x,z z,C C,B B,A A,E E,F F,y)
+	\tkzDrawSegments[dashed](y,D D,x D,z)
+%	\tkzLabelPoints(A,B,C,D,E,F,x,y,z)
+	\tkzMarkAngle[size=.6](F,E,A)\tkzMarkAngle[size=.7](A,B,C)
+	\tkzMarkAngle[size=.7](z,y,x)
+	\tkzLabelAngle[pos=.3](F,E,A){$\alpha$}
+	\tkzLabelAngle[pos=.4](A,B,C){$\beta$}
+	\tkzLabelAngle[pos=.4](z,y,x){$\gamma$}}
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 2.5/-0.5/B, 2.5/-4.5/C, 0/-4/D, -2.2/-1/E, -2.2/-5/F, -1.1/-0.5/x, -1.1/-4.5/y, 1.5/-4.3/z, 1.5/-0.3/t}
+	\tkzInterLL(A,D)(x,t)\tkzGetPoint{v}
+	\tkzDrawSegments(A,E E,F F,y x,y x,t t,z z,C C,B B,A A,v y,z)
+	\tkzDrawSegments[dashed](y,D D,z v,D)
+%	\tkzLabelPoints(A,B,C,D,E,F,x,y,z,t)
+	\tkzMarkAngle[size=.6](F,E,A)\tkzMarkAngle[size=.7](A,B,C)
+	\tkzMarkAngle[size=.7](z,y,x)
+	\tkzLabelAngle[pos=.3](F,E,A){$\alpha$}
+	\tkzLabelAngle[pos=.4](A,B,C){$\beta$}
+	\tkzLabelAngle[pos=.4](z,y,x){$\gamma$}}
+\end{multicols}\vspace*{-.5cm}
+\noindent Theo Định lý 4.2.2, khi đó $a\ssong b\ssong c$ hoặc $a\cap b\cap c$.
+\begin{hqua}
+	Nếu hai mặt phẳng phân biệt lần lượt đi qua hai đường thẳng song song thì giao tuyến của chúng cũng song song hoặc trùng với một trong hai đường thẳng đó.
+\end{hqua}
+\begin{dl}
+	Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song nhau.
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy là tứ giác lồi. Gọi $M,N$ lần lượt là trọng tâm tam giác $SAB,SAD$, $E$ là trung điểm $BC$.
+\begin{enumerate}
+	\item Chứng minh rằng $MN$ song song với $BD$. Xác định giao tuyến giữa $(SMN)$ và $(SBD)$.
+	\item Gọi $L,H$ lần lượt là giao điểm giữa $SD,SB$ với $(MNE)$. Chứng minh rằng $LH$ song song $BD$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Gọi $P,Q$ lần lượt là trung điểm $AD,AB$. Theo
+\end{enumerate}
+\begin{minipage}{.525\textwidth}
+\begin{enumerate}
+\item[]Theo giả thiết, vì $N,M$ lần lượt là trọng tâm tam giác $SAD,SAB$ nên 
+	$$\dfrac{SN}{SP}=\dfrac{SM}{SQ}=\dfrac{2}{3}\Rightarrow MN\ssong PQ.$$
+	Trong tam giác $ABD$, vì $P,Q$ là trung điểm $AD,AB$ nên $PQ$ là đường trung bình trong tam giác $ABD$, do đó $PQ\ssong BD$. Vậy $$MN\ssong PQ\ssong BD\Rightarrow MN\ssong BD.$$
+	Ta có $(SMN)\cap(SBD)=S$. Vì $MN\subset(SMN)$, $BD\subset(SBD)$ và $MN\ssong BD$ nên giao tuyến giữa
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.85]\tkzDefPoints{0/0/A, 5/0/B, 4.3/-2.4/C, 1/-1.8/D, 1.5/5/S}
+	\tkzDefTriangleCenter[centroid](S,A,B)\tkzGetPoint{M}
+	\tkzDefTriangleCenter[centroid](S,A,D)\tkzGetPoint{N}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{E}
+	\tkzDefMidPoint(B,A)\tkzGetPoint{Q}
+	\tkzDefMidPoint(A,D)\tkzGetPoint{P}
+	\tkzDefLine[parallel=through S](P,Q)\tkzGetPoint{x}
+	\tkzDrawLine[add=1 and 0,line width=.5pt,\maudt](S,x)
+	\tkzDrawSegments(S,A S,B S,C S,D A,D D,C C,B S,P)
+	\tkzDrawSegments[dashed](A,B S,Q P,Q D,B M,N N,E M,E)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[right](B,x)\tkzLabelPoints(C)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints[above left](M)
+	\tkzLabelPoints[above left=-4pt](N)\tkzLabelPoints[right](E)
+	\tkzLabelPoints(Q)\tkzLabelPoints[below left](P)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,D,M,N,P,Q,E)}
+\end{minipage}\vspace*{.25cm}
+\begin{enumerate}[start=2]
+\item[]hai mặt phẳng $(SMN)$ và $(SBD)$ là đường thẳng $Sx$ qua $S$ và song song với $BD$ và $MN$.
+\item Vì $(MNE)\cap SD=L,(MNE)\cap SB=H$ nên $LH$ là giao tuyến giữa hai mặt phẳng $(MNE)$ và $(SBD)$. Mặt khác vì $MN\ssong BD, MN\subset(SMN),BD\subset(SBD)$, do đó giao tuyến giữa hai đường thẳng song song với $BD$, hay $LH\ssong BD$.
+\end{enumerate}}
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Trên cạnh $SA$ lấy điểm $M$ sao cho $2SM=MA$, trên cạnh $SB$ lấy điểm $N$ sao cho $2SN=NB$. Gọi $P$ là điểm nằm trên $SC$ và không trùng $S,C$. Xác định giao tuyến giữa $(MNP)$ và $(SCD)$.
+\end{bt}
+\loigiai{Trong tam giác $SAB$, ta có\\
+\begin{minipage}{.5\textwidth}
+$$\dfrac{SM}{SA}=\dfrac{SN}{SB}=\dfrac{1}{3}\Rightarrow MN\ssong AB.$$
+Mặt khác, vì $ABCD$ là hình bình hành nên 
+$AB\ssong DC$, do đó $CD\ssong MN$.\\
+Ta có $(SMN)\cap(SDC)=P$. Lại có, vì $MN\subset(MNP)$, $DC\subset(SDC)$ và $MN\ssong DC$ nên giao tuyến giữa $(SDC)$ và $(MNP)$ là đường thẳng $Px$ qua $P$ và song song với $MN$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[scale=.7]\hspace*{-.3cm}
+	\tkzDefPoints{0/-.3/A, 4/-1/B, -2.5/-1.5/D, 1.5/-2.2/C, -.1/4/S}
+	\coordinate (M) at ($(S)!1/3!(A)$);
+	\coordinate (N) at ($(S)!1/3!(B)$);
+	\coordinate (P) at ($(S)!1.9/4!(C)$);
+	\tkzDefLine[parallel=through P](M,N)\tkzGetPoint{x}
+	\tkzDrawLine[add=2 and 0,line width=.5pt,\maudt](P,x)
+	\tkzDrawSegments(S,B S,C S,D D,C C,B N,P)
+	\tkzDrawSegments[dashed](S,A A,B A,D M,P M,N)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-2pt](A)
+	\tkzLabelPoints[right](B,x)\tkzLabelPoints(C)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints[left=-2pt](M)
+	\tkzLabelPoints[right](N)\tkzLabelPoints[below left](P)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,D,M,N,P)}
+\end{minipage}
+\hspace*{13cm}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tâm $O$. Mặt bên $SAB$ là tam giác đều. Góc $SAD=90^o$. Gọi $Dx$ là đường thẳng qua $D$ và song song với $SC$.
+\begin{enumerate}
+	\item Xác định giao điểm $I$ giữa $Dx$ và mặt phẳng $(SAB)$. Chứng minh $AI\ssong SB$.
+	\item Xác định thiết diện tạo bởi mặt phẳng $(AIC)$ với hình chóp. Diện tích thiết diện là bao nhiêu?
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Ta có $(SCD)\cap(SAB)=S$. Mặt khác, $CD\subset(SCD),AB\subset(SAB)$, $AB\ssong CD$
+\end{enumerate}
+\begin{minipage}{.5\textwidth}
+\begin{enumerate}[start=2]
+\item[] nên giao tuyến giữa hai mặt phẳng $(SCD)$ và $(SAB)$ là đường thẳng $Sy$ qua $S$ và song song với $CD$.
+	Trong mặt phẳng $(SCD)$, gọi $I$ là giao điểm giữa $Sy$ và $Dx$.
+	$$\begin{aligned}
+		\he{I\in Sy\\I\in Sx}&\Rightarrow\he{I\in(SAB)\\I\in Dx.}
+	\end{aligned}$$
+	Do đó $I$ là giao điểm giữa $Dx$ và $(SAB)$. Dễ  
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.25cm}\hve{[scale=.6]\hspace*{-.5cm}
+	\tkzDefPoints{0/0/B, 5/-.5/A, 3.4/-2.5/D, -1.6/-2/C, 1/5/S}
+	\tkzDefLine[parallel=through D](S,C)\tkzGetPoint{x}
+	\tkzDefLine[parallel=through S](C,D)\tkzGetPoint{y}
+	\tkzInterLL(S,y)(D,x)\tkzGetPoint{I}
+	\tkzInterLL(C,I)(S,D)\tkzGetPoint{H}
+	\fill[color=black!10] (C)--(H)--(A);
+	\tkzInterLL(B,D)(A,C)\tkzGetPoint{O}
+	\tkzDrawSegments(S,C S,D A,D C,D S,I I,D A,I C,I)
+	\tkzDrawSegments[dashed](S,B A,B B,C S,A C,A A,H B,D)
+	\tkzLabelPoints[above](S,I)\tkzLabelPoints[right](A)
+	\tkzLabelPoints[above left=-2pt](B)\tkzLabelPoints[left](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[left](H)
+	\tkzLabelPoints(O)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,D,O,H,I)}
+\end{minipage}
+\begin{enumerate}[start=2]
+\item [] dàng chứng minh được $(SIDC)\cap(SIAB)=SI,(SIDC)\cap(ABCD)=DC$ và  $(SIAB)\cap(ABCD)=AB$. Mặt khác, vì $AB\ssong CD$ nên theo Định lý 4.2.1, $SI\ssong AB\ssong CD$.
+\item Trong mặt phẳng $(SCD)$, gọi $H$ là giao điểm giữa $SD$ và $CI$, dễ thấy $H$ là trung điểm $SD$. Do đó thiết diện tạo bởi mặt phẳng $(CIA)$ và hình chóp là tam giác $CHA$.\\
+	Từ giả thiết, tam giác $SBA$ đều nên $SB=SA=AB=a$. Xét tam giác $SAD$ vuông tại $A$, ta có
+	$$SD=\sqrt{AD^2+SA^2}=a\sqrt{2},AH=\dfrac{AD}{2}=\dfrac{a\sqrt{2}}{2}.$$
+	Dễ dàng chứng minh được $SBAI$ là hình bình hành $\Rightarrow AI=BS=a$. Vì $ABCD$ là hình vuông nên $AC=AB\sqrt{2}=a\sqrt{2}$. Áp dụng công thức đường trung tuyến (Định lý 1.2.4) trong tam giác $AIC$ ta có
+	$$\begin{aligned}
+		AH^2=\dfrac{2(AC^2+AI^2)-CI^2}{4}
+		&\Rightarrow CI^2=2(AC^2+AI^2)-4AH^2=4a^2\\
+		&\Rightarrow CI=2a\Rightarrow CH=\dfrac{CI}{2}=a.
+	\end{aligned}$$
+	Áp dụng hệ thức Heron (5, Định lý 1.2.3) trong tam giác $CAH$ ta có $$S_{CAH}=\dfrac{a^2\sqrt{7}}{8}.$$
+\end{enumerate}}
+\begin{bt}	
+Cho tứ diện $ABCD$. Gọi $I,J$ lần lượt là trung điểm $BC,BD$, $E$ là điểm thuộc $AD$ khác $A$ và $D$.
+\begin{enumerate}
+	\item Xác định thiết diện tạo bởi mặt phẳng $(IJE)$ và hình chóp.
+	\item Xác định vị trí điểm $E$ để thiết diện là hình bình hành
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Vì $I,J$ là trung điểm $BC,BD$ nên $IJ$ là đường
+\end{enumerate}
+\begin{minipage}{.52\textwidth}
+\begin{enumerate}
+\item [] trung bình trong tam giác $BCD$, hay $IJ\ssong CD$ và $IJ=\dfrac{CD}{2}$.
+
+\tl Ta có $(ACD)\cap(EIJ)=E$. Mặt khác, $IJ\subset(EIJ)$, $CD\subset(ACD),IJ\ssong CD$, do đó giao tuyến giữa $(ACD)$ và $(EIJ)$ là đường thẳng $Ex$ qua $E$ và song song với $CD$.
+
+\tl Trong mặt phẳng $(ACD)$, gọi $P$ là giao điểm giữa $Ex$ và $AC$, thiết diện tạo bởi $(EJI)$ và hình chóp là hình thang $PEIJ$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[scale=.85]\tkzDefPoints{0/0/B, 4/-.5/D, .5/-2/C, 2/3.5/A}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{I}
+	\tkzDefMidPoint(B,D)\tkzGetPoint{J}
+	\coordinate (E) at ($(A)!1.2/3!(D)$);
+	\tkzDefLine[parallel=through E](C,D)\tkzGetPoint{x}
+	\tkzInterLL(E,x)(A,C)\tkzGetPoint{P}
+	\fill[color=black!10](E)--(P)--(I)--(J);
+	\tkzDrawSegments(A,B A,C A,D B,C C,D E,P P,I)
+	\tkzDrawSegments[dashed](B,D I,E E,J J,I)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[above left=-2pt](P)
+	\tkzLabelPoints[left](B)\tkzLabelPoints(C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[left](I)
+	\tkzLabelPoints(J)\tkzLabelPoints[right](E)
+	\tkzDrawPoints[size=2pt,fill=black](A,B,C,D,P,E,I,J)}
+\end{minipage}
+\begin{enumerate}[start=2]
+\item Để $PEIJ$ là hình bình hành, ta cần xác định vị trí $E$ để $EP=IJ$.
+Thật vậy, vì $$IJ=\dfrac{CD}{2}\Rightarrow PE=IJ=\dfrac{CD}{2}.$$
+Lại có $PE\ssong CD,PE=\dfrac{CD}{2}$, do đó $PE$ là đường trung bình trong tam giác $ACD$. Điều này kéo theo $E$ là trung điểm $AD$.
+\end{enumerate}}
+\hetdoan
+\btap
+\luidong\cau{Cho tứ diện $ABCD$ có $I, J$ lần lượt là trọng tâm tam giác $ABC$, $ABD$. Chứng minh rằng $IJ$ song song với $CD$.}
+\newcolumn\luidong\cau{Cho tứ diện $SABC$. Trên $SA, BC$ lấy điểm $M, N$ sao cho $$\dfrac{SM}{SA}=\dfrac{BN}{BC}=\dfrac{3}{4}.$$ Qua $N$ kẻ $NP$ song song với $CA$ ($P\in AB$). Chứng minh rằng $MP\ssong SB$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, P, Q$ lần lượt là các điểm trên $BC, SC, SD, AD$ sao cho $MN\ssong BS,NP\ssong CD,MQ\ssong CD$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $PQ$ song song với $SA$
+	\item Gọi $K$ là giao điểm của $MN$ và $PQ$. Chứng minh $SK\ssong AD\ssong BC$.
+\end{enumerate}}
+\cau{Cho hình chóp S.ABC, điểm I thuộc SA sao cho $IA=2SI$. Lấy $M, N$ là trung điểm $SB, SC$, $H$ là điểm đối xứng với $I$ qua $M$, $K$ là điểm đối xứng với $I$ qua $N$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $HK$ song song với $BC$.
+	\item Chứng minh rằng $BH$ song song với $SA$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Lấy điểm $M$ thuộc cạnh $SA$, điểm $E$ và $F$ lần lượt là trung điểm của $AB$ và $BC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao tuyến giữa hai mặt phẳng $(SAB)$ và $(SCD)$.
+	\item Xác định giao tuyến của hai mặt phẳng $(MBC)$ và $(SAD)$.
+	\item Xác định giao tuyến của hai mặt phẳng $(MEF)$ và $(SAC)$.
+\end{enumerate}}
+\newcolumn\luidong\cau{Cho hình chóp $S.ABCD$ có mặt đáy là hình thang, đáy lớn $AD$,  $AB$ cắt $CD$ tại $K$. Trên $SD$ lấy điểm $M$ bất kì.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao tuyến $d$ của $(SAD)$ và $(SBC)$, xác định giao điểm $N$ của $KM$ và $(SBC)$.
+	\item Chứng minh rằng $AM, BN$ và $d$ đồng quy.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$. Gọi $I, J$ lần lượt là trọng tâm tam giác $ABC$ và $ABD$. Gọi $E, F$ lần lượt là trung điểm $BC, AC$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $IJ\ssong CD$.
+	\item Xác định giao tuyến của $(DEF)$ và $(ABD)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $I,J$ lần lượt là trọng tâm tam giác $SAB,SAD$, $M$ là trung điểm $CD$. Xác định thiết diện tạo bởi mặt phẳng $(IJM)$ và hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Điểm $M$ là điểm thuộc cạnh $SC$, xác định thiết diện tạo bởi mặt phẳng $(ABM)$ và hình chóp. Thiết diện đó là hình gì ?}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M,N,I$ lần lượt là trung điểm $SA,SB,SC$ và $G$ là điểm thuộc $SI$ sao cho $5SG=3SI$. Xác định thiết diện tạo bởi mặt phẳng $(MNG)$ với hình chóp. Thiết diện đó là hình gì?}\hfill
+\hetbt
+%=================================================================
+%=================================================================
+%=================================================================
+\section{Đường thẳng song song với mặt phẳng}
+\bddoan
+\subsection{Vị trí tương đối giữa đường thẳng và mặt phẳng}
+\begin{dn}
+Trong không gian, cho đường thẳng $d$ và mặt phẳng $(\alpha)$. Khi đó
+\begin{enumerate}
+	\item Nếu $d$ và $(\alpha)$ không có điểm chung thì ta nói đường thẳng $d$ \textit{song song} với mặt phẳng $(\alpha)$, ký hiệu $d\ssong(\alpha)$.
+	\item Nếu $d$ và $(\alpha)$ có điểm chung duy nhất $M$ thì ta nói đường thẳng $d$ cắt mặt phẳng $(\alpha)$ tại $M$, ký hiệu $d\cap(\alpha)=M$.
+	\item Nếu $d$ và $(\alpha)$ có vô số điểm chung thì ta nói đường thẳng $d$ nằm trong mặt phẳng $(\alpha)$ hay mặt phẳng $(\alpha)$ chứa $d$, ký hiệu $d\subset(\alpha)$ hay $(\alpha)\supset d$.
+\end{enumerate}
+\end{dn}
+\subsection{Một số định lý}
+Định lý sau cho ta điều kiện đủ để một đường thẳng song song với mặt phẳng.
+\begin{dl}
+	Nếu đường thẳng $d$ không nằm trong mặt phẳng $(\alpha)$ và $d$ song song với đường thẳng $d'$ nằm trong $(\alpha)$ thì $d$ song song với $(\alpha)$.
+\end{dl}
+\begin{proof}
+Vì $d$ không nằm trong mặt phẳng $(\alpha)$ nên $d$ song song hoặc cắt $(\alpha)$ tại điểm $M$. Ta sẽ chứng minh $d$ không cắt $(\alpha)$. Thật vậy, giả sử $d$ cắt $(\alpha)$ tại điểm $M$. Theo giả thiết, vì $d'\subset(\alpha)$ và $d\ssong d'$ nên $M\notin d'$. Điều này kéo theo tồn tại đường thẳng $d"$ trong $(\alpha)$, qua $M$ và song song với $d'$. Vì $d\ssong d',d'\ssong d"$ nên $d\ssong d"$, mâu thuẫn với điều kiện $d\cap d"=M$. Vậy $d\ssong(\alpha)$.
+\end{proof}
+
+Từ định lý trên, để chứng minh đường thẳng $d$ song song với $(\alpha)$, ta cần xác định đường thẳng $d'$ nằm trong $(\alpha)$ sao cho đường thẳng $d$ song song với $d'$.
+\begin{dl}
+	Cho đường thẳng $d$ song song với $(\alpha)$, khi đó mặt phẳng $(\beta)$ chứa $d$ cắt $(\alpha)$ theo giao tuyến $d'$ thì $d$ song song với $d'$.
+\end{dl}
+\begin{hqua}
+	Nếu hai mặt phẳng phân biệt cùng song song với một đường thẳng thì giao tuyến của chúng cũng song song với đường thẳng đó.
+\end{hqua}
+\begin{dl}
+	Cho hai đường thẳng chéo nhau. Khi đó có duy nhất một mặt phẳng chứa đường thẳng này và song song với đường thẳng kia.
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M,N$ lần lượt là trung điểm của $AB,CD$.
+\begin{enumerate}
+	\item Chứng minh rằng $MN\ssong(SBC),MN\ssong(SAD)$.
+	\item Gọi $P$ là trung điểm $SA$, chứng minh $SB\ssong(MNP)$ và $SC\ssong(MNP)$.
+	\item Gọi $G$ là trọng tâm tam giác $SBC$, $I$ nằm trên $DB$ thoả mãn $DB=3BI$. Chứng minh rằng $GI\ssong(SAB)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Theo giả thiết, vì $M,N$ là trung điểm $AB,CD$ nên $MN\ssong BC$. Mặt khác, vì $BC\subset(SBC)$ và $MN\not\subset(SBC)$, từ Định lý 4.3.1, ta được $MN\ssong(SBC)$.
+\item Trong tam giác $SAB$, vì $P,M$ là trung điểm $AB,SA$ nên $PM$ là đường trung bình trong tam giác $SAB$, do đó $PM\ssong SB$. Mặt khác, vì $MN\subset(MNP)$ và $ MN\not\subset(MNP)$ nên $SB\ssong(MNP)$.
+\end{enumerate}
+\begin{minipage}{.5\textwidth}
+\begin{enumerate}[start=3]
+\item[] Gọi $O$ là giao điểm giữa $AC$ và $BD$. Trong tam giác $SAC$, vì $O,P$ là trung điểm $SA,AC$ nên $PO\ssong SC$. Mặt khác, vì $SC\subset(MNP)$ và $SC\not\subset(MNP)$, do đó $SC\ssong(MNP)$.
+\item Gọi $Q$ là trung biểm $BC$, vì $G$ là trọng tâm tam giác $SBC$ nên ta có 
+\begin{equation*}
+	\dfrac{QG}{QS}=\dfrac{1}{3}.\tag{1}
+\end{equation*}
+	Theo giả thiết, $$\dfrac{BI}{BD}=\dfrac{1}{3}
+\Rightarrow\dfrac{BI}{BO}=\dfrac{2}{3},$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.7]\tkzDefPoints{0/0/A, 5/-.5/D, 3/-2.2/C, -2/-1.7/B, .5/5/S}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{M}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{N}
+	\tkzDefMidPoint(S,A)\tkzGetPoint{P}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{Q}
+	\tkzDefTriangleCenter[centroid](S,B,C)\tkzGetPoint{G}
+	\coordinate(I) at ($(B)!1/3!(D)$);
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDrawSegments(S,D B,C C,D S,Q)
+	\tkzDrawSegments[dashed](A,B A,D S,A M,P P,N A,Q B,D A,C P,O)
+	\tkzDrawSegments[dashed,line width=.5pt,\maudt](M,N G,I)
+	\tkzDrawSegments[line width=.5pt,\maudt](S,B S,C)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-4pt](A)
+	\tkzLabelPoints[left](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[above left=-4pt](M)
+	\tkzLabelPoints[right](N)\tkzLabelPoints[above left=-4pt](P)
+	\tkzLabelPoints(Q)\tkzLabelPoints[right=-2pt](G)
+	\tkzLabelPoints[below left=-2pt](I)\tkzLabelPoints(O)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,D,M,N,P,G,O,I,Q)}
+\end{minipage}
+\begin{enumerate}
+\item []  do đó $I$ là trọng tâm tam giác $ABC$. Trong tam giác $ABC$, vì $O,Q$ là trung điểm $AC,BC$ nên $I\in AQ$ và 
+	\begin{equation*}
+		\dfrac{QI}{QA}=\dfrac{1}{3}.\tag{2}
+	\end{equation*}
+Từ $(1)$ và $(2)$ ta được $$\dfrac{QG}{QS}=\dfrac{QI}{QA}=\dfrac{1}{3}\Rightarrow IG\ssong SA.$$
+Lại có $SA\subset(SAB),IG\not\subset (SAB)$ nên $GI\ssong(SAB)$.\vspace*{-.25cm}
+\end{enumerate}}
+\begin{bt}
+Trong không gian, cho hai hình bình hành $ABCD$ và $ABEF$ không đồng phẳng có tâm lần lượt là $O$ và $O'$.
+\begin{enumerate}
+	\item Chứng minh $OO'$ song song với mặt phẳng $(ADF)$ và $(BCE)$.
+	\item Gọi $M,N$ là hai điểm nằm trên $AE,BD$ sao cho $AM=\dfrac{1}{3}AE,BN=\dfrac{1}{3}BD$. Chứng minh rằng $MN\ssong(CDEF)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Vì $O,O'$ là tâm của hình bình hành $ABCD$
+\end{enumerate}
+\begin{minipage}{.49\textwidth}
+\begin{enumerate}[start=2]
+\item[] và $ABEF$ nên $O,O'$ là trung điểm $BD,BF$. Trong tam giác $FBD$, dễ dàng chứng minh được $OO'$ là đường trung bình, do đó $OO'\ssong FD$.
+Lại có $OO'\not\subset(AFD)$ và $FD\subset(SAD)$ nên $OO'\ssong (AFD)$.
+
+\tl Hoàn toàn tương tự, ta chứng minh được $OO'\ssong (AEC)$.
+\item Gọi $Q$ là trung điểm $AB$. Theo giả thiết, $$\dfrac{AM}{AE}=\dfrac{1}{3}\Rightarrow\dfrac{AM}{AO'}=\dfrac{2}{3}.$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1.1cm}\hve{[scale=.75]
+	\tkzDefPoints{0/0/A, -2.5/-1.3/B, 5/-0.7/D, 2.5/-2/C,  .5/5/F, -2/3.5/E}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzInterLL(A,E)(B,F)\tkzGetPoint{O'}
+	\coordinate(M) at ($(A)!1/3!(E)$);
+	\coordinate(N) at ($(B)!1/3!(D)$);
+	\tkzDefMidPoint(A,B)\tkzGetPoint{Q}
+	\tkzDrawSegments(B,C C,D E,F E,B E,C D,F C,F)
+	\tkzDrawSegments[dashed](A,B A,E B,F A,C B,D  A,F A,D C,Q Q,F)
+	\tkzDrawSegments[dashed,line width=.5pt,\maudt](O,O' M,N)
+	\tkzLabelPoints[below](A)
+	\tkzLabelPoints[left](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[above left](E)
+	\tkzLabelPoints[above](F)\tkzLabelPoints(O)
+	\tkzLabelPoints[left](O')\tkzLabelPoints[left=-3pt](M)
+	\tkzLabelPoints(N)\tkzLabelPoints(Q)
+	\tkzDrawPoints[size=2pt,fill=black](A,B,C,D,E,F,O,O',M,N,Q)}
+\end{minipage}
+\begin{enumerate}
+\item[] Điều này kéo theo $M$ là trọng tâm tam giác $BAF$, hay $M\in QF$. Hoàn toàn tương tự, ta chứng minh được $N$ là trọng tâm tam giác $ABC$ hay $N\in QC$.
+
+Trong tam giác $FQC$, vì $$\dfrac{QM}{QF}=\dfrac{QN}{QC}=\dfrac{1}{3}$$ nên $MN\ssong FC$. Mặt khác, vì $FC\subset(EFDC)$ và $MN\not\subset$ nên $MN\ssong(EFDC)$.
+\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $(\alpha)$ là mặt phẳng qua $O$ là song song với $SA,BC$.
+\begin{enumerate}
+	\item Xác định giao tuyến của $(\alpha)$ và mặt phẳng $(ABCD)$. Xác định điểm $M,N$ lần lượt là giao điểm giữa $AB,CD$ với $(\alpha)$.
+	\item Xác định giao tuyến giữa $(\alpha)$ và $(SAB)$. 
+	\item Thiết diện tạo bởi mặt phẳng $(\alpha)$ và hình chóp là hình gì?
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Ta có $(\alpha)\cap(ABCD)=O$. Mặt khác, theo giả thiết, $(\alpha)$ là mặt phẳng song song với $BC$, do đó giao tuyến giữa $(\alpha)$ và $(ABCD)$ là đường thẳng $d$ qua $O$ và song song $BC$, đường thẳng $d$ lần lượt cắt $AB,CD$ tại $M,N$.
+\end{enumerate}
+\begin{minipage}{.5\textwidth}
+\begin{enumerate}[start=2]
+\item Ta có $(\alpha)\cap(SAB)=M$. Mặt khác, vì $SB\ssong(\alpha)$ nên giao tuyến giữa $(\alpha)$ và $(SAB)$ là đường thẳng $\tg$ qua $M$ và song song $SB$, đường thẳng $\tg$ cắt $SA$ tại $P$.
+\item Ta có $(\alpha)\cap(SAD)=P$. Mặt khác, $AD\ssong(\alpha)$ nên giao tuyến giữa $(\alpha)$ và $(SAD)$ là đường thẳng qua $P$ và song song $AD$, giao tuyến cắt $SD$ tại $Q$. Vậy thiết diện tạo bởi $(\alpha)$ và hình chóp là tứ diện $MNQP$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.7]\tkzDefPoints{0/0/A, 5/0/D, 3/-1.7/C, -2/-1.7/B, .2/5/S}	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{M}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{N}
+	\tkzDefMidPoint(S,A)\tkzGetPoint{P}
+	\tkzDefMidPoint(S,D)\tkzGetPoint{Q}
+	\fill[color=black!10] (M)--(P)--(Q)--(N);
+	\tkzDrawSegments(S,B S,C S,D B,C C,D Q,N)
+	\tkzDrawSegments[dashed](A,B A,D S,A A,C M,N B,D M,P P,Q)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-4pt](A)
+	\tkzLabelPoints[left](B)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[above left=-4pt](P)
+	\tkzLabelPoints[above left=-6pt](M)\tkzLabelPoints[right](N)
+	\tkzLabelPoints[above right](Q)\tkzLabelPoints(O)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,D,M,P,Q,N,O)}
+\end{minipage}
+\begin{enumerate}
+\item [] Vì $PQ\ssong AD, MC\ssong AD$ nên $PQ\ssong MN$, do đó thiết diện tạo bởi $(\alpha)$ và hình chóp là hình thang.
+\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABC$. Gọi $M$ là trung điểm của $AC$, $(\alpha)$ là mặt phẳng qua $M$ và song song với $SA,BC$. Chứng minh rằng thiết diện tạo bởi $(\alpha)$ và hình chóp là hình bình hành.
+\end{bt}
+\loigiai{Trong mặt phẳng $(SAC)$, qua $M$ dựng đường thẳng
+	
+\noindent\begin{minipage}{.52\textwidth}
+ $Mx$ qua $M$ và song song $SA$, $Mx$ cắt $SC$ tại $Q$, khi đó $MQ$ nằm trong mặt phẳng $(\alpha)$.
+
+Trong mặt phẳng $(ABC)$, qua $M$ dựng đường thẳng $My$ qua $M$ và song song với $BC$, $My$ cắt $AB$ tại $P$, khi đó $MP$ nằm trong mặt phẳng $(\alpha)$.\\
+Ta có $(\alpha)\cap(SCB)=Q$. Mặt khác vì $CP\ssong(\alpha)$. Vậy giao tuyến giữa $(\alpha)$ và $(SCB)$ là đường thẳng $Qz$ qua $Q$ và song song với $BC$, $Qz$ cắt $SB$ tại $N$. 
+
+Vậy thiết diện tạo bởi $(\alpha)$ và hình chóp là tứ giác $QNPM$.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-1cm}\hve{[scale=.85]\tkzDefPoints{0/0/A, 5/0/B, 2.2/-1.7/C, 1/5/S}				
+	\tkzDefMidPoint(A,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{P}
+	\tkzDefMidPoint(S,C)\tkzGetPoint{Q}
+	\tkzDefMidPoint(S,B)\tkzGetPoint{N}
+	\fill[color=black!20] (Q)--(N)--(P)--(M);
+	\tkzDrawSegments(S,B S,C S,A B,C A,C M,Q Q,N)
+	\tkzDrawSegments[dashed](A,B M,P N,P)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[below](C)
+	\tkzLabelPoints[below left](M)\tkzLabelPoints[left](Q)
+	\tkzLabelPoints[below](P)\tkzLabelPoints[above right](N)
+	\tkzDrawPoints[size=2pt,fill=black](S,A,B,C,Q,N,P,M)}
+\end{minipage}
+\tl Ta chứng minh thiết diện là hình bình hành. Thật vậy, vì $M$ là trung điểm $AC$ và $MP\ssong BC$ nên $MP$ là đường trung bình trong tam giác $ABC$, do đó
+\begin{equation*}
+	MP\ssong BC~\text{và}~MP=\dfrac{1}{2}BC.\tag{1}
+\end{equation*}
+Vì $M$ là trung điểm $AC$ và $MQ\ssong SA$ nên $Q$ là trung điểm $SC$. Với $Q$ là trung điểm $SC$ và $QN\ssong BC$ nên $QN$ là đường trung bình trong tam giác $SBC$, hay
+\begin{equation*}
+	QN\ssong BC~\text{và}~QN=\dfrac{1}{2}BC.\tag{2}
+\end{equation*}
+Từ $(1)$ và $(2)$ ta được $QNPM$ là hình bình hành.}
+\hetdoan
+\btap
+\luidong\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Trên các cạnh $SA,SB$ lần lượt lấy điểm $M,N$ sao cho $$\dfrac{SM}{SA}=\dfrac{SN}{SB}.$$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $AD\ssong(SBC),DC\ssong(SAB)$.
+	\item Chứng minh rằng $MN\ssong(ABCD),AB\ssong(MNCD)$ và $MN\ssong(SCD)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật. Gọi $G$ là trọng tâm tam giác $SAD$, $E$ là điểm thuộc $DC$ sao cho $DC=3DE$ và $I$ là trung điểm $AD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao điểm của $IE$ và $(SBC)$.
+	\item Chứng minh rằng $GE\ssong(SBC)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $ABD$. Gọi $I$ là điểm thuộc $BC$ sao cho $BI=2IC$. Chứng minh rằng $GI\ssong(ACD)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $M,N$ lần lượt là trung điểm các cạnh $AB,AD$. Gọi $I,J$ lần lượt thuộc $SM,SN$ sao cho $$\dfrac{SI}{SM}=\dfrac{SJ}{SN}=\dfrac{2}{3}.$$ Chứng minh rằng $MN\ssong(SBD)$, $IJ\ssong(SBD)$ và $SC\ssong(IJO)$.}
+\cau{Cho hai hình bình hành $ABCD$ và $ABEF$ không đồng phẳng. Gọi $P,Q,M,N$ lần lượt là trọng tâm các tam giác $ABD,ABE,BCD,AEF$. Chứng minh rằng $PQ\ssong(CEF)$ và $MN\ssong(CEF)$.}
+\cau{Cho hình chóp $S.ABCD$. Gọi $M,N$ lần lượt là trung điểm $AB,BC$, $G,G'$ lần lượt là trọng tâm tam giác $SAB$ và $SBC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $MN\ssong(SAC)$.
+	\item Chứng minh rằng $GG'\ssong(SAC)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Xác định giao tuyến giữa hai mặt phẳng $(SAB)$ và $(SCD)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với các cạnh đáy là $AB$ và $CD$. Gọi $I,J$ lần lượt là trung điểm $AD$ và $BC$, $G$ là trọng tâm của tam giác $SAB$. Xác định giao tuyến của hai mặt phẳng $(SAB)$ và $(IJG)$.}
+\cau{Cho tứ diện $ABCD$. Gọi $G_1,G_2$ lần lượt là trọng tâm tam giác $ABD$ và tam giác $ACD$. Xác định giao tuyến của mặt phẳng $(AG_1G_2)$ với mặt phẳng $(ABC)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang đáy lớn $AB$. Gọi $M$ là trung điểm $CD$, $(\alpha)$ là mặt phẳng qua $M$ song song với $SA$ và $BC$. Xác định giao tuyến của mặt phẳng $(\alpha)$ với mặt phẳng $(ABCD),(SAB),(SBC)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SB$, $N$ là điểm trên cạnh $BC$ sao cho $BN=2NC$.
+\begin{enumerate}
+	\item Chứng minh rằng $OM\ssong(SCD)$.
+	\item Xác định giao tuyến của $(SCD)$ và $(AMN)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$, giả sử điểm $M$ thuộc cạnh $BC$. Xác định thiết diện của tứ diện $ABCD$ tạo bởi mặt phẳng $(\alpha)$ đi qua $M$ và song song với $AB,CD$.}
+\cau{Cho tứ diện $ABCD$. Lấy điểm $M$ là một điểm thuộc miền trong của tam giác $BCD$. Gọi $(\alpha)$ là mặt phẳng qua $M$ và song song với $AC, BD$. Xác định thiết diện tạo bởi $(\alpha)$ và khối chóp. Thiết diện đó là hình gì?}
+\cau{Cho hai hình bình hành $ABCD$ và $ABEF$ không đồng phẳng. Gọi $M,N$ lần lượt là các điểm trên $AE$ và $BD$ sao cho $$AE=3AM,BD=xBN~(x>0).$$ Xác định giá trị $x$ để $MN\ssong(CDEF)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình thang với $AD\ssong BC$. Gọi $G$ là trọng tâm tam giác $SAD$, $E$ là điểm nằm trên $AC$ sao cho $EC=xEA~(x>0)$. Xác định giá trị $x$ để $GE\ssong(SBC)$.}
+\hetbt
+%=================================================================
+%=================================================================
+%=================================================================
+\section{Hai mặt phẳng song song}
+\bddoan
+\subsection{Vị trí tương đối giữa hai mặt phẳng}
+\begin{dn}
+Trong không gian, cho hai mặt phẳng phân biệt $(\alpha),(\beta)$, khi đó
+\begin{enumerate}
+	\item Hai mặt phẳng $(\alpha),(\beta)$ được gọi là \textit{cắt nhau} theo giao tuyến $d$ nếu $(\alpha)$ và $(\beta)$ có điểm chung.
+	\item Hai mặt phẳng $(\alpha),(\beta)$ được gọi là \textit{song song nhau} nếu chúng không có điểm chung, ký hiệu $(\alpha)\ssong(\beta)$.
+\end{enumerate}
+\end{dn}
+Định lý sau cho ta điều kiện cần để hai mặt phẳng song song nhau.
+\begin{dl}
+	Nếu mặt phẳng $(P)$ chứa hai đường thẳng $a,b$ cắt nhau và cùng song song với mặt phẳng $(Q)$ thì $(P)$ song song với $(Q)$.
+\end{dl}
+\begin{proof}
+Theo giả thiết, hai đường thẳng $a,b$ song song với $(Q)$ nên $(P)$ và $(Q)$ không trùng nhau. Ta chứng minh rằng $(P)$ song song $(Q)$. Thật vậy, giả sử ngược lại, $(P)\cap(Q)=c$, vì $a\ssong(Q)$ nên $a$ song song $c$. Tương tự ta được $b$ song song $c$. Điều này kéo theo $a\ssong b$, mâu thuẫn với giả thiết. Vậy $(P)$ song song $(Q)$.
+\end{proof}\vspace*{-.5cm}
+\subsection{Một số định lý}
+\begin{dl}
+Qua một điểm nằm ngoài một mặt phẳng cho trước có một và chỉ một mặt phẳng song song với mặt phẳng đã cho.
+\end{dl}
+\begin{hqua}
+\begin{enumerate}
+	\item Nếu đường thẳng $d$ song song với mặt phẳng $(\alpha)$ thì có duy nhất một mặt phẳng $(P)$ chứa $d$ và song song với $(\alpha)$.
+	\item Hai mặt phẳng phân biệt cùng song song với mặt phẳng thứ ba thì song song với nhau.
+\end{enumerate}
+\end{hqua}
+\begin{dl}
+Cho hai mặt phẳng song song. Nếu một mặt phẳng cắt mặt phẳng này thì cũng cắt mặt phẳng kia và hai giao tuyến song song với nhau.
+\end{dl}
+\subsection{Định lý Thales trong không gian}
+\begin{dl}
+Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ.
+\end{dl}
+\noindent\begin{minipage}{.5\textwidth}
+\vspace*{-2.5cm}\tl Trong không gian, cho ba mặt phẳng $(\alpha),(\beta),(\gamma)$ đôi một song song nhau. Nếu $d$ và $d’$ là hai cát tuyến bất kì cắt ba mặt phẳng $(\alpha),(\beta),(\gamma)$ lần lượt tại các điểm $A,B,C$ và $A’,B’,C’$ thì 
+$$\dfrac{AB}{A'B'}=\dfrac{BC}{B'C'}=\dfrac{CA}{C'A'}.$$
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{\tkzDefPoints{0/0/A, 4/0/B, 3/-1/C, -1/-1/D, 1.5/4/x, 0/-2/x', 2/4/y', 3.5/-2/y, 0.4/-0.4/M, 0.75/1/N, 1.15/2.6/P, 3.1/-0.4/Q, 2.7/1.2/U, 2.35/2.6/T}
+	\coordinate (A1) at ($(A)+(0.8,1.5)$);
+	\coordinate (B1) at ($(B)+(-0.5,1.5)$);
+	\coordinate (C1) at ($(C)+(-0.5,1.5)$);
+	\coordinate (D1) at ($(D)+(0.8,1.5)$);
+	\coordinate (A2) at ($(A1)+(0.5,1.5)$);
+	\coordinate (B2) at ($(B1)+(-0.2,1.5)$);
+	\coordinate (C2) at ($(C1)+(-0.2,1.5)$);
+	\coordinate (D2) at ($(D1)+(0.5,1.5)$);
+	\tkzInterLL(x',x)(C,D)\tkzGetPoint{u}
+	\tkzInterLL(x',x)(C1,D1)\tkzGetPoint{v}
+	\tkzInterLL(x',x)(C2,D2)\tkzGetPoint{t}
+	\tkzInterLL(y',y)(B,C)\tkzGetPoint{u1}
+	\tkzInterLL(y',y)(B1,C1)\tkzGetPoint{v1}
+	\tkzInterLL(y',y)(B2,C2)\tkzGetPoint{t1}
+	\tkzDrawPoints[size=3pt,black](M,N,P,Q,U,T)
+	\tkzDrawSegments(x,P t,N v,M u,x' y,u1 Q,v1 U,t1 T,y' M,Q N,U P,T)
+	\tkzDrawSegments[dashed](M,u N,v P,t Q,u1 U,v1 T,t1)
+	\tkzDrawPolygons(A,B,C,D A1,B1,C1,D1 A2,B2,C2,D2)
+	\tkzMarkAngles[size=.7](C,D,A)
+	\tkzMarkAngles[size=.7](C1,D1,A1)
+	\tkzMarkAngles[size=.65](C2,D2,A2)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}
+	\tkzLabelAngle[pos=.45](C1,D1,A1){$\beta$}
+	\tkzLabelAngle[pos=.4](C2,D2,A2){$\gamma$}
+	\node[below right] at (M) {$C$};
+	\node[below right] at (N) {$B$};
+	\node[below right=-4pt] at (P) {$A$};
+	\node[below left] at (Q) {$C'$};
+	\node[below left] at (U) {$B'$};
+	\node[below left=-4pt] at (T) {$A'$};}
+\end{minipage}
+\subsection{Hình lăng trụ, hình hộp, hình chóp cụt}
+\noindent\begin{minipage}{.5\textwidth}
+\tl Cho hai mặt phẳng song song $(\alpha)$ và $(\beta)$. Trên mặt phẳng $(\alpha)$, cho đa giác $A_1A_2A_3...A_n$. Qua các đỉnh $A_1,A_2,...,A_n$ vẽ các đường thẳng song song với nhau và cắt $(\beta)$ tại các điểm $A'_1,A'_2,A'_3,...,A'_n$.
+
+\tl Hình gồm hai đa giác $A_1A_2...A_n$, $A'_1A'_2...A'_n$ và các hình bình hành $A_1A_1'A_2A_2',...,A_nA_n'A_1A_1'$ được gọi là \textit{hình lăng trụ} $A_1A_2...A_n.A'_1A'_2...A'_n$.\\
+\tl Mỗi hình bình hành được gọi là \textit{mặt bên} của hình lăng trụ. Hai đa giác $A_1A_2...A_n$, $A_1'A_2'...A_n'$ được gọi là \textit{mặt đáy} của lăng trụ. Các cạnh của hai đa
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.75]\def\x{0.5}\def\y{4.5}
+	\tkzDefPoints{0/-1/A1, 1.7/-0.2/A5, 4/-1.2/A4, 1/-2/A2, 3/-2.2/A3}
+	\coordinate (A'1) at ($(A1)+(\x,\y)$);
+	\coordinate (A'2) at ($(A2)+(\x,\y)$);
+	\coordinate (A'3) at ($(A3)+(\x,\y)$);
+	\coordinate (A'4) at ($(A4)+(\x,\y)$);
+	\coordinate (A'5) at ($(A5)+(\x,\y)$);
+	\tkzDrawPolygons(A'1,A'2,A'3,A'4,A'5)
+	\tkzDrawSegments(A1,A'1 A2,A'2 A3,A'3 A4,A'4 A1,A2 A2,A3 A3,A4)
+	\tkzDrawSegments[dashed](A5,A'5 A1,A5 A5,A4)
+	\node[left] at (A1) {$A_1$};
+	\node[below] at (A2) {$A_2$};
+	\node[below] at (A3) {$A_3$};
+	\node[right] at (A4) {$A_4$};
+	\node[above right] at (A5) {$A_5$};
+	\node[left] at (A'1) {$A'_1$};
+	\node[below left] at (A'2) {$A'_2$};
+	\node[below left] at (A'3) {$A'_3$};
+	\node[right] at (A'4) {$A'_4$};
+	\node[above right] at (A'5) {$A'_5$};}
+\end{minipage}
+giác được gọi là \textit{cạnh đáy}, các đoạn thẳng $A_1A'_1,...,A_nA'_n$ được gọi là các \textit{cạnh bên} và các đỉnh của đa giác đáy được gọi là \textit{đỉnh của lăng trụ}. Một hình lăng trụ có đáy là hình bình hành được gọi là \textit{hình hộp}.
+
+\noindent\begin{minipage}{.5\textwidth}
+\tl Trong không gian, cho một hình chóp. Khi ta cắt hình chóp bởi một mặt phẳng song song với đáy và không đi qua đỉnh thì hình tạo bởi mặt đáy, thiết diện và các ngũ giác được gọi là \textit{hình chóp cụt}. Đáy của hình chóp được gọi là \textit{đáy lớn}, thiết diện được gọi là \textit{đáy nhỏ}. Hình chóp cụt có một số tính chất sau.
+\begin{enumerate}
+	\item Hai đáy là hai đa giác có các cạnh tương ứng song song, các tỷ số các cặp cạnh tương ứng bằng nhau.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.8]\def\x{0.5}\def\y{4.5}
+	\tkzDefPoints{0/-1/A1, 1.8/-0.2/A5, 4/-1.2/A4, 1/-2/A2, 3.3/-2.2/A3, 1.8/4/S}
+	\coordinate (A'1) at ($(S)!1.7/3!(A1)$);
+	\tkzDefLine[parallel=through A'1](A1,A2)\tkzGetPoint{x}
+	\tkzInterLL(A'1,x)(S,A2)\tkzGetPoint{A'2}
+	\tkzDefLine[parallel=through A'2](A2,A3)\tkzGetPoint{y}
+	\tkzInterLL(A'2,y)(S,A3)\tkzGetPoint{A'3}
+	\tkzDefLine[parallel=through A'3](A3,A4)\tkzGetPoint{z}
+	\tkzInterLL(A'3,z)(S,A4)\tkzGetPoint{A'4}
+	\tkzDefLine[parallel=through A'4](A4,A5)\tkzGetPoint{t}
+	\tkzInterLL(A'4,t)(S,A5)\tkzGetPoint{A'5}
+	\tkzDrawSegments(A1,A2 A2,A3 A3,A4 A'1,A'2 A'2,A'3 A'3,A'4 A'1,A'5 A'4,A'5 A1,A'1 A2,A'2 A3,A'3 A4,A'4)
+	\tkzDrawSegments[dashed](S,A5 A1,A5 A4,A5 S,A'1 S,A'2 S,A'3 S,A'4)
+	\tkzLabelPoints[above](S)
+	\node[left] at (A1) {$A_1$};
+	\node[below] at (A2) {$A_2$};
+	\node[below] at (A3) {$A_3$};
+	\node[right] at (A4) {$A_4$};
+	\node[below] at (A5) {$A_5$};
+	\node[left] at (A'1) {$A'_1$};
+	\node[below left] at (A'2) {$A'_2$};
+	\node[below left=-4pt] at (A'3) {$A'_3$};
+	\node[right] at (A'4) {$A'_4$};
+	\node[above right=-6pt] at (A'5) {$A'_5$};}
+\end{minipage}
+\begin{enumerate}[start=2]
+	\item Các mặt bên tương ứng là hình thang.
+	\item Các đường thẳng chứa các cạnh bên đồng quy tại một điểm.
+\end{enumerate}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hai hình bình hành $ABCD$ và $ABEF$ không
+
+\noindent\begin{minipage}{.495\textwidth}
+	\vspace*{-1.4cm} đồng phẳng. Gọi $I,J,K$ lần lượt là trung điểm $AB,CD,EF$. Chứng minh rằng $(ADF)\ssong(BCE)$ và $(DIK)\ssong(JBE)$.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+	\vspace*{-1cm}\hve{[scale=.6]\tkzDefPoints{0/0/A, 5/0/B, 2.5/-1.5/C, -2.5/-1.5/D, 4/3/E, -1/3/F}
+		\tkzDefMidPoint(A,B)\tkzGetPoint{I}
+		\tkzDefMidPoint(C,D)\tkzGetPoint{J}
+		\tkzDefMidPoint(E,F)\tkzGetPoint{K}
+		\tkzDrawSegments(B,C C,D B,E E,F)
+		\tkzDrawSegments[dashed](A,B D,I)
+		\tkzDrawSegments[dashed,line width=.5pt,\maudt](A,F A,D J,B D,I I,K)
+		\tkzDrawSegments[line width=.5pt,\maudt](D,F C,B B,E E,J E,C K,D)
+		\tkzLabelPoints[above right=-3pt](A)\tkzLabelPoints[right](B)
+		\tkzLabelPoints[below right](C)\tkzLabelPoints[below left](D)
+		\tkzLabelPoints[above right](E)\tkzLabelPoints[above left](F)
+		\tkzLabelPoints(I)\tkzLabelPoints(J)
+		\tkzLabelPoints[above](K)
+		\tkzDrawPoints[size=2pt,black](A,B,C,D,E,F,I,J,K)}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.4cm]
+	\item Theo giả thiết, $ABCD$ là hình bình hành nên $AD\ssong BC$, do đó $AD\ssong(BCE)$. Tương tự với hình bình hành $ABEF$ ta được $AF\ssong(BCE)$. Mặt khác, vì $AD\cap AF=A$, $AD,AF\subset(ADF)$ nên $(ADF)\ssong(BEC)$.
+	\item Trong mặt phẳng $(ABCD)$, vì $I,J$ lần lượt là trung điểm $AB,DC$ nên $ID\ssong BJ$, hay $DI\ssong(JBE)$. 
+	
+	Trong mặt phẳng $(ABEF)$, vì $I,K$ lần lượt là trung điểm $AB,EF$ nên $IK\ssong BE$, hay $IK\ssong(JBE)$. Mặt khác, vì $ID,IK\subset(IJK),ID\cap IK=I$ nên $(DIK)\ssong(JEB)$.
+\end{itemize}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M,N,P$ lần lượt là trung điểm $SA,SB,SD$.
+\begin{enumerate}
+	\item Chứng minh $(PMN)\ssong(ABCD),(OMN)\ssong(SCD)$.
+	\item Gọi $K,J$ lần lượt là trung điểm $BC,OM$. Chứng minh $KJ\ssong(SCD)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Trong tam giác $SAB$, vì $P,M$ lần lượt là trung
+\end{enumerate}
+\begin{minipage}{.525\textwidth}
+	\begin{enumerate}[start=2]
+		\item[] điểm $SD,SA$ nên $PM$ là đường trung bình, do đó
+		$PM\ssong AD$, hay $PM\ssong(ABCD)$.
+		
+		Tương tự ta được $MN\ssong(ABCD)$. Mặt khác, vù $MN,PM\in(PMN)$ và $PM\cap MN=M$ nên $(PMN)\ssong(ABCD)$.\\
+		\tl Vì $MN\ssong AB\ssong DC$ nên $MN\ssong(SDC)$. Trong tam giác $SAC$, vì $O,M$ là trung điểm $AC,SA$ nên $OM$ là đường trung bình, do đó $OM\ssong SC$, hay $OM\ssong(SDC)$.
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-1.1cm}\hve{[scale=.7]\tkzDefPoints{0/0/A, 5/-.5/B, 3/-2/C, -2/-1.5/D, 1/5/S}
+		\tkzDefMidPoint(S,A)\tkzGetPoint{M}
+		\tkzDefMidPoint(S,B)\tkzGetPoint{N}
+		\tkzDefMidPoint(S,D)\tkzGetPoint{P}
+		\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+		\tkzDefMidPoint(B,C)\tkzGetPoint{K}
+		\tkzDefMidPoint(O,M)\tkzGetPoint{J}
+		\tkzDrawSegments(S,B B,C)
+		\tkzDrawSegments[dashed](S,A A,D A,B A,C B,D)
+		\tkzDrawSegments[dashed,line width=.5pt,\maudt](J,K P,M M,N P,N O,M O,K)
+		\tkzDrawSegments[line width=.5pt,\maudt](S,D S,C D,C)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)
+		\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+		\tkzLabelPoints[below left](D)\tkzLabelPoints[above right=-4pt](M)
+		\tkzLabelPoints[above right](N)\tkzLabelPoints[left](P)
+		\tkzLabelPoints(O)\tkzLabelPoints[below right](K)
+		\tkzLabelPoints[below left](J)
+		\tkzDrawPoints[size=2pt,black](S,A,B,C,D,P,M,N,O,J,K)}
+\end{minipage}
+\begin{enumerate}[start=2]
+	\item [] Lại có $OM,MN\subset(OMN)$ và $OM\cap MN=M$ nên $(OMN)\ssong(SDC)$.
+	\item Trong mặt phẳng $ABCD$, vì $O,K$ là trung điểm $AC,BC$ nên $OK\ssong DC$, hay  $OK\ssong(SDC)$. Mặt khác, vì $OM\ssong SC$ nên $OM\ssong(SDC)$.\\
+	Vì $OM,OK\subset(OMK),OK\cap OM=O$ nên $(OMK)\ssong(SDC)$. Mà  $JK\subset(OMK)$, do đó $JK\ssong(SDC)$.
+\end{enumerate}}
+\begin{bt}
+Cho hình hộp $ABCD.A'B'C'D'$. Gọi $E,F,G$ lần lượt là trung điểm $AA',BB',CC'$. 
+\begin{enumerate}
+	\item Chứng minh rằng $(EFG)\ssong(ABCD)$.
+	\item Xác định giao điểm của $A'C$ và $(C'BD)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Trong mặt phẳng $(AA'B'B)$, vì $E,F$ là trung
+\end{enumerate}
+\begin{minipage}{.51\textwidth}
+	\begin{enumerate}[start=2]
+		\vspace*{-.1cm}\item[] điểm $AA',BB'$ nên $EF$ là đường trung bình của hình bình hành $ABB'A'$, hay $EF\ssong AB$. Điều này kéo theo $EF\ssong(ABCD)$.
+		
+		Hoàn toàn tương tự, ta được $FG\ssong(ABCD)$. Mặt khác, vì $EF,FG\subset(EFG),EF\cap FG=F$ nên $(EFG)\ssong(ABCD)$.
+		\item Ta có $(A'C'CA)\cap(BC'D)=C'$. Trong mặt phẳng $(ABCD)$, gọi $O$ là giao điểm giữa $AC$ và $BD$, khi đó
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-.5cm}\hve{[scale=.65]\def\x{0.3}\def\y{4.3}
+		\tkzDefPoints{0/0/B, 5/-.5/C, -1.5/-1.4/A, 3.5/-1.9/D}
+		\coordinate (A') at ($(A)+(\x,\y)$);
+		\coordinate (B') at ($(B)+(\x,\y)$);
+		\coordinate (C') at ($(C)+(\x,\y)$);
+		\coordinate (D') at ($(D)+(\x,\y)$);
+		\tkzDefMidPoint(A,A')\tkzGetPoint{E}
+		\tkzDefMidPoint(B,B')\tkzGetPoint{F}
+		\tkzDefMidPoint(C,C')\tkzGetPoint{G}
+		\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+		\tkzInterLL(O,C')(A',C)\tkzGetPoint{K}
+		\tkzDrawPolygon(A',B',C',D')
+		\tkzDrawSegments(A,A' D,D' C,C' A,D D,C C',D)
+		\tkzDrawSegments[dashed](A,B B,C B',B E,F F,G E,G A',C C',B B,D A,C C',O)
+		\tkzLabelPoints[below left](A)\tkzLabelPoints[above left](B)
+		\tkzLabelPoints[right](C)\tkzLabelPoints[left](A')
+		\tkzLabelPoints[above left](B')\tkzLabelPoints[above right](C')
+		\tkzLabelPoints[below](D)\tkzLabelPoints[right](D')
+		\tkzLabelPoints[above right=-2pt](F)\tkzLabelPoints[left](E)
+		\tkzLabelPoints[right](G)\tkzLabelPoints(O)
+		\tkzLabelPoints[left](K)
+		\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',E,F,G,K,O)}
+\end{minipage}
+\begin{enumerate}
+	\item []$$\begin{aligned}[t]
+		\he{O\in BD\\O\in AC}&\Rightarrow\he{O\in(BDC)\\O\in(A'C'C'D)}
+		\Rightarrow O=(BDC)\cap(A'C'CA).
+	\end{aligned}$$
+	Do đó giao tuyến giữa $(BDC)$ và $(A'C'CA)$ là $OC$. Trong mặt phẳng $(A'C'CA)$, gọi $K$ là giao điểm giữa $OC$ và $A'C$, ta được
+	$$\he{K\in OC'\\K\in A'C}\Rightarrow\he{K\in A'C\\K\in(BC'D)}\Rightarrow K=A'C\cap(C'BD).$$
+\end{enumerate}}
+\begin{bt}
+Cho hình hộp $ABCD.A'B'C'D'$. Gọi $P,Q,R,S$ lần lượt là tâm các mặt $ABB'A',BCC'B'$, $CDD'C'$ và $DAA'D'$.
+\begin{enumerate}
+	\item Xác định thiết diện tạo bởi mặt phẳng $(AQR)$ với hình hộp.
+	\item Gọi $M$ và giao điểm giữa $CC'$ và $(AQR)$. Tính tỉ số $\dfrac{MC'}{MC}$.
+\end{enumerate}
+\end{bt}
+\loigiai{
+\vspace*{-.5cm}\hve{[scale=.7]\def\x{0.3}\def\y{4.3}
+	\tkzDefPoints{0/0.3/B, 5/-0.5/C, -1.5/-1.2/A, 3.5/-2/D}
+	\coordinate (A') at ($(A)+(\x,\y)$);
+	\coordinate (B') at ($(B)+(\x,\y)$);
+	\coordinate (C') at ($(C)+(\x,\y)$);
+	\coordinate (D') at ($(D)+(\x,\y)$);
+	\tkzInterLL(C,B')(B,C')\tkzGetPoint{Q}
+	\tkzInterLL(C,D')(D,C')\tkzGetPoint{R}
+	\tkzDefLine[parallel=through A](Q,R)\tkzGetPoint{x}
+	\tkzInterLL(A,x)(B,C)\tkzGetPoint{E}
+	\tkzInterLL(E,B)(A,A')\tkzGetPoint{y}
+	\tkzInterLL(E,Q)(C,C')\tkzGetPoint{M}
+	\tkzInterLL(E,Q)(B,B')\tkzGetPoint{N}
+	\tkzInterLL(E,Q)(A,A')\tkzGetPoint{z}
+	\tkzInterLL(M,R)(D,D')\tkzGetPoint{P}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{H}
+	\fill[color=black!20] (A)--(N)--(M)--(P);
+	\tkzDrawPolygon(A',B',C',D')
+	\tkzDrawSegments(A,A' D,D' C,C' A,D D,C D,C' A,E E,y E,z M,P A,P)
+	\tkzDrawSegments[dashed](A,B B,C B',B C',B A,Q Q,R A,R y,B z,M A,N B,D Q,H)
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[above left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints[left](A')
+	\tkzLabelPoints[above left](B')\tkzLabelPoints[above right](C')
+	\tkzLabelPoints[below](D)\tkzLabelPoints[above](D')
+	\tkzLabelPoints[above left=-6pt](Q)\tkzLabelPoints[right](R)
+	\tkzLabelPoints[right](M)\tkzLabelPoints[below right](N)
+	\tkzLabelPoints[below left](P)\tkzLabelPoints[left](E)
+	\tkzLabelPoints(H)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',E,N,Q,P,R,M,H)}
+\begin{enumerate}
+	\item Theo giả thiết, vì $Q,R$ là trung điểm $BC',C'D$ nên $QR$ là đường trung bình trong tam giác $BC'D$, do đó $QR\ssong BD$, hay $QR\ssong(ABCD)$.\\
+	Ta có $(AQR)\cap(ABCD)=A$, mà $QR\ssong (ABCD)$, do đó giao tuyến giữa $(AQR)$ và $(ABCD)$ là đường thẳng $Ax$ song song $BD$, $Ax$ cắt $BC$ tại $E$.\\
+	Trong mặt phẳng $BCC'B'$, gọi $N,M$ lần lượt là giao điểm giữa $EQ$ với $BB',CC'$.\\
+	Trong mặt phẳng $(CDD'C')$, gọi $P$ là giao điểm giữa $MR$ và $DD'$. Khi đó thiết diện tạo bởi mặt phẳng $(AQR)$ và hình hộp là tứ giác $ANMP$.
+	\item Vì $EA\ssong BD, AD\ssong EC$ nên $EBDA$ là hình bình hành, điều này kéo theo $B$ là trung điểm $EC$. Xét tam giác $MEC$, vì $BN\ssong MC$ nên $$\dfrac{BN}{MC}=\dfrac{EB}{EC}=\dfrac{1}{2}\Rightarrow BN=\dfrac{MC}{2}.$$
+	Gọi $H$ là trung điểm $BC$, dễ dàng chứng minh được $QH$ là đường trung bình trong hình thang $BNMC$. Do đó
+	$$QH=\dfrac{1}{2}CC'=\dfrac{BN+MC}{2}=\dfrac{3MC}{4}
+	\Rightarrow\dfrac{MN}{CC'}=\dfrac{2}{3}\Rightarrow\dfrac{MC'}{MC}=\dfrac{1}{2}.$$
+\end{enumerate}}
+\hetdoan
+\btap
+\luidong\cau{Cho hai hình bình hành $ABCD$ và $ABEF$ có chung cạnh $AB$ và nằm trong hai mặt phẳng phân biệt. Gọi $M,N$ thứ tự là trung điểm của $AD, BC$ và $I,J,K$ theo thứ tự là trọng tâm tam giác $ADF,ADC$ và $BCE$. Chứng minh rằng $(JIK)\ssong(CDEF)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $H,I,K$ lần lượt là trung điểm của $SA,SB,SC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $(HIK)\ssong(ABCD)$.
+	\item Gọi $M$ là giao điểm của $AI$ và $KD$, $N$ là giao điểm của $DH$ và $CI$. Chứng minh rằng $(SMN)\ssong(HIK)$.
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$. Gọi $G_1,G_2,G_3$ lần lượt là trọng tâm của các tam giác $ABC,ACD,ABD$. Chứng minh rằng $(G_1G_2G_3)\ssong(BCD)$.}
+\cau{Cho hình lập phương $ABCD.A’B’C’D’$. Gọi $M,N,P$ lần lượt là trung điểm $A’B’,BC,DD’$. Chứng minh rằng $(MNP)\ssong(CB'D')$.}
+\cau{Cho hình chóp $S.ABCD$ có $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm $SD$, điểm $E$ đối xứng với $D$ qua $A$. Chứng minh rằng $(MAC)\ssong(SEB)$.}
+\cau{Cho hình chóp $S.ABCD$ có $ABCD$ là hình bình hành tâm $O$. Gọi $M,N$ lần lượt là trung điểm của $SA$ và $SD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $(SBC)\ssong(OMN)$.
+	\item Gọi $P,Q,R$ là trung điểm $AB,ON,SB$. Chứng minh $PQ\ssong(SBC)$ và $(OMR)\ssong(SCD)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABC$ có $M,N,P$ lần lượt là trung điểm của $SA,SB,SC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $(MNP)\ssong(ABC)$.
+	\item Gọi $H,G,L$ lần lượt là trọng tâm các tam giác $SAB,SAC,SBC$. Chứng minh rằng $(HGL)\ssong(MNP)$.
+\end{enumerate}}
+\cau{Cho hai hình vuông $ABCD$ và $ABEF$ ở hai mặt phẳng phân biệt. Trên các đường chéo $AC$ và $BF$ lần lượt lấy các điểm $M,N$ sao cho $AM=BN$. Các đường thẳng song song với $AB$ kẻ từ $M,N$ lần lượt cắt $AD$ và $AF$ tại $M’$ và $N’$. Chứng minh rằng $(ADF)\ssong(BCE)$, $(DEF)\ssong(MM'N'N)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành, các điểm $M,N$ lần lượt thuộc $SB,AC$ sao cho $$\dfrac{BM}{MS}=\dfrac{CN}{NA}=x~(0<x\ne 1).$$ Gọi $G$ là trọng tâm tam giác $SCD$. Tìm $x$ để $(MNG)\ssong(SAD)$.}
+\cau{Cho hình lăng trụ $ABC.A’B’C’$. Gọi $M,N,Q$ lần lượt là trung điểm các cạnh $AC,AA’,BC$. Chứng minh rằng $(MNQ)\ssong(A'B'C)$.}
+\cau{Cho hình chóp $S.ACBD$ đáy là hình thang $(AB\ssong CD)$, $M$ là một điểm thuộc $BC$ $(M\neq B,C)$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định thiết diện của hình chóp cắt bởi mặt phẳng $(P)$ qua $M$ và song song với $(SAB)$.
+	\item Gọi $N, E, F$ lần lượt là giao điểm của $(P)$ và $AD,SD,SC$. Gọi $I$ là giao điểm của $NE$ và $MF$. Chứng minh rằng $I$ chạy trên một đường thẳng cố định.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ACBD$ đáy là hình bình hành. Gọi $M$ là trung điểm của $SA$, gọi $(\alpha)$ là mặt phẳng qua $M$ và song song với $(ABCD)$. Xác định thiết diện của hình chóp với $(\alpha)$.}
+\cau{Cho hình chóp $S.ACBD$ có đáy là hình bình hành tâm $O$. Gọi $E$ là trung điểm $SB$. Biết tam giác $ACE$ đều và $AC=OD=a$. Một mặt phẳng $(\alpha)$ di động song song với mặt phẳng $(ACE)$ và đi qua điểm $I$ trên đoạn $OD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định thiết diện của hình chóp khi cắt bởi mặt phẳng $(\alpha)$.
+	\item Xác định diện tích của thiết diện theo $a$ và $x$ (với $DI=x$). Tìm $x$ để thiết diện có diện tích lớn nhất.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ACBD$ có đáy là hình bình hành $ABCD$ tâm $O$. Tam giác $SCD$ đều cạnh $2a$. Mặt phẳng $(P)$ đi qua $O$ và song song với mặt phẳng $(SCD)$. Tính diện tích thiết diện tạo bởi mặt phẳng $(P)$ và hình chóp.}
+\cau{Cho hình hộp $ABCD. A’B’C’D’$. Gọi $O’$ là tâm hình bình hành $A’B’C’D’$, $K$ là trung điểm $CD$,  $E$ là trung điểm $BO’$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $E\in (ACB')$.
+	\item Xác định thiết diện của hình hộp với mặt phẳng $(P)$ đi qua $K$ và song song với $(EAC)$.
+\end{enumerate}}
+\hetbt
+%=================================================================
+%=================================================================
+%=================================================================
+\section{Phép chiếu song song trong không gian}
+\bddoan
+\tl Trong hình học không gian, để quan sát và nghiên cứu các đối tượng ba chiều, ta thường phải tìm cách biểu diễn chúng lên mặt phẳng. Quá trình này không thể thực hiện tùy tiện mà cần tuân theo những quy tắc hình học chặt chẽ nhằm phản ánh đúng bản chất của hình gốc. Một trong những phương pháp quan trọng nhất chính là \textit{phép chiếu song song}.
+\subsection{Phép chiếu song song}
+\begin{dn}
+\begin{enumerate}
+\item Trong không gian, cho mặt phẳng $(\alpha)$ và một đường thẳng $\tg$ cắt $(\alpha)$. Với mỗi điểm $M$ trong không gian, đường thẳng qua $M$ và song song $\tg$ cắt $(\alpha)$ tại $M'$ xác định duy nhất. Điểm $M'$ được gọi là \textit{hình chiếu song song} của $M$ lên $(\alpha)$ theo phương $\tg$. Mặt phẳng $(\alpha)$ được gọi là \textit{mặt phẳng chiếu}, phương $\tg$ được gọi là \textit{phương chiếu}.
+
+\item Phép đặt tương ứng mỗi điểm $M$ với hình chiếu $M'$ của nó được gọi là \textit{phép chiếu song song} lên $(\alpha)$ theo phương $\tg$.
+\end{enumerate}
+\end{dn}
+Trong không gian, cho hình $\mathcal{H}$. Tập hợp $\mathcal{H}'$ gồm hình chiếu $M'$ của tất cả các điểm $M$ thuộc $\mathcal{H}$ qua phép chiếu song song được gọi là \textit{hình chiếu của $\mathcal{H}$ qua phép chiếu song song} đó.
+\subsection{Tính chất của phép chiếu song song}
+Phép chiếu song song có các tính chất sau
+\begin{enumerate}
+	\item Phép chiếu song song biến ba điểm thẳng hàng thành ba điểm thẳng hàng và không thay đổi thứ tự của ba điểm đó.
+	\item Phép chiếu song song biến đường thẳng thành đường thẳng, biến tia thành tia, biến đoạn thẳng thành đoạn thẳng.
+	\item Phép chiếu song song biến hai đường thẳng song song thành đường thẳng song song hoặc trùng nhau.
+	\item Phép chiếu song song không làm thay đổi tỉ số độ dài của hai đoạn thẳng nằm trên hai đường thẳng song song hoặc cùng nằm trên một đường thẳng.
+\end{enumerate}
+\subsection{Ứng dụng phép chiếu song song trong vẽ kỹ thuật}
+\noindent\begin{minipage}{.45\textwidth}
+\vspace*{-2cm}\tl Trong lĩnh vực vẽ kỹ thuật, hình chiếu song song được áp dụng để tạo ra các bản vẽ chi tiết của sản phẩm. Phương pháp này tuân theo các tiêu chuẩn quốc tế về biểu diễn kỹ thuật, đảm bảo tính chính xác và khả năng trao đổi thông tin giữa các bên liên quan.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=2.8]	
+	\tkzDefPoints{-1.1925914611907134/-0.37500555249472495/C, -0.5206547190983297/-0.7563750547633745/D, 0.17600896647841358/-0.35646266340731264/E, -0.04642162296218333/-0.4841465814520528/F, -0.7183583650545672/-0.10277707918340323/G, -0.7723285594720889/-0.613533145362052/H, 0.17600896647841358/-0.21707911461827956/I, -0.5206547190983297/-0.6169915059743415/J, -0.04642162296218333/-0.3447630326630197/K, -1.1925914611907134/-0.07426570782950753/L, -0.7723285594720888/-0.31279330069683464/M, -0.6412875096311459/-0.3871679506065589/N, -0.6412875096311459/-0.5485242464827432/O, -0.1670544134949995/-0.27629577317142145/P, -0.06671799041557414/-0.21869871489991438/Q, -0.06671799041557414/0.09225495412054334/R, 0.056290512142633364/-0.14808699014142335/S, 0.056290512142633364/0.02243931753345271/T, -1.094203448010936/0.13924005526957117/U, -1.1925914611907134/-0.23562200370569186/V, -0.7183583650545672/0.03660646960563/W, -0.06671799041557414/0.24652519269994733/Z, -0.6715255905459354/-0.10065818815650986/A1, -0.5363913057803764/-0.17735602545588103/B1, -0.2625134591295215/-0.0201393556894377/C1, -0.39764774389508045/0.05655848160993349/D1, -0.45791553430363036/0.021962396464378586/E1, -0.8203256013600808/0.29645672503601445/F1, -0.7183583650545672/0.1979627654818141/G1, -0.8805933917686307/0.2618606398904596/H1, -0.8805933917686306/-0.1959063736165185/I1, -1.0221091460770761/0.18062502377937276/J1, -0.5994312886120756/-0.059273219646708286/K1, -0.5399978685922106/-0.09300570127960464/L1, -0.39848211428376523/-0.011770085168517753/M1, -0.45791553430363036/-0.04588720885200166/N1, -0.7723285594720889/-0.9403913231986591/O1, -0.5206547190983297/-1.0832332325999816/P1, -0.6412875096311459/-1.0147659731083833/Q1, -0.04642162296218333/-0.8110047592886596/R1, -0.29809546333594217/-0.6681628498873373/S1, -0.16705441349499944/-0.7425374997970614/T1, -0.45791553430363036/-0.7599058646168498/U1, -0.5994312886120756/-0.8411414807279367/V1, -0.5399978685922106/-0.8748739623608331/W1, -0.39848211428376523/-0.7936383462497463/Z1, -0.5399978685922106/-0.9566217301887262/A2, -0.39848211428376523/-0.7257887409333659/B2, -0.2674410644428223/-0.8001633908430901/C2, -0.6710389184331533/-0.882247080279002/D2, -0.16705441349499947/-0.11493947729523718/E2,
+		-1.0221091460770761/-0.27714198972760545/F2, 0.056290512142633364/0.17670955611285669/G2, -0.007284570395708975/-0.25243119653281076/I2, -0.007284570395708974/0.21279271106705097/H2, -0.501173877900986/-0.3089413926174684/J2, 0.6297281365109146/-0.9508046980944922/K2, -0.501173877900986/0.6831975631001266/L2, -1.4410150225454985/-0.8484472222322974/M2, -1.4410150225454985/0.14369173348529754/N2, -0.31011300813359766/-1.490310527709321/O2, 0.6297281365109146/0.04133425762310282/P2}
+	\tkzDrawSegments[black!50](M2,N2 N2,L2 L2,P2 P2,K2 K2,O2 M2,J2 J2,L2 J2,K2 M2,O2)
+	\fill[black!40,opacity=.5] (H)--(D)--(F)--(K)--(P)--(E2)--(C1)--(D1)--(E1)--(M1)--(L1)--(K1)-- (A1)--(M)--(H);
+	\fill[black!20] (V)--(C)--(G)--(G1)--(F1)--(U)--(L)--(V)--(W);
+	\fill[black!20] (Q)--(E)--(I)--(S)--(G2)--(Z)--cycle;
+	\fill[black!20] (O1)--(V1)--(W1)--(Z1)--(U1)--(S1)--(R1)--(P1)--cycle;
+	\fill[black!20] (Q)--(E)--(I)--(S)--(G2)--(Z)--cycle;
+	\draw (H)--(D)--(F)--(K)--(P)--(E2)--(C1)--(D1)--(E1)--(M1)--(L1)--(K1)-- (A1)--(M)--(H);
+	\draw (D)--(J)--(O)--(N)--(B1)--(C1);
+	\draw (M)--(N);\draw (A1)--(B1);\draw (O)--(P);
+	\draw (J)--(K);
+	\draw (V)--(C)--(G)--(G1)--(F1)--(U)--(L)--(V)--(W);
+	\draw[dashed](H1)--(I1);\draw[dashed](J1)--(F2);
+	\draw (Q)--(E)--(I)--(S)--(G2)--(Z)--cycle;
+	\draw (R)--(T);\draw[dashed] (H2)--(I2);
+	\draw (O1)--(V1)--(W1)--(Z1)--(U1)--(S1)--(R1)--(P1)--cycle;
+	\draw (Q1)--(T1);\draw (D2)--(A2);\draw (B2)--(C2);}
+\end{minipage}
+\hetdoan

@@ -1,0 +1,2016 @@
+\chapter{Giá trị lượng giác và hàm số lượng giác}
+\bddoan
+\tl Lượng giác được bắt nguồn từ việc tìm hiểu các tính chất trong tam giác. Các nghiên cứu gần đây cho thấy việc tìm hiểu về tam giác được ghi chép lại vào khoảng 2000 năm trước công nguyên bởi các nhà toán học Hy Lạp và Babylon. Cụm từ "Lượng giác" trong tiếng Hy Lạp có nghĩa là "đo đạc tam giác". Từ việc mở rộng các góc trong tam giác vượt quá $180^\circ$, người ta định nghĩa tổng quát về giá trị lượng giác của một góc bất kỳ. Ngày hay, các hàm lượng giác được ứng dụng trong nhiều lĩnh vực như Vật lý, Sinh học,... Đặc biệt, hàm lượng giác được sử dụng để mô hình hóa các hiện tượng tuần hoàn như sóng âm và sóng ánh sáng, thủy triều, số giờ có ánh sáng ban ngày trong một ngày tại một địa điểm nhất định trên Trái Đất, và nhiều hiện tượng khác lặp lại giá trị của chúng theo những khoảng thời gian xác định. 
+
+Trong chương này, chúng ta sẽ tìm hiểu về giá trị lượng giác của một cung lượng giác, hàm số lượng giác và một số ứng dụng của nó trong thực tế.
+\hetdoan
+\section{Cung và góc lượng giác - Giá trị lượng giác của một cung}
+\bddoan
+\subsection{Cung lượng giác}
+\begin{dn}
+\chiad{\textit{Đường tròn định hướng} là một đường tròn trên đó ta đã xác định một chiều chuyển động gọi là chiều dương, chiều ngược lại là chiều âm.\\
+	Ta quy ước chiều ngược chiều quay kim đồng hồ là chiều dương của đường tròn.}
+{\vspace*{-0.6cm}\hve{\tkzDefPoints{0/0/O, 2/0/A}
+		\tkzDefPoint(120:2){B}
+		\tkzDefPoint(6:2.3){x}
+		\tkzDefPoint(22:2.3){z}\tkzLabelPoint[right](z){$\small +$}
+		\tkzDefPoint(-6:2.3){y}
+		\tkzDefPoint(-22:2.3){t}\tkzLabelPoint[right](t){$\small -$}
+		\tkzDrawCircle(O,A)
+		\tkzDrawPoints[size=3pt,black](B)
+		\tkzDrawArc[line width=.8pt,\maudt,-latex](O,A)(B)
+		\tkzDrawPoints[size=3pt,black](A)
+		\tkzLabelPoints[right](A)\tkzLabelPoints[above left](B)
+		\tkzDrawArc[rotate, <-](O,y)(-30)
+		\tkzDrawArc[rotate, ->](O,x)(30)}}
+\end{dn}
+Trên đường tròn định hướng, xét điểm $A$ cố định. Một điểm $M$ chạy theo một chiều trên đường tròn định hướng từ $A$ đến một điểm $B$ tạo nên một cung lượng giác có điểm đầu là $A$, điểm cuối là $B$. Với hai điểm $A, B$ trên đường tròn định hướng, ta có thể xác định được vô số cung lượng giác thoả mãn nhận $A$ làm điểm đầu và $B$ làm điểm cuối. Mỗi cung như vậy được kí hiệu là $\overset{\curvearrowright}{AB}$
+\begin{chuy}
+Trên đường tròn định hướng, lấy hai điểm $A,B$. Khi đó
+\begin{enumerate}
+	\item Kí hiệu $\overset{\frown}{AB}$ chỉ một cung hình học (cung lớn hoặc cung bé) hoàn toàn xác định.
+	\item Kí hiệu $\overset{\curvearrowright}{AB}$ chỉ một cung lượng giác có điểm đầu $A$, điểm cuối $B$.
+	\item Nếu một cung lượng giác $\overset{\curvearrowright}{AB}$ có số đó $\alpha$ thì mọi cung lượng giác có điểm đầu $A$, điểm cuối $B$ có do đo dạng $\alpha+k2\pi~(k\in\Z)$, mỗi cung ứng với một giá trị $k$.
+\end{enumerate}
+\end{chuy}
+\begin{dn}
+Cung tròn có độ dài bằng bán kính được gọi là cung có số đo 1 radian, gọi tắt là cung 1 radian, kí hiệu 1 rad.
+\end{dn}
+Định lý sau đây mô tả mối quan hệ giữa đơn vị độ và radian.
+\begin{dl}
+Mối liên hệ giữa độ và radian được xác định qua công thức:
+$$1^o=\dfrac{\pi}{180}~\text{rad và}~1~\text{rad}=\left(\dfrac{180}{\pi}\right)^o$$
+\end{dl}
+Bảng dưới đây cho ta một số kết quả chuyển đổi giữa độ và radian của một số góc đặc biệt.
+\begin{center}
+{\renewcommand\arraystretch{1.5}
+	\begin{tabular}{>{\centering\arraybackslash}m{1.6cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}>{\centering\arraybackslash}m{.8cm}}
+		\hline\hline
+		Độ &0& $30^o$ & $45^o$ & $60^o$ & $90^o$ & $120^o$ & $135^o$ & $150^o$ & $180^o$ \\
+		\hline
+		Radian&0& $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ & $\pi$\\[5pt]
+		\hline\hline
+\end{tabular}}
+\end{center}
+\tl Để xác định mối liên hệ giữa số đo của cung lượng giác (theo radian) và độ dài của cung, ta xét ví dụ sau.
+\begin{vidu}
+\begin{minipage}{.65\textwidth}
+	\tl Xét một chiếc đồng hồ với kim phút có độ dài $R$. Khi kim phút quay đều quanh tâm mặt đồng hồ, đầu kim chuyển động trên một đường tròn bán kính $R$. Giả sử kim quay được một góc $\alpha$ (tính theo rad) từ điểm $A$ đến $B$, khi đó đầu kim đi được một quãng đường $\ell$ chính là độ dài cung mà kim đã quét.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.9]
+	\hspace{.5cm}\tkzDefPoints{0/0/O}
+	\filldraw [fill=black!10,line width=3pt] (0,0) circle (2cm);
+	\tkzDefPoint(45:2.2){A}\tkzDefPoint(-30:2.2){B}
+	\foreach \angle / \label in
+	{0/3, 30/2, 60/1, 90/12, 120/11, 150/10, 180/9,
+		210/8, 240/7, 270/6, 300/5, 330/4}
+	{\draw[line width=1pt] (\angle:1.8cm) -- (\angle:2cm);
+		\draw (\angle:1.4cm) node{\textsf{\label}};}
+	\foreach \angle in {0,90,180,270}
+	\draw[line width=2pt] (\angle:1.6cm) -- (\angle:2cm);
+	%	\draw[rotate=90,line width=2pt] (0,0) -- (-#1*30-#2*30/60:0.7cm); % hours
+	\draw[line width=1.5pt] (0,0) -- (45:1.5cm); % minutes
+	\draw[line width=1.5pt] (0,0) -- (118:1cm); % hour
+	\draw[line width=.8pt,red] (0,0) -- (266:1.8cm); % hour
+	\node[above right] at (45:2cm) {$A$};
+	\draw[red, fill=red](45:2) circle (2pt);
+	\node[below right] at (-30:2cm) {$B$};
+	\draw[red, fill=red](-30:2) circle (2pt);
+	%	\draw[rotate=90,thin,red] (0,0) -- (-#3*6:1.2cm); % seconds
+	\path [fill=red] (0,0) circle (2pt);
+	\tkzDrawArc[latex-latex,red!50!black,line width=1pt](O,B)(A)
+	\tkzLabelSegment[right=.5cm](A,B){$\ell$}}
+\end{minipage}\\[.25cm]
+\tl Khi kim phút một vòng quay trọn $2\pi$ rad, đầu kim đi hết một đường tròn có chu vi $2\pi R$. 
+Vì vậy, nếu kim chỉ quay góc $\alpha$, ta có tỉ lệ
+$$\frac{\ell}{2\pi R} = \frac{\alpha}{2\pi} \Rightarrow\ell = R\alpha.$$
+Do đó, độ dài cung tỉ lệ thuận với bán kính và số đo góc (tính theo radian).
+\end{vidu}
+Từ Ví dụ 4.1.1, ta có định lý sau.
+\begin{dl}
+Cung có số đo $\alpha$ rad của đường tròn bán kính $R$ có độ dài $\ell=R\alpha$.
+\end{dl}
+\subsection{Góc lượng giác}
+\begin{dn}
+\chiad{Trên đường tròn định hướng cho một cung lượng giác $\overset{\curvearrowright}{CD}$. Một điểm $M$ trên đường tròn chuyển động từ $C$ đến $D$. Khi đó tia $OM$ quay xung quanh gốc $O$ từ vị trí $OC$ đến $OD$, ta nói rằng tia $OM$ xác định một \textit{góc lượng giác} có tia đầu $OC$, tia cuối $OD$, kí hiệu $(OC,OD)$.}
+{\vspace*{-0.8cm}\hve{\tkzDefPoints{0/0/O, 2/0/M}
+		\tkzDefPoint(-40:2){C}\tkzDefPoint(60:2){D}\tkzDefPoint(7:2.3){x}
+		\tkzDrawCircle(O,M)
+		\tkzDrawPoints[black, size=3pt](M,C,D)
+		\tkzLabelPoints[right](M,C)
+		\tkzLabelPoints[above right](D)
+		\tkzLabelPoints[left](O)
+		\tkzDrawSegments[red!50!black](O,M)
+		\tkzDrawSegments[dashed,red!50!black](O,D O,C)
+		\tkzDrawArc[rotate,->](O,x)(25)}}
+\end{dn}
+\begin{chuy}
+\begin{enumerate}
+	\item Hai góc lượng giác có cùng tia đầu và tia cuối chỉ sai khác nhau một góc $k2\pi$ hoặc $k360^o$ với $k\in\Z$.
+	\item Số đo của góc lượng giác $(OC,OD)$ là số đo của cung lượng giác $\overset{\curvearrowright}{CD}$ tương ứng.
+	\item Vì mỗi cung lượng giác ứng với một góc lượng giác và ngược lại, đồng thời số đo của các cung và góc lượng giác tương ứng là trùng nhau, nên từ nay về sau khi nói về cung thì điều đó cũng đúng cho góc và ngược lại.
+\end{enumerate}
+\end{chuy}
+Định lý sau đây cho phép tính toán các góc lượng giác dựa trên mối quan hệ giữa các điểm trên một đường tròn. 
+\begin{dl}
+Trên đường tròn định hướng, cho ba tia $OC,OD,OM$ tuỳ ý, hệ thức Sác-lơ có dạng:
+$$(OC,OD)+(OD,OM)=(OC,OM)+k2\pi~(k\in\Z)$$
+\end{dl}
+\subsection{Đường tròn lượng giác}
+\begin{dn}
+\begin{minipage}{.57\textwidth}
+	\textit{Đường tròn lượng giác} là đường tròn định hướng có bán kính bằng 1 (\textit{đường tròn đơn vị}) trên đó có điểm $A(1;0)$ được chọn làm gốc. Trong đó
+	\begin{itemize}
+		\item Trục hoành tương ứng với trục giá trị $\cos$.
+		\item Trục tung tương ứng với trục giá trị $\sin$.
+		\item Đường thẳng đi qua điểm $A(1;0)$ và vuông góc với tục $\cos$ tương ứng là trục giá trị $\tan$.
+		\item Đường thẳng đi qua điểm $B(0;1)$ và vuông góc với tục $\sin$ tương ứng là trục giá trị $\cot$.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{.43\textwidth}
+	\vspace*{-0.8cm}
+	\hve{\hspace*{.25cm}
+		\tkzDefPoints{-2.5/0/x', 2.8/0/x, 0/0/O, 0/-2.5/y', 0/2.8/y, 2/0/A, 0/2/B, -2.5/2/z', 2.8/2/z, 2/-2.5/c', 2/2.8/c}
+		\tkzDefPoint(50:2){M}
+		\tkzDrawSegments[->,red!50!black](x',x y',y)
+		\tkzDrawPoints[size=3pt,black](A,B,M)\tkzLabelPoints[below right](A)
+		\tkzLabelPoints[above left](B)\tkzLabelPoints[above right=-4pt](M)
+		\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below left](O)
+		\tkzLabelPoint[right](x){$\cos$}\tkzLabelPoint[above](y){$\sin$}
+		\tkzDrawSegments[dashed, red!50!black](z',z c',c)
+		\tkzDrawCircle[color=black](O,A)
+		\tkzLabelPoint[below](c'){$\tan$}\tkzLabelPoint[right](z){$\cot$}
+	}
+\end{minipage}
+\end{dn}
+Trên đường tròn lượng giác, để biểu diễn một cung có số đo $\alpha$, ta xác định điểm cuối $M$ sao cho $\overset{\curvearrowright}{AM}=\alpha$.
+\subsection{Giá trị lượng giác của cung lượng giác}
+\noindent\begin{minipage}{.5\textwidth}
+\tl Trên đường tròn lượng giác ta xác định điểm $M$ biểu diễn cung lượng giác $\overset{\curvearrowright}{AM}=\alpha$. Giả sử điểm $M$ có toạ độ $M(x_M,y_M)$. Khi đó:
+\begin{enumerate}
+	\item Hoành độ điểm $M$ được gọi là \textit{cosin} của $\alpha$, kí hiệu $\cos\alpha$. Vậy\vs
+	$$\cos\alpha=x_M.\vs$$
+	\item Tung độ điểm $M$ được gọi là \textit{sin} của $\alpha$, kí hiệu $\sin\alpha$.Vậy\vs
+	$$\sin\alpha=y_M.$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-0.8cm}
+\hve{[scale=.9]\tkzDefPoints{-2.2/0/x', 2.7/0/x, 0/0/O, 0/-2.2/y', 0/2.7/y, 2/0/A, 0/2/B}
+	\tkzDefPoint(50:2){M}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDefPointBy[projection=onto O--A](M)\tkzGetPoint{H}
+	\tkzDefPointBy[projection=onto O--B](M)\tkzGetPoint{K}
+	\tkzDrawSegments[dashed,color=red!50!black,line width=.5pt](M,H M,K)
+	\node[below] at(H) {$x_M$};\node[left] at(K) {$y_M$};
+	\tkzDrawPoints[size=2pt,black](A,B,M,H,K)\tkzLabelPoints[below right](A)
+	\tkzLabelPoints[above left](B)\tkzLabelPoints[above right=-4pt](M)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below left](O)
+	\tkzLabelPoint[right](x){$x$}\tkzLabelPoint[above](y){$y$}
+	\tkzDrawCircle[color=black](O,A)}
+\end{minipage}
+\begin{enumerate}[start=3]
+\item Nếu $\cos\alpha\neq0$, tỉ số $\dfrac{\sin\alpha}{\cos\alpha}$ được gọi là \textit{tan} của $\alpha$, kí hiệu $\tan\alpha$. Vậy
+$$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{y_M}{x_M}.$$
+\item Nếu $\sin\alpha\neq0$, tỉ số $\dfrac{\cos\alpha}{\sin\alpha}$ được gọi là \textit{cotan} của $\alpha$, kí hiệu $\cot\alpha$. Vậy
+$$\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{x_M}{y_M}.$$
+\end{enumerate}
+\begin{dn}
+Cho cung lượng giác $\alpha$, các giá trị $\cos\alpha,\sin\alpha,\tan\alpha,\cot\alpha$ xác định trên được gọi là \textit{giá trị lượng giác} của cung $\alpha$.
+\end{dn}
+\tl Vậy để xác định giá trị lượng giác của góc $\alpha$, ta cần xác định toạ độ của điểm $M$ trên đường tròn lượng giác xác định cung lượng giác $\alpha$. Ví dụ sau đây cho ta kỹ thuật xác định giá trị lượng giác của cung $\alpha$.
+\begin{vidu}
+Trên đường tròn lượng giác, ta xác định điểm $M$ tương ứng với cung lượng giác $\alpha=\dfrac{2\pi}{3}$.\\[.1cm]
+\begin{minipage}{.6\textwidth}
+	Gọi $H,K$ lần lượt là hình chiếu của $M$ lên các trục $Ox,Oy$, tam giác $MHO$ vuông tại $O$, có $OM=1$ và $\goc{MOH}=60^\circ$.
+	
+	Xét tam giác $MHO$ có 
+	$$\begin{aligned}
+		&MH=OM\sin\goc{MOH}=1\sin60^\circ=\dfrac{\sqrt{3}}{2}\\
+		&HO=OM\cos\goc{MOH}=1\cos60^\circ=\dfrac{1}{2}
+	\end{aligned}$$
+	Vậy toạ độ điểm $M\left(-\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{
+		\tkzDefPoints{-2.2/0/x', 2.3/0/x, 0/0/O, 0/-2.2/y', 0/2.3/y, 2/0/A, 0/2/B}
+		\tkzDefPoint(120:2){M}
+		\tkzDrawSegments[->](x',x y',y)
+		\tkzDefPointBy[projection=onto O--A](M)\tkzGetPoint{H}
+		\tkzDefPointBy[projection=onto O--B](M)\tkzGetPoint{K}
+		\tkzDrawSegments[dashed,color=red!50!black,line width=.5pt](M,H M,K)
+		\node[below] at(H) {$H$};\node[right] at(K) {$K$};
+		\tkzDrawPoints[size=2pt,black](A,M,H,K)\tkzLabelPoints[below right](A)
+		\tkzLabelPoints[above left=-4pt](M)
+		\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below left](O)
+		\tkzLabelPoint[right](x){$x$}\tkzLabelPoint[above](y){$y$}
+		\tkzDrawCircle[color=black](O,A)
+		\tkzDrawSegments(O,M)
+		\tkzMarkAngle[size=.3](A,O,M)
+		\tkzLabelAngle[pos=.65](A,O,M){\footnotesize$\dfrac{2\pi}{3}$}}
+\end{minipage}\\
+Từ định nghĩa, ta được $\sin\dfrac{2\pi}{3}=\dfrac{\sqrt{3}}{2},\cos\dfrac{2\pi}{3}=-\dfrac{1}{2},\tan\dfrac{2\pi}{3}=-\sqrt{3},\cot\dfrac{2\pi}{3}=-\dfrac{\sqrt{3}}{3}$.
+\end{vidu}
+Từ Chú ý 4.1.1 và Định nghĩa 4.1.5, ta có 
+\begin{chuy}
+\begin{enumerate}
+	\item Với mọi $\alpha$,
+	$$-1\leq\sin\alpha\leq1,-1\leq\cos\alpha\leq1,\sin(\alpha+k2\pi)=\sin\alpha, \cos(\alpha+k2\pi)=\cos\alpha$$
+	\item $\tan\alpha$ xác định khi $\alpha\neq\dfrac{\pi}{2}+k\pi~(k\in\Z)$, $\cot\alpha$ xác định khi $\alpha\neq k\pi~(k\in\Z)$ 
+\end{enumerate}
+\end{chuy}
+Bằng cách tương tự ở Ví dụ 4.1.2, bảng dưới đây cho ta giá trị lượng giác của một số góc đặc biệt.
+\begin{center}
+{\renewcommand\arraystretch{2}
+	\begin{tabular}{>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}>{\centering\arraybackslash}p{.8cm}}
+		\hline\hline
+		$\alpha$&0&$\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ & $\pi$\\[5pt]
+		\hline
+		$\cos\alpha$ & 1 & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ & $-\dfrac{1}{2}$ & $-\dfrac{\sqrt{2}}{2}$ & $-\dfrac{\sqrt{3}}{2}$ &  $-1$  \\[5pt]
+
+		$\sin\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ &  $0$  \\[5pt]
+
+		$\tan\alpha$ & $0$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ & $\|$ & $-\sqrt{3}$ & $-1$ & $-\dfrac{\sqrt{2}}{3}$ &  $0$ \\[5pt]
+
+		$\cot\alpha$ & $\|$ & $\sqrt{3}$ & $1$ & $\dfrac{\sqrt{3}}{3}$ & $0$ & $-\dfrac{\sqrt{3}}{3}$ & $-1$ & $-\sqrt{3}$ &  $\|$  \\
+		\hline\hline
+\end{tabular}}
+\end{center}\vspace*{.5cm}
+\hspace*{-1.25cm}\begin{minipage}{.6\textwidth}
+\hve{[scale=.8]\tkzDefPoints{0/0/O, -5/0/x', 5.5/0/x, 0/-5/y', 0/5.5/y}
+	\foreach \x in {30,45,60,120,135,150,210,225,240,300,315,330} {
+		\draw[black!20] (0,0)--(\x:4.5);
+		\draw[fill=black] (\x:4.5)circle(2pt);
+		\node[centered,fill=white, inner sep=1pt] at(\x:3) {\footnotesize$\x^\circ$};}
+	\htd
+	\draw[fill=black] (0:4.5)circle(2pt);
+	\draw[fill=black] (90:4.5)circle(2pt);
+	\draw[fill=black] (180:4.5)circle(2pt);
+	\draw[fill=black] (270:4.5)circle(2pt);
+	\node[centered, fill=white,,inner sep=1pt] at(0:3) {\footnotesize$0^\circ$};
+	\node[centered, fill=white,,inner sep=1pt] at(180:3) {\footnotesize$180^\circ$};
+	\node[centered, fill=white,,inner sep=1pt] at(90:3) {\footnotesize$90^\circ$};
+	\node[centered, fill=white,,inner sep=1pt] at(270:3) {\footnotesize$270^\circ$};
+	\node[above right] at (0:4.5) {\footnotesize$(1,0)$};
+	\node[above right] at (90:4.5) {\footnotesize$(0,1)$};
+	\node[above left] at (180:4.5) {\footnotesize$(-1,0)$};
+	\node[below right] at (270:4.5) {\footnotesize$(0,-1)$};
+	\node[rotate=30,centered] at(30:5.5) {\footnotesize$\left(\dfrac{\sqrt{3}}{2},\dfrac{1}{2}\right)$};
+	\node[rotate=45,centered] at(45:5.7) {\footnotesize$\left(\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{2}}{2}\right)$};
+	\node[rotate=60,centered] at(60:5.5) {\footnotesize$\left(\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$};
+	\node[rotate=-60,centered] at(120:5.7) {\footnotesize$\left(-\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$};
+	\node[rotate=-45,centered] at(135:5.8) {\footnotesize$\left(-\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{2}}{2}\right)$};
+	\node[rotate=-30,centered] at(150:5.8) {\footnotesize$\left(\dfrac{-\sqrt{3}}{2},\dfrac{1}{2}\right)$};
+	\node[rotate=30,centered] at(210:5.8) {\footnotesize$\left(-\dfrac{\sqrt{3}}{2},-\dfrac{1}{2}\right)$};
+	\node[rotate=45,centered] at(225:6) {\footnotesize$\left(-\dfrac{\sqrt{2}}{2},-\dfrac{\sqrt{2}}{2}\right)$};
+	\node[rotate=60,centered] at(240:5.8) {\footnotesize$\left(-\dfrac{1}{2},-\dfrac{\sqrt{3}}{2}\right)$};
+	\node[rotate=-60,centered] at(300:5.7) {\footnotesize$\left(\dfrac{1}{2},-\dfrac{\sqrt{3}}{2}\right)$};
+	\node[rotate=-45,centered] at(315:5.8) {\footnotesize$\left(\dfrac{\sqrt{2}}{2},-\dfrac{\sqrt{2}}{2}\right)$};
+	\node[rotate=-30,centered] at(330:5.8) {\footnotesize$\left(\dfrac{\sqrt{3}}{2},-\dfrac{1}{2}\right)$};
+	\draw[line width=1.2pt] (0,0)circle(4.5cm);
+	\node[centered] at(0,-6.75) {\textit{Đường tròn biểu thị toạ độ một số điểm đặc biệt}};}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\begin{center}
+		\begin{tabular}{>{\centering\arraybackslash}m{.9cm}>{\centering\arraybackslash}m{.6cm}>{\centering\arraybackslash}m{.6cm}>{\centering\arraybackslash}m{.6cm}>{\centering\arraybackslash}m{.6cm}}
+			\hline\hline 
+			&I &II &III &IV \\
+			\hline
+			$\cos\alpha$ & + & $-$ & $-$ & + \\
+			
+			$\sin\alpha$ & + & + & $-$ & $-$ \\
+			
+			$\tan\alpha$ & + & $-$ & + & $-$ \\
+			
+			$\cot\alpha$& + & $-$ & + & $-$ \\
+			\hline\hline
+		\end{tabular}\\[5pt]
+		\textit{Bảng xét dấu giá trị lượng giác}
+	\end{center}
+\end{minipage}
+
+\newpage Sử dụng Định nghĩa 4.1.5, ta có thể xác định được giá trị lượng giác của các góc đặc biệt sau đây
+\begin{center}
+	{\fontsize{8.7pt}{10pt}\selectfont\renewcommand\arraystretch{2.3}
+		\begin{tabular}{>{\centering\arraybackslash}m{3cm}>{\centering\arraybackslash}m{3cm}>{\centering\arraybackslash}m{3cm}>{\centering\arraybackslash}m{3cm}}
+		\hline\hline
+		\textbf{Hai góc đối nhau}& \textbf{Hai góc bù nhau} & \textbf{Hai góc phụ nhau} & {\fontsize{8.5pt}{10pt}\textbf{Hai góc hơn  nhau $\pi$}} \\
+		\hline
+		{\mau$\cos(-\alpha)=\cos\alpha$}& $\cos(\pi-\alpha)=-\cos\alpha$ & $\cos\left(\dfrac{\pi}{2}-\alpha\right)=\sin\alpha$ & $\cos(\alpha\pm\pi)=-\cos\alpha$ \\
+		
+		$\sin(-\alpha)=-\sin\alpha$& {\mau$\sin(\pi-\alpha)=\sin\alpha$} & $\sin\left(\dfrac{\pi}{2}-\alpha\right)=\cos\alpha$ & $\sin(\alpha\pm\pi)=-\sin\alpha$ \\
+		
+		$\tan(-\alpha)=-\tan\alpha$& $\tan(\pi-\alpha)=-\tan\alpha$ & $\tan\left(\dfrac{\pi}{2}-\alpha\right)=\cot\alpha$ & {\mau$\tan(\alpha\pm\pi)=\tan\alpha$} \\
+		
+		$\cot(-\alpha)=-\cot\alpha$& $\cot(\pi-\alpha)=-\cot\alpha$ &  $\cot\left(\dfrac{\pi}{2}-\alpha\right)=\tan\alpha$&  {\mau $\cot(\alpha\pm\pi)=\cot\alpha$}\\
+		\hline\hline
+	\end{tabular}}
+
+\textit{Bảng giá trị lượng giác của các góc có quan hệ với nhau}
+\end{center}
+\subsection{Một số công thức lượng giác cơ bản}
+Định lý sau được được suy ra trực tiếp từ Định nghĩa 4.1.5.
+\begin{dl}
+Với $\alpha$ là cung lượng giác thoả mãn các biểu thức lượng giác có nghĩa, khi đó:
+\begin{enumerate}
+	\item[\rm 1.] $\sin^2\alpha+\cos^2\alpha=1$.
+	\item[\rm 2.] $\tan\alpha.\cot\alpha=1$ $\left(\alpha\neq\dfrac{k\pi}{2}~k\in\Z\right)$.
+	\item[\rm 3.] $\dfrac{1}{\cos^2\alpha}=1+\tan^2\alpha$ $\left(\alpha\neq\dfrac{\pi}{2}+k\pi~k\in\Z\right)$.\vspace*{.25cm}
+	\item[\rm 4.] $\dfrac{1}{\sin^2\alpha}=1+\cot^2\alpha$ $(\alpha\neq k\pi)~(k\in\Z)$.
+\end{enumerate}
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Biểu diễn các cung lượng giác $x=k\dfrac{\pi}{2}$ với $k\in\Z$.
+\end{bt}
+\loigiai{Theo giả thiết, $x=k\dfrac{\pi}{2}=k\dfrac{2\pi}{4}$, do đó có 4 điểm biểu diễn cung lượng giác $x$.\\
+\begin{minipage}{.5\textwidth}
+	\luidong\begin{itemize}
+		\item Với $k=0\Rightarrow x=0$ biểu diễn bởi điểm $A$.\\[-5pt]	
+		\item Với $k=1\Rightarrow x=\dfrac{\pi}{2}$ biểu diễn bởi điểm $B$.\\[-5pt]
+		\item Với $k=2\Rightarrow x=\pi$ biểu diễn bởi điểm $A'$.\\[-5pt]
+		\item Với $k=3\Rightarrow x=\dfrac{3\pi}{2}$ biểu diễn bởi điểm $B'$.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{[scale=.9]\tkzDefPoints{-2.5/0/x', 2.5/0/x, 0/0/O, 0/-2.5/y', 0/2.5/y,2/0/A}
+		\tkzDefPoint(90:2){M2}
+		\tkzDefPoint(180:2){M3}\tkzDefPoint(270:2){M4}
+		\htd
+		\tkzDrawCircle[color=black](O,A)
+		\tkzDrawPoints[size=3pt,\maudt](A,M2,M3,M4)
+		\tkzLabelPoints[above right](A)	
+		\tkzLabelPoint[above left](M2){$B$}
+		\tkzLabelPoint[below left](M3){$A'$}
+		\tkzLabelPoint[below right](M4){$B'$}}
+\end{minipage}\par}
+\begin{bt}
+	Biểu diễn các cung lượng giác $x=\dfrac{\pi}{3}+k\dfrac{\pi}{2}$ với $k\in\Z$.
+\end{bt}
+\loigiai{Theo giả thiết, $x=\dfrac{\pi}{3}+k\dfrac{\pi}{2}=\dfrac{\pi}{3}+k\dfrac{2\pi}{4}$, do đó có 4 điểm biểu diễn cung lượng giác $x$.\\
+\begin{minipage}{.5\textwidth}
+	\luidong\begin{itemize}
+		\item Với $k=0\Rightarrow x=\dfrac{\pi}{3}$ biểu diễn bởi điểm $M_1$.\\[-5pt]
+		\item Với $k=1\Rightarrow x=\dfrac{5\pi}{6}$ biểu diễn bởi điểm $M_2$.\\[-5pt]
+		\item Với $k=2\Rightarrow x=\dfrac{4\pi}{3}$ biểu diễn bởi điểm $M_3$.\\[-5pt]
+		\item Với $k=3\Rightarrow x=\dfrac{11\pi}{6}$ biểu diễn bởi điểm $M_4$.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{[scale=.9]\tkzDefPoints{-2.5/0/x', 2.5/0/x, 0/0/O, 0/-2.5/y', 0/2.5/y,2/0/A}
+		\tkzDefPoint(60:2){M1}\tkzDefPoint(150:2){M2}
+		\tkzDefPoint(240:2){M3}\tkzDefPoint(330:2){M4}
+		\htd
+		\tkzDrawCircle[color=black](O,A)
+		\tkzDrawPoints[size=3pt,\maudt](M1,M2,M3,M4)
+		\tkzLabelPoint[above](M1){$M_1$}
+		\tkzLabelPoint[above left](M2){$M_2$}
+		\tkzLabelPoint[below=2pt](M3){$M_3$}
+		\tkzLabelPoint[below right](M4){$M_4$}}
+\end{minipage}\par}
+\begin{bt}
+	Biểu diễn các cung lượng giác $x=-\dfrac{\pi}{6}+k\dfrac{\pi}{3}$ với $k\in\Z$.
+\end{bt}
+\loigiai{Theo giả thiết, $x=-\dfrac{\pi}{6}+k\dfrac{\pi}{3}=-\dfrac{\pi}{6}+k\dfrac{2\pi}{6}$, do đó có 6 điểm biểu diễn cung lượng giác $x$.\\[10pt]
+\begin{minipage}{.5\textwidth}
+	\begin{itemize}
+		\item Với $k=0\Rightarrow x=-\dfrac{\pi}{6}$ biểu diễn bởi điểm $M_1$.\\[-5pt]
+		\item Với $k=1\Rightarrow x=\dfrac{\pi}{6}$ biểu diễn bởi điểm $M_2$.\\[-5pt]
+		\item Với $k=2\Rightarrow x=\dfrac{\pi}{2}$ biểu diễn bởi điểm $M_3$.\\[-5pt]
+		\item Với $k=3\Rightarrow x=\dfrac{5\pi}{6}$ biểu diễn bởi điểm $M_4$.\\[-5pt]
+		\item Với $k=4\Rightarrow x=\dfrac{7\pi}{6}$ biểu diễn bởi điểm $M_5$.\\[-5pt]
+		\item Với $k=5\Rightarrow x=\dfrac{3\pi}{2}$ biểu diễn bởi điểm $M_6$.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{\tkzDefPoints{-2.5/0/x', 2.5/0/x, 0/0/O, 0/-2.5/y', 0/2.5/y,2/0/A}
+		\htd
+		\tkzDrawCircle(O,A)
+		\tkzDefPoint(-30:2){M1}\tkzDefPoint(30:2){M2}
+		\tkzDefPoint(90:2){M3}\tkzDefPoint(150:2){M4}
+		\tkzDefPoint(210:2){M5}\tkzDefPoint(270:2){M6}
+		\tkzDrawPoints[size=3pt,\maudt](M1,M2,M3,M4,M5,M6)
+		\tkzLabelPoint[below right](M1){$M_1$}
+		\tkzLabelPoint[above right](M2){$M_2$}
+		\tkzLabelPoint[above left](M3){$M_3$}
+		\tkzLabelPoint[above left](M4){$M_4$}
+		\tkzLabelPoint[below left](M5){$M_5$}
+		\tkzLabelPoint[below left](M6){$M_6$}}
+\end{minipage}\par}
+\begin{bt}
+	Biểu diễn cung lượng giác thoả mãn $\he{x=\dfrac{\pi}{3}+k\dfrac{\pi}{3}\\x\neq m\pi}~(k,m\in\Z)$.
+\end{bt}
+\loigiai{Điểm biểu diễn cung lượng giác thoả mãn đồng thời hai điều kiện:
+\begin{itemize}
+	\item Là điểm biểu diễn của cung $x=\dfrac{\pi}{3}+k\dfrac{\pi}{3}~(k\in\Z)$.\\
+	Ta có $x=\dfrac{\pi}{3}+k\dfrac{\pi}{3}=\dfrac{\pi}{3}+k\dfrac{2\pi}{6}$, do đó có 6 điểm biểu diễn $x$ ứng với $M_1,M_2,M_3,M_4,M_5,M_6$ trên đường tròn.
+	\item Không trùng với điểm biểu diễn $x= m\pi~(m\in\Z)$.
+	Vì $x= m\pi=m\dfrac{2\pi}{2}$, nên có 2 điểm biểu diễn $x$ ứng với $N_1,N_2$ trên đường tròn.
+\end{itemize}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.9]\tkzDefPoints{0/0/O, -2.1/0/x', 2.4/0/x, 0/-2.2/y', 0/2.2/y, 1.9/0/A}
+		\htd
+		\tkzDrawCircle(O,A)
+		\tkzDefPoint(60:1.9){M2}\tkzDefPoint(120:1.9){M3}
+		\tkzDefPoint(180:1.9){M4}\tkzDefPoint(240:1.9){M5}
+		\tkzDefPoint(300:1.9){M6}\tkzDefPoint(0:1.9){M1}
+		\tkzDrawPoints[size=3pt,\maudt](M1,M2,M3,M4,M5,M6)
+		\tkzLabelPoint[below right](M1){$M_1$}\tkzLabelPoint[above right](M2){$M_2$}
+		\tkzLabelPoint[above left](M3){$M_3$}\tkzLabelPoint[below left](M4){$M_4$}
+		\tkzLabelPoint[below left](M5){$M_5$}\tkzLabelPoint[below right](M6){$M_6$}}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.9]\tkzDefPoints{0/0/O,-2.1/0/x', 2.4/0/x, 0/-2.2/y', 0/2.2/y, 1.9/0/A}
+		\htd
+		\tkzDrawCircle(O,A)
+		\tkzDefPoint(180:1.9){N2}\tkzDefPoint(0:1.9){N1}
+		\tkzDrawPoints[size=5pt,shape=cross out](N1,N2)
+		\tkzLabelPoint[below right](N1){$N_1$}\tkzLabelPoint[below left](N2){$N_2$}}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.9]\tkzDefPoints{0/0/O,-2.1/0/x', 2.4/0/x, 0/-2.2/y', 0/2.2/y, 1.9/0/A}
+		\htd
+		\tkzDrawCircle(O,A)
+		\tkzDefPoint(60:1.9){M2}\tkzDefPoint(120:1.9){M3}
+		\tkzDefPoint(240:1.9){M5}\tkzDefPoint(300:1.9){M6}
+		\tkzDrawPoints[size=3pt,\maudt](M2,M3,M5,M6)
+		\tkzLabelPoint[above right](M2){$M_2$}\tkzLabelPoint[above left](M3){$M_3$}
+		\tkzLabelPoint[below left](M5){$M_5$}\tkzLabelPoint[below right](M6){$M_6$}}
+\end{minipage}\\[10pt]
+\tl Từ hình biểu diễn, thấy rằng điểm biểu diễn cung lượng giác thoả mãn đồng thời hai điều kiện là các điểm $M_2,M_3,M_5,M_6$, tương ứng với cung $\he{x=\dfrac{\pi}{3}+k\pi\\[5pt]x=\dfrac{2\pi}{3}+m\pi}~(k,m\in\Z)$.\par}
+\begin{bt}
+	Cho cung lượng giác có số đo $x=\dfrac{\pi}{3}+k\dfrac{5\pi}{12}~(k\in\Z)$. Có bao nhiêu cung lượng giác thoả mãn $x\in[0;5\pi]$?
+\end{bt}
+\loigiai{Vì $x\in[0;5\pi]$, do đó ta có hệ bất phương trình:
+	$$\he{\dfrac{\pi}{3}+k\dfrac{5\pi}{12}\geq0\\[5pt]\dfrac{\pi}{3}+k\dfrac{5\pi}{12}\leq5\pi}
+	\Leftrightarrow\he{k\geq-\dfrac{4}{5}\\[5pt]k\leq\dfrac{55}{6}}
+	\Leftrightarrow-\dfrac{4}{5}\leq k\leq\dfrac{55}{6}$$
+	Mặt khác, vì $k\in\Z$ nên $k=\{0;1;2;...;11\}$ hay có 12 cung biểu diễn thoả mãn điều kiện.}
+\vspace*{.25cm}\begin{bt}
+	Xác định dấu của biểu thức $A=\sin225^o.\tan130^o.\cot(-175^o)$.
+\end{bt}
+\loigiai{
+	\luidong\begin{itemize}
+		\item Vì $225^o\in(180^o;270^o)$ nên $\sin225^o<0$.
+		\item Vì $130^o\in(90^o;180^o)$ nên $\tan130^o<0$.
+		\item Vì $-175^o\in(-180^o;-90^o)$ nên $\cot(-157^o)>0$.
+	\end{itemize}
+	Do đó $A=\sin225^o.\tan130^o.\cot(-175^o)>0$.}
+\vspace*{.25cm}\begin{bt}
+	Cho $0<\alpha<\dfrac{\pi}{2}$, xác định dấu của biểu thức $B=\sin2\alpha.\tan\left(2\alpha-\dfrac{\pi}{2}\right)$.
+\end{bt}
+\loigiai{Theo giả thiết ta có:
+	\begin{itemize}
+		\item $0<\alpha<\dfrac{\pi}{2}\Leftrightarrow0<2\alpha<\pi$, do đó $\sin2\alpha>0$.
+		\item $0<2\alpha<\pi\Leftrightarrow-\dfrac{\pi}{2}<2\alpha-\dfrac{\pi}{2}<\dfrac{\pi}{2}$, do đó ta có các trường hợp:
+		\begin{description}
+			\item[\mau \textit{Trường hợp 1:}] Với $2\alpha-\dfrac{\pi}{2}\in\left[0;\dfrac{\pi}{2}\right)$, khi đó $\alpha\in\left[\dfrac{\pi}{4};\dfrac{\pi}{2}\right)$, điều này kéo theo
+			$$\tan\left(2\alpha-\dfrac{\pi}{2}\right)\geq0\Rightarrow \sin2\alpha.\tan\left(2\alpha-\dfrac{\pi}{2}\right)\geq0.$$
+			\item[\mau \textit{Trường hợp 2:}] Với $2\alpha-\dfrac{\pi}{2}\in\left(-\dfrac{\pi}{2};0\right)$, khi đó $\alpha\in\left(0;\dfrac{\pi}{4}\right)$, điều này kéo theo
+			$$\tan\left(2\alpha-\dfrac{\pi}{2}\right)<0\Rightarrow \sin2\alpha.\tan\left(2\alpha-\dfrac{\pi}{2}\right)<0.$$
+		\end{description}
+	\end{itemize}}
+\vspace*{.25cm}\begin{bt}
+	Tính giá trị các biểu thức sau:
+	\begin{enumerate}
+		\item $A=3a\cos2\pi+b\sin\left(-\dfrac{3\pi}{2}\right)+a\cos\pi$.\\[-5pt]
+		\item $B=4\sin^4135^o+\sqrt{3}\cos^3150^o-3\cot^2120^o$.\\[-5pt]
+		\item $C=\dfrac{1}{\tan368^o}+\dfrac{2\sin2550^o\cos(-188^o)}{2\cos638^o+\cos98^o}$.
+	\end{enumerate}
+\end{bt}
+\newpage\loigiai{\luidong\begin{enumerate}
+		\item $\begin{aligned}[t]
+			&A=3a\cos2\pi+b\sin\left(-\dfrac{3\pi}{2}\right)+a\cos\pi\\
+			\Leftrightarrow~&A=3a\cos(0+2\pi)+b\sin\left(\dfrac{\pi}{2}-\pi\right)+a\cos\pi\\
+			\Leftrightarrow~&A=3a\cos0-b\sin\dfrac{\pi}{2}+a\cos\pi\\
+			\Leftrightarrow~&A=3a-b-a=2a-b
+		\end{aligned}$
+		\item $\begin{aligned}[t]
+			&B=4\sin^4135^o+\sqrt{3}\cos^3150^o-3\cot^2120^o\\
+			\Leftrightarrow~&B=4\left(\dfrac{\sqrt{2}}{2}\right)^4+\sqrt{3}\left(-\dfrac{\sqrt{3}}{2}\right)^3-3.\left(-\dfrac{\sqrt{3}}{3}\right)^2=1-\dfrac{9}{8}-1=-\dfrac{9}{8}
+		\end{aligned}$
+		\item $\begin{aligned}[t]
+			&C=\dfrac{1}{\tan368^o}+\dfrac{2\sin2550^o\cos(-188^o)}{2\cos638^o+\cos98^o}\\
+			\Leftrightarrow~&C=\dfrac{1}{\tan(8^o+360^o)}+\dfrac{2\sin(30^o+7.360^o)\cos(-8^o-180^o)}{2\cos(8^o-90^o-2.360^o)+\cos(8^o+90^o)}\\
+			\Leftrightarrow~&C=\dfrac{1}{\tan8^o}-\dfrac{2\sin30^o\cos(-8^o)}{2\cos(-8^o+90^o)+\cos(8^o-90^o+180^o)}\\
+			\Leftrightarrow~&C=\dfrac{1}{\tan8^o}-\dfrac{\cos8^o}{2\sin8^o-\cos(-8^o+90^o)}\\
+			\Leftrightarrow~&C=\dfrac{1}{\tan8^o}-\dfrac{\cos8^o}{2\sin8^o-\sin8^o}=\dfrac{1}{\tan8^o}-\dfrac{\cos8^o}{\sin8^o}=\cot8^o-\cot8^o=0
+		\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+	Tính giá trị biểu thức $D=\cos^210^o+\cos^220^o+\cos^230^o+...+\cos^2180^o$.
+\end{bt}
+\loigiai{Ta có
+	$$\begin{aligned}
+		&D=\cos^210^o+...+\cos^280^o+\cos^290^o+\cos^2100^o+...+\cos170^o+\cos^2180^o\\
+		\Leftrightarrow~&D=\cos^210^o+...+\cos^280^o+\cos^290^o+\cos^2(180^o-80^o)+...+\cos^2180^o\\
+		\Leftrightarrow~&D=2\cos^210^o+2\cos^220^o+...+2\cos^270^o+2\cos^280^o+1\\
+		\Leftrightarrow~&D=2(\cos^210+\cos^220+...+\cos^2(90^o-20^o)+\cos^2(90^o-10^o))+1\\
+		\Leftrightarrow~&D=2(\cos^210+\cos^220+...+\sin^210+\sin^220)+1=9
+	\end{aligned}$$
+Vậy $D=9$.}
+\begin{bt}
+	Tính các giá trị lượng giác của góc $\alpha$, biết rằng $\cos\alpha=-\dfrac{3}{5}$ và $\pi<\alpha<\dfrac{3\pi}{2}$.
+\end{bt}
+\loigiai{Vì $\pi<\alpha<\dfrac{3\pi}{2}$ nên $\sin\alpha<0,\tan\alpha>0,\cot\alpha>0$.
+	\begin{itemize}
+		\item Từ đẳng thức $\sin^2\alpha+\cos^2\alpha=1\Leftrightarrow\sin\alpha=-\sqrt{1-\cos^2\alpha}=-\dfrac{4}{5}$.
+		\item Ta có $\dfrac{1}{\sin^2\alpha}=1+\cot^2\alpha\Leftrightarrow\cot\alpha=\sqrt{\dfrac{1}{\sin^2\alpha}-1}=\dfrac{3}{4}$.
+		\item Vì $\tan\alpha\cot\alpha=1\Leftrightarrow\tan\alpha=\dfrac{1}{\cot\alpha}=\dfrac{4}{3}$.
+\end{itemize}}
+\begin{bt}
+	Tính giá trị biểu thức $A=\dfrac{\cot\alpha+\tan\alpha}{\cot\alpha-\tan\alpha}$ khi $\sin\alpha=\dfrac{3}{5}$ trong đó $0<\alpha<\dfrac{\pi}{2}$.
+\end{bt}
+\loigiai{\textbf{\mau\itshape Cách 1:} Theo giả thiết, vì $0<\alpha<\dfrac{\pi}{2}$ nên $\tan\alpha>0,\cot\alpha>0$.
+\begin{itemize}
+	\item Vì $1+\cot^2\alpha=\dfrac{1}{\sin^2\alpha}\Leftrightarrow\cot\alpha=\sqrt{\dfrac{1}{\sin^2\alpha}-1}=\dfrac{4}{3}\Rightarrow\tan\alpha=\dfrac{1}{\cot\alpha}=\dfrac{3}{4}$
+	\item Ta có $A=\dfrac{\cot\alpha+\tan\alpha}{\cot\alpha-\tan\alpha}
+	=\dfrac{\dfrac{4}{3}+\dfrac{3}{4}}{\dfrac{4}{3}-\dfrac{3}{4}}=\dfrac{25}{7}$ 
+\end{itemize}
+\textbf{\mau\itshape Cách 2:} Ta có 
+$$A=\dfrac{\cot\alpha+\tan\alpha}{\cot\alpha-\tan\alpha}
+=\dfrac{\dfrac{\cos\alpha}{\sin\alpha}+\dfrac{\sin\alpha}{\cos\alpha}}{\dfrac{\cos\alpha}{\sin\alpha}-\dfrac{\sin\alpha}{\cos\alpha}}
+=\dfrac{\cos^2\alpha+\sin^2\alpha}{\cos^2\alpha-\sin^2\alpha}
+=\dfrac{1}{2\cos^2\alpha-1}=\dfrac{25}{7}.$$}
+\begin{bt}
+Cho $\tan\alpha=2$, xác định giá trị biểu thức:
+$$P=\dfrac{\sin^2\alpha+\sin\alpha\cos\alpha-2\cos^2\alpha}{1+4\sin^2\alpha}$$
+\end{bt}
+\loigiai{Vì $\tan\alpha=2\neq0$ nên $\cos\alpha\neq0$, chia cả tử và mẫu của $P$ cho $\cos^2\alpha$ ta được:
+$$P=\dfrac{\dfrac{\sin^2\alpha}{\cos^2\alpha}+\dfrac{\sin\alpha\cos\alpha}{\cos^2\alpha}-2}{\dfrac{1}{-cos^2\alpha}+4\dfrac{\sin^2\alpha}{\cos^2\alpha}}
+=\dfrac{\tan^2\alpha+\tan\alpha-2}{1+\tan^2\alpha+4\tan^2\alpha}
+=\dfrac{\tan^2\alpha+\tan\alpha-2}{1+5\tan^2\alpha}=\dfrac{4}{21}.$$}
+\begin{bt}
+Rút gọn các biểu thức lượng giác:
+\begin{enumerate}
+	\item $A=\cos\left(\dfrac{\pi}{2}+x\right)$.\vspace*{0.15cm}
+	\item $B=\sin\left(\dfrac{\pi}{2}+x\right)$.
+	\item $C=2\cos x-3\cos(\pi-x)+5\sin\left(\dfrac{7\pi}{2}-x\right)+\cot\left(\dfrac{3\pi}{2}-x\right)$.
+	\item $D=3\sin\left(x-\dfrac{7\pi}{2}\right)-2\cos(3\pi-x)+\tan\left(x-\dfrac{3\pi}{2}\right)+\cot\left(\dfrac{5\pi}{2}-x\right)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $\begin{aligned}[t]
+		A=\cos\left(\dfrac{\pi}{2}+x\right)&=\cos\left(\pi-\dfrac{\pi}{2}+x\right)\\
+		&=-\cos\left(-\dfrac{\pi}{2}+x\right)=-\cos\left(\dfrac{\pi}{2}-x\right)=-\sin x.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		B=\sin\left(\dfrac{\pi}{2}+x\right)&=\sin\left(\pi-\dfrac{\pi}{2}+x\right)\\
+		&=-\sin\left(-\dfrac{\pi}{2}+x\right)=\sin\left(\dfrac{\pi}{2}-x\right)=\cos x.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C&=2\cos x-3\cos(\pi-x)+5\sin\left(\dfrac{7\pi}{2}-x\right)+\cot\left(\dfrac{3\pi}{2}-x\right)\\
+		&=2\cos x+3\cos(-x)+5\sin\left(\dfrac{\pi}{2}-x+3\pi\right)+\cot\left(\dfrac{\pi}{2}-x+\pi\right)\\
+		&=2\cos x+3\cos x-5\sin\left(\dfrac{\pi}{2}-x\right)+\tan x\\
+		&=2\cos x+3\cos x-5\cos x+\tan x=\tan x.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		D&=3\sin\left(x-\dfrac{7\pi}{2}\right)-2\cos(3\pi-x)+\tan\left(x-\dfrac{3\pi}{2}\right)+\cot\left(\dfrac{5\pi}{2}-x\right)\\
+		&=3\sin\left(x-\dfrac{\pi}{2}-3\pi\right)+2\cos(-x)+\tan\left(x-\dfrac{\pi}{2}-\pi\right)+\cot\left(\dfrac{\pi}{2}-x+2\pi\right).\end{aligned}$\\
+	$\begin{aligned}
+		&=-3\sin\left(x-\dfrac{\pi}{2}\right)+2\cos x+\tan\left(x-\dfrac{\pi}{2}\right)+\cot\left(\dfrac{\pi}{2}-x\right)\\
+		&=3\sin\left(\dfrac{\pi}{2}-x\right)+2\cos x-\tan\left(\dfrac{\pi}{2}-x\right)+\tan x\\
+		&=3\cos x+2\cos x-\cot x+\tan x.
+	\end{aligned}$
+	\end{enumerate}}
+\begin{bt}
+Rút gọn biểu thức $P=\dfrac{\sin(\pi+x)\cos\left(x-\dfrac{\pi}{2}\right)\tan(7\pi+x)}{\cos(5\pi-x)\sin\left(\dfrac{3\pi}{2}+x\right)\tan(2\pi+x)}$
+\end{bt}
+\loigiai{Ta có
+$$\begin{aligned}
+	P&=\dfrac{\sin(\pi+x)\cos\left(x-\dfrac{\pi}{2}\right)\tan(7\pi+x)}{\cos(5\pi-x)\sin\left(\dfrac{3\pi}{2}+x\right)\tan(2\pi+x)}\\
+	&=\dfrac{-\sin x\cos\left(\dfrac{\pi}{2}-x\right)\tan x}{\cos(\pi-x)\sin\left(\dfrac{\pi}{2}+x+\pi\right)\tan x}
+	=\dfrac{-\sin x\sin x}{\cos x\sin\left(\dfrac{\pi}{2}+x\right)}
+	=\dfrac{-\sin^2x}{\cos^2x}=-\tan^2x.
+\end{aligned}$$}
+\begin{bt}
+Chứng minh rằng $\dfrac{\sin^2\alpha-\cos^2\alpha}{1+2\sin\alpha\cos\alpha}=\dfrac{\tan\alpha-1}{\tan\alpha+1}$.
+\end{bt}
+\loigiai{Biến đổi vế trái của biểu thức ta được:
+$$\begin{aligned}
+	\dfrac{\sin^2\alpha-\cos^2\alpha}{1+2\sin\alpha\cos\alpha}
+	&=\dfrac{(\sin\alpha-\cos\alpha)(\sin\alpha+\cos\alpha)}{\sin^2\alpha+\cos^2\alpha+2\sin\alpha\cos\alpha}\\[5pt]
+	&=\dfrac{(\sin\alpha-\cos\alpha)(\sin\alpha+\cos\alpha)}{(\sin\alpha+\cos\alpha)^2}\\
+	&=\dfrac{\sin\alpha-\cos\alpha}{\sin\alpha+\cos\alpha}
+	=\dfrac{\dfrac{\sin\alpha}{\cos\alpha}-1}{\dfrac{\sin\alpha}{\cos\alpha}-1}=\dfrac{\tan\alpha-1}{\tan\alpha+1}=\text{VP}
+\end{aligned}\vs$$
+Vậy đẳng thức được chứng minh.}
+\begin{bt}
+Trạm vũ trụ quốc tế ISS (tên tiếng Anh: International Space Station) nằm trong quỹ\\
+\begin{minipage}{.6\textwidth}
+đạo tròn cách bề mặt Trái Đất khoảng 400km (hình vẽ). Trạm mặt đất theo dõi được trạn vũ trụ ISS khi nó nằm trong góc $60^\circ$ ở tâm quỹ đạo tròn này (phía trên ăng-ten theo dõi). Hỏi trạm vũ trụ ISS di chuyển được bao nhiêu km mỗi lần bay trong vùng được trạm mặt đất theo dõi? Giả sử rằng bán kính Trái Đất là 6400 km.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{\hspace*{-.5cm}\tkzDefPoint(170:1.8){A}\tkzDefPoint(110:1.8){B}\tkzDefPoint(110:1.2){b}
+	\tkzDefPoints{0/0/O}
+	\draw (0,0)circle(1.2cm);
+	\draw[dashed](0,0)circle(1.8cm);
+	\node[centered,rotate=120] at(170:1.8) {\includegraphics[scale=.018]{Traidat}};
+	\draw (0,0)--(170:1.8);\draw (0,0)--(110:1.8);
+	\tkzMarkAngle[size=.3](B,O,A)
+	\tkzLabelAngle[pos=.5](B,O,A){\footnotesize$60^\circ$}
+	\tkzLabelSegment[right](b,O){\footnotesize $R$}}
+\end{minipage}
+\end{bt}
+\loigiai{Khi trạm vũ trụ di chuyển vào vùng được trạm mặt đất theo dõi, khi đó trạm vũ trụ cách tâm trái đất một khoảng $r=R+400=6800$ km. Do đó độ dài cung tròn mà trạm vũ trụ quét được là
+$$\ell=r\alpha=6800.\dfrac{\pi}{3}\approx7121~\text{km}.$$}
+\hetdoan
+\btap
+\luidong\cau{Biểu diễn các cung lượng giác sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $x=\dfrac{\pi}{4}+k\pi~(k\in\Z)$.
+	\item $x=\pi+k\dfrac{\pi}{4}~(k\in\Z)$.
+	\item $x=-\dfrac{\pi}{2}+k\dfrac{\pi}{3}~(k\in\Z)$.
+	\item $x=45^o+k60^o~(k\in\Z)$.
+	\item $x=\dfrac{2\pi}{3}+k\dfrac{\pi}{4}~(k\in\Z)$.
+	\item $x=-150^o+k90^o~(k\in\Z)$.
+	\item $\hoac{x=\dfrac{\pi}{2}+k\dfrac{\pi}{3}\\x=m\pi}~(k,m\in\Z)$.
+	\item $\he{x=k\dfrac{\pi}{2}\\[5pt]x=\dfrac{\pi}{3}+m\dfrac{\pi}{6}}~(k,m\in\Z)$.
+\end{enumerate}}
+\cau{Có bao nhiêu cung lượng giác có số đo $$x=\dfrac{\pi}{4}+k\pi~(k\in\Z)$$ thoả mãn $x\in[-2\pi;\pi]$?}
+\cau{Có bao nhiêu cung lượng giác có số đo  $$x=-\dfrac{\pi}{3}+k\dfrac{\pi}{4}~(k\in\Z)$$ thoả mãn $x\in\left(-\dfrac{3\pi}{5};4\pi\right]$?}
+\cau{Có bao nhiêu cung lượng giác có số đo $$x=-20^o+k40^o~(k\in\Z)$$ thoả mãn $x\in(-300^o;760^o)$?}
+\cau{Xét dấu các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\sin40^o.\cos(-290^o)$.
+	\item $\cos195^o.\tan269^o.\cot(-98^o)$.
+	\item $\sin(-3423^o).\cos1080^o.\tan92^o.\cot(-234^o)$.
+	\item $\cos\dfrac{3\pi}{5}\sin\left(-\dfrac{2\pi}{3}\right)$.
+	\item $\cos\dfrac{4\pi}{5}\sin\dfrac{\pi}{3}\tan\dfrac{4\pi}{3}\cot\dfrac{9\pi}{5}$.
+\end{enumerate}}
+\cau{Cho $0<\alpha<\dfrac{\pi}{2}$, xét dấu các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\cos(\alpha+\pi)$.
+	\item $B=\tan(\alpha-\pi)$.
+\end{enumerate}}
+\cau{Cho $\alpha\in\left(0;\dfrac{\pi}{2}\right)\setminus\left\{\dfrac{\pi}{4}\right\}$, xác định dấu của biểu thức $$A=\tan2\alpha.\cos\left(\dfrac{3\pi}{2}-\alpha\right).$$}
+\cau{Cho $-\dfrac{\pi}{4}<\alpha<\dfrac{\pi}{6}$. Xét dấu biểu thức $$A=\dfrac{\cos2\alpha\sin\left(2\alpha+\dfrac{\pi}{2}\right)}{\tan\left(\alpha+\dfrac{\pi}{3}\right)}.$$}
+\cau{Tính giá trị các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=2\sin\dfrac{13\pi}{3}+\cos\dfrac{16\pi}{6}-3\tan\dfrac{5\pi}{4}$
+	\item $B=\cos\left(-\dfrac{\pi}{6}\right)+2\sin\dfrac{\pi}{3}+4\sin\dfrac{\pi}{5}\sin2\pi$
+	\item $C=2 \sin 1110^o-3\tan585^o+\cot(-120^o)$.
+	\item $D=\dfrac{\sin130^o-\cos220^o}{\cos50^o\cot320^o}$.
+	\item $E=\dfrac{\sin(-594^o)-\cos216^o}{\sin144^o-\cos126^o}\tan 36^o$.
+	\item $F=2\tan 1095^o+\cot 975^o+\tan(-195^o)$.
+	\item $G=\tan20^o\tan45^o\tan70^o$.
+	\item $H=\tan5^o\tan45^o\tan265^o$.
+	\item $I=\tan1^o\tan2^o\tan3^o…\tan87^o\tan88^o\tan89^o$.
+	\item $J=\sin^270^o+\sin^230^o+\sin^220^o$.
+	\item $K=\cos0^o+\cos10^o+\cos20^o+\cos30^o+\cos40^o+…+\cos160^o+\cos170^o+\cos180^o$.
+	\item $L=\sin^210^o+\sin^220^o+\sin^230^o+…+\sin^270^o+\sin^280^o$.
+\end{enumerate}}
+\cau{Xác định các giá trị lượng giác còn lại của góc $\alpha$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $0<\alpha<\dfrac{\pi}{2}$ và $\sin\alpha=\dfrac{2}{3}$
+	\item $\pi<\alpha<\dfrac{3\pi}{2}$ và $\cos\alpha=-\dfrac{3}{5}$
+	\item $\dfrac{9\pi}{2}<\alpha<5\pi$ và $\tan\alpha=-2\sqrt{3}$
+	\item $0<\alpha<\dfrac{\pi}{2}$ và $\cot\alpha=2\sqrt{2}$
+\end{enumerate}}
+\cau{Biết $\sin\alpha=\dfrac{5}{13}$ và $\dfrac{\pi}{2}<\alpha<\pi$. Tính giá trị biểu thức $$A=\dfrac{\cot\alpha-\cos\alpha}{\cos^3\alpha}.$$}
+\cau{Biết $\tan\alpha=-2$, xác định giá trị biểu thức $$B=\dfrac{\sin\alpha+2\cos\alpha}{\sin\alpha-2\cos\alpha}.$$}
+\cau{Biết $\cot\alpha=3$, xác định giá trị biểu thức $$C=\dfrac{\sin^2\alpha+2\sin\alpha\cos\alpha-2\cos^2\alpha}{2\sin^2\alpha-3\sin\alpha\cos\alpha+4\cos^2\alpha}.$$}
+\cau{Biết $\cos\alpha=-\dfrac{2}{5}$. Xác định giá trị biểu thức $$D=\dfrac{\cot\alpha+3\tan\alpha}{2\cot\alpha+\tan\alpha}.$$}
+\cau{Biết $\tan\alpha=3$. Tính giá trị biểu thức $$E=\dfrac{\sin\alpha-\cos\alpha}{\sin^3\alpha+3\cos^3\alpha+2\sin\alpha}.$$}
+\newpage\luidong\cau{Rút gọn các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\dfrac{1-\sin^2x}{1-\cos^2x}+\tan x\cot x$.
+	\item $B=\dfrac{\sin^2x+\sin^2x\tan^2x}{\cos^2x+\cos^2x\cot^2x}$.
+	\item $C=\dfrac{\cot\alpha+\cot\beta}{\tan\alpha+\tan\alpha}$.
+	\item $D=\dfrac{1+\sin x}{\cos x}\left[1-\dfrac{(1-\sin x)^2}{\cos^2 x}\right]$.
+	\item $E=\left(\dfrac{\sin x+\tan x}{\cos x+1}\right)^2+1$.
+	\item $F=\tan x+\dfrac{\cos x}{1+\sin x}$.
+	\item $G=\sqrt{\dfrac{1-\sin x}{1+\sin x}}+\sqrt{\dfrac{1+\sin x}{1-\sin x}}$.
+	\item $H=\dfrac{1}{\sin x-\sqrt{\cot^2x-\cos^2x}}$.
+\end{enumerate}}
+\hetbt\vs
+\cau{Rút gọn các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\cos\left(\dfrac{\pi}{2}+x\right)+\cos (2\pi-x)+\cos (3\pi+x)$.
+	\item $B=2\sin\left(\dfrac{\pi}{2}+x\right)+\sin(5\pi-x)+\sin\left(\dfrac{3\pi}{2}+x\right)+\cos\left(\dfrac{\pi}{2}+x\right)$.
+	\item $C=\cos(5\pi-x)-\sin\left(\dfrac{3\pi}{2}+x\right)+\tan\left(\dfrac{3\pi}{2}-x\right)+\cot(3\pi-x) $.
+	\item $D=\sin(\pi+x)-\cos\left(\dfrac{\pi}{2}-x\right)+\cot(2\pi-x)+\tan\left(\dfrac{3\pi}{2}-x\right)$.
+	\item $E=\cos(\pi-x)+\sin\left(x-\dfrac{3\pi}{2}\right)-\tan\left(\dfrac{\pi}{2}+x\right)\cot \left(\dfrac{3 \pi}{2}-x\right)$.
+	\item $F=\cos\left(\dfrac{\pi}{2}+x\right)+\cos(2\pi-x)+\sin(\pi-x)+\cos(\pi+x)$.
+	\item $G=2\cos x-3\cos(\pi+x)-5\sin\left(\dfrac{\pi}{2}-x\right)+\cot\left(\dfrac{3\pi}{2}-x\right)$.
+	\item $H=\cos(\pi-x)-2\sin\left(\dfrac{3\pi}{2}+x\right)+\tan\left(\dfrac{3\pi}{2}-x\right)+\cot(2\pi-x) $.
+\end{enumerate}}
+\begin{multicols}{2}
+\luidong\cau{Kim giờ của đồng hồ dài 8 cm, kim phút dài 10 cm. Tổng quãng đường mũi kim phút, kim giờ đi được trong 30 phút bằng bao nhiêu?}
+\cau{Một bánh xe có 72 răng. Xác định số đo góc mà bánh xe đã qua được khi di chuyển 10 răng.}
+\cau{Một bánh xe có 72 răng và có bán kính $R=50$. Quãng đường mà bánh xe đã quay được khi di chuyển 10 răng là bao nhiêu?}
+\cau{Một đu quay ở công viên có bán kính bằng 10m. Tốc độ của đu quay là 3 vòng/phút. Hỏi mất bao lâu để đu quay quay được góc $270^\circ$?}
+\cau{Bánh xe đạp của một người đi xe đạp quay được 2 vòng trong 5 giây. Hỏi trong 3 giây bánh xe quay được một góc bao nhiêu radian?}
+\cau{Một người đi xe đạp với vận tốc không đổi, biết rằng bánh xe đạp có đường kính là 680 mm và quay được 11 vòng trong 5 giây. Độ dài quãng đường mà người đi xe đã đi được trong 1 phút là bao nhiêu?}
+\cau{Vòng quay Sun Wheel ở Đà Nẵng là một công trình lớn thứ nhất ở nước ta. Điểm cao nhất trên vòng quay cách mặt đất 115m, điểm thấp nhất cách mặt đất 5m. Tốc độ quay là 15 phút/1 vòng và quay theo chiều ngược chiều kim đồng hồ. Một người đang ở vị trí điểm M, biết góc lượng giác tạo bởi tia đầu và tia cuối bằng $30^\circ$}
+\cau{Với mỗi số nguyên dương $n$, lấy $n+6$ điểm cách đều nhau trên đường tròn. Nỗi mỗi điểm với các điểm cách nó hai điểm trên đường tròn để tạo ra các ngôi sao như hình vẽ.
+\begin{multicols}{3}
+\hve{\draw (0,0)circle(1cm);
+	\foreach \i in {1,2,3,4,5,6,7}{\tkzDefPoint((\i*(360/7)):1){A\i}
+		\tkzDrawPoints[size=1.5pt,fill=black](A\i)}
+	\draw (A1)--(A4);\draw (A4)--(A7);\draw (A7)--(A3);\draw (A3)--(A6);
+	\draw (A6)--(A2);\draw (A2)--(A5);\draw (A5)--(A1);
+	\node[centered] at(0,-1.5) {\footnotesize$n=1$};}
+\hve{\draw (0,0)circle(1cm);
+	\foreach \i in {1,2,3,4,5,6,7,8}{\tkzDefPoint((\i*(360/8)):1){A\i}
+		\tkzDrawPoints[size=1.5pt,fill=black](A\i)}
+	\draw (A1)--(A4);\draw (A4)--(A7);\draw (A7)--(A2);\draw (A2)--(A5);
+	\draw (A5)--(A8);\draw (A8)--(A3);\draw (A3)--(A6);\draw (A6)--(A1);
+\node[centered] at(0,-1.5) {\footnotesize$n=2$};}
+\hve{\draw (0,0)circle(1cm);
+	\foreach \i in {1,2,3,4,5,6,7,8,9}{\tkzDefPoint((\i*(360/9)):1){A\i}
+	\tkzDrawPoints[size=1.5pt,fill=black](A\i)}
+	\draw (A1)--(A4);\draw (A4)--(A7);\draw (A7)--(A1);
+	\draw (A2)--(A5);\draw (A5)--(A8);\draw (A2)--(A8);
+	\draw (A3)--(A6);\draw (A6)--(A9);\draw (A9)--(A3);
+	\node[centered] at(0,-1.5) {\footnotesize$n=3$};}
+\end{multicols}\vs
+Số đo của góc ở đỉnh của ngôi sao khi $n=94$ là bao nhiêu?}
+\end{multicols}
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Một số công thức lượng giác}
+\bddoan
+\tl Trong Toán học, các công thức lượng giác đóng vai trò quan trọng giúp ta biến đổi, rút gọn và tính toán các biểu thức có chứa các hàm lượng giác. Chúng không chỉ là những công cụ tính toán thuần túy mà còn thể hiện mối liên hệ chặt chẽ giữa các góc và độ dài trong tam giác, cũng như trong nhiều hiện tượng dao động, sóng, và chuyển động tuần hoàn trong thực tế.\vs
+\subsection{Công thức cộng}
+\begin{dl}
+Với mọi góc $\alpha,\beta$ thoả mãn các biểu thức có nghĩa, ta có:
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+\item $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$
+\item $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$,
+\item $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\sin\beta\cos\alpha$,
+\item $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\sin\beta\cos\alpha$,\vspace*{.2cm}
+\item $\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$,\vspace*{.2cm}
+\item $\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+Ta chỉ cần chứng minh đẳng thức $1$ vì các đẳng thức $2,3,4,5,6$ được suy ra dựa trên đẳng thức 1.\\[5pt]
+\chiad{Trên đường tròn lượng giác, ta xác định điểm $M,N$ biểu diễn cung $\alpha,\beta$, khi đó dễ dàng xác định được toạ độ điểm $M(\cos\alpha,\sin\alpha)$, $N(\cos\beta,\sin\beta)$.\\
+	Xét tích vô hướng:\vs
+	$$\overrightarrow{OM}.\overrightarrow{ON}=\cos\alpha\cos\beta+\sin\alpha\sin\beta\quad(1)\vs$$
+	Mặt khác, từ định nghĩa tích vô hướng ta có:\vs
+	$$\overrightarrow{OM}.\overrightarrow{ON}=|\overrightarrow{OM}|.|\overrightarrow{ON}|\cos\goc{NOM}\quad(2)$$
+	Mà $|\overrightarrow{OM}|=|\overrightarrow{ON}|=1,\cos\goc{NOM}=\alpha-\beta$, từ (1) và (2) ta được:\vs
+	$$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$$}
+{\hve{\hspace*{-.5cm}[scale=.85
+		
+		]\tkzDefPoints{-2.5/0/x', 2.8/0/x, 0/0/O, 0/-2.5/y', 0/2.8/y, 2/0/A, 0.6/0/z, 1.2/0/z'}
+		\tkzDefPoint(120:2){M}\tkzDefPoint(30:2){N}
+		\tkzDefPoint(60:0.8){a}\tkzDefPoint(15:1.4){b}
+		\tkzDrawSegments[->](x',x y',y)
+		\tkzDrawPoints[size=3pt,fill=black](A,M,N)\tkzLabelPoints[below right](A)
+		\tkzLabelPoints[above left](M)\tkzLabelPoints[above right](N)
+		\tkzDrawPoints[size=3](O)\tkzLabelPoints[below left](O)
+		\tkzLabelPoint[right](x){$\cos$}\tkzLabelPoint[above](y){$\sin$}
+		\tkzDrawCircle[color=black](O,A)
+		\tkzDrawArc[rotate, ->](O,z)(120)\tkzDrawArc[rotate, ->](O,z')(30)
+		\tkzDrawSegments(O,M O,N)
+		\tkzLabelPoint[centered](a){$\alpha$}
+		\tkzLabelPoint[centered](b){$\beta$}}}
+	
+Định lý được chứng minh.
+\end{proof}\vspace*{-1cm}
+\subsection{Công thức nhân đôi}
+Định lý được suy ra trực tiếp khi thay $\alpha=\beta$ vào Định lý 4.2.1.\vs
+\begin{dl}
+Với mọi góc $\alpha$ thoả mãn các biểu thức có nghĩa, ta có:
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+\item $\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$,
+\item $\sin2\alpha=2\sin\alpha\cos\alpha$,\vspace*{.2cm}
+\item $\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}$.
+\end{enumerate}
+\end{dl}
+\begin{hqua}
+Với mọi góc $\alpha$, khi đó\vspace*{.2cm}
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+	\item $\cos^2\alpha=\dfrac{1+\cos2\alpha}{2}$,
+	\item $\sin^2\alpha=\dfrac{1-\cos2\alpha}{2}$.
+\end{enumerate}
+\end{hqua}
+\subsection{Công thức biến đổi tích thành tổng}
+\begin{dl}
+Với mọi góc $\alpha,\beta$, khi đó:\vspace*{.2cm}
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+	\item $\cos\alpha\cos\beta=\dfrac{1}{2}\left[\cos(\alpha+\beta)+\cos(\alpha-\beta)\right]$,\vspace*{.2cm}
+	\item $\sin\alpha\sin\beta=\dfrac{1}{2}\left[\cos(\alpha-\beta)-\cos(\alpha+\beta)\right]$,\vspace*{.2cm}
+	\item $\sin\alpha\cos\beta=\dfrac{1}{2}\left[\sin(\alpha+\beta)+\sin(\alpha-\beta)\right]$.
+\end{enumerate}
+\end{dl}
+\subsection{Công thức biến đổi tổng thành tích}
+\begin{dl}
+Với mọi góc $\alpha,\beta$ , khi đó:\vspace*{.2cm}
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+	\item $\cos\alpha+\cos\beta=2\cos\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$,\vspace*{.2cm}
+	\item $\cos\alpha-\cos\beta=-2\sin\dfrac{\alpha+\beta}{2}\sin\dfrac{\alpha-\beta}{2}$,\vspace*{.2cm}
+	\item $\sin\alpha+\sin\beta=2\sin\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$,\vspace*{.2cm}
+	\item $\sin\alpha-\sin\beta=2\cos\dfrac{\alpha+\beta}{2}\sin\dfrac{\alpha-\beta}{2}$.
+\end{enumerate}
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Tính giá trị các biểu thức sau:
+\begin{enumerate}
+	\item $A=\cos25^o\cos5^o-\sin25^o\sin5^o$
+	\item $B=\cos75^o$
+	\item $C=\sin160^o\cos110^0+\sin250^o\cos340^o+\tan110^o\tan340^o$
+	\item $D=\sin6^o\cos12^o\cos24^o\cos48^o$
+	\item $E=\sin^6\dfrac{\pi}{48}+\cos^6\dfrac{\pi}{48}$
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $A=\cos25^o\cos5^o-\sin25^o\sin5^o=\cos(25^o+5^o)=\cos30^o=\dfrac{\sqrt{3}}{2}$
+	\item $\begin{aligned}[t]
+		B=\cos75^o=\cos(30^o+45^o)&=\cos30^o\cos45^o-\sin30^o\sin45^o\\
+		&=\dfrac{\sqrt{3}}{2}.\dfrac{\sqrt{2}}{2}-\dfrac{1}{2}.\dfrac{\sqrt{2}}{2}=\dfrac{\sqrt{6}-\sqrt{2}}{4}
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C&=\sin160^o\cos110^0+\sin250^o\cos340^o+\tan110^o\tan340^o\\
+		&=\sin20^o\cos110^o-\sin110^o\cos20^o-\tan(90^o+20^o)\tan20^o\\
+		&=\sin(20^o-110^o)+\cot20^o\tan20^o\\
+		&=\sin(-90^o)+1=0
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		D&=\sin6^o\cos12^o\cos24^o\cos48^o\\
+		&\Rightarrow D\cos6^o=\cos6^o\sin6^o\cos12^o\cos24^o\cos48^o\\
+		&\Leftrightarrow D\cos6^o=\dfrac{1}{2}\sin12^o\cos12^o\cos24^o\cos48^o\\
+		&\Leftrightarrow D\cos6^o=\dfrac{1}{4}\sin24^o\cos24^o\cos48^o\\
+		&\Leftrightarrow D\cos6^o=\dfrac{1}{8}\sin48^o\cos48^o\\
+		&\Leftrightarrow D\cos6^o=\dfrac{1}{16}\sin96^o=\dfrac{1}{16}\sin(90^o+6^o)=\dfrac{1}{16}\cos6^o\\
+		&\Rightarrow D=\dfrac{1}{16}
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		E=\sin^6\dfrac{\pi}{48}+\cos^6\dfrac{\pi}{48}
+		&=\left(\sin^2\dfrac{\pi}{48}+\cos^2\dfrac{\pi}{48}\right)
+		\left(\sin^4\dfrac{\pi}{48}-\sin^2\dfrac{\pi}{48}\cos^2\dfrac{\pi}{48}+\cos^4\dfrac{\pi}{48}\right)\\[5pt]
+		&=1-3\sin^2\dfrac{\pi}{48}\cos^2\dfrac{\pi}{48}\\[5pt]
+		&=1-\dfrac{3}{4}\sin^2\dfrac{\pi}{24}=1-\dfrac{3}{8}\left(1-\cos\dfrac{\pi}{12}\right)=\dfrac{5}{8}+\dfrac{3}{8}\cos\dfrac{\pi}{12}
+	\end{aligned}$\\[5pt]
+	Mặt khác $$\cos\dfrac{\pi}{12}=\cos\left(\dfrac{\pi}{4}-\dfrac{\pi}{6}\right)=\cos\dfrac{\pi}{4}\cos\dfrac{\pi}{6}+\sin\dfrac{\pi}{4}\sin\dfrac{\pi}{6}=\dfrac{\sqrt{6}+\sqrt{2}}{2}.$$
+	Do đó $E=\dfrac{5}{8}+\dfrac{3}{8}\cos\dfrac{\pi}{12}=\dfrac{20+3\sqrt{2}+3\sqrt{6}}{32}$
+\end{enumerate}}
+\begin{bt}
+Cho $\dfrac{5\pi}{2}<\alpha<3\pi,\dfrac{\pi}{2}<\beta<\pi$ thoả mãn $\sin\alpha=\dfrac{3}{5},\cos\beta=-\dfrac{3}{4}$. Tính giá trị $$\sin(\alpha+\beta), \sin(\alpha-\beta),\cos(\alpha+\beta), \cos(\alpha-\beta)$$
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item Với $\dfrac{5\pi}{2}<\alpha<3\pi$, khi đó $\cos\alpha=-\sqrt{1-\sin^2\alpha}=-\dfrac{4}{5}$.
+	\item Với $\dfrac{\pi}{2}<\beta<\pi$, khi đó $\sin\beta=\sqrt{1-\cos^2\beta}=\dfrac{\sqrt{7}}{4}$.
+	\item Theo giả thiết
+	$$\begin{aligned}
+		&\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta=-\dfrac{3}{5}.\dfrac{3}{4}-\dfrac{4}{5}.\dfrac{\sqrt{7}}{4}=-\dfrac{9+4\sqrt{7}}{20}\\[5pt]
+		&\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta=-\dfrac{3}{5}.\dfrac{3}{4}+\dfrac{4}{5}.\dfrac{\sqrt{7}}{4}=\dfrac{-9+4\sqrt{7}}{20}\\[5pt]
+		&\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta=\dfrac{4}{5}.\dfrac{3}{4}-\dfrac{3}{5}.\dfrac{\sqrt{7}}{4}=\dfrac{12-3\sqrt{7}}{20}\\[5pt]
+		&\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta=\dfrac{4}{5}.\dfrac{3}{4}+\dfrac{3}{5}.\dfrac{\sqrt{7}}{4}=\dfrac{12+3\sqrt{7}}{20}
+	\end{aligned}$$
+\end{itemize}}
+\begin{bt}
+Tính tổng $S=\cos\alpha+\cos3\alpha+\cos5\alpha+...+\cos(2n-1)\alpha$ với $\alpha\neq k\pi$.
+\end{bt}
+\loigiai{Nhân cả hai vế của đẳng thức cho $2\sin\alpha$ ta được:
+$$\begin{aligned}
+	&S.2\sin\alpha=2\sin\alpha\cos\alpha+2\sin\alpha\cos3\alpha+...+2\sin\alpha\cos(2n-1)\alpha\\
+	\Leftrightarrow~&S.2\sin\alpha=\sin2\alpha+\sin4\alpha-\sin2\alpha+...+\sin2n\alpha-\sin2(n-1)\alpha\\
+	\Leftrightarrow~&S.2\sin\alpha=\sin2n\alpha
+\end{aligned}$$
+Vì $\alpha\neq k\pi$ nên $\sin\alpha\neq 0$, do đó $S=\dfrac{\sin2n\alpha}{2\sin\alpha}$.}\vspace*{.25cm}
+\begin{bt}
+Biến đổi các biểu thức sau thành tổng:
+\begin{enumerate}
+	\item $A=\sin x\sin2x\sin3x$\\[-7pt]
+	\item $B=4\cos a\cos2a\sin\dfrac{5x}{2}$\\[-5pt]
+	\item $C=8\sin\left(x-\dfrac{\pi}{6}\right)\cos2x\sin\left(x+\dfrac{\pi}{6}\right)$\\[-5pt]
+	\item $D=4\cos(a-b)\cos(b-c)\cos(c-a)$
+\end{enumerate}
+\end{bt}
+\loigiai{
+\luidong\begin{enumerate}
+	\item $\begin{aligned}[t]
+		A=\sin x\sin2x\sin3x&=\dfrac{1}{2}(\cos x-\cos3x)\sin3x\\
+		&=\dfrac{1}{2}(\cos x\sin3x-\sin3x\cos3x)\\
+		&=\dfrac{1}{4}(\sin4x+\sin2x-\sin6x)
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		B=4\cos a\cos2a\sin\dfrac{5x}{2}&=2(\cos x+\cos3x)\sin\dfrac{5x}{2}\\
+		&=2(\cos x\sin\dfrac{5x}{2}+\cos3x\sin\dfrac{5x}{2})\\&=\sin\dfrac{7x}{2}+\sin\dfrac{3x}{2}+\sin\dfrac{11x}{2}-\sin\dfrac{x}{2}
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C&=8\sin\left(x-\dfrac{\pi}{6}\right)\cos2x\sin\left(x+\dfrac{\pi}{6}\right)\\
+		&=4\left(\cos\dfrac{\pi}{3}-\cos2x\right)\cos2x\\
+		&=2\cos2x-4\cos^22x=2\cos2x-2\cos4x-2
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		D&=4\cos(a-b)\cos(b-c)\cos(c-a)\\
+		&=2\left(\cos(a-c)+\cos(a-2b+c)\right)\cos(c-a)\\
+		&=2\cos^2(c-a)+2\cos(a-2b+c)\cos(c-a)\\
+		&=1+\cos(2c-2a)+\cos(2c-2b)+\cos(2a-2b)
+	\end{aligned}$
+\end{enumerate}
+\par}
+\begin{bt}
+Biển đổi các biểu thức sau thành tích:
+\begin{enumerate}
+	\item $A=\cos2x-\sin x$
+	\item $B=\sin x+\cos x$
+	\item $C=\cos x+\cos2x+\cos3x+\cos4x$
+	\item $D=1+\sin2x-\cos2x+\sin x$
+	\item $E=2\cos x\cos2x\cos3x-2\sin x\sin2x\sin3x-1$
+	\item $F=2\sin x+\cot x-2\sin2x+1$
+\end{enumerate}
+\end{bt}
+\loigiai{
+\luidong\begin{enumerate}
+	\item $\begin{aligned}[t]
+		A=\cos2x-\sin x&=1-2\sin^2x-\sin x=(1-2\sin x)(\sin x+1)
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		B=\sin x+\cos x&=\sqrt{2}\left(\dfrac{\sqrt{2}}{2}\sin x+\dfrac{\sqrt{2}}{2}\cos x\right)\\
+		&=\sqrt{2}\left(\cos\dfrac{\pi}{4}\sin x+\sin\dfrac{\pi}{4}\cos x\right)\\
+		&=\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)=\sqrt{2}\cos\left(x-\dfrac{\pi}{4}\right)
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C=\cos x+\cos2x+\cos3x+\cos4x&=(\cos x+\cos3x)+(\cos2x+\cos4x)\\
+		&=2\cos2x\cos x+2\cos x\cos3x\\
+		&=2\cos x(\cos2x+\cos3x)\\
+		&=4\cos x\cos\dfrac{x}{2}\cos\dfrac{5x}{2}
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		D=1+\sin2x-\cos2x+\sin x&=1-(1-2\sin^2x)+2\sin x\cos x+\sin x\\
+		&=\sin x(2\sin x+2\cos x+1)\\
+		&=\sin x\left(2\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)+1\right)
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		E&=2\cos x\cos2x\cos3x-2\sin x\sin2x\sin3x-1\\
+		&=(\cos 3x+\cos x)\cos3x-(\cos x-\cos3x)\sin3x-1\\
+		&=\cos^23x+\cos x\cos3x-\cos x\sin3x+\sin3x\cos3x-1\\
+		&=\cos x(\cos3x-\sin3x)+\sin3x\cos3x-\sin^23x\\
+		&=(\cos3x-\sin3x)(\cos x+\sin3x)\\
+		&=\sqrt{2}\sin\left(3x-\dfrac{\pi}{4}\right)\left(\cos x+\cos\left(\dfrac{\pi}{2}-3x\right)\right)\\
+		&=2\sqrt{2}\sin\left(3x-\dfrac{\pi}{4}\right)\cos\left(\dfrac{\pi}{4}-x\right)\cos\left(\dfrac{\pi}{4}-2x\right)
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		F=2\sin x+\cot x-2\sin2x+1&=2\sin x+\dfrac{\cos x}{\sin x}-4\sin x\cos x+1\\
+		&=(2\sin x+1)-\dfrac{\cos x(4\sin^2x-1)}{\sin x}\\
+		&=\dfrac{(2\sin x+1)(\sin x+\cos x-2\sin x\cos x )}{\sin x}
+	\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Rút gọn các biểu thức sau:
+\begin{enumerate}
+	\item $A=(\sin5x\cos2x-\sin2x\cos5x)(\cos2x\cos x-\sin2x\sin x)$
+	\item $B=\sin^4x-6\sin^2x\cos^2x+\cos^4x$
+	\item $C=\dfrac{\sin x-2\sin2x+\sin3x}{\cos x-2\cos2x+\cos3x}$
+	\item $E=\dfrac{1+\cos x+\cos2x+\cos3x}{\cos x+2\cos^2x-1}$
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $\begin{aligned}[t]
+		A&=(\sin5x\cos2x-\sin2x\cos5x)(\cos2x\cos x-\sin2x\sin x)\\
+		&=\sin(5x-2x)\cos(2x+x)=\sin3x\cos3x=\dfrac{\sin6x}{2}
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		B&=\sin^4x-6\sin^2x\cos^2x+\cos^4x\\
+		&=(\sin^4x+2\sin^2x\cos^2x+\cos^2x)-8\sin^2x\cos^2x\\&=1-2\sin^22x
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C=\dfrac{\sin x-2\sin2x+\sin3x}{\cos x-2\cos2x+\cos3x}&=
+		\dfrac{(\sin x+\sin3x)-2\sin2x}{(\cos x+\cos3x)-2\cos2x}\\
+		&=\dfrac{2\sin2x\cos x-2\sin2x}{2\cos2x\cos x-2\cos2x}=\dfrac{\sin2x}{\cos2x}=\tan2x
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		E=\dfrac{1+\cos x+\cos2x+\cos3x}{\cos x+2\cos^2x-1}&=\dfrac{(\cos x+\cos3x)+(1+\cos2x)}{\cos x+\cos2x}\\
+		&=\dfrac{2\cos2x\cos x+2\cos^2x}{\cos x+\cos2x}=2\cos x
+	\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Cho tam giác $ABC$, chứng minh các đẳng thức sau:
+\begin{enumerate}
+	\item $\cos(A+B+2C)=-\cos C$
+	\item $\tan\dfrac{A+B-2C}{2}=\cot\dfrac{3C}{2}$
+	\item $\dfrac{1-\sin^2(A+B)}{1-\cos^2(A+B+2C)}+1=\dfrac{1}{\cos^2\left(\dfrac{A+B-C}{2}\right)}$
+	\item $\sin B\cos C+\sin C\cos B=\sin A$
+	\item $\sin^2A+\sin^2B-\sin^2C=2\sin A\sin B\cos C$
+	\item $\sin A+\sin B+\sin C=4\cos\dfrac{A}{2}\cos\dfrac{B}{2}\cos\dfrac{C}{2}$
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Biến đổi vế trái của đẳng thức ta được
+	$$\cos(A+B+2C)=\cos(A+B+C+C)=\cos(\pi+C)=-\cos C=\text{VP}$$
+	Đẳng thức được chứng minh.	
+\item Biến đổi vế trái của đẳng thức ta được
+	$$\tan\dfrac{A+B-2C}{2}=\tan\dfrac{\pi-3C}{2}=\tan\left(\dfrac{\pi}{2}-\dfrac{3C}{2}\right)=\cot\dfrac{3C}{2}=\text{VP}$$
+	Đẳng thức được chứng minh.
+\item \begin{itemize}
+		\item $1-\sin^2(A+B)=\cos^2(A+B)=\cos^2(\pi-C)=\cos^2C$
+		\item $1-\cos^2(A+B+2C)=\sin^2(A+B+2C)=\sin^2(\pi+C)=\sin^2C$
+		\item $\dfrac{1}{\cos^2\left(\dfrac{A+B-C}{2}\right)}=\dfrac{1}{\cos^2\left(\dfrac{\pi}{2}-C\right)}=\dfrac{1}{\sin^2C}$
+	\end{itemize}
+	Từ các đẳng thức trên, ta được
+	$$\begin{aligned}
+		\dfrac{1-\sin^2(A+B)}{1-\cos^2(A+B+2C)}+1
+		&=\dfrac{\cos^2C}{\sin^2C}+1\\
+		&=\tan^2C+1
+		=\dfrac{1}{\sin^2C}=\dfrac{1}{\cos^2\left(\dfrac{A+B-C}{2}\right)}
+	\end{aligned}$$
+	Đẳng thức được chứng minh.
+\item Biến đổi vế trái của đẳng thức ta được
+	$$\sin B\cos C+\sin C\cos B=\sin(B+C)=\sin(\pi-A)=\sin A=\text{VP}\vs$$
+	Đẳng thức được chứng minh.
+\item Biến đổi vế trái của đẳng thức ta được
+	$$\begin{aligned}
+		\sin^2A+\sin^2B-\sin^2C&=\dfrac{1-\cos2A}{2}+\dfrac{1-\cos2B}{2}-\sin^2C\\
+		&=1-\sin^2(A+B)-\cos(A+B)\cos(A-B)\\
+		&=\cos^2(A+B)-\cos(A+B)\cos(A-B)\\
+		&=\cos(A+B)\left[\cos(A+B)-\cos(A-B)\right]\\
+		&=\cos(A+B)2\sin A\sin B=2\sin A\sin B\cos C=\text{VP}
+	\end{aligned}\vs$$
+	Đẳng thức được chứng minh.
+\item Biến đổi vế trái của đẳng thức ta được
+	$$\begin{aligned}
+		&\sin A+\sin B+\sin C\\
+		=~&2\sin\dfrac{A+B}{2}\cos\dfrac{A-B}{2}+2\sin\dfrac{C}{2}\cos\dfrac{C}{2}\\
+		=~&2\sin\dfrac{A+B}{2}\cos\dfrac{A-B}{2}+2\sin\left(\dfrac{\pi}{2}-\dfrac{A+B}{2}\right)\cos\left(\dfrac{\pi}{2}-\dfrac{A+B}{2}\right)\\
+		=~&2\sin\dfrac{A+B}{2}\cos\dfrac{A-B}{2}+2\cos\dfrac{A+B}{2}\sin\dfrac{A+B}{2}\\
+		=~&2\sin\dfrac{A+B}{2}\left(\cos\dfrac{A-B}{2}+\cos\dfrac{A+B}{2}\right)
+		\\
+		=~&4\sin\dfrac{A+B}{2}\cos\dfrac{A}{2}\cos\dfrac{B}{2}=4\cos\dfrac{ A}{2}\cos\dfrac{B}{2}\cos\dfrac{C}{2}=\text{VP}
+	\end{aligned}$$
+	Đẳng thức được chứng minh.
+\end{enumerate}}
+\begin{bt}
+Một tờ giấy có hình dạng là tam giác $ABC$ vuông tại $B$ như hình vẽ. Gấp tam giác $ABC$ theo đường $AD$ ta được điểm $B$ trùng với $B'$ trên cạnh $AC$ như hình vẽ.\vs
+\begin{multicols}{2}
+	\hve{\tkzDefPoints{0/0/B, 5/0/C, 0/3/A}
+		\tkzDrawPolygon(A,B,C)
+		\tkzDefTriangleCenter[in](A,B,C)\tkzGetPoint{x}
+		\tkzInterLL(A,x)(B,C)\tkzGetPoint{D}
+		\tkzLabelPoints[above right](A)\tkzLabelPoints[below left](B)
+		\tkzLabelPoints[right](C)
+		\tkzLabelPoints[below left](D)
+		\draw[dashed]($(A)!1.15!(D)$)--($(A)!-.15!(D)$);
+		\tkzMarkRightAngle[size=.15](A,B,C)
+		\tkzDefPointBy[reflection=over D--A](B)\tkzGetPoint{B'}}
+	\hve{\tkzDefPoints{0/0/B, 5/0/C, 0/3/A}
+		\fill[black!20] (A)--(D)--(B');
+		\tkzDefTriangleCenter[in](A,B,C)\tkzGetPoint{x}
+		\tkzInterLL(A,x)(B,C)\tkzGetPoint{D}
+		\tkzLabelPoints[above right](A)\tkzLabelPoints[below left](B)
+		\tkzLabelPoints[right](C)
+		\tkzLabelPoints[below left](D)
+		\tkzMarkRightAngles[size=.15](A,B',D A,B,C)
+		\tkzDefPointBy[reflection=over D--A](B)\tkzGetPoint{B'}
+		\tkzLabelPoints[above right](B')
+		\tkzDrawSegments(A,C C,D D,A D,B')
+		\tkzDrawSegments[dashed](A,B B,D)
+		\tkzMarkAngles[size=.4](B,A,D)\tkzMarkAngles[size=.41](D,A,C)}
+\end{multicols}\vspace*{-.5cm}
+\noindent Biết rằng $\tan ADB=2$, xác định giá trị của $\sin B'DC$.
+\end{bt}
+\loigiai{Khi gấp tam giác $ADB$ sao cho đỉnh $B$ nằm trên $AC$, ta được hai tam giác $ABD$ và $AB'D$ bằng nhau. Theo giả thiết, ta có
+$$\sin B'DC=\sin(180^\circ-BDB')=\sin BDB'=\sin 2ADB=2\sin ADB\cos ADB.$$
+Ta dễ dàng chứng minh được $$2\sin ADB\cos ADB=\dfrac{2\tan ADB}{1+\tan^2ADB}=\dfrac{4}{5}.$$}
+\hetdoan
+\btap
+\luidong\cau{Tính giá trị biểu thức:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\cos38^o\cos22^o-\sin38^o\sin22^o$
+	\item $B=\sin36^o\cos6^o-\sin126^o\cos84^o$
+	\item $C=\sin15^o$
+	\item $D=\cos\dfrac{13\pi}{12}$
+	\item $E=\dfrac{1+\tan15^o}{1-\tan15^o}$
+	\item $F=\cos\dfrac{\pi}{17}\cos\dfrac{2\pi}{17}\cos\dfrac{4\pi}{17}\cos\dfrac{8\pi}{17}$
+	\item $G=\cos\dfrac{\pi}{15}+\cos\dfrac{3\pi}{15}+\cos\dfrac{5\pi}{15}+\cos\dfrac{7\pi}{15}+\cos\dfrac{9\pi}{15}+\cos\dfrac{11\pi}{15}+\cos\dfrac{13\pi}{15}$
+	\item $H=\tan9^o-\tan27^o-\tan63^o+\tan81^o$
+\end{enumerate}}
+\cau{Tính các giá trị lượng giác sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\tan\left(\alpha+\dfrac{\pi}{3}\right),\dfrac{\pi}{2}<\alpha<\pi$ và $\sin\alpha=\dfrac{3}{5}$.
+	\item $\cos\left(\dfrac{\pi}{3}-\alpha\right),\dfrac{3\pi}{2}<\alpha<2\pi$ và $\sin\alpha=-\dfrac{12}{13}$.
+	\item $\cos(\alpha+\beta)\cos(\alpha-\beta),\cos\alpha=\dfrac{1}{3},\cos\beta=\dfrac{1}{4}$.
+	\item $\sin2\alpha,\cos2\alpha,\dfrac{\pi}{2}<\alpha<\pi$ và $\sin\alpha=\dfrac{1}{3}$.
+	\item $\sin2\alpha, \dfrac{\pi}{2}<\alpha<\dfrac{3\pi}{4}$ và $\sin\alpha+\cos\alpha=\dfrac{1}{2}$.
+\end{enumerate}}
+\cau{Biến đổi các biểu thức sau thành tổng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\cos x\cos2x\cos3x$
+	\item $B=2\sin x\sin2x\sin3x$
+	\item $C=2\sin(a+b)\cos(a-b)$
+	\item $D=4\sin3x\sin2x\cos x$
+\end{enumerate}}
+\cau{Biến đổi các biểu thức sau thành tích
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=4\sin2x-3\cos2x-3(4\sin x-1)-6\sin^2x$
+	\item $B=(2\sin x+1)(3\cos4x+2\sin x-4)+4\cos^2x-3$
+	\item $C=2\sin^3x-\cos2x+\cos x$
+	\item $D=\sin x+\sin2x+\sin3x+\sin4x+\sin5x+\sin6x$
+	\item $E=1+\sin2x-\cos2x-\tan2x$
+\end{enumerate}}
+\cau{Rút gọn các biểu thức:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\sin x\cos x\cos2x$
+	\item $B=\sin^4x-\cos^4x$
+	\item $C=\cos x\cos2x\cos4x\cos8x\cos16x$
+	\item $D=\dfrac{\cos4x-\tan x}{\cos2x}$
+	\item $E=8\sin^4x-4\cos2x-\cos4x-5$
+	\item $F=2\sin x(\cos x+\cos3x+\cos5x)$
+	\item $G=\dfrac{\cos4x-\cos2x}{\sin4x-\sin2x}$
+	\item $H=\dfrac{\cos x-\cos2x+\cos3x}{\sin x-\sin2x+\sin3x}$
+	\item $K=1+4\cos x+2\cos2x+4\cos3x+\cos4x$
+	\item $L=\dfrac{\sin4x}{1+\cos4x}.\dfrac{\cos2x}{1+\cos2x}$
+\end{enumerate}}
+\cau{Xác định loại tam giác biết rằng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $3(\cos B+\sin A)+4(\sin B+\cos A)=10$
+	\item $\dfrac{\sin A+\cos B}{\sin B+\cos A}=\tan A$
+	\item $\cos A+\cos B+\cos C=1$
+	\item $\dfrac{\tan B}{\tan C}=\dfrac{\sin^2B}{\sin^2C}$
+	\item $\sin4A+\sin4B+\sin4C=0$
+\end{enumerate}}
+\cau{Hiệu điện thế và cường độ dòng điện trong một thiết bị điện lần lượt được cho bởi các biểu thức sau:
+	$$\begin{cases} u = 120\cos(100\pi t) \text{ (V)} \\ i = \sqrt{2}\cos\left(100\pi t - \dfrac{\pi}{4}\right) \text{ (A)} \end{cases}$$
+Biết rằng công suất tiêu thụ tức thời của thiết bị đó được tính theo công thức $P = u.i$ (W). Hãy viết biểu thức biểu thị công suất tiêu thụ tức thời ở dạng không có lũy thừa và tích của các biểu thức lượng giác.}
+\cau{Một vật thực hiện đồng thời hai dao động điều hòa có phương trình $x_1(t) = \sin\left(\pi t+\dfrac{\pi}{3}\right)$ và $x_2(t) = \cos\left(\pi t + \dfrac{\pi}{3}\right)$. Phương trình dao động tổng hợp của vật đó $x(t) = x_1(t) + x_2(t)$ được viết dưới dạng $x(t) = A\cos(\omega t + \varphi)$, tức là dao động tổng hợp của vật đó là dao động điều hòa. Hãy xác định pha ban đầu $\varphi$ ($-\pi<\varphi\leq\pi$) của dao động tổng hợp.}
+\luidong\cau{Có hai chung cư cao tầng xây cách nhau 20 m. Để đảm bảo an ninh, trên nóc của chung cư thứ hai, người ta lắp camera ở vị trí $C$. Gọi $A,B$ lần lượt là vị trí thấp nhất và cao nhất trên chung cư mà camera có thể quan sát được
+\hve{\draw[line width=1pt,red!50!black](-1,0)--(4.5,0);
+	\draw[fill=black!10] (-.5,0)rectangle(.5,3.2);
+	\draw[fill=black!10] (3,0)rectangle(4,4.5);
+	\node[below] at(.5,0) {$H$};\node[below] at(3,0) {$K$};
+	\node[above] at(.5,3.2) {$B$};\node[above] at(3,4.5) {$C$};
+	\draw[red!50!black] (.5,3.2)--(3,4.5)--(.5,.5)node[below right=-3pt,black]{$A$};}
+Xác định giá trị $\tan BCA$ (phạm vi camera có thể quan sát được), biết rằng $CK=32$ m, $AH=6$ m và $BH=24$ m.}
+\newcolumn\luidong\cau{Hình vẽ dưới đây mô phỏng cánh quạt của tuabin gió, với $M,N,P$ là các điểm đầu cánh quạt và mỗi cánh quạt dài $31$ m. Độ cao của điểm $M$ so với mặt đất là $30$ m, góc giữa các cánh quạt là $120^\circ$.\vspace*{-.5cm}
+\hve{[scale=.7]\foreach \x in {50,170,290}{
+		\fill[black!10,rotate around={\x:(0,5.8)}] (0,5.8)to[bend left=12](3.2,5.8)--(0,5.8)to[bend left=-12](3.2,5.8);
+		\draw[rotate around={\x:(0,5.8)}](0,5.8)to[bend left=12](3.2,5.8);
+		\draw[rotate around={\x:(0,5.8)}](0,5.8)to[bend left=-12](3.2,5.8);}
+	\tkzDefPoints{4/5.8/a,0/5.8/o}
+	\coordinate (M) at ($(290:3.2)+(0,5.8)$);
+	\tkzDrawSegments[dashed](o,M)
+	\tkzMarkAngle[size=.5](M,o,a)
+	\tkzLabelAngle[pos=.7](M,o,a){$\alpha$}
+	\draw[fill=black!30](-.5,0)--(-.5,.25)--(-.25,.25)--(0,6)--(.25,.25)--(.5,.25)--(.5,0);
+	\draw[fill=black!30] (0,5.8) circle(.3cm);
+	\node[right] at ($(290:3.2)+(0,5.8)$) {$M$};
+	\node[left] at ($(170:3.2)+(0,5.8)$) {$N$};
+	\node[above right] at ($(50:3.2)+(0,5.8)$) {$P$};
+	\draw[dashed] (-3,5.8)--(3,5.8);
+	\draw[line width=1pt,red!50!black](-3.5,0)--(3.5,0);
+	\draw[dashed,latex-latex] ($(290:3.2)+(0,5.8)$)--($(1.09446445864,0)$);
+	\draw[dashed,latex-latex] (3.5,5.8)--(3.5,0);
+	\node[right] at(1.09446445864,1.39649180674) {\footnotesize$30$ m};
+	\node[right] at(3,2.9) {\footnotesize$60$ m};}\vspace*{-.5cm}
+Khi cánh quạt $OM$ hợp với trục nằm ngang góc $\alpha$, hãy xác định giá trị của $\sin 2\alpha$.}
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Hàm số lượng giác}
+\bddoan
+\subsection{Định nghĩa hàm số lượng giác}
+\begin{dn}
+\begin{enumerate}
+	\item Quy tắc đặt tương ứng mỗi số thực $x$ với một số thực $\sin x$:
+	$$\sin:\R\to\R,x\mapsto y=\sin x$$
+	Được gọi là \textit{hàm số} $\sin$, kí hiệu $y=\sin x$.
+	\item Quy tắc đặt tương ứng mỗi số thực $x$ với một số thực $\cos x$:
+	$$\cos:\R\to\R,x\mapsto y=\cos x$$
+	Được gọi là \textit{hàm số} $\cos$, kí hiệu $y=\cos x$.
+	\item \textit{Hàm số} $\tan$, kí hiệu $y=\tan x$ là hàm số được xác định theo công thức:
+	$$y=\tan x=\dfrac{\sin x}{\cos x}~(\cos x\neq0)$$
+	Tập xác định của hàm số $y=\tan x$ là $D=\R\setminus\left\{\dfrac{\pi}{2}+k\pi\left|k\in\Z\right.\right\}$.\\[-5pt]
+	\item \textit{Hàm số} $\cot$, kí hiệu $y=\cot x$, là hàm số được xác định theo công thức:
+	$$y=\cot x=\dfrac{\cos x}{\sin x}~(\sin x\neq0)$$
+	Tập xác định của hàm số $y=\cot x$ là $D=\R\setminus\left\{k\pi\left|k\in\Z\right.\right\}$.
+\end{enumerate}
+\end{dn}
+\subsection{Tính tuần hoàn của hàm số lượng giác}
+\begin{dn}
+Hàm số $y=f(x)$ có tập xác định $D$ được gọi là \textit{hàm số tuần hoàn} nếu thoả mãn tồn tại số thực $T\neq0$ sao cho:
+\begin{enumerate}
+	\item Với mọi $x\in D$ thì $x+T \in D,\; x-T \in D$;
+	\item $f(x) = f(x+T)~\forall x\in D$ .
+\end{enumerate}
+Số thực $T$ trong định nghĩa được gọi là \textit{chu kì} của hàm số $y=f(x)$.
+\end{dn}
+Từ Định nghĩa 4.3.2 và Chú ý 4.1.3, ta dễ dàng chứng minh được định lý sau đây.
+\begin{dl}
+Các phát biểu sau đây là đúng:
+\begin{enumerate}[label=\arabic*., font=\normalfont]
+	\item Hàm số $y=\sin x$ là hàm số tuần hoàn với chu kì $T=2\pi$.
+	\item Hàm số $y=\cos x$ là hàm số tuần hoàn với chu kì $T=2\pi$.
+	\item Hàm số $y=\tan x$ là hàm số tuần hoàn với chu kì $T=\pi$.
+	\item Hàm số $y=\cot x$ là hàm số tuần hoàn với chu kì $T=\pi$.
+	\item Hàm số $y=A\sin\omega x$ và $y=A\cos\omega x$ có chu ký $T=\dfrac{2\pi}{|\omega|}$.
+\end{enumerate}
+\end{dl}
+\subsection{Tính chất và đồ thị của hàm số $y=\sin x$}
+Hàm số $y=\sin x$ có các tính chất sau:
+\begin{enumerate}
+	\item Hàm số có tập xác định $D=\R$, có tập giá trị $[-1;1]$.
+	\item Hàm số $y=\sin x$ là hàm số lẻ.
+	\item Hàm số $y=\sin x$ là hàm tuần hoàn có chu kì $2\pi$.
+	\item Hàm số $y=\sin x$ đòng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2}+k2\pi;\dfrac{\pi}{2}+k2\pi\right)$ và nghịch biến trên mỗi khoảng $\left(\dfrac{\pi}{2}+k2\pi;\dfrac{3\pi}{2}+k2\pi\right)$.
+\end{enumerate}
+
+Do hàm số $y=\sin x$ tuần hoàn theo chu kì $2\pi $ nên để xác định đồ thị hàm số $y=\sin x$ trên $\R$, ta chỉ cần vẽ đồ thị hàm số trên đoạn $[-\pi;\pi]$ sau đó dịch chuyển song song với trục hoành phần đồ thị đã vẽ sang phải và sang trái các đoạn có độ dài lần lượt $2\pi,4\pi,...,k2\pi$ ta thu được toàn bộ đồ thị của hàm số.
+\hve{\tkzDefPoints{-2.1*pi/0/x', 2.1*pi/0/x, 0/-1.4/y', 0/1.4/y, 0/0/O, -2*pi/0/a1,-1.5*pi/0/a2, -pi/0/a3, -0.5*pi/0/a4, 0.5*pi/0/a5, pi/0/a6, 1.5*pi/0/a7, 2*pi/0/a8, -2.5*pi/-1/b1, -0.5*pi/-1/b2, 1.5*pi/-1/b3, -1.5*pi/1/b4, 0.5*pi/1/b5, 0/1/q1, 0/-1/q2}
+	\tkzDrawSegments[dashed](b2,b3 b4,b5 b4,a2 a4,b2 a5,b5 a7,b3)
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=-2.1*pi:2.1*pi, samples=100,\maudt] plot (\x,{sin(\x r)});
+	\tkzLabelPoint[above left=-3pt](a1){$-2\pi$}
+	\tkzLabelPoint[below](a2){$-\dfrac{3\pi}{2}$}
+	\tkzLabelPoint[below left=-3pt](a3){$-\pi$}
+	\tkzLabelPoint[above](a4){$-\dfrac{\pi}{2}$}
+	\tkzLabelPoint[below](a5){$\dfrac{\pi}{2}$}
+	\tkzLabelPoint[above](a6){$\pi$}
+	\tkzLabelPoint[above](a7){$\dfrac{3\pi}{2}$}
+	\tkzLabelPoint[below](a8){$2\pi$}
+	\tkzLabelPoint[above right](q1){$1$}
+	\tkzLabelPoint[below right](q2){$-1$}}\vs
+\subsection{Tính chất và đồ thị của hàm số $y=\cos x$}
+Hàm số $y=\cos x$ có các tính chất sau:
+\begin{enumerate}
+	\item Hàm số có tập xác định $D=\R$, có tập giá trị $[-1;1]$.
+	\item Hàm số $y=\cos x$ là hàm số chẵn.
+	\item Hàm số $y=\cos x$ là hàm tuần hoàn có chu kì $2\pi$.
+	\item Hàm số $y=\cos x$ đòng biến trên mỗi khoảng $\left(-\pi+k2\pi;k2\pi\right)$ và nghịch biến trên mỗi khoảng $\left(k2\pi;\pi+k2\pi\right)$.
+\end{enumerate}
+
+Do hàm số $y=\cos x$ tuần hoàn theo chu kì $2\pi$ nên để xác định đồ thị hàm số $y=\cos x$ trên $\R$, ta chỉ cần vẽ đồ thị hàm số trên đoạn $[-\pi;\pi]$ sau đó dịch chuyển song song với trục hoành phần đồ thị đã vẽ sang phải và sang trái các đoạn có độ dài lần lượt $2\pi,4\pi,...,k2\pi$ ta thu được toàn bộ đồ thị của hàm số.
+\hve{\tkzDefPoints{-2.1*pi/0/x', 2.1*pi/0/x, 0/-1.4/y', 0/1.4/y, 0/0/O, -2.5*pi/0/a1, -1.5*pi/0/a2, -0.5*pi/0/a3, 0.5*pi/0/a4, 1.5*pi/0/a5, 2.5*pi/0/a6, -2*pi/0/b1, -pi/0/b2, pi/0/b3, 2*pi/0/b4, -2*pi/1/c1, -pi/-1/c2, pi/-1/c3, 2pi/1/c4, 0/1/d1, 0/-1/d2}
+	\tkzDrawSegments[dashed](b1,c1 b2,c2 b3,c3 c1,c4 c2,c3 b4,c4)
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3](O)\tkzLabelPoints[below right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=-2.1*pi:2.1*pi, samples=100,\maudt] plot (\x,{cos(\x r)});
+	\tkzLabelPoint[below](a2){$-\dfrac{3\pi}{2}$}
+	\tkzLabelPoint[below](a3){$-\dfrac{\pi}{2}$}
+	\tkzLabelPoint[above](a4){$\dfrac{\pi}{2}$}
+	\tkzLabelPoint[below](a5){$\dfrac{3\pi}{2}$}
+	\tkzLabelPoint[below](b1){$-2\pi$}
+	\tkzLabelPoint[above](b2){$-\pi$}
+	\tkzLabelPoint[above](b3){$\pi$}
+	\tkzLabelPoint[below](b4){$2\pi$}
+	\tkzLabelPoint[above right](d1){$1$}
+	\tkzLabelPoint[below right](d2){$1$}}
+\subsection{Tính chất và đồ thị của hàm số $y=\tan x$}
+Hàm số $y=\tan x$ có các tính chất sau:
+\begin{enumerate}
+	\item Hàm số có tập xác định $D=\R\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$, có tập giá trị $\R$.
+	\item Hàm số $y=\tan x$ là hàm số lẻ.
+	\item Hàm số $y=\tan x$ là hàm tuần hoàn có chu kì $\pi$.
+	\item Hàm số $y=\tan x$ đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2}+k\pi;\dfrac{\pi}{2}+k\pi\right)$ .
+\end{enumerate}
+
+Đồ thị hàm số $y=\tan x$ trên $D$:
+\vspace*{-1cm}\hve{\tkzDefPoints{-2.1*pi/0/x', 2.1*pi/0/x, 0/-3.1/y', 0/3.7/y, 0/0/O
+		-2.5*pi/0/a1, -1.5*pi/0/a2, -0.5*pi/0/a3, 0.5*pi/0/a4, 1.5*pi/0/a5, 
+		2.5*pi/0/a6}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=-0.4*pi:0.4*pi, samples=100,\maudt] plot (\x,{tan(\x r)});
+	\draw[domain=-1.4*pi:-0.6*pi, samples=100,\maudt] plot (\x,{tan(\x r)});
+	\draw[domain=-2.1*pi:-1.6*pi, samples=100,\maudt] plot (\x,{tan(\x r)});
+	\draw[domain=0.6*pi:1.4*pi, samples=100,\maudt] plot (\x,{tan(\x r)});
+	\draw[domain=1.6*pi:2.1*pi, samples=100,\maudt] plot (\x,{tan(\x r)});
+	\draw[dashed] (-1.5*pi,-3)--(-1.5*pi,3);
+	\draw[dashed] (-0.5*pi,-3)--(-0.5*pi,3);
+	\draw[dashed] (0.5*pi,-3)--(0.5*pi,3);
+	\draw[dashed] (1.5*pi,-3)--(1.5*pi,3);
+	\tkzLabelPoint[below left](a2){$-\dfrac{3\pi}{2}$}
+	\tkzLabelPoint[below left](a3){$-\dfrac{\pi}{2}$}
+	\tkzLabelPoint[below left](a4){$\dfrac{\pi}{2}$}
+	\tkzLabelPoint[below left](a5){$\dfrac{3\pi}{2}$}}
+\subsection{Tính chất và đồ thị của hàm số $y=\cot x$}
+Hàm số $y=\cot x$ có các tính chất sau:
+\begin{enumerate}
+	\item Hàm số có tập xác định $D=\R\setminus\left\{k\pi|k\in \Z\right\}$, có tập giá trị $\R$.
+	\item Hàm số $y=\cot x$ là hàm số lẻ.
+	\item Hàm số $y=\cot x$ là hàm tuần hoàn có chu kì $\pi$.
+	\item Hàm số $y=\cot x$ nghịch biến trên mỗi khoảng $\left(k\pi;\pi+k\pi\right)$ .
+\end{enumerate}
+
+Đồ thị hàm số $y=\cot x$ trên $D$ có dạng:
+\hve{\tkzDefPoints{-2.1*pi/0/x', 2.1*pi/0/x, 0/-3.1/y', 0/3.5/y, 0/0/O,
+		-2*pi/0/a1, -1*pi/0/a2, pi/0/a3, 2*pi/0/a4}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3](O)\tkzLabelPoints[below right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=1.1*pi:1.9*pi, samples=100,\maudt] plot (\x,{cot(\x r)});
+	\draw[domain=-0.9*pi:-0.1*pi, samples=100,\maudt] plot (\x,{cot(\x r)});
+	\draw[domain=-1.9*pi:-1.1*pi, samples=100,\maudt] plot (\x,{cot(\x r)});
+	\draw[dashed] (-2*pi,-3)--(-2*pi,3);
+	\draw[dashed] (-1*pi,-3)--(-1*pi,3);
+	\draw[dashed] (1*pi,-3)--(1*pi,3);
+	\draw[dashed] (2*pi,-3)--(2*pi,3);
+	\tkzLabelPoint[below left](a1){$-2\pi$}
+	\tkzLabelPoint[below left](a2){$-\pi$}
+	\tkzLabelPoint[below left](a3){$\pi$}
+	\tkzLabelPoint[below left](a4){$2\pi$}}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Tìm tập xác định của các hàm số sau:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $y=\sin\dfrac{4}{x}$.
+	\item $y=\dfrac{\sqrt{4\pi^2-x^2}}{\cos x}$.
+	\item $y=\dfrac{1+\sin x}{\sin x}$.
+	\item $y=\sqrt{\dfrac{1-\cos x}{\sin^2x}}$.
+	\item $y=\dfrac{\tan2x}{1+\cos^2x}$.
+	\item $y=\dfrac{\tan2x}{\sqrt{1-\sin x}}$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item 	Hàm số xác định khi $\dfrac{4}{x}$ xác định $\Leftrightarrow x\neq0$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=\R\setminus\{0\}$.
+\item Hàm số xác định khi $\he{4\pi^2-x^2\geq0\\\cos x\neq0}\Leftrightarrow\he{-2\pi\leq x\leq2\pi\\x\neq\dfrac{\pi}{2}+k\pi}~(k\in\Z)$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=[-2\pi;2\pi]\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$.
+\item Hàm số xác định khi $\sin x\neq0\Leftrightarrow x\neq k\pi~(k\in\Z)$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=\R\setminus\left\{k\pi|k\in\Z\right\}$.
+\item Hàm số xác định khi $\he{\dfrac{1-\cos^2x}{\sin^2x}\geq0\\[5pt]\sin^2x\neq0}$\\[5pt]
+	Mặt khác, vì $-1\leq\cos x\leq1\Rightarrow0\leq1-\cos x\leq2$, hay $$\dfrac{1-\cos^2x}{\sin^2x}\geq0~\forall x\in\R\setminus\{x|\sin x\neq0\}$$
+	Ta có $\sin x\neq0\Leftrightarrow x\neq k\pi~(k\in\Z)$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=\R\setminus\left\{k\pi|k\in\Z\right\}$.
+\item Hàm số xác định khi $\he{2x\neq\dfrac{\pi}{2}+k\pi\\[5pt]1+\cos^2x\neq0}$.\\[5pt]
+	Mặt khác, vì $-1\leq\cos x\leq1\Rightarrow1\leq1+\cos^2x\leq2$, hay $$1+\cos^2x~\forall x\in\R.$$
+	Ta có $2x\neq\dfrac{\pi}{2}+k\pi\Leftrightarrow x\neq\dfrac{\pi}{4}+k\dfrac{\pi}{2}~(k\in\Z)$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=\R\setminus\left\{\dfrac{\pi}{4}+k\dfrac{\pi}{2}|k\in\Z\right\}$.
+\item Hàm số xác định khi $\he{2x\neq\dfrac{\pi}{2}+k\pi\\[5pt]1-\sin x>0}$.\\[5pt]
+	Mặt khác, vì $-1\leq\sin x\leq1\Rightarrow0\leq1-\sin x\leq2$, do đó  $$1-\sin x>0\Leftrightarrow \sin x\neq1\Leftrightarrow x\neq\dfrac{\pi}{2}+k2\pi~(k\in\Z).$$
+	Ta có $2x\neq\dfrac{\pi}{2}+k\pi\Leftrightarrow x\neq\dfrac{\pi}{4}+k\dfrac{\pi}{2}~(k\in\Z)$.\\[5pt]
+	Vậy tập xác định của hàm số là $D=\R\setminus\left\{\dfrac{\pi}{4}+k\dfrac{\pi}{2};\dfrac{\pi}{2}+k2\pi|k\in\Z\right\}$.
+\end{enumerate}}
+\begin{bt}
+Xét tính chẵn, lẻ của các hàm số sau: 
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $y=\sin3x$.
+	\item $y=\tan|x|$.
+	\item $y=\tan x+2\sin x$
+	\item $y=\sin2x\cos3x$.
+	\item $y=\dfrac{\cos2x}{2+\tan^23x}$.
+	\item $y=\dfrac{\sin x+\cos x}{\sin x-\cos x}$
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{
+\luidong\begin{enumerate}
+\item $y=\sin3x$
+\begin{itemize}
+	\item Tập xác định của hàm số $D=\R$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$f(-x)=\sin(-3x)=-\sin3x=-f(x)$$
+\end{itemize}
+Vậy hàm số $y=\sin3x$ là hàm số lẻ.
+\item $y=\tan|x|$
+\begin{itemize}
+	\item Tập xác định của hàm số $D=\R\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$f(-x)=\tan|-x|=-\tan|x|=f(x)$$
+\end{itemize}
+Vậy hàm số $y=\tan|x|$ là hàm số chẵn.
+\item $y=\tan x+2\sin x$
+\begin{itemize}
+	\item Tập xác định của hàm số $D=\R\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$\begin{aligned}
+		f(-x)=\tan(-x)+2\sin(-x)&=-\tan x-2\sin x\\&=-(\tan x+2\sin x)=-f(x)
+	\end{aligned}$$
+\end{itemize}
+Vậy hàm số $y=\tan x+2\sin x$ là hàm số lẻ.
+\item $y=\sin2x\cos3x$
+\begin{itemize}
+	\item Tập xác định của hàm số $D=\R$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$\begin{aligned}
+		f(-x)=y=\sin(-2x)\cos(-3x)&=(-\sin2x)(-\cos3x)\\
+		&=\sin2x\cos3x=f(x)
+	\end{aligned}$$
+\end{itemize}
+Vậy hàm số $y=\sin2x\cos3x$ là hàm số chẵn.
+\item $y=\dfrac{\cos2x}{2+\tan^23x}$
+\begin{itemize}
+	\item Tập xác định của hàm số $D=\R\setminus\left\{\dfrac{\pi}{6}+k\dfrac{\pi}{3}|k\in\Z\right\}$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$\begin{aligned}
+		f(-x)=\dfrac{\cos(-2x)}{2+\tan^2(-3x)}&=\dfrac{\cos2x}{2+\tan^23x}=f(x)
+	\end{aligned}$$
+\end{itemize}
+Vậy hàm số $y=\dfrac{\cos2x}{2+\tan^23x}$ là hàm số chẵn.
+\item $y=\dfrac{\sin x+\cos x}{\sin x-\cos x}$
+\begin{itemize}
+	\item Tập xác định của hàm số
+	$$\sin x-\cos x\neq0\Leftrightarrow\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)\neq0\Leftrightarrow x\neq\dfrac{\pi}{4}+k\pi$$
+	\sr Tập xác định $D=\R\setminus\left\{\dfrac{\pi}{4}+k\pi|k\in\Z\right\}$.
+	\item Dễ thấy với mỗi $x\in D$, khi đó $-x\in D$.
+	\item Ta có:
+	$$\begin{aligned}
+		f(-x)=\dfrac{\sin(-x)+\cos(-x)}{\sin(-x)-\cos(-x)}
+		&=\dfrac{-\sin x+\cos x}{-\sin x-\cos x}\neq f(x)\neq-f(x)
+	\end{aligned}$$
+\end{itemize}
+Vậy hàm số đã cho không chẵn, không lẻ.
+\end{enumerate}}
+\newpage\begin{bt}
+Tìm giá trị lớn nhất, nhỏ nhất (nếu có) của các hàm số:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $y=3\sin\left(x-\dfrac{\pi}{6}\right)+1$\\[-3pt]
+	\item $y=4+5\cos\left(3x+\dfrac{\pi}{3}\right)$\\[-3pt]
+	\item $y=\sqrt{1+\cos2x}-5$
+	\item $y=2-\sqrt{4+2\sin5x}$\\[-3pt]
+	\item $y=\sin x+\cos x$\\[-3pt]
+	\item $y=\sqrt{3}\sin2x-\cos2x$
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item $y=3\sin\left(x-\dfrac{\pi}{6}\right)+1$\\[5pt]
+Ta có $-1\leq\sin\left(x-\dfrac{\pi}{6}\right)\leq1\Leftrightarrow-2\leq3\sin\left(x-\dfrac{\pi}{6}\right)+1\leq4$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\sin\left(x-\dfrac{\pi}{6}\right)=1\Leftrightarrow x-\dfrac{\pi}{6}=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{2\pi}{3}+k2\pi~(k\in\Z)$
+	\item $\sin\left(x-\dfrac{\pi}{6}\right)=-1\Leftrightarrow x-\dfrac{\pi}{6}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{3}+k2\pi~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=4~\text{khi}~x=\dfrac{2\pi}{3}+k2\pi\\[5pt]
+	\min y=-2~\text{khi}~x=-\dfrac{\pi}{3}+k2\pi}~(k\in\Z)$.
+\item $y=4+5\cos\left(3x+\dfrac{\pi}{3}\right)$\\[5pt]
+Ta có $-1\leq\cos\left(3x+\dfrac{\pi}{3}\right)\leq1\Leftrightarrow-1\leq4+5\cos\left(3x+\dfrac{\pi}{3}\right)\leq9$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\cos\left(3x+\dfrac{\pi}{3}\right)=1\Leftrightarrow 3x+\dfrac{\pi}{3}=k2\pi\Leftrightarrow x=-\dfrac{\pi}{9}+k\dfrac{2\pi}{3}~(k\in\Z)$
+	\item $\cos\left(3x+\dfrac{\pi}{3}\right)=-1\Leftrightarrow 3x+\dfrac{\pi}{3}=\pi+k2\pi\Leftrightarrow x=\dfrac{2\pi}{9}+k\dfrac{2\pi}{3}~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=9~\text{khi}~x=-\dfrac{\pi}{9}+k\dfrac{2\pi}{3}\\[8pt]
+	\min y=-1~\text{khi}~x=\dfrac{2\pi}{9}+k\dfrac{2\pi}{3}}~(k\in\Z)$.
+\item $y=\sqrt{1+\cos2x}-5$\\[5pt]
+Ta có $-1\leq\cos2x\leq1\Leftrightarrow0\leq1+\cos2x\leq2\Leftrightarrow
+-5\leq\sqrt{1+\cos2x}-5\leq\sqrt{2}-5$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\cos2x=1\Leftrightarrow 2x=k2\pi\Leftrightarrow x=k\pi~(k\in\Z)$
+	\item $\cos2x=-1\Leftrightarrow 2=\pi+k2\pi\Leftrightarrow x=\dfrac{\pi}{2}+k\pi~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=\sqrt{2}-5~\text{khi}~x=k\pi\\[5pt]
+	\min y=-5~\text{khi}~x=\dfrac{\pi}{2}+k\pi}~(k\in\Z)$.
+\item $y=2-\sqrt{4+2\sin5x}$\\[5pt]
+Ta có $\begin{aligned}[t]
+	-2\leq2\sin5x\leq2&\Leftrightarrow2\leq4+2\sin5x\leq6\\[5pt]
+	&\Leftrightarrow-\sqrt{6}\leq-\sqrt{4+2\sin5x}\leq-\sqrt{2}\\[5pt]
+	&\Leftrightarrow2-\sqrt{6}\leq2-\sqrt{4+2\sin5x}\leq2-\sqrt{2}
+\end{aligned}$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\sin5x=1\Leftrightarrow 5x=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{10}+k\dfrac{2\pi}{5}~(k\in\Z)$
+	\item $\sin5x=-1\Leftrightarrow 5x=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{10}+k\dfrac{2\pi}{5}~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=2+\sqrt{2}~\text{khi}~x=-\dfrac{\pi}{10}+k\dfrac{2\pi}{5}\\[5pt]
+	\min y=2-\sqrt{6}~\text{khi}~x=\dfrac{\pi}{10}+k\dfrac{2\pi}{5}}~(k\in\Z)$.
+\item $y=\sin x+\cos x=\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)$\\[5pt]
+Ta có $-1\leq\sin\left(x+\dfrac{\pi}{4}\right)\leq1
+\Leftrightarrow-\sqrt{2}\leq\sin\left(x+\dfrac{\pi}{4}\right)\leq\sqrt{2}$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\sin\left(x+\dfrac{\pi}{4}\right)=1\Leftrightarrow x+\dfrac{\pi}{4}=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{4}+k2\pi~(k\in\Z)$
+	\item $\sin\left(x+\dfrac{\pi}{4}\right)=-1\Leftrightarrow x+\dfrac{\pi}{4}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{3\pi}{4}+k2\pi~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=\sqrt{2}~\text{khi}~x=\dfrac{\pi}{4}+k2\pi\\[5pt]
+	\min y=-\sqrt{2}~\text{khi}~x=-\dfrac{3\pi}{4}+k2\pi}~(k\in\Z)$.
+\item $\begin{aligned}[t]
+	y=\sqrt{3}\sin2x-\cos2x&=2\left(\dfrac{\sqrt{3}}{2}\sin2x-\dfrac{1}{2}\cos2x\right)\\
+	&=2\left(\cos\dfrac{\pi}{6}\sin2x-\sin\dfrac{\pi}{6}\cos2x\right)=2\sin\left(2x-\dfrac{\pi}{6}\right)
+\end{aligned}$\\[5pt]
+Ta có $-1\leq\sin\left(2x-\dfrac{\pi}{6}\right)\leq1
+\Leftrightarrow-2\leq2\sin\left(2x-\dfrac{\pi}{6}\right)\leq2$.\\[5pt]
+Mặt khác:
+\begin{itemize}
+	\item $\sin\left(2x-\dfrac{\pi}{6}\right)=1\Leftrightarrow 2x-\dfrac{\pi}{6}=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{3}+k\pi~(k\in\Z)$
+	\item $\sin\left(2x-\dfrac{\pi}{6}\right)=-1\Leftrightarrow 2x-\dfrac{\pi}{6}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{6}+k\pi~(k\in\Z)$
+\end{itemize}
+Vậy $\he{\max y=2~\text{khi}~x=\dfrac{\pi}{3}+k\pi\\[5pt]
+	\min y=-2~\text{khi}~x=-\dfrac{\pi}{6}+k\pi}~(k\in\Z)$.
+	\end{enumerate}}
+\begin{bt}
+Tìm giá trị lớn nhất, nhỏ nhất của hàm số:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $y=\sin^4x+\cos^4x$
+		\item $y=\cos^2x+2\sin x+2$
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $\begin{aligned}[t]
+		y=\sin^4x+\cos^4x&=\left(\sin^2x\right)^2+2\sin^2x\cos^2x+\left(\cos^2x\right)^2-2\sin^2x\cos^2x\\&=1-\dfrac{\sin^22x}{2}
+	\end{aligned}$.\\
+	Ta có $0\leq\sin^22x\leq1\Leftrightarrow\dfrac{1}{2}\leq1-\dfrac{\sin^22x}{2}\leq1$.
+	Mặt khác:\begin{itemize}
+		\item $\sin^22x=1\Leftrightarrow\sin2x=\pm1\Leftrightarrow2x=\pm\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\pm\dfrac{\pi}{4}+k\pi~(k\in\Z)$.
+		\item $\sin^22x=0\Leftrightarrow\sin2x=0\Leftrightarrow2x=k\pi\Leftrightarrow x=k\dfrac{\pi}{2}~(k\in\Z)$.
+	\end{itemize}
+	Vậy $\he{\max y=1~\text{khi}~x=k\dfrac{\pi}{2}\\[5pt]
+		\min y=\dfrac{1}{2}~\text{khi}~x=\pm\dfrac{\pi}{4}+k\pi}~(k\in\Z)$.
+	\item \textbf{\mau\itshape Cách 1: Xét trực tiếp hàm số lượng giác}
+	$$\begin{aligned}[t]
+		y=\cos^2x+2\sin x+2&=1-\sin^2x+2\sin x+2=-(\sin x-1)^2+4.
+	\end{aligned}$$
+	Ta có $-2\leq\sin x-1\leq0\Leftrightarrow0\leq(\sin x-1)^2\leq4
+	\Leftrightarrow0\leq-(\sin x-1)^2+4\leq4$.\\
+	Mặt khác \begin{itemize}
+		\item $\sin x=1\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi~(k\in\Z)$.
+		\item $\sin x=-1\Leftrightarrow x=-\dfrac{\pi}{2}+k2\pi~(k\in\Z)$.
+	\end{itemize}
+	Vậy $\he{\max y=4~\text{khi}~x=\dfrac{\pi}{2}+k2\pi\\[5pt]
+		\min y=0~\text{khi}~x=-\dfrac{\pi}{2}+k2\pi}~(k\in\Z)$.\\[5pt]
+	\textbf{\mau\itshape Cách 2: Đặt ẩn phụ}
+	$$\begin{aligned}[t]
+		y=\cos^2x+2\sin x+2&=1-\sin^2x+2\sin x+2.
+	\end{aligned}$$
+	Đặt $\sin x=t~(-1\leq t\leq1)$, khi đó hàm số trở thành $y=-t^2+2t+3$.
+	Xét hàm số $y=-t^2+2t+3$ trên đoạn $[-1;1]$. Ta có bảng biến thiên hàm số:
+	\hve{\tkzTabInit[nocadre=true,espcl=2,lgt=1]{$t$/1,$y$/2}{$-\infty$,$-1$,$1$,$+\infty$}
+		\tkzTabVar{-/$-\infty$,R/,+/$4$,-/$-\infty$}
+		\tkzTabIma{1}{3}{2}{$0$}}
+	Từ bảng biến thiên, ta có:
+	\begin{itemize}
+		\item $\max y=4\Leftrightarrow t=1\Leftrightarrow \sin x=1\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi$.
+		\item $\max y=0\Leftrightarrow t=-1\Leftrightarrow \sin x=1\Leftrightarrow x=-\dfrac{\pi}{2}+k2\pi$.
+	\end{itemize}
+	Vậy $\he{\max y=4~\text{khi}~x=\dfrac{\pi}{2}+k2\pi\\[5pt]
+		\min y=0~\text{khi}~x=-\dfrac{\pi}{2}+k2\pi}~(k\in\Z)$.\\[5pt]
+\end{enumerate}}
+\begin{bt}
+Xác định giá trị nhỏ nhất, giá trịlớn nhất của hàm số $$y=4\cos^2x-4\cos x+3$$ trên đoạn $\left[\dfrac{\pi}{3};\dfrac{5\pi}{6}\right]$.
+\end{bt}
+\loigiai{Với $x$ trên đoạn $\left[\dfrac{\pi}{3};\dfrac{5\pi}{6}\right]$, khi đó $-\dfrac{\sqrt{3}}{2}\leq\cos x\leq\dfrac{1}{2}$.\\[5pt]
+Đặt $\cos x=t~\left(-\dfrac{\sqrt{3}}{2}\leq t\leq\dfrac{1}{2}\right)$. Hàm số trở thành $y=4t^2-4t+3$.\\
+Xét hàm số $y=4t^2-4t+3$ trên đoạn $\left[-\dfrac{\sqrt{3}}{2};\dfrac{1}{2}\right]$ ta có bảng biến thiên dạng:
+\hve{\tkzTabInit[nocadre=true, espcl=3,lgt=1]{$t$/1.5,$y$/2.5}{$-\infty$,$-\dfrac{\sqrt{3}}{2}$,$\dfrac{1}{2}$,$+\infty$}
+	\tkzTabVar{+/$+\infty$,R/,-/$2$, +/$+\infty$}
+	\tkzTabIma{1}{3}{2}{$6-2\sqrt{3}$}}
+Từ bảng biến thiên, ta thấy:
+\begin{itemize}
+	\item $\max y=6-2\sqrt{3}$ khi $t=-\dfrac{\sqrt{3}}{2}\Leftrightarrow\cos x=-\dfrac{\sqrt{3}}{2}\Leftrightarrow x=\dfrac{5\pi}{6}$.
+	\item $\max y=2$ khi $t=\dfrac{1}{2}\Leftrightarrow\cos x=\dfrac{1}{2}\Leftrightarrow x=\dfrac{\pi}{3}$.
+\end{itemize}}
+\begin{bt}
+Xác định giá trị lớn nhất, nhỏ nhất của hàm số $y=a\sin x+b\cos x$ với $a,b\in\R$.
+\end{bt}
+\loigiai{Hàm số đã cho tương đương với:
+$$\begin{aligned}
+	y=a\sin x+b\cos x=\sqrt{a^2+b^2}\left(\dfrac{a}{\sqrt{a^2+b^2}}\sin x+\dfrac{b}{\sqrt{a^2+b^2}}\cos x\right).
+\end{aligned}$$
+Dễ thấy $\left(\dfrac{a}{\sqrt{a^2+b^2}}\right)^2+\left(\dfrac{b}{\sqrt{a^2+b^2}}\right)^2=1$, do đó tồn tại $\alpha$ sao cho $$\cos\alpha=\dfrac{a}{\sqrt{a^2+b^2}}~\text{và}~\sin\alpha=\dfrac{b}{\sqrt{a^2+b^2}}.$$
+Hàm số được viết lại dạng:
+$$y=\sqrt{a^2+b^2}\left(\cos\alpha\sin x+\sin\alpha\cos x\right)=\sqrt{a^2+b^2}\sin(\alpha+x).$$
+Ta có $-\sqrt{a^2+b^2}\leq y\leq\sqrt{a^2+b^2}$. Mặt khác
+\begin{itemize}
+	\item $\sin(\alpha+x)=1\Leftrightarrow x+\alpha=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{2}-\alpha+k2\pi~(k\in\Z)$.
+	\item $\sin(\alpha+x)=-1\Leftrightarrow x+\alpha=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{2}-\alpha+k2\pi~(k\in\Z)$.
+\end{itemize}
+Vậy $\he{\max y=\sqrt{a^2+b^2}~\text{khi}~x=\dfrac{\pi}{2}-\alpha+k2\pi\\
+	\min y=-\sqrt{a^2+b^2}~\text{khi}~x=-\dfrac{\pi}{2}-\alpha+k2\pi}$ $(k\in\Z)$.}
+\begin{nxet}
+	Với bài toán trên, ta có thể xác định góc $\alpha$ thoả mãn:
+	$$\sin\alpha=\dfrac{a}{\sqrt{a^2+b^2}}~\text{và}~\cos\alpha=\dfrac{b}{\sqrt{a^2+b^2}}.$$
+	Khi đó hàm số trở thành $y=\sqrt{a^2+b^2}\left(\sin\alpha\sin x+\cos\alpha\cos x\right)=\sqrt{a^2+b^2}\cos(x-\alpha)$
+\end{nxet}
+\begin{bt}
+	Huyết áp là áp lực máu cần thiết tác động lên thành động mạch nhằm đưa máu đi nuôi dưỡng các mô trong cơ thể. Nhờ lực co bóp của tim và sức cản của động mạch mà huyết áp được tạo ra. Giá trị huyết áp của người đó thay đổi theo thời gian được cho bởi công thức:
+	$$p(t) = 115 + 25\sin(160\pi t),$$
+	trong đó $p(t)$ là huyết áp tính theo đơn vị mmHg (mm thuỷ ngân) và thời gian $t$ tính theo đơn vị phút. Biết rằng huyết áp tối đa và huyết áp tối thiểu được gọi tương ứng là huyết áp tâm thu và huyết áp tâm trương. Tính chỉ số huyết áp của người đó, biết rằng chỉ số huyết áp của chúng ta được tính bằng huyết áp tâm thu/huyết áp tâm trương.
+\end{bt}
+\loigiai{Từ giả thiết đề ra, ta có thể thấy rằng huyết áp tâm thu và huyết áp tâm trương của một người chính là giá trị lớn nhất và giá trị lớn 1nhất của hàm số $p(t)$. Với mỗi giá trị của $t$, ta có
+$$90\leq 115+25\sin(160\pi t)\leq 140.$$
+Vậy huyết áp tâm thu và huyết áp tâm trương của người đó lần lượt là 140, 90. Do đó chỉ số huyết áp là $\dfrac{140}{90}=\dfrac{14}{9}$.}
+\begin{bt}
+Độ cao của mực nước (đơn vị: mét) của một con kênh lên xuống theo thuỷ triều. Người ta xác định được độ sâu của mực nước phụ thuộc theo thời gian $t$ (giờ) trong ngày xác định bởi công thức
+$$h(t)=12-3\cos\left(\dfrac{\pi}{12}t+\dfrac{\pi}{6}\right).$$
+Xác định mực nước thấp nhất và cao nhất của con kênh và khoảng thời gian nước lên, xuống trong 1 ngày đêm.
+\end{bt}
+\loigiai{Từ giả thiết, ta thấy rằng mực nước thấp nhất và cao nhất của con kênh chính là giá trị lớn nhất, nhỏ nhất của hàm số $h(t)$ trong đoạn $[0;24]$. Với $0\leq t\leq 24$, khi đó $\dfrac{\pi}{6}\leq\dfrac{\pi}{12}t+\dfrac{\pi}{6}\leq 2\pi+\dfrac{\pi}{6}$, do đó
+$$9\leq 12-3\cos\left(\dfrac{\pi}{12}t+\dfrac{\pi}{6}\right)\leq 15.$$
+Vậy độ sâu lớn nhất của mực nước là 15 m, ứng với 
+$$\cos\left(\dfrac{\pi}{12}t+\dfrac{\pi}{6}\right)=-1\Leftrightarrow \dfrac{\pi}{12}t+\dfrac{\pi}{6}=\pi
+\Leftrightarrow t=10,$$
+và độ sâu thấp nhất của mực nước là $9$ m, ứng với
+$$\cos\left(\dfrac{\pi}{12}t+\dfrac{\pi}{6}\right)=1\Leftrightarrow \dfrac{\pi}{12}t+\dfrac{\pi}{6}=2\pi
+\Leftrightarrow t=22.$$
+Ta xác định đồ thị của hàm $h(t)$ trên $[0;24]$ có dạng
+\hve{[xscale=.5,yscale=.3]
+	\tkzDefPoints{-1/0/x', 25/0/x, 0/-1/y', 0/16/y, 0/0/O}
+	\htd
+	\foreach \x in {2,4,6,...,24}{\tdx;}
+	\draw[domain=0:24, samples=100,\maudt] plot (\x,{12 - 3*cos((.2617993878*(\x) + .5235987756) r)});
+	\draw[dashed] (0,15)node[left]{\footnotesize$15$}--(25,15);
+	\draw[dashed] (0,9)node[left]{\footnotesize$9$}--(25,9);
+	\draw[dashed] (10,0)--(10,15);\draw[dashed] (22,0)--(22,9);
+	\draw[dashed] (24,0)--(24,15);}
+Từ đồ thị hàm số, ta thấy mực nước tăng lên từ $0$ giờ đến độ cao lớn nhất vào lúc 10 giờ, sau đó giảm đến độ sâu thấp nhất lúc 22 giờ, từ 22 giờ đến 24 giờ mực nước tăng lại.}
+\hetdoan
+\btap
+\luidong\cau{Tìm tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\cos\sqrt{2x}$
+	\item $y=\sin\left(\dfrac{5x}{{{x}^{2}}-1}\right)$ 
+	\item $y=\sqrt{\sin x}$
+	\item $y=\sqrt{2-\sin x}$
+	\item $y=\tan\left(x-\dfrac{\pi}{6}\right)$
+	\item $y=\cot\left(x+\dfrac{\pi}{3}\right)$ 
+	\item $y=\dfrac{\sin x}{\cos\left(\pi-x\right)}$
+	\item $y=\dfrac{1}{\tan x-1}$ 
+	\item $y=\cos2x+\dfrac{1}{\cos x}$
+	\item $y=\dfrac{3\cos2x}{\sin3x\cos3x}$ 
+	\item $y=\sqrt{\dfrac{\cos x+4}{\sin x+1}}$
+	\item $y=\sqrt{\pi ^2-4x^2}+\tan2x$ 
+	\item $y=\dfrac{\tan\left( x-\dfrac{\pi}{4}\right)}{1-\cos\left(x+\dfrac{\pi}{3}\right)}$
+	\item $y=\sqrt{\dfrac{2+\sin x}{1+\cos x}}$ 
+	\item $y=\dfrac{\sqrt{x}}{\sin\pi x}$
+	\item $y=\dfrac{\cos2x}{1-\sin x}$ 
+	\item $y=\sqrt{2+\sin x}-\dfrac{1}{\tan^2x-1}$
+	\item $y=\cot\left(x+\dfrac{\pi}{6}\right)+\sqrt{\dfrac{1+\cos x}{1-\cos x}}$ 
+	\item $y=\dfrac{1+\cot\left(\dfrac{\pi}{3}+x\right)}{\tan^2\left(3x-\dfrac{\pi }{4}\right)}$
+	\item $y=\dfrac{x^2+1}{x\cos x}$ 
+\end{enumerate}}
+\cau{Xét tính chẵn, lẻ của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=\sin^22x+\cos3x$
+	\item $f(x)=\cos\sqrt{x^2-16}$
+	\item $f(x)=\tan x+\cot x$
+	\item $f(x)=\tan^72x\cot x$
+	\item $f(x)=\sin\left(2x+\dfrac{9\pi}{2}\right)$
+	\item $f(x)=-2\cot^3\left(3x+\dfrac{\pi}{2}\right)$
+	\item $f(x)=\sin^3(3x+5\pi)+\cot(2x-7\pi)$
+	\item $f(x)=\cot(4x+5\pi)\tan(2x-3\pi)$
+	\item $f(x)=\sin\sqrt{9-x^2}$
+	\item $f(x)=\sin^{2n}x$ với $n\in\N^*$
+	\item $f(x)=2+\sin x$
+	\item $f(x)=\dfrac{\cos^3x+1}{\sin^3x}$
+\end{enumerate}}
+\cau{Xác định giá trị lớn nhất, nhỏ nhất (nếu có) của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=5\sqrt{3+\cos2x}+4$
+	\item $y=\sqrt{1-\cos4x}$
+	\item $y=3\sin^22x-4$ 
+	\item $y=4-5\sin^22x\cos^22x$ 
+	\item $y=3-2|\sin4x|$ 
+	\item $y=\sin2x~\forall x\in\left[0;\dfrac{\pi}{2}\right]$ 
+	\item $y=\sin\left(2x+\dfrac{\pi}{4}\right)~\forall x\in\left[ -\dfrac{\pi}{4};\dfrac{\pi}{4}\right]$ 
+	\item $y=\sqrt{4-2\sin^52x}-8$ 
+	\item $y=\dfrac{4}{1+3\cos^2x}$ 
+	\item $y=\dfrac{\sqrt{2}}{\sqrt{4-2\sin x}}$ 
+	\item $y=\dfrac{4}{\sqrt{2-\cos\left( x-\dfrac{\pi }{6} \right)}+3}$ 
+	\item $y=\sin2x+\sqrt{3}\cos2x+4$
+	\item $y=4\sin ^2x+\sqrt{5}\sin 2x+3$
+	\item $y=2\sin x+\sqrt{2}\sin \left( x-\dfrac{\pi }{4}\right)-1$ 
+	\item $y=\left|5\sin x+12\cos x-10\right|$ 
+	\item $y=\cos^2x+2\cos2x$
+	\item $y=3\sin^2x+5\cos^2x-4\cos2x$
+	\item $y=(2\sin x+\cos x)(3\sin x-\cos x)$
+	\item $y=2\sin^2x-\cos2x$
+	\item $y=\sqrt{2-\cos2x+\sin^2x}$
+\end{enumerate}}
+\cau{Huyết áp của một người thay đồi liên tục trong ngày. Giả sử huyết áp tâm trương (áp lực máu lên thành động mạch khi tim giãn ra) của một người ở trạng thái nghỉ ngơi tại thời điểm $t$ được xác định bởi công thức
+$$B(t)=80+7\sin\dfrac{\pi}{12}t~(\text{mmHg}),$$
+trong đó $t$ là số giờ, $0\leq t\leq 24$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định huyết áp tâm trương của người đó vào lúc 0 giờ, 3 giờ sáng và 3 giờ chiều.
+	\item Xác định huyết áp tâm trương lớn nhất và thấp nhất của người đó trong một ngày.
+\end{enumerate}}
+\cau{Số giờ có ánh sáng mặt trời của một địa phương ở $40^o$ Bắc trong ngày thứ $t$ của một năm được cho bởi hàm số
+$$d(t)=12+3\sin\left(\dfrac{\pi}{182}t-\dfrac{40}{91}\right)~(\text{giờ}).$$
+Xác định ngày có nhiều giờ có ánh sáng và ít giờ có ánh sáng mặt trời nhất trong một năm tại địa phương đó.}
+\cau{Cho hai điểm $A$ và $B$ thuộc đồ thị hàm số $y=\sin x$ trên đoạn $[0;\pi]$. Các điểm $C,D$ nằm trên trục $Ox$ sao cho $ABCD$ là hình chữ nhật và $CD=\dfrac{2\pi}{3}$ như hình vẽ.
+\hve{[scale=1.5]\tkzDefPoints{0/0/O, -.3/0/x', 4/0/x, 0/-.2/y', 0/1.5/y}
+	\draw[domain=0:pi, samples=100,\maudt] plot (\x,{sin(\x r)});
+	\draw[dashed,fill=black!10] (pi/6,0)node[below]{\footnotesize$D$}--(pi/6,.5)node[above left=-3pt]{\footnotesize$A$} --(5*pi/6,.5)node[above right=-3pt]{\footnotesize$B$}--(5*pi/6,0)node[below]{\footnotesize$C$};
+	\node[below] at(pi,0) {\footnotesize$\pi$};
+	\htd}\vspace*{-.5cm}
+Xác định diện tích hình chữ nhật $ABCD$.}
+\cau{Một guồng nước có dạng hình tròn bán kính $2,5$m, trục của nó cách mặt nước $2$m. Khi guồng quay đều, gọi $h$ (m) là khoảng cách từ mặt nước đến một chiếc gầu của guồng nước. Tại thời điểm $t$, người ta xác định được rằng
+$$h(t)=\left|2+2,5\sin\left(2\pi t-\dfrac{\pi}{2}\right)\right|.$$
+Trong 3 giây đầu tiên, xác định số lần guồng nước lên vị trí cao nhất. }
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Phương trình lượng giác cơ bản}
+\bddoan
+\tl Phương trình lượng giác xuất hiện khi ta đi tìm những giá trị của biến số để các biểu thức lượng giác đạt một giá trị cho trước. Đây là một chủ đề quen thuộc nhưng rất quan trọng trong đại số và giải tích, bởi các phương trình dạng này thường có vô số nghiệm lặp lại theo chu kì và phản ánh trực tiếp những đặc trưng của các hàm số lượng giác.
+
+Hiểu và nắm vững phương trình lượng giác không chỉ giúp xử lí các bài toán từ cơ bản đến nâng cao mà còn mở ra cách tiếp cận tự nhiên với nhiều ứng dụng thực tế trong hình học, vật lí hay các lĩnh vực khoa học khác. Nói cách khác, những kiến thức này chính là cầu nối giữa toán học thuần túy và các hiện tượng quen thuộc trong đời sống.
+\subsection{Phương trình $\sin x=m$}
+\begin{dn}
+Phương trình có dạng $\sin x=m$ với $m\in\R$ được gọi là \textit{phương trình sin}.
+\end{dn}
+Xét phương trình lượng giác $\sin x=m$, khi đó nghiệm của phương trình phụ thuộc vào giá trị của $m$. 
+\begin{enumerate}
+	\item Phương trình $\sin x=m$ vô nghiệm khi và chỉ khi $|m|>1$.
+	\item Phương trình $\sin x=m$ có nghiệm khi và chỉ khi $|m|\leq1$. Với $m$ thoả mãn $|m|\leq 1$, tồn tại $\alpha\in\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$ sao cho $\sin\alpha=m$, ta xác định được nghiệm của phương trình có dạng
+	\begin{equation*}
+		\sin x=m\Leftrightarrow\sin x=\sin\alpha\Leftrightarrow\hoac{x=\alpha+k2\pi\\x=\pi-\alpha+k2\pi}~(k\in\Z).\tag{1}
+	\end{equation*}
+	Công thức $(1)$ được gọi là \textit{công thức nghiệm} của phương trình $\sin$. Hơn nữa, công thức nghiệm của phương trình có thể viết dưới dạng: $$\hoac{x=\arcsin m+k2\pi\\x=\pi-\arcsin m+k2\pi}~(k\in\Z).$$
+\end{enumerate}
+\begin{chuy}
+Với $f(x),g(x)$ là các hàm số, khi đó phương trình:
+$$\sin f(x)=\sin g(x)\Leftrightarrow\hoac{f(x)=g(x)+k2\pi\\f(x)=\pi-g(x)+k2\pi}~(k\in\Z).$$
+\end{chuy}
+\subsection{Phương trình $\cos x=m$}
+\begin{dn}
+	Phương trình có dạng $\cos x=m$ với $m\in\R$ được gọi là \textit{phương trình cos}.
+\end{dn}
+Xét phương trình lượng giác $\cos x=m$, khi đó nghiệm của phương trình phụ thuộc vào giá trị của $m$. 
+\begin{enumerate}
+	\item Phương trình $\cos x=m$ vô nghiệm khi và chỉ khi $|m|>1$.
+	\item Phương trình $\cos x=m$ có nghiệm khi và chỉ khi $|m|\leq1$. Với $m$ thoả mãn $|m|\leq 1$, tồn tại $\alpha\in\left(0;\pi\right)$ thoả mãn $\cos\alpha=m$, ta xác định được nghiệm của phương trình có dạng
+	\begin{equation}
+		\cos x=m\Leftrightarrow\cos x=\cos\alpha\Leftrightarrow\hoac{x=\alpha+k2\pi\\x=-\alpha+k2\pi}~(k\in\Z).\tag{2}
+	\end{equation}
+	Công thức $(2)$ được gọi là \textit{công thức nghiệm} của phương trình $\cos$. Hơn nữa, công thức nghiệm của phương trình có thể viết dưới dạng: $$\hoac{x=\arccos m+k2\pi\\x=\pi-\arccos m+k2\pi}~(k\in\Z).$$
+\end{enumerate}
+\begin{chuy}
+Với $f(x),g(x)$ là các hàm số, khi đó phương trình:
+$$\cos f(x)=\cos g(x)\Leftrightarrow\hoac{f(x)=g(x)+k2\pi\\f(x)=-g(x)+k2\pi}~(k\in\Z).$$
+\end{chuy}
+\subsection{Phương trình $\tan x=m$}
+\begin{dn}
+	Phương trình có dạng $\tan x=m$ với $m\in\R$ được gọi là \textit{phương trình tan}.
+\end{dn}
+Phương trình $\tan x=m$ có nghiệm với mọi $m\in\R$. Với mỗi $m\in\R$, tồn tại $\alpha\in\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$ thoả mãn $\tan\alpha=m$,  ta xác định được nghiệm của phương trình có dạng
+\begin{equation*}
+	\tan x=m\Leftrightarrow\tan x=\tan\alpha\Leftrightarrow x=\alpha+k\pi~(k\in\Z).\tag{3}
+\end{equation*}
+Công thức $(3)$ được gọi là \textit{công thức nghiệm} của phương trình $\tan$. Hơn nữa, công thức nghiệm của phương trình có thể viết dưới dạng: $$x=\arctan m+k\pi~(k\in\Z)$$
+\begin{chuy}
+	Với $f(x),g(x)$ là các hàm số, khi đó phương trình:
+	$$\tan f(x)=\tan g(x)\Leftrightarrow f(x)=g(x)+k\pi~(k\in\Z).$$
+\end{chuy}
+\subsection{Phương trình $\cot x=m$}
+\begin{dn}
+	Phương trình có dạng $\cot x=m$ với $m\in\R$ được gọi là \textit{phương trình cot}.
+\end{dn}
+
+Phương trình $\cot x=m$ có nghiệm với mọi $m\in\R$. Với mỗi $m\in\R$, tồn tại $\alpha\in\left(0;\pi\right)$ thoả mãn $\cot\alpha=m$, ta xác định được nghiệm của phương trình có dạng
+\begin{equation*}
+	\cot x=m\Leftrightarrow\cot x=\cot\alpha\Leftrightarrow x=\alpha+k\pi~(k\in\Z)\tag{4}
+\end{equation*}
+
+Công thức $(4)$ được gọi là \textit{công thức nghiệm} của phương trình $\cot$. Hơn nữa, công thức nghiệm của phương trình có thể viết dưới dạng:  $$x=\text{arccot} m+k\pi~(k\in\Z)$$
+\begin{chuy}
+Với $f(x),g(x)$ là các hàm số, khi đó phương trình:
+$$\cot f(x)=\cot g(x)\Leftrightarrow f(x)=g(x)+k\pi~(k\in\Z)$$
+\end{chuy}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Giải các phương trình lượng giác sau:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\sin3x=\dfrac{1}{2}$
+	\item $\cos3x=-\dfrac{\sqrt{2}}{2}$
+	\item $\cos x=\sin x$
+	\item $\tan\left(x+\dfrac{\pi}{3}\right)=-\sqrt{3}$
+	\item $\cos(3x+20^o)=\sin(40^o-x)$
+	\item $\tan\left(x+\dfrac{\pi}{4}\right)=-\cot\left(2x-\dfrac{\pi}{3}\right)$
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\sin3x=\dfrac{1}{2}\Leftrightarrow\sin3x=\sin\dfrac{\pi}{6}
+		\Leftrightarrow\hoac{3x=\dfrac{\pi}{6}+k2\pi\\[8pt]3x=\dfrac{5\pi}{6}+k2\pi}
+		\Leftrightarrow\hoac{x=\dfrac{\pi}{18}+k\dfrac{2\pi}{3}\\[8pt]x=\dfrac{5\pi}{18}+k\dfrac{2\pi}{3}}~(k\in\Z).
+	\end{aligned}$$
+Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{18}+k\dfrac{2\pi}{3},\dfrac{5\pi}{18}+k\dfrac{2\pi}{3}\mid k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\cos3x=-\dfrac{\sqrt{2}}{2}\Leftrightarrow\cos3x=\cos\dfrac{3\pi}{4}
+		&\Leftrightarrow3x=\pm\dfrac{3\pi}{4}+k2\pi\\
+		&\Leftrightarrow x=\pm\dfrac{\pi}{4}+k\dfrac{2\pi}{3}~(k\in\Z).
+	\end{aligned}$$
+Vậy tập nghiệm của phương trình là $S=\left\{\pm\dfrac{\pi}{4}+k\dfrac{2\pi}{3}\mid k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\cos x=\sin x\Leftrightarrow\cos x=\cos\left(\dfrac{\pi}{2}-x\right)
+		&\Leftrightarrow\hoac{x=\dfrac{\pi}{2}-x+k2\pi\\
+			x=x-\dfrac{\pi}{2}+k2\pi}\\
+		&\Leftrightarrow x=\dfrac{\pi}{4}+k\pi~(k\in\Z)
+	\end{aligned}$$
+Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{4}+k\pi\mid k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R\setminus\left\{\dfrac{\pi}{6}+k\pi\mid k\in\Z\right\}$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\tan\left(x+\dfrac{\pi}{3}\right)=-\sqrt{3}
+		\Leftrightarrow\tan\left(x+\dfrac{\pi}{3}\right)=\tan\dfrac{2\pi}{3}
+		&\Leftrightarrow x+\dfrac{\pi}{3}=\dfrac{2\pi}{3}+k\pi\\
+		&\Leftrightarrow x=\dfrac{\pi}{3}+k\pi~(k\in\Z).
+	\end{aligned}$$
+Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{3}+k\pi\mid k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\cos(3x+20^o)=\sin(40^o-x)
+		&\Leftrightarrow\cos(3x+20^o)=\cos(50^o+x)\\
+		&\Leftrightarrow\hoac{3x+20^o=50^o+x+k360^o\\3x+20^o=-50^o-x+k360^o}\\
+		&\Leftrightarrow\hoac{x=15^o+k180^o\\x=-17,5^o+k90^o}~(k\in\Z).
+	\end{aligned}$$
+Vậy tập nghiệm của phương trình là $S=\left\{15^o+k180^o,-17,5^o+k90^o\mid k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R\setminus\left\{\dfrac{\pi}{4}+k\pi;\dfrac{\pi}{6}+k\dfrac{\pi}{2}\mid k\in\Z\right\}$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\tan\left(x+\dfrac{\pi}{4}\right)=-\cot\left(2x-\dfrac{\pi}{3}\right)
+		&\Leftrightarrow\tan\left(x+\dfrac{\pi}{4}\right)=\cot\left(\dfrac{\pi}{3}-2x\right)\\
+		&\Leftrightarrow\tan\left(x+\dfrac{\pi}{4}\right)=\tan\left(\dfrac{\pi}{6}+2x\right)\\
+		&\Leftrightarrow x+\dfrac{\pi}{4}=\dfrac{\pi}{6}+2x+k\pi\\
+		&\Leftrightarrow x=\dfrac{\pi}{12}+k\pi(k\in\Z)
+	\end{aligned}\vspace*{3pt}$$
+Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{12}+k\pi\mid k\in\Z\right\}$.\\
+\end{enumerate}}
+\begin{bt}
+Giải các phương trình lượng giác sau:
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\sin^2x=\dfrac{1}{2}$
+	\item $\sin^4x+\cos^4x=1$
+	\item $\cos x\cos3x=\cos5x\cos7x$
+	\item $1+2\cos x+\cos2x=0$
+	\item $\sin x+\sin2x+\sin3x+\sin4x=0$
+	\item $\sin^2x+\sin^22x=\sin^23x$
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\sin^2x=\dfrac{1}{2}\Leftrightarrow \hoac{\sin x=\dfrac{\sqrt{2}}{2}\\[8pt]\sin x=-\dfrac{\sqrt{2}}{2}}\Leftrightarrow\hoac{x=\dfrac{\pi}{4}+k2\pi\\[8pt]
+		x=\dfrac{3\pi}{4}+k2\pi\\[8pt]x=-\dfrac{\pi}{4}+k2\pi\\[8pt]x=\dfrac{5\pi}{4}+k2\pi}~(k\in\Z)\vs$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{4}+k\dfrac{\pi}{2}|k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\sin^4x+\cos^4x=1&\Leftrightarrow 1+\dfrac{\sin^22x}{2}=1\\
+		&\Leftrightarrow \sin^22x=0\Leftrightarrow\sin2x=0\Leftrightarrow x=k\dfrac{\pi}{2}~(k\in\Z)
+	\end{aligned}$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $S=\left\{k\dfrac{\pi}{2}|k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\cos x\cos3x=\cos5x\cos7x&\Leftrightarrow \dfrac{1}{2}(\cos4x+\cos2x)=\dfrac{1}{2}(\cos12x+\cos2x)\\
+		&\Leftrightarrow\cos4x=\cos12x\\
+		&\Leftrightarrow\hoac{12x=4x+k2\pi\\12x=-4x+k2\pi}\Leftrightarrow
+		\hoac{x=k\dfrac{\pi}{4}\\[8pt]x=k\dfrac{\pi}{8}}~(k\in\Z)
+	\end{aligned}$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $S=\left\{k\dfrac{\pi}{8}|k\in\Z\right\}$.
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		1+2\cos x+\cos2x=0&\Leftrightarrow1+2\cos x+2\cos^2x-1=0\\
+		&\Leftrightarrow2\cos x(\cos x+1)=0\\
+		&\Leftrightarrow\hoac{\cos x=0\\\cos x=-1}\Leftrightarrow\hoac{x=\dfrac{\pi}{2}+k\pi\\x=\pi+k2\pi}~(k\in\Z)
+	\end{aligned}$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $$S=\left\{\dfrac{\pi}{2}+k\pi,\pi+k2\pi|k\in\Z\right\}.$$
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\sin x+\sin2x+\sin3x+\sin4x=0&\Leftrightarrow(\sin x+\sin3x)+(\sin2x+\sin4x)=0\\
+		&\Leftrightarrow2\sin2x\cos x+2\sin3x\cos x=0\\
+		&\Leftrightarrow2\cos x(\sin2x+\sin3x)=0\\
+		&\Leftrightarrow\hoac{\cos x=0\\\sin2x=\sin(-3x)}\\
+		&\Leftrightarrow\hoac{x=\dfrac{\pi}{2}+k\pi\\2x=-3x+k2\pi\\2x=\pi+3x+k2\pi}
+		\Leftrightarrow\hoac{x=\dfrac{\pi}{2}+k\pi\\x=k\dfrac{2\pi}{5}\\x=-\pi+k2\pi}~(k\in\Z)
+	\end{aligned}$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $$S=\left\{\dfrac{\pi}{2}+k\pi,=k\dfrac{2\pi}{5},-\pi+k2\pi|k\in\Z\right\}\vs$$
+\item Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		\sin^2x+\sin^22x=\sin^23x&\Leftrightarrow\dfrac{1-\cos2x}{2}+\dfrac{1-\cos4x}{2}=\sin^23x\\
+		&\Leftrightarrow2-2\sin^23x-(\cos2x+\cos4x)=0\\
+		&\Leftrightarrow2\cos^23x-2\cos3x\cos x=0\\
+		&\Leftrightarrow2\cos3x(\cos3x-\cos x)=0\\
+		&\Leftrightarrow\hoac{\cos3x=0\\\cos3x=\cos x}\\
+		&\Leftrightarrow\hoac{3x=\dfrac{\pi}{2}+k\pi\\3x=x+k2\pi\\3x=-x+k2\pi}\Leftrightarrow\hoac{x=\dfrac{\pi}{6}+k\dfrac{\pi}{3}\\x=k\pi\\x=k\dfrac{\pi}{2}}~(k\in\Z)
+	\end{aligned}$$
+	Kết hợp điều kiện, ta được tập nghiệm của phương trình là $$S=\left\{\dfrac{\pi}{6}+k\dfrac{\pi}{3},k\dfrac{\pi}{2}|k\in\Z\right\}$$
+\end{enumerate}}
+\begin{bt}
+	Xác định nghiệm của phương trình $\sin\left(\dfrac{\pi}{6}+2x\right)=1$ trong khoảng $\left(-\dfrac{\pi}{4};2\pi\right)$.
+\end{bt}
+\loigiai{Điều kiện xác định $D=\R$.
+	Phương trình đã cho tương đương với:
+	$$\sin\left(\dfrac{\pi}{6}+2x\right)=1\Leftrightarrow\dfrac{\pi}{6}+2x=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{6}+k\pi~(k\in\Z)$$
+	Vì $x\in\left(-\dfrac{\pi}{4};2\pi\right)$ nên ta có bất phương trình:
+	$$-\dfrac{\pi}{4}<\dfrac{\pi}{6}+k\pi<2\pi\Leftrightarrow-\dfrac{5}{12}<k<\dfrac{11}{6}$$
+	Mặt khác, do $k\in\Z$ nên $k=\{0;1\}$.\\
+	Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{6};\dfrac{7\pi}{6}\right\}$.}
+\begin{bt}
+Một vệ  tinh  nhân  tạo  banh  quanh  Trái  Đất  theo\\[5pt]
+\begin{minipage}{.48\textwidth}
+quỹ đạo là một đường elip. Độ cao $h$ (tính bằng km) của vệ tinh so với bề mặt Trái Đất được xác định bởi công thức $$h=550+450\cos\dfrac{\pi}{50}t,$$ trong đó $t$ là thời gian tính bằng phút kể tứ khi vệ tinh bay vào quỹ đạo. Xác định các thời điểm mà vệ tinh cách trái đất 250 km.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.85]\hspace*{-.5cm}\draw (0,0)ellipse(3cm and 2.2cm);
+	\draw (-1,0) circle(1.7cm);
+	\node[centered] at(1,2.074179){\includegraphics[scale=.018]{Traidat}};
+	\draw[latex-latex] (3,0)--(.7,0);
+	\draw[-latex] (-3.5,0)node[left]{\footnotesize$100$}--(-3,0);
+	\draw[latex-] (-2.7,0)--(-2.2,0);
+	\draw[latex-latex] (.2,1.2)--(1,2.074179);
+	\node[above] at(1.85,0) {\footnotesize$1000$};}
+\end{minipage}
+\end{bt}
+\loigiai{Từ giả thiết, vệ tinh cách trái đất 250 km khi và chỉ khi
+$$\begin{aligned}
+	h=250\Leftrightarrow550+450\cos\dfrac{\pi}{50}t=250
+	&\Leftrightarrow\cos\dfrac{\pi}{50}t=-\dfrac{2}{3}\approx\cos2,3\\
+	&\Leftrightarrow t=\hoac{36,6\pm100k~(k\in\N)\\-36,6\pm100k~(k\in\N^*).}
+\end{aligned}$$}
+\hetdoan
+\btap
+\luidong\cau{Giải các phương trình lượng giác sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\sin2x=\dfrac{\sqrt{3}}{2}$ 
+	\item $\tan\left(x+\dfrac{\pi}{12}\right)=\dfrac{\sqrt{3}}{3}$ 
+	\item $\cot\left(4x+2\right)=-\sqrt{3}$
+	\item $\cos\left(2x-10^o\right)=\dfrac{1}{2}$ 
+	\item $\sin2x=\sin\left(3x+\dfrac{3\pi}{4}\right)$ 
+	\item $\tan\left(2x+\dfrac{\pi}{3}\right)=\tan\left(\dfrac{\pi}{6}-3x\right)$ 
+	\item $\sin\left(2x-3 \right)=\sin\left(x+1 \right)$
+	\item $\tan\left(3x+2\right)+\cot2x=0$ 
+	\item $\sin\left(2x+50^o\right)=\cos\left(x+120^o\right)$
+	\item $\sin3x=\cos4x$
+	\item $\sin5x+\cos4x=0$ 
+	\item $2\cot3x=3$ 
+\end{enumerate}}
+\cau{Giải các phương trình lượng giác sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\cot\left(2x+\dfrac{\pi}{3}\right)=0,~x\in [-\pi ,\pi]$ 
+	\item $2\sin\left(x+\dfrac{\pi}{6}\right)=\sqrt{2},~x\in (-2\pi,2\pi)$
+	\item $\sin\left(2x-\dfrac{\pi}{4}\right)=\sin\left( x+\dfrac{3\pi}{4}\right),~x\in(0;\pi)$ 
+	\item $\sin\left(3x+\dfrac{\pi}{3}\right)=-\dfrac{\sqrt{3}}{2},~x\in\left(0;\dfrac{\pi}{2}\right)$
+	\item $\cos2x-\cos x=0,~x\in(0;2\pi)$ 
+	\item $\tan x=\tan 3x,~x\in[0;30]$ 
+\end{enumerate}}
+\cau{Giải các phương trình lượng giác sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\cos^23x=1$ 
+	\item $\cos^2\left(x-\dfrac{\pi}{5}\right)=\sin^2\left(2x+\dfrac{4\pi}{5}\right)$ 
+	\item $\cos^2\left(2x-1\right)=1$ 
+	\item $\sin x+\cos x=1$
+	\item $\sin3x\cos7x=\sin13x\cos17x$ 
+	\item $\cos2x\cos5x=\cos7x$ 
+	\item $\sin4x\sin3x=\cos x$ 
+	\item $\sin x\sin2x\sin3x=\dfrac{1}{4}\sin4x$ 
+	\item $\cos x+\cos2x+\cos3x=0$ 
+	\item $8\sin2x\cos2x\cos4x=\sqrt{2}$ 
+	\item $\cos3x-\cos5x=\sin x$ 
+	\item $\sin7x-\sin3x=\cos5x$ 
+\end{enumerate}}
+\cau{Giải các phương trình lượng giác sau:	
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\cos^2(x-30^o)-\sin^2(x-30^o)=\sin(x+60^o)$ 
+	\item $\cot\left(\dfrac{5\pi}{3}-3x\right)-\tan\left(2x+\dfrac{\pi}{3} \right)=0$
+	\item $\cot x\cot2x=-1$ 
+	\item $\sin^4x-\sin^4\left(x+\dfrac{\pi}{2}\right)=4\sin\dfrac{x}{2}\cos\dfrac{x}{2}\cos x$ 
+	\item $\dfrac{\sin2x}{1+\cos2x}=0$ 
+	\item $\cos7x+\sin^22x=\cos^22x-\cos x$ 
+	\item $\sqrt{2}\sin\left(2x+\dfrac{\pi}{4}\right)=3\sin x+\cos x+2$ 
+	\item $1+\sin x+\cos x+\sin2x+\cos2x=0$ 
+	\item $\left(2\cos x-1\right)\left(2\sin x+\cos x \right)=\sin2x-\sin x$ 
+	\item $\cos3x+\cos2x-\cos x-1=0$
+	\item $\dfrac{\cos x(1-2\sin x)}{2\cos^2x-\sin x-1}=\sqrt{3}$
+	\item $\sin x\cos x(1+\tan x)(1+\cot x)=1$
+	\item $\dfrac{\tan x-\sin x}{\sin^2x}=\dfrac{1}{\cos x}$
+	\item $\dfrac{\sin^2x-\cos^2x+\cos^4x}{\cos^2x-\sin^2x+\sin^4x}=9$
+\end{enumerate}}
+\cau{Một guồng nước có dạng hình tròn bán kính $2,5$m, trục của nó cách mặt nước $2$m. Khi guồng quay đều, gọi $h$ (m) là khoảng cách từ mặt nước đến một chiếc gầu của guồng nước.
+\hve{[scale=.8]\fill[blue!10] (-3,-2)rectangle(3,-2.5);
+	\tkzDefPoint(60:2.5){A}
+	\tkzDefPoints{-3/-2/x, 3/-2/y}
+	\tkzDefPointBy[projection=onto x--y](A)\tkzGetPoint{h}
+	\draw (0,0)circle(2.5cm);
+	\draw[dashed] (-3,-2)--(3,-2);
+	\draw[latex-latex] (0,0)node[left]{\footnotesize$O$}--(0,-2);
+	\draw[latex-latex] (A)node[above right]{\footnotesize$A$}--(0,0);
+	\draw[fill=black] (0,0)circle(1.5pt);
+	\draw[fill=black] (A)circle(1.5pt);
+	\node[left] at(0,-1){\footnotesize$2$ m};
+	\draw[latex-latex] (A)--(h);
+	\tkzLabelSegment[right](A,h){\footnotesize$h$}}\vs
+Tại thời điểm $t$, người ta xác định được rằng
+	$$h(t)=\left|2+2,5\sin\left(2\pi t-\dfrac{\pi}{2}\right)\right|.$$
+Xác định thời điểm đầu tiên mà chiếc gầu cách mặt nước một khoảng $3,25$ m.}
+\hetbt

@@ -1,0 +1,1492 @@
+\chapter{Vectơ trong mặt phẳng}
+\section{Khái niệm cơ bản về vectơ}
+\bddoan
+\tl Khi mô tả chuyển động của một máy bay đang bay, hai thông tin quan trọng nhất cần phải đưa ra đó là hướng mà máy bay đang chuyển động và tốc độ của nó. Hai thông tin đó được gọi là \textit{vận tốc} của máy bay. 
+
+\noindent\begin{minipage}{.5\textwidth}
+\tl Giả sử một vật đặt trên mặt phẳng, tác động vào vật đó một lực theo phương nằm ngang, có hướng từ trái sang phải. Để miêu tả lực tác động lên vật,  
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{\draw (-2.5,0)--(2.5,0);
+	\fill[pattern=north west lines] (-2.5,0)rectangle(2.5,-.5);
+	\draw[rounded corners] (-.75,0)rectangle(.75,1);
+	\draw[-latex,\maudt] (0,.5)--(1.5,.5)node[above]{\footnotesize$\vt{F}$};}
+\end{minipage}
+
+\noindent điều quan trọng không chỉ xác định độ lớn của lực và còn cả hướng mà lực tác động. Một số đại lượng như tốc độ hoặc lực, được định nghĩa bởi 2 thông số, gồm \textit{độ lớn} và \textit{hướng}. Những đại lượng gồm hướng và độ lớn được gọi là \textit{vectơ}. Trong chương này, ta sẽ tìm hiểu về khái niệm tổng quát của vectơ, từ đó thấy được tính ứng dụng của vectơ trong Vật Lý.
+\subsection{Định nghĩa vectơ}
+\begin{dn}
+\textit{Vectơ} là một đoạn thẳng có hướng, tức là trong hai điểm mút của một đoạn thẳng đã xác định rõ điểm đầu, điểm cuối. 
+\end{dn}
+\noindent\begin{minipage}{.55\textwidth}
+	\vspace*{-1.25cm}Nếu một vectơ có điểm đầu $A$ và điểm cuối $B$, khi đó vectơ đó được ký hiệu là $\overrightarrow{AB}$.
+	Khi không chỉ rõ điểm đầu, điểm cuối, ta ký hiệu vectơ dạng $\vec{a},\vec{b},\vec{x},...$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.95]\tkzDefPoints{0/0/A, 3/1.5/B, 1/-0.5/x', 4/-1.5/x}
+		\tkzDrawSegments[->, arrows={-latex},\maudt](A,B x,x')
+		\tkzLabelPoints[left](A)\tkzLabelPoints[right](B)
+		\tkzLabelSegment[above=0pt](x',x){$\vec{x}$}}
+\end{minipage}
+\begin{dn}
+Khoảng cách giữa điểm đầu và điểm cuối của một vectơ được gọi là \textit{độ dài của vectơ}, ký hiệu $\left|-\right|$.
+\end{dn}
+\subsection{Hai vectơ cùng phương, cùng hướng, hai vectơ bằng nhau}
+\begin{dn}
+	Đường thẳng đi qua điểm đầu và điểm cuối của một vectơ được gọi là \textit{giá của vectơ}.
+\end{dn}
+\begin{dn}
+\begin{minipage}{.6\textwidth}
+Hai vectơ được gọi là \textit{cùng phương} nếu giá của chúng song song hoặc trùng nhau. 
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[rotate=5]\tkzDefPoints{-1/0.5/x', 3/0.5/x, -1/-0.5/y', 3/-0.5/y, -0.5/0.5/A, 2/0.5/B, -0.5/-0.5/C, 1/-0.5/D, 1.5/-0.5/E, 2.6/-0.5/F}
+		\tkzDrawSegments[dashed, line width=0.5pt](x',x y',y)
+		\tkzDrawSegments[->, arrows={-latex},\maudt,line width=.7pt](A,B E,F)
+		\tkzDrawSegments[<-, arrows={-latex},\maudt,line width=.7pt](D,C)
+		\tkzLabelSegment[above](A,B){$\vec{a}$}
+		\tkzLabelSegment(C,D){$\vec{b}$}
+		\tkzLabelSegment(E,F){$\vec{x}$}}
+\end{minipage}
+\end{dn}
+Từ định nghĩa, nếu hai vectơ cùng phương thì hai vectơ đó cùng hướng hoặc ngược hướng.
+\begin{dn}
+\begin{minipage}{.6\textwidth}
+	Hai vectơ $\vec{a}$ và $\vec{b}$ được gọi là \textit{bằng nhau} nếu chúng cùng độ dài và cùng hướng, ký hiệu $\vec{a}=\vec{b}$. Vậy
+	$$\vec{a}=\vec{b}\Leftrightarrow\he{\vec{a}~\text{cùng phương}~\vec{b}\\\left|\vec{a}\right|=\left|\vec{b}\right|}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-0.5cm}\hve{[rotate=20]\tkzDefPoints{-0.5/0.5/A, 2/0.5/B, 0/-0.5/C, 2.5/-0.5/D}
+		\tkzDrawSegments[->, arrows={-latex},\maudt](A,B C,D)
+		\tkzLabelSegment[above](A,B){$\vec{a}$}
+		\tkzLabelSegment(C,D){$\vec{b}$}}
+\end{minipage}
+\end{dn}
+\subsection{Vectơ không}
+\begin{dn}
+\textit{Vectơ không} là \vc có điểm đầu và điểm cuối trùng nhau, ký hiệu $\vec{0}$. Ta quy ước rằng vectơ không luôn cùng phương, cùng hướng với mọi \vc và có độ dài bằng 0.
+\end{dn}
+\subsection{Một số bài tập}
+\begin{bt}
+Từ hai điểm $A,B$ không trùng nhau có thể xác định bao nhiêu \vc khác \vc không có điểm đầu và điểm cuối từ hai điểm trên. 
+\end{bt}
+\loigiai{Số \vc khác không xác định từ hai điểm $A,B$ là $$\overrightarrow{AB},\overrightarrow{BA}.$$
+Vậy từ hai điểm $A,B$ phân biệt có thể xác định được 2 \vc khác \vc không.}\vspace*{.25cm}
+\begin{bt}
+Cho hình lục giác đều $ABCDEF$ tâm $O$. Xác định \\
+\begin{minipage}{.5\textwidth}
+	\vspace*{-1.25cm}các \vc khác \vc không có điểm đầu và điểm cuối là các đỉnh của lục giác thoả mãn:
+	\begin{enumerate}
+		\item Cùng phương với \vc $\overrightarrow{OB}$.
+		\item Bằng \vc $\overrightarrow{AB}$.
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.8]
+	\draw (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
+	\draw (0:2)--(180:2);\draw (60:2)--(240:2);\draw (120:2)--(300:2);
+	\node[below=4pt] at (0,0) {$O$};
+	\node[right] at (0:2) {$A$};
+	\node[above right] at (60:2) {$B$};
+	\node[above left] at (120:2) {$C$};
+	\node[left] at (180:2) {$D$};
+	\node[below left] at (240:2) {$E$};
+	\node[below right] at (300:2) {$F$};
+	\draw[\maudt,-latex,line width=.7pt] (0:2)--(60:2);
+	\draw[\maudt,-latex,line width=.7pt] (0:0)--(60:2);}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Các \vc khác $\vec{0}$ cùng phương với $\overrightarrow{OB}$ là $$\overrightarrow{BO},\overrightarrow{OE},\overrightarrow{EO}, \overrightarrow{CD},\overrightarrow{DC},\overrightarrow{AF},\overrightarrow{FA}.$$
+	\item Các \vc bằng \vc $\overrightarrow{AB}$ là $$\overrightarrow{ED},\overrightarrow{OC},\overrightarrow{FO}.$$
+\end{enumerate}}
+\newpage\begin{bt}
+Cho tam giác đều $ABC$ cạnh $a$ có trọng tâm $G$. Gọi $M$ là trung điểm $BC$. Xác định độ dài các \vc $\overrightarrow{AB},\overrightarrow{AG}, \overrightarrow{GM}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+	\item Vì $ABC$ là tam giác đều nên $|\overrightarrow{AB}|=AB=a.$
+\end{itemize}
+\begin{minipage}{.55\textwidth}
+\begin{itemize}[leftmargin=.5cm]
+	\item Xét tam giác $ABM$ vuông tại $M$ có $$AM=\sqrt{AB^2-BM^2}=\dfrac{a\sqrt{3}}{2}\vs$$
+	Vì $G$ là trọng tâm tam giác $ABC$ nên $$|\overrightarrow{AG}|=AG=\dfrac{2}{3}AM=\dfrac{a\sqrt{3}}{3}.$$
+	\item Ta có $|\overrightarrow{GM}|=GM=\dfrac{1}{3}AM=\dfrac{a\sqrt{3}}{6}.$
+\end{itemize}
+\end{minipage}	
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.9]\tkzDefPoint(0:4){C}
+	\tkzDefPoint(0:0){B}
+	\tkzDefPoint(60:4){A}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDrawPolygon(A,C,B)
+	\draw (60:4)--(0:2);
+	\tkzDefCircle[circum](A,B,C)\tkzGetPoint{G}
+	\tkzDrawSegments(G,C)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[left](G)\tkzLabelPoints(M)
+	\tkzDrawSegments[\maudt,-latex,line width=.7pt](A,B A,G G,M)}
+\end{minipage}\hspace*{15cm}}\vspace*{.5cm}
+\begin{bt}
+	Cho tứ giác $ABCD$. Gọi $M,N,P,Q$ lần lượt là trung điểm của $AB,BC,CD,DA$. Chứng minh rằng $\overrightarrow{NP}=\overrightarrow{MQ}$.
+\end{bt}
+\loigiai{Xét tam giác $ADB$ có $Q,M$ lần lượt là trung điểm\\[.25cm]
+\begin{minipage}{.505\textwidth}
+$AD,AB$, do đó $MQ$ là đường trung bình, hay 
+\begin{equation}
+	MQ\ssong BD~\text{và}~MQ=\dfrac{1}{2}BD.\tag{1}
+\end{equation}
+Xét tam giác $DBC$ có $P,N$ lần lượt là trung điểm $CD,CB$, do đó $NP$ là đường trung bình, hay
+\begin{equation}
+	NP\ssong BD~\text{và}~NP=\dfrac{1}{2}BD.\tag{2}
+\end{equation}
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{\tkzDefPoints{0/0/A, 4/0/B, 3/2/C, 1/3/D}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDefMidPoint(A,B)\tkzGetPoint{M}
+	\tkzDefMidPoint(C,B)\tkzGetPoint{N}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{P}
+	\tkzDefMidPoint(A,D)\tkzGetPoint{Q}
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.7pt](N,P M,Q)
+	\tkzDrawSegments(Q,P M,N B,D)
+	\tkzLabelPoints[left](A, Q)\tkzLabelPoints[right](B, N)
+	\tkzLabelPoints[above](C,D,P)\tkzLabelPoints[below](M)}
+\end{minipage}\\[.25cm]
+Từ (1) và (2) ta được $\he{NP\ssong MQ\\NP=MQ}$, lại có $\overrightarrow{MQ}$ cùng chiều $\overrightarrow{NP}$ nên $\overrightarrow{NP}=\overrightarrow{MQ}.$}
+\hetdoan
+\btap
+\luidong\cau{Cho ba điểm thẳng hàng $M,N,P$ theo thứ tự. Xác định các cặp \vc khác không có điểm đầu, điểm cuối là ba điểm $M,N,P$ cùng hướng với nhau.}
+\cau{Cho tứ giác $ABCD$. Có bao nhiêu \vc khác \vc không có điểm đầu và cuối là các đỉnh của tứ giác.}
+\cau{Xác định số \vc khác \vc không có điểm đầu điểm cuối lấy từ 7 điểm phân biệt.}
+\cau{Cho điểm $A$ và $\vec{a}$ cố định. Xác định điểm $M$ thoả mãn $\overrightarrow{AM}=\vec{a}$.}
+\cau{Cho hình thang cân $ABCD$. Xác định \vc khác \vc không có điểm đầu, điểm cuối là đỉnh của hình thang và thoả mãn:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Cùng hướng với $\overrightarrow{AB}$.
+	\item Ngược hướng với $\overrightarrow{AB}$.
+	\item Có độ dài bằng nhau.
+\end{enumerate}}
+\cau{Cho hình bình hành $ABCD$ tâm $O$. Gọi $M,N$ là trung điểm $AD,BC$. Xác định \vc khác \vc không có điểm đầu, điểm cuối là điểm nêu trên thoả mãn:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Cùng phương với $\overrightarrow{AB}$.
+	\item Ngược chiều với $\overrightarrow{AM}$.
+	\item Bằng \vc $\overrightarrow{BN}$.
+\end{enumerate}}
+\cau{Cho tam giác $ABC$. Gọi $M,N,P$ lần lượt là trung điểm $BC,CA,AB$. Xác định \vc khác \vc không có điểm đầu, điểm cuối là điểm nêu trên thoả mãn:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Cùng phương với \vc $\overrightarrow{MN}$.
+	\item Cùng hướng với \vc $\overrightarrow{AB}$.
+	\item Xác định các điểm $Q,S$ sao cho $$\overrightarrow{AQ}=\overrightarrow{BS}=\overrightarrow{NP}.$$
+\end{enumerate}}
+\cau{Cho hình vuông $ABCD$ tâm $O$ cạnh $a$. Gọi $M$ là trung điểm $AB$, $N$ là điểm đối xứng với $C$ qua $D$. Xác định độ dài các \vc $\overrightarrow{AB}, \overrightarrow{AC}, \overline{OA}$, $\overrightarrow{MD},\overrightarrow{MN}.$}
+\cau{Quan sát ròng rọc hoạt động khi dùng lực để kéo một đầu của ròng rọc. Chuyển động của các đoạn dây được mô tả bằng các vectơ $\vec{a},\vec{b},\vec{c}$ như hình vẽ
+\hve{\fill[pattern=north west lines] (-3,0)rectangle(2,.3);
+	\draw (-3,0)--(2,0);
+	\draw[line width=.5pt,color=red!50!black] (-1.5,0)--(-1.5,-2.5);
+	\draw[line width=.5pt,color=red!50!black] (-.5,-2.5)--(-.5,-1);
+	\draw[line width=.5pt,color=red!50!black] (.5,-1)--(.5,-3);
+	\draw[line width=.5pt,color=red!50!black] (0,0)--(0,-.5);
+	\draw[color=black,-latex,line width=.8pt] (-.5,-2.5)--(-.5,-1.8)node[right]{\footnotesize$\vec{b}$};
+	\draw[line width=.5pt,color=red!50!black,fill=red!10](-1,-2.5)circle(.5cm);
+	\draw[color=black,-latex,line width=.8pt] (.5,-1)--(.5,-1.8)node[right]{\footnotesize$\vec{c}$};
+	\draw[line width=.5pt,color=red!50!black,fill=red!10](0,-1)circle(.5cm);
+	\draw[fill=black!40,rounded corners=1pt] (-.1,-.2)rectangle(.1,-1.1);
+	\draw[fill=black](0,-1)circle(1pt);
+	\draw[color=black,-latex,line width=.8pt] (-1.5,0)--(-1.5,-1)node[left]{\footnotesize$\vec{a}$};}
+Xác định các \vc cùng phương, cùng hướng trong các \vc $\vec{a},\vec{b},\vec{c}$.}
+\cau{Hai công nhân sử dụng một lực $\vt{F}_2$ có độ lớn 300 N để đẩy một thùng hàng lên xe tải trên một mặt phẳng nghiêng tạo với phương ngang góc $20^\circ$ (xem hình vẽ).
+\hve{[scale=.5]\fill[pattern=north west lines] (-8,0)rectangle(7,-.5);
+	\draw (-8,0)--(7,0);
+	\tkzDefPoints{-0.44483430841142624/1.3525396077054572/C,
+		-0.45139358278953445/1.6017920340735667/D,
+		0.09958546497154924/1.6017920340735667/E,
+		0.09958546497154924/2.3889049594465437/F,
+		0.3553971657177667/1.3525396077054572/G,
+		0.3553971657177667/1.4574879977551876/H,
+		0.6636830614888491/1.4574879977551876/I,
+		0.6636830614888491/1.798570265416811/J,
+		1.1949842861156086/1.8116888141730272/K,
+		1.1884250117375004/1.66082550347654/L,
+		1.3327290480558796/1.66082550347654/M,
+		1.3392883224339875/0.7425270905413999/N,
+		1.5819814744239886/0.886831126859779/O,
+		1.5754222000458806/1.6411476803422156/P,
+		1.8181153520358817/1.6477069547203236/Q,
+		1.8181153520358817/1.5361992902924853/R,
+		2.1001641502945314/1.3066246870587002/S,
+		5.123989638602383/1.3197432358149166/T,
+		5.123989638602383/2.3889049594465437/U}
+	\draw[fill=black!50](C)--(D)--(E)--(F)--(U)--(T)--(S)--(R)--(Q)--(P)--(O)--(N)--(M)--(L)-- (K)--(J)--(I)--(H)--(G) --(C);
+	\draw[color=black!80,fill=black!30] (3.7,.9)circle(.9cm);
+	\draw[color=black!80,fill=black!10] (3.7,.9)circle(.6cm);
+	\draw[color=black!80,fill=black!25] (3.7,.9)circle(.48cm);
+	\draw[color=black!80,fill=black!10] (3.7,.9)circle(.36cm);
+	\draw (F)--(0.09958546497154924,6.5)--(5.123989638602383,6.5);
+	\draw ($(U)+(0,.25)$)--($(F)+(.25,.25)$)--($(F)+(.25,6.25-2.3889049594465437)$)--($(U)+(0,6.25-2.3889049594465437)$);
+	\coordinate (x) at ($(-7,0)!.3!(F)$);
+	\coordinate (a) at ($(0.09958546497154924,6.5)!.4!(F)$);
+	\tkzDefPoints{-7/0/a'}\draw (-7,0)--(F);
+	\tkzDefLine[parallel=through a](a',F)\tkzGetPoint{b'}
+	\coordinate (y) at ($(-7,0)!.7!(F)$);
+	\tkzDefLine[orthogonal=through x](a,b')\tkzGetPoint{x'}
+	\tkzInterLL(x,x')(a,b')\tkzGetPoint{x''}
+	\tkzDefLine[orthogonal=through y](a,b')\tkzGetPoint{y'}
+	\tkzInterLL(y,y')(a,b')\tkzGetPoint{y''}
+	\tkzInterLL(x,y'')(y,x'')\tkzGetPoint{O}
+	\draw[rounded corners](x)--(y)--(y'')--(x'')--cycle;
+	\coordinate (f1) at($(O)+(0,-4)$);
+	\tkzDefLine[parallel=through f1](a',F)\tkzGetPoint{f'}
+	\tkzDefPointBy[projection=onto f'--f1](O)\tkzGetPoint{f3}
+	\draw[\maudt,-latex,line width=1pt] (O)--($(O)+(0,-4)$)node[below]{\footnotesize$\vt{F}_1$};
+	\draw[\maudt,-latex,line width=1pt] (O)--(f3)node[right]{\footnotesize$\vt{F}_3$};
+	\draw[\maudt,-latex,line width=1pt] ($(f1)+(0,4)$)--($(f3)+(0,4)$)node[above left=-5pt]{\footnotesize$\vt{F}_2$};}\vs
+Biết rằng $\vt{F}_1$ là trọng lực của thùng hàng, $\vt{F}_3$ là áp lực mà thùng hàng tác động lên mặt phẳng nghiêng. Xác định trọng lượng của thùng hàng.}
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Phép toán trên \vc}
+\bddoan
+\subsection{Phép tổng \vc}
+\begin{dn}
+\chiac{\vspace*{-1cm}Trong mặt phẳng, cho các \vc $\vec{a},\vec{b}$. Từ một điểm $A$ bất kỳ, xác định các điểm $B,C$ sao cho $\overrightarrow{AB}=\vec{a}$, $\overrightarrow{BC}=\vec{b}$, khi đó \vc $\vec{c}=\overrightarrow{AC}$ được gọi là \textit{tổng} của hai \vc $\vec{a}$ và $\vec{b}$, ký hiệu $\vec{a}+\vec{b}$.}
+{\hve{[scale=.7]\tkzDefPoints{0/1/x', 3/2/x, -0.5/0/y', 0.5/-3/y, 1/0/A, 4/1/B, 5/-2/C}
+	\tkzDrawSegments[arrows={-latex},line width=.5pt](x',x y',y A,B B,C)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](A,C)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[above](B)
+	\tkzLabelPoints[below](C)
+	\tkzLabelSegment[above](x',x){$\vec{a}$}
+	\tkzLabelSegment[left=2pt](y',y){$\vec{b}$}
+	\tkzLabelSegment[below=2pt,color=red!50!black](A,C){$\vec{c}$}} }
+\end{dn}
+Định lý sau đây cho ta một số tính chất cơ bản của phép tổng vectơ. Phép chứng minh được suy ra trực tiếp từ định nghĩa.
+\begin{dl}
+	Với các \vc $\vec{a},\vec{b},\vec{c}$ bất kỳ, ta luôn có các tính chất đối với phép cộng hai \vc
+	\begin{enumerate}
+		\item Tính chất giao hoán $\vec{a}+\vec{b}=\vec{b}+\vec{a}$.
+		\item Tính chất kết hợp $(\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})$.
+		\item Tính chất cộng với \vc không $\vec{a}+\vec{0}=\vec{0}+\vec{a}=\vec{a}$.
+	\end{enumerate}
+\end{dl}
+\newpage\noindent Để xác định tổng của hai vectơ, ta thực hiện bằng một trong các quy tắc sau đây.
+\begin{description}
+\item[\mau\itshape Quy tắc 1:] Quy tắc ba điểm:
+	Với ba điểm $A,B,C$ bất kỳ, ta luôn có $$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}.$$
+	Quy tắc có thể mở rộng với $n$ điểm $A_1,A_2,...,A_n$, khi đó:
+	$$\overrightarrow{A_1A_2}+\overrightarrow{A_2A_3}+...+\overline{A_{n-1}A_n}=\overrightarrow{A_1A_n}.$$
+\item[\mau\itshape Quy tắc 2:] Quy tắc hình bình hành: Cho hình bình hành\\[5pt]
+	\begin{minipage}{.53\textwidth}
+	  \vspace*{-.5cm}$OABC$, khi đó \vc tổng $\vt{OA}+\vt{OC}$ là \vc $\vt{OB}$, tức
+		$$\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OB}.$$
+	\end{minipage}
+	\begin{minipage}{.3\textwidth}
+	\vspace*{-1cm}\hve{\tkzDefPoints{0/0/O, 3/0/A, 1/2/C, 4/2/B}
+		\tkzDrawSegments[dashed](C,B A,B)
+		\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](O,A O,C O,B)
+		\tkzLabelPoints(O,A)\tkzLabelPoints[above](C,B)}
+	\end{minipage}
+\end{description}
+\subsection{Hiệu hai \vc}
+\begin{dn}
+	Trong mặt phẳng, cho \vc $\vec{a}$, một \vc $\vec{b}$ thoả mãn $\vec{a}+\vec{b}=\vec{0}$ được gọi là \textit{\vc đối của \vc $\vec{a}$}.
+\end{dn}
+Định lý sau đây cho ta tính tồn tại của \vc đối của một vectơ.
+\begin{dl}
+	Vectơ đối của một vectơ luôn tồn tại và duy nhất.
+\end{dl}
+\begin{proof}
+Trong mặt phẳng, xét \vc $\vec{a}$, từ điểm $A$ bất kỳ, ta luôn xác định duy nhất điểm $B$ sao cho $\vt{AB}=\vec{a}$. Xét \vc $\vt{BA}$, ta có
+	$$\vt{AB}+\vt{BA}=\vt{AA}=\vec{0}\Rightarrow\vec{a}+\vt{BA}=\vec{0}.$$
+Vậy $\vec{b}=\vt{BA}$ là \vc đối của \vc $\vec{a}$. Ta chứng minh tính duy nhất của $\vec{b}$. Giả sử $\vec{b'}$ cũng là \vc đối của \vc $\vec{a}$, tức $\vec{a}+\vec{b'}=\vec{0}$. Ta có
+	$$\vec{b}=\vec{b}+\vec{0}=\vec{b}+(\vec{a}+\vec{b'})=(\vec{b}+\vec{a})+\vec{b'}=\vec{0}+\vec{b'}=\vec{b'}.$$
+Vậy $\vec{b}=\vec{b'}$, hay \vc đối của một \vc là duy nhất.
+\end{proof}
+
+Từ Định lý 2.2.2, ta có thể thấy rằng \vc đối của \vc $\vec{a}$ là \vc có cùng độ dài và ngược hướng với \vc $\vec{a}$. Từ tính duy nhất của \vc đối của \vc $\vec{a}$, ta thường ký hiệu $\vec{b}=-\vec{a}$. Dễ dàng thấy rằng $-\vec{0}=\vec{0}$
+
+\begin{dn}
+	Cho các \vc $\vec{a},\vec{b}$, \textit{hiệu} của $\vec{a}$ và $\vec{b}$, ký hiệu $\vec{a}-\vec{b}$, xác định bằng tổng của \vc $\vec{a}$ và \vc đối của \vc $\vec{b}$, tức
+	$$\vec{a}-\vec{b}=\vec{a}+(-\vec{b}).$$
+\end{dn}
+
+Trong mặt phẳng, cho ba điểm $A,B,C$, khi đó hiệu của $\vt{AB}$ và $\vt{AC}$ được xác định bởi
+$$\vt{AB}-\vt{AC}=\vt{AB}+(-\vt{AC})=\vt{AB}+\vt{CA}=\vt{CA}+\vt{AB}=\vt{CB}.$$
+Mệnh đề trên có thể xem như quy tắc xác định hiệu giữa hai \vc $\vt{AB}$ và $\vt{AC}$.
+
+Định lý sau đây cho ta một số kết quả đặc biệt, phép chứng minh xem như bài tập.
+\begin{dl}
+	\begin{enumerate}
+		\item Gọi $M$ là trung điểm đoạn $AB$, khi đó $$\overrightarrow{MA}+\overrightarrow{MB}=\vec{0}.$$
+		\item Cho tam giác $ABC$ có trọng tâm $G$, khi đó $$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec{0}.$$
+	\end{enumerate}
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho năm điểm $A,B,C,D,E$ bất kỳ, xác định tổng $\vt{AB}+\vt{BC}+\vt{CD}+\vt{DE}$
+\end{bt}
+\loigiai{Áp dụng quy tắc xác định tổng giữa các \vc ta được 
+	$$\begin{aligned}
+		\vt{AB}+\vt{BC}+\vt{CD}+\vt{DE}&=(\vt{AB}+\vt{BC})+(\vt{CD}+\vt{DE})\\
+		&=\vt{AC}+\vt{CE}=\vt{AE}.
+	\end{aligned}$$}
+\begin{bt}
+	Cho tam giác $ABC$, xác định các tổng $\vt{AB}+\vt{CA}+\vt{BC},\vt{AB}+\vt{AC}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+	\item Ta có $$\begin{aligned}[t]
+		\vt{AB}+\vt{CA}+\vt{BC}&=(\vt{CA}+\vt{AB})+\vt{BC}
+		=\vt{CB}+\vt{BC}=\vt{BC}-\vt{BC}=\vec{0}.
+	\end{aligned}$$
+	\item Gọi $D$ là điểm thoả mãn $ABDC$ là hình bình hành, áp dụng quy tắc xác định tổng giữa các \vc, ta có $$\vt{AB}+\vt{AC}=\vt{AD}.\vs$$
+\end{itemize}}
+\begin{bt}
+	Cho hai hình bình hành $ABCD$ và $AB'C'D'$ có chung đỉnh $A$. Xác định tổng $$\vt{B'B}+\vt{CC'}+\vt{D'D}.$$
+\end{bt}
+\loigiai{Áp dụng quy tắc tam giác, ta được
+$$\begin{aligned}[t]
+	&\vt{B'B}=\vt{B'A}+\vt{AB},~
+	\vt{CC'}=\vt{CA}+\vt{AC'},~
+	\vt{D'D}=\vt{D'A}+\vt{AD}.
+\end{aligned}$$
+\begin{minipage}{.5\textwidth}
+	Từ giả thiết, ta có
+	$$\begin{aligned}[t]
+		&\vt{B'B}+\vt{C'C}+\vt{D'D}\\
+		=~&(\vt{B'A}+\vt{AC'}+\vt{D'A})+(\vt{BA}+\vt{AC}+\vt{DA}).
+	\end{aligned}$$
+	Lại có $\begin{aligned}[t]
+		\vt{B'A}+\vt{AC'}+\vt{D'A}&=-(\vt{AB'}+\vt{AC'}+\vt{AD'})\\
+		&=-(\vt{AC'}+\vt{AC'})=\vec{0}.
+	\end{aligned}$
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.8]\tkzDefPoints{0/0/A, 3/0/B, 3.8/2/C, -1/2/B', -3/0/C'}
+	\tkzDefParallelogram(A,B,C)\tkzGetPoint{D}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDefParallelogram(A,B',C')\tkzGetPoint{D'}
+	\tkzDrawPolygon(A,B',C',D')
+	\tkzLabelPoints(D',A,B)\tkzLabelPoints[above](B',D,C)
+	\tkzLabelPoints[left](C')
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](B',B C,C' D',D)}
+\end{minipage}\\
+Hoàn toàn tương tự, ta chứng minh được $\vt{BA}+\vt{AC}+\vt{DA}=\vec{0}$. 
+Vậy $$\vt{B'B}+\vt{CC'}+\vt{D'D}=(\vt{B'A}+\vt{AC'}+\vt{D'A})+(\vt{BA}+\vt{AC}+\vt{DA})=\vec{0}.\vs$$}
+\begin{bt}
+	Cho tam giác $ABC$, gọi $M,N,P$ lần lượt là trung điểm $BC,AC,AB$. Chứng minh rằng $$\vt{BM}+\vt{CN}+\vt{AP}=\vec{0}.$$
+\end{bt}
+\loigiai{Vì $P,M,N$ lần lượt là trung điểm $AB,BC,CA$ nên\\
+\begin{minipage}{.5\textwidth}
+	$$\vt{BM}=\vt{PN}, \vt{CN}=\vt{NA}$$
+	Xét tổng $$\begin{aligned}[t]
+		\vt{BM}+\vt{CN}+\vt{AP}&=\vt{PN}+\vt{NA}+\vt{AP}\\
+		&=\vt{AN}+\vt{NA}=\vec{0}.
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.9]\tkzDefPoints{0/0/B, 5/0/C, 1.5/3/A}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{P}
+	\tkzDefMidPoint(A,C)\tkzGetPoint{N}
+	\tkzDefMidPoint(C,B)\tkzGetPoint{M}
+	\tkzDrawPolygon(A,B,C)
+	\tkzDrawSegments(P,N P,M M,N)
+	\tkzLabelPoints[above](A)\tkzLabelPoints(M)
+	\tkzLabelPoints[left](B,P)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[above right=-3pt](N)
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](B,M C,N A,P)}
+\end{minipage}\hspace*{5cm}}\vspace*{.25cm}
+\begin{bt}
+	Cho hình bình hành $ABCD$. Gọi $M,N$ lần lượt là trung điểm $BC$ và $CD$, $E,F$ là giao điểm của $AM,AN$ với $BD$. Chứng minh rằng $\vt{BE}=\vt{FD}$.
+\end{bt}
+\loigiai{Vì $\tg DFN\sim \tg BFA$ nên $\dfrac{DF}{BF}=\dfrac{DN}{AB}=\dfrac{1}{2}$. Điều này kéo theo
+	\begin{equation}
+		DF=\dfrac{1}{2}BF.\tag{1}
+	\end{equation}
+\begin{minipage}{.5\textwidth}
+	Tương tự, $\tg MEB\sim \tg AED$ ta được 
+	\begin{equation}
+		BE=\dfrac{1}{2}DE.\tag{2}
+	\end{equation}
+	Trừ vế theo vế của $(1)$ và $(2)$, khi đó
+	$$DF-BE=\dfrac{1}{2}(BF-DE)$$
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.85]\tkzDefPoints{0/0/A, 4/0/B, 1/3/D}
+	\tkzDefParallelogram(D,A,B)\tkzGetPoint{C}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{N}
+	\tkzInterLL(A,M)(B,D)\tkzGetPoint{E}
+	\tkzInterLL(A,N)(B,D)\tkzGetPoint{F}
+	\tkzDrawSegments(B,D A,M A,N)
+	\tkzLabelPoints[above right](D)\tkzLabelPoints[above right](C)
+	\tkzLabelPoints[right](M)\tkzLabelPoints[below left](A)
+	\tkzLabelPoints[below right](B)\tkzLabelPoints[above](N)
+	\tkzLabelPoints[above](E)\tkzLabelPoints(F)
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](B,E F,D)}
+\end{minipage}\\[.25cm]
+Mặt khác $DE=DF+FE,FB=BE+FE$ nên 
+$$DF-BE=\dfrac{1}{2}(BE-DF)\Rightarrow DF=EB$$
+Lại có $\vt{BE}$ cùng chiều $\vt{FD}$ nên $\vt{BE}=\vt{FD}$.}\vspace*{.25cm}
+\begin{bt}
+Cho ba lực $\vt{F}_1,\vt{F}_2,\vt{F}_3$ cùng đặt vào một vật và vật đó\\[.05cm]
+\begin{minipage}{.55\textwidth}
+	 đứng yên. Biết cường độ của hai lực $\vt{F}_1,\vt{F}_2$ đều bằng 25N và góc $F_1OF_2=60^\circ$. Xác định cường độ của lực $\vt{F}_3$. (Biết rằng vật đứng yên khi và chỉ khi tổng các lực tác động lên vật bằng $\vec{0}$)
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-.5cm}\hve{\draw[fill=black!20](0,0)circle(.7cm);
+	\tkzDefPoint(150:1.5){F1}\tkzDefPoint(-150:1.5){F2}
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)node[below]{\color{black}\footnotesize$M$} --(F1)node[above]{\color{black}\footnotesize$\vt{F}_1$};
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)--(F2)node[below]{\color{black}\footnotesize$\vt{F}_2$};
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)--(2.598,0)node[above]{\color{black}\footnotesize$\vt{F}_1$};}
+\end{minipage}
+\end{bt}
+\loigiai{Vì vật đứng yên nên $\vt{F}_1+\vt{F}_2+\vt{F}_3=\vec{0}$. Đặt $\vt{F}_{12}=\vt{F}_1+\vt{F}_2$, ta được
+	$$\vt{F}_1+\vt{F}_2+\vt{F}_3=\vec{0}\Leftrightarrow\vt{F}_{12}=\vt{F}_3\Rightarrow\vt{F}_{12}=-\vt{F_3}.$$
+Điều này kéo theo $\vt{F}_{12}$ và \vc đối của \vc $\vt{F}_3$, tức $\left|\vt{F}_3\right|=\left|\vt{F}_{12}\right|.$\\
+\begin{minipage}{.5\textwidth}
+\vspace*{-.75cm}Gọi $F_{12}$ là điểm thoả mãn $MF_1F_{12}F_2$ là hình bình hành, khi đó 
+$$\left|\vt{F}_{12}\right|=\left|\vt{F}_1+\vt{F}_2\right|=MF_{12}.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{.25cm}\hve{\tkzDefPoint(150:1.5){F1}\tkzDefPoint(-150:1.5){F2}
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)node[below]{\color{black}\footnotesize$M$} --(F1)node[above]{\color{black}\footnotesize$\vt{F}_1$};
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)--(F2)node[below]{\color{black}\footnotesize$\vt{F}_2$};
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)--(2.598,0)node[above]{\color{black}\footnotesize$\vt{F}_1$};
+	\draw[arrows={-latex},line width=.5pt,\maudt] (0,0)--(-2.598,0)node[left]{\color{black}\footnotesize$\vt{F}_{12}$};
+	\draw[dashed] (F1)--(-2.598,0)--(F2);}
+\end{minipage}\\
+Vì cường độ của hai lực $\vt{F}_1,\vt{F}_2$ đều bằng 25N và góc $F_1OF_2=60^\circ$ nên $MF_1F_{12}F_2$ là hình thoi với $F_{12}F_1M=120^\circ$. Áp dụng định lý cos trong tam giác $F_{12}F_1M$ ta có
+$$MF_{12}=\sqrt{MF_1^2+F_{1}F_{12}^2-2MF_1.F_{1}F_{12}\cos120^\circ}=25\sqrt{3}~(\text{N}).$$}
+\hetdoan
+\btap
+\luidong\cau{Cho bốn điểm $A,B,C,D$ bất kỳ, xác định tổng $$\vt{DC}+\vt{AB}+\vt{BD}.$$}
+\cau{Cho năm điểm $M,N,P,Q,R$ bất kỳ, xác định tổng $$\vt{MN}+\vt{PQ}+\vt{RN}+\vt{NP}+\vt{QR}.$$}
+\cau{Cho hình bình hành $ABC$. Gọi $M,N$ lần lượt là trung điểm $BC$ và $AD$. Xác định tổng
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{NC}+\vt{MC}$.
+	\item $\vt{AM}+\vt{CD}$.
+	\item $\vt{AD}+\vt{NC}$.
+	\item $\vt{AM}+\vt{AN}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Cho tam giác $ABC$. Gọi $M,N,P$ lần lượt là trung điểm $AB,AC,BC$. Xác định tổng
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AM}-\vt{AN}$.
+	\item $\vt{MN}-\vt{NC}$.
+	\item $\vt{MN}-\vt{PN}$.
+	\item $\vt{BP}-\vt{CP}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Cho năm điểm $A,B,C,D,E$ bất kỳ, xác định $$\vt{AC}+\vt{DE}-\vt{DC}-\vt{CE}+\vt{CB}.$$}
+\cau{Cho hình bình hành $ABCD$ tâm $O$. Chứng minh rằng:
+\begin{enumerate}
+	\item $\vt{OA}+\vt{OB}+\vt{OC}+\vt{OD}=\vec{0}$.
+	\item Với mỗi điểm $M$ bất kỳ, khi đó
+	 $$\vt{MA}+\vt{MC}=\vt{MB}+\vt{MD}.$$
+\end{enumerate}}
+\cau{Cho tam giác $ABC$, gọi $M,N,P$ lần lượt là trung điểm $BC,AC,AB$. Chứng minh rằng $$\vt{BM}+\vt{CN}+\vt{AP}=\vec{0}.$$}
+\cau{Cho tam giác $ABC$. Bên ngoài tam giác lần lượt vẽ các hình bình hành $ABIJ,BCPQ,CARS$. Chứng minh rằng $\vt{RJ}+\vt{IQ}+\vt{PS}=\vec{0}.$}
+\newcolumn\luidong\cau{Cho hình chữ nhật $ABCD$, kẻ $AH\perp BD$. Gọi $M,N$ lần lượt là trung điểm $DH$ và $BC$. Dựng $BK\perp AM$ và cắt $AH$ tại $E$. Chứng minh rằng $\vt{MN}=\vt{EB}$.}
+\cau{Cho tam giác $ABC$ đều cạnh $a$ có trọng tâm $G$. Xác định $|\vt{AB}+\vt{AC}|,|\vt{AB}-\vt{AC}|,|\vt{GB}+\vt{GC}|$.}
+\cau{Cho hình vuông $ABCD$ cạnh $a$. Xác định $|\vt{AB}+\vt{AC}|,|\vt{AD}-\vt{DB}|,|\vt{DA}+\vt{DB}|,|\vt{DB}+\vt{DC}|$ và $|\vt{AB}+\vt{AC}+\vt{AD}|$.}
+\cau{Cho hình chữ nhật $ABCD$ tâm $O$. Chứng minh rằng $|\vt{AB}+\vt{AD}|=|\vt{AB}-\vt{AD}|$.}
+\cau{Cho hình vuông $ABCD$ cạnh $a$, tâm $O$. Với điểm $M$ bất kỳ, xác định $$|\vt{MA}-\vt{MB}-\vt{MC}+\vt{MD}|.\vs$$}
+\cau{Cho hình thoi $ABCD$ tâm $O$ cạnh $a$ có $\goc{BCD}=60^o$. Xác định $|\vt{AB}+\vt{AD}|,|\vt{OB}-\vt{DC}|$.}
+\cau{Cho hình thang $ABCD$ có đáy bé $AD$ và đường cao cùng bằng $a$, $\goc{B}=45^o$. Tính 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $|\vt{AD}+\vt{DB}|$.
+	\item $|\vt{CB}-\vt{AD}+\vt{AC}|$.
+	\item $|\vt{AB}-\vt{AD}-\vt{CB}|$.
+\end{enumerate}}
+\cau{Cho hai lực $\vt{F}_1,\vt{F}_2$ có độ lớn lần lượt là 20 N và 30 N cùng tác động lên một vật, biết hai lực hợp nhau một góc $45^\circ$ như hình vẽ
+\hve{\tkzDefPoints{0/0/O}
+	\tkzDefPoint(25:3){F1}\tkzDefPoint(-20:5){F2}
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](O,F1 O,F2)
+	\tkzMarkAngle[size=.6](F2,O,F1)
+	\node[above] at(F1) {\footnotesize$\vt{F}_1$};
+	\node[right] at(F2) {\footnotesize$\vt{F}_2$};
+	\tkzLabelAngle[pos=.9](F2,O,F1){\footnotesize$45^\circ$}}
+Xác định độ lớn hợp lực tác động lên vật.}
+\cau{Cho ba lực $\vt{F}_1,\vt{F}_2,\vt{F}_3$ cùng tác động lên một vật đặt tại điểm $M$ và vật đứng yên như hình vẽ.
+\hve{\tkzDefPoints{0/0/M, 2/0/F2, -4/0/F1}
+	\tkzDefPoint(120:2.4){F3}
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](M,F1 M,F2 M,F3)
+	\node[left] at(F1) {\footnotesize$\vt{F}_1$};
+	\node[right] at(F2) {\footnotesize$\vt{F}_2$};
+	\node[above] at(F3) {\footnotesize$\vt{F}_3$};
+	\node[below] at(M) {\footnotesize$M$};}
+Biết rằng $\left|\vt{F}_1\right|=10$ N, $\left|\vt{F}_2\right|=5$ N, $\left|\vt{F}_3\right|=6$ N và góc $F_1MF_3=60^\circ$. Xác định độ lớn hợp lực $\vt{F}_1+\vt{F}_2+\vt{F}_3$.}
+\cau{Cho ba lực $\vt{F}_1,\vt{F}_2,\vt{F}_3$ cùng tác động lên một vật đặt tại điểm $M$ và vật đứng yên như hình vẽ.
+\hve{\tkzDefPoints{0/2/F1, 2/0/F2, 0/0/M}
+	\tkzDefPoint(-135:2.828427125){F3}
+	\draw[fill=black!20] (M)circle(.6cm);
+	\tkzDrawSegments[arrows={-latex},line width=.5pt,\maudt](M,F1 M,F2 M,F3)
+	\node[above] at(F1) {\footnotesize$\vt{F}_1$};
+	\node[right] at(F2) {\footnotesize$\vt{F}_2$};
+	\node[below left] at(F3) {\footnotesize$\vt{F}_3$};
+	\node[below] at(M) {\footnotesize$M$};} 
+Biết cường độ của $\vt{F}_1,\vt{F}_2$ đều bằng $200$N và $\goc{F_1MF_2}=90^\circ$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định cường độ lực $\vt{F_3}$.
+	\item Nếu muốn kéo vật từ vị trí $M$ theo hướng ngược chiều với \vc $\vt{F}_3$ thì cần một lực tối thiểu bao nhiêu?
+\end{enumerate}}
+\cau{Người ta treo một bóng đèn bằng cách luồn sợi dây qua một cái móc của đèn và hai đầu dây được gắn chặt trên trần nhà, hai sợi dây có chiều dài bằng nhau và hợp với nhau một góc bằng $60^\circ$ (như hình vẽ).
+\hve{[scale=.8]\fill[pattern=north west lines] (-3,0)rectangle(3,.3);
+	\draw (-1.5,0)--(0,-2.598076211)--(1.5,0);
+	\draw (0,-2.598076211)--(0,-3);
+	\node[centered,rotate=180] at(0,-4) {\includegraphics[scale=.045,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{light}};
+	\draw[fill=black!20](-.75,-3.5)--(0,-3)--(.75,-3.5)--cycle;
+	\draw[fill=white](0,-2.598076211)circle(3pt);
+	\draw[line width=.7pt] (-3,0)--(3,0);}\vs
+Biết rằng trọng lực của Trái đất tác động lên bóng đèn một lực $\vt{P}$ có cường độ $20$N. Xác định lực căng của mỗi sợi dây.}\hfill
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Tích \vc với một số}
+\bddoan
+\noindent\begin{minipage}{.5\textwidth}
+	\tl Giả sử một vật đặt trên mặt phẳng, tác động vào vật đó một lực $\vt{F}$ theo phương nằm ngang, có hướng từ trái sang phải. Nếu ta tăng độ lớn của lực kéo lên gấp đôi nhưng vẫn giữ nguyên hướng tác dụng, thì lực mới $\vt{F'}$ có cùng hướng với lực ban đầu
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{\draw (-2.5,0)--(2.5,0);
+		\fill[pattern=north west lines] (-2.5,0)rectangle(2.5,-.5);
+		\draw[rounded corners] (-.75,0)rectangle(.75,1);
+		\draw[-latex,dashed] (0,.5)--(1.5,.5)node[above]{\footnotesize$\vt{F}$};
+		\draw[-latex,\maudt] (0,.5)--(-1.5,.5)node[above]{\footnotesize$\vt{F'}$};
+		\draw[fill=black] (0,.5)circle(1.5pt);}
+\end{minipage}\vspace*{.15cm}
+và chỉ khác ở cường độ.  Ngược lại, nếu lực kéo $\vt{F'}$ có cùng độ lớn nhưng tác dụng theo hướng ngược lại, thì vật sẽ có xu hướng chuyển động theo chiều ngược lại. Điều này dẫn đến khái niệm \textit{phép nhân một vectơ với một số}.
+\subsection{Định nghĩa tích \vc với một số}
+\begin{dn}
+	Trong mặt phẳng, cho \vc $\vec{a}$ và số thực $k\in\R$. \textit{Tích} của \vc $\vec{a}$ với số thực $k$, ký hiệu $k\vec{a}$, là một \vc được xác định bởi
+	\begin{enumerate}
+		\item Nếu $k>0$ thì \vc $k\vec{a}$ cùng hướng với \vc $\vec{a}$ và $|k\vec{a}|=|k|.|\vec{a}|$.
+		\item Nếu $k<0$ thì \vc $k\vec{a}$ ngược hướng với \vc $\vec{a}$ và $|k\vec{a}|=|k|.|\vec{a}|$.
+	\end{enumerate}
+	Phép lấy tích của một \vc với một số được gọi là \textit{phép phân \vc với một số} (hoặc \textit{phép nhân \vc với một vô hướng}).
+\end{dn}
+
+Từ định nghĩa, có thể thấy rằng $\vec{a}=1.\vec{a}$ và \vc đối của \vc $\vec{a}$ là $-\vec{a}=(-1).\vec{a}$. Định lý sau cho ta một số tính chất cơ bản của phép nhân một số với một vectơ.
+\begin{dl}
+	Với hai \vc $\vec{a},\vec{b}$ và mọi số thực $k,l\in\R$, ta có
+	\begin{enumerate}
+		\item $(kl)\vec{a}=k(l\vec{a})=l(k\vec{a})$;
+		\item $(k+l)\vec{a}=k\vec{a}+l\vec{a}$;
+		\item $k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$;~$k(\vec{a}-\vec{b})=k\vec{a}-k\vec{b}$;
+		\item $k\vec{a}=\vec{0}$ khi và chỉ khi hoặc $k=0$ hoặc $\vec{a}=\vec{0}$.
+	\end{enumerate}
+\end{dl}
+\subsection{Điều kiện để hai \vc cùng phương}
+Định lý sau được suy ra trực tiếp từ Định nghĩa 2.3.1.
+\begin{dl}
+	Vectơ $\vec{b}$ cùng phương với \vc $\vec{a}\neq\vec{0}$ khi và chỉ khi tồn tại $k\in\R$ sao cho $\vec{b}=k\vec{a}$.
+\end{dl}
+\begin{hqua}
+	Ba điểm $A,B,C$ thẳng hàng khi và chỉ khi tồn tại $k\in\R$ sao cho $\vt{AB}=k\vt{AC}$.
+\end{hqua}
+Định lý sau cho ta thấy mỗi vectơ trong mặt phẳng đều được xác định thông qua hai vectơ không cùng phương.
+\begin{dl}
+	Cho hai \vc không cùng phương $\vec{a}$ và $\vec{b}$. Khi đó mọi \vc $\vec{x}$ đều có thể biểu thị được một cách duy nhất qua hai \vc $\vec{a}$ và $\vec{b}$, tức là tồn tại duy nhất cặp $(m;n)$ sao cho\vs
+	$$\vec{x}=m\vec{a}+n\vec{b}.$$
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho đoạn thẳng $AB$ có trung điểm $I$. Chứng minh rằng với điểm $O$ bất kỳ, ta luôn có $$\vt{OI}=\dfrac{1}{2}(\vt{OA}+\vt{OB}).$$
+\end{bt}
+\loigiai{Với điểm $O$ bất kỳ và $D$ là đỉnh của hình bình hành $OADB$ khi đó $$\vt{OA}+\vt{OB}=\vt{OD}.$$
+\begin{minipage}{.5\textwidth}
+	Với $I$ là trung điểm $AB$, khi đó $I$ là tâm của hình bình hành $OADB$, do đó $\vt{OD}=2\vt{OI}$. Do đó $$\begin{aligned}
+		&\vt{OA}+\vt{OB}=\vt{OD}=2\vt{OI}
+		\Leftrightarrow\vt{OI}=\dfrac{1}{2}(\vt{OA}+\vt{OB}).
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.7,rotate=90]\tkzDefPoints{0/0/A, 4/0/B, 1.5/3/O}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{I}
+	\tkzDefParallelogram(A,O,B)\tkzGetPoint{D}
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](O,A O,B I,D O,I)
+	\tkzDrawSegments(A,B A,D B,D)
+	\tkzLabelPoints[below](A)\tkzLabelPoints[above](B)
+	\tkzLabelPoints[left](O)\tkzLabelPoints[right](D)
+	\tkzLabelPoints[below left](I)}
+\end{minipage}\hspace*{15cm}}
+\begin{bt}
+Cho tam giác $ABC$, gọi $M$ là trung điểm $BC$ và $I$ là trung điểm $AM$.
+\begin{enumerate}
+	\item Chứng minh rằng $2\vt{IA}+\vt{IB}+\vt{IC}=\vec{0}$.
+	\item Với $O$ là điểm bất kỳ, chứng minh rằng $2\vt{OA}+\vt{OB}+\vt{OC}=4\vt{OI}$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Với $M$ là trung điểm $BC$ nên ta có
+\end{enumerate}
+\begin{minipage}{.5\textwidth}
+\begin{enumerate}[start=2]
+\item[] $$\vt{IC}+\vt{IB}=2\vt{IM}$$
+Xét tổng $2\vt{IA}+\vt{IB}+\vt{IC}=2(\vt{IA}+\vt{IM})$. Vì $I$ là trung điểm $AM$ nên $\vt{IA}+\vt{IM}=\vec{0}$, vậy
+$$2\vt{IA}+\vt{IB}+\vt{IC}=\vec{0}.$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hspace{-.5cm}\hve{[scale=.9]\tkzDefPoints{0/0/C, 4/0/B, 1.5/3/A}
+	\tkzDefMidPoint(C,B)\tkzGetPoint{M}
+	\tkzDefMidPoint(A,M)\tkzGetPoint{I}
+	\tkzDrawPolygon(A,B,C)
+	\tkzDrawSegments(A,M)
+	\tkzLabelPoints[left](C)\tkzLabelPoints[right](B)
+	\tkzLabelPoints[above](A)\tkzLabelPoints(M)
+	\tkzLabelPoints[left](I)
+	\tkzDrawPoints[size=3pt,fill=black](I)}
+\end{minipage}
+\begin{enumerate}[start=2]
+	\item Ta có $$\begin{aligned}[t]
+		2\vt{IA}+\vt{IB}+\vt{IC}&=2(\vt{IO}+\vt{OA})+\vt{IO}+\vt{OB}+\vt{IO}+\vt{OC}\\
+		&=4\vt{IO}+(2\vt{IA}+\vt{IB}+\vt{IC})=4\vt{IO}.
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+Cho tam giác đều $ABC$ có trọng tâm $G$. Gọi $H$ là điểm đối xứng với $B$ qua $G$. Chứng minh rằng\\
+\begin{minipage}{.5\textwidth}
+\vspace*{-.5cm}\begin{enumerate}
+	\item $\vt{AH}=\dfrac{2}{3}\vt{AC}-\dfrac{1}{3}\vt{AB}~$, $\vt{CH}=-\dfrac{1}{3}(\vt{AB}+\vt{AC})$.\vspace*{.25cm}
+	\item Với $M$ là trung điểm $BC$, khi đó $$\vt{MH}=\dfrac{1}{6}\vt{AC}-\dfrac{5}{6}\vt{AB}.$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.9]\tkzDefPoints{0/0/B, 4/0/C}
+	\tkzDefPoint(60:4){A}
+	\tkzDefTriangleCenter[centroid](A,B,C)\tkzGetPoint{G}
+	\tkzDefMidPoint(A,C)\tkzGetPoint{K}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDrawPolygon(A,B,C)
+	\coordinate (H) at ($(G)!-1!(B)$);
+	\tkzDrawSegments(A,H A,M B,H C,G C,H)
+	\tkzLabelPoints[above](A,K)\tkzLabelPoints[above left](G)
+	\tkzLabelPoints[left](B)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[right](H)\tkzLabelPoints(M)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](A,H C,H M,H)}
+\end{minipage}
+\end{bt}\vspace*{.25cm}
+\loigiai{\luidong\begin{enumerate}
+\item \begin{itemize}[leftmargin=.5cm]
+	\item $\begin{aligned}[t]
+		\vt{AH}=\vt{AB}+\vt{BH}
+		=\vt{AB}+\dfrac{4}{3}\vt{BK}
+		&=\vt{AB}+\dfrac{2}{3}(\vt{BA}+\vt{BC})\\
+		&=\dfrac{1}{3}\vt{AB}+\dfrac{2}{3}(\vt{AC}-\vt{AB})
+		=\dfrac{2}{3}\vt{AC}-\dfrac{1}{3}\vt{AB}.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		\vt{CH}=\vt{CA}+\vt{AH}
+		&=-\vt{AC}+\dfrac{2}{3}\vt{AB}-\dfrac{1}{3}\vt{AB}
+		=-\dfrac{1}{3}(\vt{AB}+\vt{AC}).
+	\end{aligned}$
+\end{itemize}
+\item Ta có 
+$$\begin{aligned}[t]
+	\vt{MH}=\vt{MA}+\vt{AH}
+	=-\dfrac{1}{2}(\vt{AB}+\vt{AC})+\dfrac{2}{3}\vt{AC}-\dfrac{1}{3}\vt{AB}
+	=\dfrac{1}{6}\vt{AC}-\dfrac{5}{6}\vt{AB}.
+\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+Cho hình bình hành $ABCD$. Gọi $M$ là trung điểm \\
+\begin{minipage}{.5\textwidth}
+\vspace*{-1.75cm}$BC$. Biểu diễn các \vc $\vt{AC},\vt{CB},\vt{AM}$ theo hai \vc $\vt{AB},\vt{AD}$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.25cm}\hve{[scale=.9]\tkzDefPoints{0/0/D, 4/0/C, 1/2.5/A, 5/2.5/B}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments(A,M A,C)
+	\tkzLabelPoints[above left](A)\tkzLabelPoints[above right](B)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[right](M)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](A,C C,B A,M)}
+\end{minipage}
+\end{bt}\vspace*{.25cm}
+\loigiai{\luidong\begin{itemize}
+	\item Áp dụng quy tắc hình bình hành ta được $$\vt{AC}=\vt{AB}+\vt{AD}.$$
+	\item Vì $ABCD$ là hình bình hành nên $\vt{CB}=\vt{DA}=-\vt{AD}$.
+	\item Với $M$ là trung điểm $BC$, ta có $$\vt{AM}=\dfrac{1}{2}(\vt{AB}+\vt{AC})
+	=\dfrac{1}{2}(2\vt{AB}+\vt{AD})=\vt{AB}+\dfrac{1}{2}\vt{AD}.$$
+\end{itemize}}
+\begin{bt}
+Cho tam giác $ABC$ có trọng tâm $G$. Gọi $D,E,F$\\
+\begin{minipage}{.485\textwidth}
+\vspace*{-2.25cm}lần lượt là trung điểm các cạnh $BC,CA,AB$, $I$ là giao điểm của $AD$ và $EF$. Biểu diễn các \vc $\vt{AI},\vt{AG},\vt{DE},\vt{DC}$ theo hai \vc $\vt{AB},\vt{AC}$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[scale=.87]\tkzDefPoints{0/0/B, 5/0/C, 3/4.5/A}
+	\tkzDefTriangleCenter[centroid](A,B,C)\tkzGetPoint{G}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{D}
+	\tkzDefMidPoint(C,A)\tkzGetPoint{E}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{F}
+	\tkzInterLL(A,D)(E,F)\tkzGetPoint{I}
+	\tkzDrawPolygon(A,B,C)
+	\tkzDrawSegments(A,D E,F D,E B,E)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B,F)
+	\tkzLabelPoints[right](C,E)\tkzLabelPoints(D)
+	\tkzLabelPoints[above right](I)\tkzLabelPoints[above left](G)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](A,I A,G D,E D,C)}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+	\item Vì $I$ là trung điểm $EF$ nên 
+	$$\begin{aligned}
+		\vt{AI}=\dfrac{1}{2}(\vt{AF}+\vt{AE})
+		&=\dfrac{1}{2}\left(\dfrac{1}{2}\vt{AB}+\dfrac{1}{2}\vt{AC}\right)
+		=\dfrac{1}{4}\vt{AB}+\dfrac{1}{4}\vt{AC}.
+	\end{aligned}$$
+	\item Với $G$ là trọng tâm tam giác $ABC$ nên
+	$$\begin{aligned}
+		\vt{AG}=\dfrac{2}{3}\vt{AD}
+		&=\dfrac{1}{3}(\vt{AB}+\vt{AC})
+		=\dfrac{1}{3}\vt{AB}+\dfrac{1}{3}\vt{AC}.
+	\end{aligned}$$
+	\item Vì $D,E$ là trung điểm $BC,AC$ nên $ED$ là đường trung bình trong tam giác $ABC$. Do đó
+	$$\vt{DE}=-\dfrac{1}{2}\vt{AB}.$$
+	\item Ta có $$\vt{DC}=\dfrac{1}{2}\vt{BC}=\dfrac{1}{2}(\vt{AB}-\vt{AC})
+	=\dfrac{1}{2}\vt{AB}-\dfrac{1}{2}\vt{AC}.$$
+\end{itemize}}
+\begin{bt}
+	Cho tam giác $ABC$, các điểm $M,N,P$ thoả mãn $$\vt{MA}+3\vt{MB}=6\vt{NB}-\vt{NC}=\vt{PC}+2\vt{PA}=\vec{0}.$$ Chứng minh ba điểm $M,N,P$ thẳng hàng 
+\end{bt}
+\loigiai{Ta biểu diễn \vc $\vt{NM},\vt{NP}$ theo hai \vc $\vt{BA},\vt{BC}$.\\[.25cm]
+\begin{minipage}{.5\textwidth}
+\begin{itemize}
+	\item $\vt{NM}=\vt{NB}+\vt{BM}=\dfrac{1}{5}\vt{BC}+\dfrac{1}{4}\vt{BA}.$\\[-.25cm]
+	\item 
+	$\begin{aligned}[t]
+		\vt{NP}=\vt{NC}+\vt{CP}&=\dfrac{6}{5}\vt{BC}+\dfrac{2}{3}\vt{CA}\\[5pt]
+		&=\dfrac{6}{5}\vt{BC}+\dfrac{2}{3}(\vt{BA}-\vt{BC})\\[5pt]
+		&=\dfrac{8}{15}\vt{BC}+\dfrac{2}{3}\vt{BA}.
+	\end{aligned}$
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.8]\tkzDefPoints{0/0/B, 2.1/3.5/A, 5/0/C}
+	\tkzDrawPolygon(A,B,C)
+	\coordinate (M) at ($(A)!3/4!(B)$);
+	\coordinate (N) at ($(B)!-1/5!(C)$);
+	\coordinate (P) at ($(A)!1/3!(C)$);
+	\tkzDrawSegments(N,P N,B)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[right](C)
+	\tkzLabelPoints[below](B)\tkzLabelPoints[left](N)
+	\tkzLabelPoints[above right](P)\tkzLabelPoints[above left](M)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](N,M N,P)}
+\end{minipage}\vspace*{.25cm}
+Ta có $$\vt{NP}=\dfrac{8}{15}\vt{BC}+\dfrac{2}{3}\vt{BA}
+=\dfrac{8}{3}\left(\dfrac{1}{5}\vt{BC}+\dfrac{1}{4}\vt{BA}\right)
+=\dfrac{8}{3}\vt{NM}.$$ Do đó ba điểm $M,N,P$ thẳng hàng}
+\hetdoan
+\btap
+\luidong\cau{Cho hình bình hành $ABCD$. Chứng minh rằng $$\vt{AB}+\vt{AC}+\vt{AD}=2\vt{AC}.$$}
+\cau{Cho tam giác $ABC$ có trọng tâm $G$ và điểm $M$ bất kỳ. Chứng minh rằng
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{BA}+\vt{CA}=-3\vt{AG}$ 
+	\item $\vt{MA}+\vt{MB}+\vt{MC}=3\vt{MG}$.
+\end{enumerate}}
+\cau{Cho tam giác $ABC$, $M$ là điểm nằm trên $BC$ sao cho $MB=2MC$. Chứng minh rằng $$\vt{AM}=\dfrac{1}{3}\vt{AB}+\dfrac{2}{3}\vt{AC}.$$}
+\cau{Cho tam giác $ABC$. Lấy các điểm $M,N,P$ nằm trên $AB,BC,CA$ sao cho $AM=\dfrac{1}{3}AB$, $BN=\dfrac{1}{3}BC,CP=\dfrac{1}{3}CA$. Chứng minh rằng $$\vt{AN}+\vt{BP}+\vt{CM}=\vec{0}.$$}
+\cau{Cho tứ giác $ABCD$. Gọi $M,N$ lần lượt là trung điểm $AB,CD$. Chứng minh rằng $$\vt{AD}+\vt{BD}+\vt{AC}+\vt{BC}=4\vt{MN}$$}
+\cau{Cho tứ giác $ABCD$. Gọi $I,F$ lần lượt là trung điểm $BC,CD$. Chứng minh rằng $$2(\vt{AB}+\vt{AI}+\vt{FA}+\vt{DA})=3\vt{DB}.$$}
+\cau{Cho tứ giác $ABCD$. Gọi $M,N$ là trung điểm $AD,BC$ và $O$ là điểm nằm trên $MN$ sao cho $OM=2ON$. Chứng minh rằng 
+	$$\vt{OA}+2\vt{OB}+2\vt{OC}+\vt{OD}=\vec{0}.$$}
+\cau{Cho tam giác đều $ABC$ tâm $O$. Gọi $M$ là một điểm tuỳ ý bên trong tam giác $ABC$ và $D,E,F$ lần lượt là hình chiếu của $M$ lên $BC,CA,AB$. Chứng minh rằng $$\vt{MD}+\vt{ME}+\vt{MF}=\dfrac{3}{2}\vt{MO}$$}
+\cau{Chứng minh rằng $\vt{AB}=\vt{CD}$ khi và chỉ khi trung điểm hai đoạn thẳng $AD,BC$ trùng nhau.}
+\cau{Chứng minh rằng hai tam giác $ABC$ và $A'B'C'$ có trọng tâm trùng nhau khi và chỉ khi $\vt{AA'}+\vt{BB'}+\vt{CC'}=\vec{0}$.}
+\cau{Cho tam giác $ABC$. Gọi $A'$ là điểm đối xứng với $A$ qua $B$, $B'$ là điểm đối xứng với $B$ qua $C$ và $C'$ là điểm đối xứng với $C$ qua $A$. Chứng minh rằng các tam giác $ABC$ và $A'B'C'$ có cùng trọng tâm.}
+\cau{Cho tam giác $ABC$. Trên $AB,BC,CA$ lần lượt lấy các điểm $M,N,P$ sao cho $$\dfrac{AM}{AB}=\dfrac{BN}{BC}=\dfrac{CP}{CA}.$$ Chứng minh rằng hai tam giác $ABC$ và $MNP$ có cùng trọng tâm.}
+\cau{Cho hai hình bình hành $ABCD$ và $AB'C'D'$. Chứng minh rằng hai tam giác $BC'D$ và $B'CD'$ có cùng trọng tâm.}
+\cau{Cho tứ giác $ABCD$ có trọng tâm $G$. Gọi $G_1,G_2,G_3,G_4$ lần lượt là trọng tâm tam giác $ABC,BCD,CDA,DAB$. Chứng minh $G$ cũng là trọng tâm tứ giác $G_1G_2G_3G_4$.}
+\cau{Cho tam giác $ABC$ có trọng tâm $G$. Gọi $I$ là trung điểm của $AG$, $K$ là điểm nằm trên $AB$ sao cho $AK=\dfrac{1}{5}AB$. Biểu diễn các \vc $\vt{AI},\vt{AK},\vt{CI},\vt{CK}$ theo hai \vc $\vt{CA},\vt{CB}$.}
+\cau{Cho tam giác $ABC$ có trọng tâm $G$. Trên cạnh $BC$ lấy điểm $M$ sao cho $BM=3CM$, trên đoạn $AM$ lấy điểm $N$ sao cho $2AN=5MN$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Phân tích các \vc $\vt{AM},\vt{BN}$ theo hai $\vt{AB},\vt{AC}$.
+	\item Phân tích các \vc $\vt{GC},\vt{MN}$ theo hai \vc $\vt{GA},\vt{GB}$.
+\end{enumerate}}
+\cau{Cho tam giác $ABC$ có trọng tâm $G$, gọi $H$ là điểm đối xứng với $B$ qua $G$, $M$ là trung điểm $BC$. Biểu diễn các \vc $\vt{AH},\vt{CH},\vt{MH}$ theo hai \vc $\vt{AB},\vt{AC}$.}
+\cau{Cho tam giác $ABC$. Gọi $M,N,P$ lần lượt là trung điểm $BC,CA,AB$. Biểu diễn các \vc $\vt{AB},\vt{BC},\vt{CA}$ theo hai \vc $\vt{BN},\vt{CP}$.}
+\cau{Cho tam giác $ABC$, điểm $I$ trên $AC$ thoả mãn $$CI=\dfrac{1}{4}AC,$$ và điểm $J$ thoả mãn $\vt{BJ}=\dfrac{1}{2}\vt{AC}-\dfrac{2}{3}\vt{AB}$. Chứng minh rằng $B,I,J$ thẳng hàng.}
+\cau{Cho tam giác $ABC$ có trung tuyến $AM$. Gọi $I$ là trung điểm $AM$ và $K$ là điểm trên $AC$ thoả mãn $AK=\dfrac{1}{3}AC$. Chứng minh $B,I,K$ thẳng hàng.}
+\cau{Cho tam giác $ABC$. Gọi $I$ là trung điểm $BC$, $D$ và $E$ là hai điểm sao cho $\vt{BD}=\vt{DE}=\vt{EC}$ và $S$ thoả mãn $\vt{AS}=\vt{AB}+\vt{AD}+\vt{AC}+\vt{AE}$. Chứng minh $A,I,S$ thẳng hàng.}
+\cau{Cho hình bình hành $ABCD$ tâm $O$ và hai điểm $I,J$ thoả mãn $3\vt{IA}+2\vt{IC}-2\vt{ID}=\vec{0}$, $\vt{JA}-2\vt{JB}+2\vt{JC}=\vec{0}$. Chứng minh $I,J,O$ thẳng hàng.}
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Tích vô hướng giữa hai \vc}
+\bddoan
+\tl Trong cơ học, khi một lực tác dụng làm một vật dịch chuyển, công của lực không chỉ phụ thuộc vào độ lớn của lực $\vt{F}$ và quãng đường chuyển động $s$ của vật mà còn phụ thuộc vào hướng của lực so với hướng chuyển động. Hơn nữa, chỉ có thành phần của lực cùng hướng với vectơ độ dịch chuyển mới sinh công, còn thành phần vuông góc thì không sinh công.
+\hve{\fill[pattern=north west lines] (-5,-.5)rectangle(5,0);
+	\draw (-5,0)--(5,0);
+	\draw[fill=black] (-2.75,.5)circle(1.5pt);
+	\draw[fill=black] (2.25,.5)circle(1.5pt);
+	\draw[rounded corners, dashed] (-3.5,0)rectangle(-2,1);
+	\draw[rounded corners] (1.5,0)rectangle(3,1);
+	\draw[-latex,\maudt,dashed] (-2.75,.5)--(-1,1.5)node[above right=-3pt]{\footnotesize$\vt{F}$};
+	\draw[-latex,dashed] (-2.75,.5)--(-1.5,.5)node[right]{\footnotesize$\vec{v}$};
+	\draw[-latex,\maudt] (2.25,.5)--(4,1.5)node[above right=-3pt]{\footnotesize$\vt{F}$};
+	\draw[-latex,\maudt] (2.25,.5)--(2.25,1.5)node[above]{\footnotesize$\vt{F_y}$};
+	\draw[-latex,\maudt] (2.25,.5)--(4,.5)node[right]{\footnotesize$\vt{F_x}$};
+	\draw[dashed] (4,.5)--(4,1.5)--(2.25,1.5);
+	\draw[-latex] (2.25,.5)--(3.5,.5)node[below]{\footnotesize$\vec{v}$};
+	\draw[latex-latex] (2.25,.25)--(-2.75,.25);
+	\node[above] at(-.25,.25) {\footnotesize$s$};}
+Điều đó cho thấy, giữa hai vectơ trong không gian không chỉ có quan hệ về độ lớn mà còn có quan hệ gắn với góc tạo bởi chúng. Để mô tả mối quan hệ này, toán học đưa vào một phép toán mới, cho phép từ hai vectơ xác định được một số thực. Phép toán đó được gọi là \textit{tích vô hướng của hai vectơ}.
+\subsection{Góc giữa hai \vc}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+\begin{enumerate}
+	\item Cho hai \vc $\vec{a},\vec{b}\neq\vec{0}$. Từ điểm $O$ bất ký, ta xác định  \vc $\vt{OA}=\vec{a}$ và $\vt{OB}=\vec{b}$. Khi đó, số đo góc $\goc{AOB}$ được gọi là \textit{góc giữa hai \vc $\vec{a}$ và $\vec{b}$}, ký hiệu $(\vec{a},\vec{b})$.
+	\item Nếu $(\vec{a},\vec{b})=90^o$ ta nói rằng hai \vc $\vec{a},\vec{b}$ \textit{vuông góc nhau}, ký hiệu $\vec{a}\bot\vec{b}$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-1cm}\hve{[scale=.8]\hspace*{.5cm}\tkzDefPoints{0/0/O, 4/2/A, 2/-1/B, -1/1/x', 3/3/x, -1/-1/y', 1/-2/y}
+	\tkzDrawSegments[arrows={-latex}](O,A O,B)
+	\tkzDrawSegments[arrows={-latex},\maudt](x',x y',y)
+	\tkzLabelPoints[left](O)\tkzLabelPoints[right](A,B)
+	\tkzLabelPoint[above right=-3pt](x){\mau$\vec{a}$}
+	\tkzLabelPoint[right](y){\mau$\vec{b}$}
+	\tkzMarkAngle[size=.7](B,O,A)}
+\end{minipage}
+\end{dn}
+Từ định nghĩa góc giữa hai vectơ, ta luôn có:
+\begin{enumerate}
+	\item Góc giữa hai \vc $\vec{a}$ và $\vec{b}$ luôn thoả mãn $0\leq(\vec{a},\vec{b})\leq180^o$.
+	\item Hai \vc $\vec{a}$ và $\vec{b}$ cùng chiều nhau khi và chỉ khi $(\vec{a},\vec{b})=0^o$.
+	\item Hai \vc $\vec{a}$ và $\vec{b}$ ngược chiều nhau khi và chỉ khi $(\vec{a},\vec{b})=180^o$.
+\end{enumerate}
+\subsection{Tích vô hướng giữa hai \vc}
+\begin{dn}
+	Cho hai \vc $\vec{a}$ và $\vec{b}$, \textit{tích vô hướng giữa hai \vc $\vec{a}$ và $\vec{b}$} là một số thực, ký hiệu $\vec{a}.\vec{b}$ và được xác định bởi
+	$$\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b}).$$
+\end{dn}
+\begin{chuy}
+	\begin{enumerate}
+		\item Nếu $\vec{a}$ hoặc $\vec{b}$ bằng $\vec{0}$, ta quy ước $\vec{a}.\vec{b}=0$.\\[-10pt]
+		\item Với $\vec{a},\vec{b}\neq\vec{0}$ thì $\vec{a}.\vec{b}=0$ khi và chỉ khi $\vec{a}\bot\vec{b}$.\\[-10pt]
+		\item Nếu $0\leq(\vec{a},\vec{b})<90^o$ thì $\vec{a}.\vec{b}>0$, nếu $90^o<(\vec{a},\vec{b})\leq180^o$ thì $\vec{a}.\vec{b}<0$.\\[-10pt]
+		\item Nếu $\vec{a}=\vec{b}$, khi đó $$\vec{a}.\vec{b}=\vec{a}^2=|\vec{a}|^2.$$ Ta gọi giá trị $\vec{a}^2$ là \textit{bình phương vô hướng} của \vc $\vec{a}$.
+	\end{enumerate}
+\end{chuy}
+\subsection{Tính chất của tích vô hướng}
+Định lý sau cho ta một số tính chất cơ bản của tích vô hướng. Phép chứng minh được suy ra trực tiếp từ Định nghĩa 2.4.2.
+\begin{dl}
+	Trong mặt phẳng, cho ba \vc $\vec{a},\vec{b},\vec{c}$ tuỳ ý và số thực $k$, khi đó
+	\begin{enumerate}
+		\item Tích vô hướng có tính chất giao hoán, tức\vs $$\vec{a}.\vec{b}=\vec{b}.\vec{a}.\vs$$
+		\item Tích vô hướng có tính chất phân phối với phép cộng, tức\vs $$\vec{a}(\vec{b}+\vec{c})=\vec{a}.\vec{b}+\vec{a}.\vec{c}.\vs$$
+		\item $(k\vec{a})\vec{b}=\vec{a}(k\vec{b})=k(\vec{a}.\vec{b})$.
+	\end{enumerate}
+\end{dl}
+\subsection{Ý nghĩa hình học của tích vô hướng}
+Ta đã biết công thức xác định tích vô hướng giữa hai \vc $\vec{a}$ và $\vec{b}$ dạng đại số, trong mục này, ta sẽ tìm hiểu về ý nghĩa hình học của tích vô hướng giữa hai vectơ.\vspace*{.25cm}
+\noindent\begin{minipage}{.5\textwidth}
+Xét hai \vc $\vec{a},\vec{b}\neq\vec{0}$ chung gốc $O$ và hợp nhau một góc $\alpha$. Gọi $A,B$ lần lượt là điểm thoả mãn $\vec{OA}=\vec{a}$ và $\vec{OB}=\vec{b}$ và $A'$ là hình chiếu của $A$ lên $OB$. Khi đó, đoạn thẳng $OA=\left|\vt{OA}\right|$ và độ dài $OA'$ chính là độ dài hình chiếu của \vc $\vec{a}$ lên phương của \vc $\vec{b}$. Trong tam giác $OAA'$ vuông tại $A'$ có
+$$OA'=OA\cos\goc{A'OA}=\left|\vt{OA}\right|\cos\goc{A'OA}.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=1.1]\draw[\maudt,-latex,line width=.5pt] (0,0)node[left]{\color{black}\footnotesize$O$}-- (4,0)node[right]{\color{black}\footnotesize$B$};
+	\draw[\maudt,-latex,line width=.5pt] (0,0)--(2.5,2)node[above right=-3pt]{\color{black}\footnotesize$A$};
+	\draw[dashed] (2.5,2)--(2.5,0)node[below]{\color{black}\footnotesize$A'$};}
+\end{minipage}\vspace*{.25cm}
+Mặt khác, theo Định nghĩa 2.4.2, ta có
+$$\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})=OA.OB\cos\goc{A'OA}=OA'.OB.$$
+Điều này cho thấy rằng tích vô hướng của hai vectơ bằng độ dài của một vectơ nhân với độ dài hình chiếu của vectơ còn lại lên hướng của nó.
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho tam giác $ABC$ đều cạnh $a$, tâm $O$. Xác định các giá trị\\
+\begin{minipage}{.5\textwidth}
+\vspace*{-.5cm}\begin{enumerate}
+	\item $\vt{AB}.\vt{AC},~\vt{AB}.\vt{BC}$.\vspace*{.15cm}
+	\item $\left(\vt{OB}+\vt{OC}\right)\left(\vt{AB}-\vt{AC}\right)$.\vspace*{.15cm}
+	\item $\left(\vt{AB}+2\vt{AC}\right)\left(\vt{AB}-3\vt{BC}\right)$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[scale=.8]\tkzDefPoints{0/0/B, 4/0/C, 2/0/M}
+	\tkzDefPoint(60:4){A}
+	\tkzDefTriangleCenter[centroid](A,B,C)\tkzGetPoint{O}
+	\tkzDrawSegments(A,B B,C A,C A,M B,O C,O)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints(M)
+	\tkzLabelPoints[above left](O)}
+\end{minipage}
+\end{bt}\vspace*{.25cm}
+\loigiai{\luidong\begin{enumerate}
+\item \begin{itemize}[leftmargin=.5cm]
+	\item $\begin{aligned}[t]
+		\vt{AB}.\vt{AC}&=|\vt{AB}||\vt{AC}|\cos(\vt{AB},\vt{AC})
+		=a^2\cos\goc{BAC}=a^2\cos60^o=\dfrac{a^2}{2}.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		\vt{AB}.\vt{BC}=-\vt{BA}.\vt{BC}
+		&=-|\vt{BA}||\vt{BC}|\cos(\vt{BA},\vt{BC})\\
+		&=-a^2\cos\goc{CBA}=-a^2\cos60^o=-\dfrac{a^2}{2}.
+	\end{aligned}$
+\end{itemize}
+\item Gọi $M$ là trung điểm $BC$, ta có
+$$(\vt{OB}+\vt{OC})(\vt{AB}-\vt{AC})=2\vt{OM}.\vt{CB}.$$
+Mặt khác, vì $OM\bot BC$ nên $2\vt{OM}.\vt{CB}=0$. Điều này kéo theo 
+	$$(\vt{OB}+\vt{OC})(\vt{AB}-\vt{AC})=2\vt{OM}.\vt{CB}=0.$$
+\item Ta có
+	$$\begin{aligned}[t]
+		(\vt{AB}+2\vt{AC})(\vt{AB}-3\vt{BC})
+		&=\vt{AB}^2-3\vt{AB}.\vt{BC}+2\vt{AC}.\vt{AB}-6\vt{BC}^2\\
+		&=a^2+\dfrac{3a^2}{2}+a^2-6a^2=-\dfrac{5a^2}{2}.
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh $a$. Gọi $M$ là điểm nằm trên $AC$ sao cho $AM=\dfrac{AC}{4}$ và $N$ là trung điểm của $DC$. Xác định giá trị $\vt{MB}.\vt{MN}$.
+\end{bt}
+\loigiai{Ta biểu diễn \vc $\vt{MN},\vt{MB}$ theo các \vc $\vt{CA},\vt{CB}$ và $\vt{CD}$.\\[.15cm]
+\begin{minipage}{.5\textwidth}
+\begin{itemize}
+	\item $\vt{MN}=\vt{MC}+\vt{CN}=-\dfrac{3}{4}\vt{CA}+\dfrac{1}{2}\vt{CD}$.\vspace*{.1cm}
+	\item $\vt{MB}=\vt{MC}+\vt{CB}=-\dfrac{3}{4}\vt{CA}+\vt{CB}$.
+\end{itemize}\vspace*{.15cm}
+Ta lần lượt xét các tích vô hướng\vspace*{.15cm}
+\begin{itemize}
+	\item $\vt{CA}.\vt{CB}=\left|\vt{CA}\right|\left|\vt{CB}\right|\cos45^o=a^2$.\vspace*{.15cm}
+	\item $\vt{CD}.\vt{CA}=\left|\vt{CD}\right|\left|\vt{CA}\right|\cos45^o=a^2$.\vspace*{.15cm}
+	\item $\vt{CD}.\vt{CB}=0$ vì $CD\perp CB$.
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.85]\tkzDefPoints{0/0/A, 4/0/B, 4/4/C, 0/4/D}
+	\tkzDefMidPoint(D,C)\tkzGetPoint{N}
+	\coordinate (M) at ($(A)!1/4!(C)$);
+	\tkzDrawSegments(A,B B,C C,A A,D C,D)
+	\tkzDrawSegments[\maudt,-latex,line width=.5pt](M,N M,B)
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[below right](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[above left](D)
+	\tkzLabelPoints[above](N)\tkzLabelPoints[above left=-3pt](M)}
+\end{minipage}
+Theo giả thiết, ta có
+$$\begin{aligned}
+	\vt{MB}.\vt{MN}
+	&=\left(-\dfrac{3}{4}\vt{CA}+\dfrac{1}{2}\vt{CD}\right)\left(-\dfrac{3}{4}\vt{CA}+\vt{CB}\right)\\
+	&=\dfrac{9}{16}\vt{CA}^2-\dfrac{3}{4}\vt{CA}.\vt{CB}-\dfrac{3}{8}\vt{CD}.\vt{CA}+\dfrac{1}{2}\vt{CD}.\vt{CB}\\
+	&=\dfrac{9}{8}a^2-\dfrac{3}{4}a^2-\dfrac{3}{8}a^2=0.
+\end{aligned}$$}
+\begin{bt}
+	Cho hai \vc $\vec{a},\vec{b}$ có độ dài bằng 1 và thoả mãn $\left|2\vec{a}-3\vec{b}\right|=3$. Xác định $|\vec{a}+\vec{b}|$.
+\end{bt}
+\loigiai{Từ giả thiết, khi đó
+	$$\begin{aligned}[t]
+		\left|2\vec{a}-3\vec{b}\right|=3&\Leftrightarrow\left|2\vec{a}-3\vec{b}\right|^2=9
+		\Leftrightarrow4\vec{a}^2+9\vec{b}^2-14\vec{a}.\vec{b}=9
+		\Rightarrow\vec{a}.\vec{b}=\dfrac{2}{7}.
+	\end{aligned}$$
+	Ta có $$\left|\vec{a}+\vec{b}\right|^2=\vec{a}^2+2\vec{a}.\vec{b}+\vec{b}^2=\dfrac{18}{7}
+	\Rightarrow\left|\vec{a}+\vec{b}\right|=\dfrac{3\sqrt{14}}{7}.$$}
+\begin{bt}
+	Cho hai \vc $\vec{a},\vec{b}$ có độ dài bằng 1 và hai \vc $\vec{u}=\dfrac{2}{5}\vec{a}-3\vec{b},\vec{v}=\vec{a}+\vec{b}$ vuông góc nhau. Xác định góc tạo bởi hai \vc $\vec{a},\vec{b}$.
+\end{bt}
+\loigiai{
+	Vì hai \vc $\vec{u},\vec{v}$ vuông góc nhau nên ta có
+	$$\begin{aligned}
+		\vt{u}.\vec{v}=0&\Leftrightarrow\left(\dfrac{2}{5}\vec{a}-3\vec{b}\right)(\vec{a}+\vec{b})=0\\
+		&\Leftrightarrow\dfrac{2}{5}\vec{a}^2-\dfrac{13}{5}\vec{a}.\vec{b}-3\vec{b}^2=0\Leftrightarrow\vec{a}.\vec{b}=-1
+	\end{aligned}$$
+	Với $\vec{a}.\vec{b}=\left|\vec{a}\right|\left|\vec{b}\right|\cos(\vec{a},\vec{b})=-1\Leftrightarrow
+	\cos(\vec{a},\vec{b})=-1\Leftrightarrow(\vec{a},\vec{b})=180^o$.}\vspace*{.25cm}
+\begin{bt}
+	Cho tam giác $ABC$ đều. Gọi $M,N$ lần lượt là các điểm thoả mãn $\vt{BM}+2\vt{CM}=\vec{0}$, $5\vt{AN}=4\vt{AC}$. Chứng minh $AM$ vuông góc $BN$.
+\end{bt}
+\loigiai{Ta biểu diễn các \vc $\vt{AM},\vt{BN}$ theo hai \vc $\vt{CA},\vt{CB}$.\\[.25cm]
+\begin{minipage}{.5\textwidth}
+\begin{itemize}
+	\item $\vt{AM}=\vt{AC}+\vt{CM}=-\vt{CA}+\dfrac{1}{3}\vt{CB}.$\\[-8pt]
+	\item $\vt{BN}=\vt{BC}+\vt{CN}=-\vt{CB}+\dfrac{1}{5}\vt{CA}.$
+\end{itemize}
+Xét tích vô hướng
+$$\begin{aligned}
+	\vt{AM}.\vt{BN}
+	&=\left(-\vt{CA}+\dfrac{1}{3}\vt{CB}\right)\left(-\vt{CB}+\dfrac{1}{5}\vt{CA}\right)\\
+	&=\dfrac{16}{15}\vt{CA}.\vt{CB}-\dfrac{1}{5}\vt{CA}^2-\dfrac{1}{3}\vt{CB}^2.
+\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.95]\tkzDefPoints{0/0/B, 4/0/C}
+	\tkzDefPoint(60:4){A}
+	\coordinate (M) at ($(B)!2/3!(C)$);
+	\coordinate (N) at ($(A)!4/5!(C)$);
+	\tkzDrawSegments(A,B B,C A,C)
+	\tkzDrawSegments[-latex,\maudt,line width=.5pt](A,M B,N)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints(M)
+	\tkzLabelPoints[right](N)}
+\end{minipage}\vspace*{.25cm}
+Mặt khác, vì $$\vt{CA}.\vt{CB}=CA.CB.\cos60^o=\dfrac{CA^2}{2},~\vt{CA}^2=CA^2,~\vt{CB}^2=CB^2=CA^2$$ nên
+$$\vt{AM}.\vt{BN}=\dfrac{16}{15}\vt{CA}.\vt{CB}-\dfrac{1}{5}\vt{CA}^2-\dfrac{1}{3}\vt{CB}^2=0.$$
+Do đó, $AM\perp BN$.}
+\begin{bt}
+	Cho tam giác $ABC$ bất kỳ, gọi $I$ là trung điểm $AB$. Chứng minh rằng $$CA^2+CB^2=2CI^2+\dfrac{AB^2}{2}.$$
+\end{bt}
+\loigiai{Với $I$ là trung điểm $AB$, khi đó $\vt{CA}+\vt{CB}=2\vt{CI}$. Điều này kéo theo
+	\begin{equation}
+		(\vt{CA}+\vt{CB})^2=CA^2+CB^2+2\vt{CA}.\vt{CB}=4CI^2\tag{1}
+	\end{equation}
+	Mặt khác, \begin{align}
+		\vt{CA}.\vt{CB}&=(\vt{CI}+\vt{IA})(\vt{CI}+\vt{IB})\\
+		&=CI^2+\vt{CI}(\vt{IA}+\vt{IB})+\vt{IA}.\vt{IB}
+		=CI^2-\dfrac{AB^2}{4}\tag{2}
+	\end{align}
+	Từ (1) và (2) ta được
+	$$CA^2+CB^2+2\left(CI^2-\dfrac{AB^2}{4}\right)=4CI^2
+	\Leftrightarrow CA^2+CB^2=2CI^2+\dfrac{AB^2}{2}.$$}
+\begin{bt}
+Một người dùng lực $\vt{F}$ có độ lớn $80$N kéo một vật\\
+\begin{minipage}{.493\textwidth}
+di chuyển theo một \vc $\vec{d}$ có độ dài 100m, biết rằng lực $\vt{F}$ hợp với $\vec{d}$ một góc $30^\circ$. Xác định công sinh ra bởi lực $\vt{F}$ khi vật di chuyển được quãng đường $d$ (tính theo đơn vị J (Jun)).
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{\tkzDefPoints{1.5/.5/A, 0/.5/B, 2/1.5/C}
+	\draw (-2.5,0)--(2.5,0);
+	\fill[pattern=north west lines] (-2.5,0)rectangle(2.5,-.5);
+	\draw[rounded corners] (-.75,0)rectangle(.75,1);
+	\draw[-latex] (0,.5)--(1.5,.5)node[right]{\footnotesize$\vec{d}$};
+	\draw[-latex,\maudt] (0,.5)--(2,1.5)node[above right=-3pt]{\color{black}\footnotesize$\vt{F}$};
+	\tkzMarkAngle[size=.5](A,B,C)}
+\end{minipage}
+\end{bt}\vspace*{.25cm}
+\loigiai{Công sinh ra bởi lực $\vt{F}$ khi vật di chuyển được quãng đường $d$ xác định bởi
+$$A=\vt{F}.\vt{d}=\left|\vt{F}\right|\left|\vt{d}\right|\cos(\vt{F},\vt{d})=80.100.\cos30^\circ=4000\sqrt{3}~(\text{N}).$$}
+\begin{bt}
+Một tàu container chở hàng khởi hành từ cảng và di chuyển theo hướng hợp với phía đông góc $15^\circ$. Biết rằng động cơ của tàu sinh ra tốc độ $v=20$ hải lý/giờ theo hướng chuyển động. Thêm vào đó, dòng chảy của nước biển có tốc độ $w=2$ hải lý/giờ theo hướng hợp với hướng Bắc một góc $45^\circ$ đã làm thay đổi hướng và tốc độ của con tàu (xem hình vẽ).\vspace*{-.5cm}
+\hve{\tkzDefPoints{0/0/O, 6/0/d, 0/3/b}
+	\tkzDefPoint(15:4){v}\tkzDefPoint(45:2.5){w}
+	\draw[-latex,\maudt] (0,0)--(v)node[above right=-3pt]{\footnotesize$\vec{v}$};
+	\draw[-latex,\maudt] (0,0)--(w)node[above right=-3pt]{\footnotesize$\vec{w}$};
+	\draw[-latex] (0,0)--(6,0)node[right]{\footnotesize Đông};
+	\draw[-latex] (0,0)--(b)node[above]{\footnotesize Bắc};
+	\tkzMarkAngle[size=.8](d,O,v)\tkzLabelAngle[pos=1.1](d,O,v){\fontsize{7pt}{10pt}$15^\circ$}
+	\tkzMarkAngle[size=1.5](d,O,w)\tkzLabelAngle[pos=1.8](d,O,w){\fontsize{7pt}{10pt}$45^\circ$}
+	\node[centered] at(-.3,-.3) {\includegraphics[scale=.1]{cargo}};}\vspace*{-1.8cm}
+Xác định tốc độ thực của tàu.
+\end{bt}
+\loigiai{Gọi $\vec{v'}$ là vận tốc thực của tàu, theo giả thiết, động cơ của tàu sinh ra tốc độ $v=20$ và dòng chảy của nước biển có tốc độ $w=2$ nên ta có
+Theo giả thiết, ta có $$\vec{v}.\vec{w}=v.w.\cos(\vec{v},\vec{w})=20.2.\cos30^\circ=20\sqrt{3}.$$
+Điều này kéo theo
+$$v'^2=\left|\vec{v}+\vec{w}\right|^2=v^2+2\vec{v}.\vec{w}+w^2\Rightarrow v'\approx21,76~(\text{hải lý/giờ}).$$}
+\hetdoan
+\newpage\btap
+\luidong\cau{Cho tam giác $ABC$ đều cạnh $a$, đường cao $AH$. Xác định các tích vô hướng sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AB}.\vt{AC},~\vt{AH}.\vt{AC}$.
+	\item $\vt{AB}(\vt{AB}+\vt{AC}),~\vt{AC}(\vt{AC}-\vt{AB})$.
+	\item $(\vt{AB}+\vt{AC})(\vt{AC}-\vt{AB})$.
+\end{enumerate}}
+\cau{Cho hình vuông $ABCD$ có tâm $O$, cạnh $a$. Xác định các tích vô hướng sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AB}.\vt{AC},~\vt{AB}.\vt{BD},~\vt{OA}.\vt{AB}$.
+	\item $(\vt{AC}-\vt{AB})(2\vt{AD}-\vt{AB})$.
+	\item $\vt{AC}(\vt{AB}+\vt{AD})$.
+	\item $(\vt{AB}+\vt{AD})(\vt{BD}+\vt{BC})$.
+	\item $(\vt{AB}+\vt{AC})(\vt{BC}+\vt{BD}+\vt{BA})$.
+	\item $(\vt{AB}+\vt{AC}+\vt{AD})(\vt{DA}+\vt{DB}+\vt{DC})$.
+\end{enumerate}}
+\cau{Cho tam giác $ABC$ đều cạnh $a$, trọng tâm $G$, $M$ là trung điểm BC. Xác định các tích vô hướng sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AB}.\vt{BC}+\vt{BC}.\vt{CA}+\vt{CA}.\vt{AB}$.
+	\item $\vt{MC}.\vt{CA},~\vt{AM}.\vt{GA}$.
+\end{enumerate}}
+\cau{Cho hình hang $ABCD$ có đáy lớn $BC=3a$, đáy bé $AD=a$, đường cao $AB=2a$. Xác định
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AB}.\vt{CD}$.
+	\item $\vt{BC}.\vt{BD}$.
+	\item $\vt{AC}.\vt{BD}$.
+\end{enumerate}}
+\cau{Cho hai \vc $\vec{a},\vec{b}$ có $|\vec{a}|=5,|\vec{b}|=8$ và $(\vec{a},\vec{b})=60^o$. Xác định $|\vec{a}+\vec{b}|,|\vec{a}-\vec{b}|$}
+\cau{Cho hai \vc $\vec{a},\vec{b}$ có độ dài bằng 1, $(\vec{a},\vec{b})=60^o$ và hai \vc $\vec{u}=\vec{a}+2\vec{b},\vec{b}=\vec{a}-\vec{b}$. Xác định $\vec{u}.\vec{v}$.}
+\cau{Cho hai \vc $\vec{a},\vec{b}$ có $|\vec{a}|=6,|\vec{b}|=3$ và $(\vec{a},\vec{b})=45^o$. Xác định $$\vec{a}(2\vec{a}-\vec{b}),(3\vec{a}+4\vec{b})(-2\vec{a}+3\vec{b}).$$}
+\cau{Cho ba \vc $\vec{a},\vec{b},\vec{c}$ thoả mãn $\vec{a}+\vec{b}+\vec{c}=\vec{0}$ và $|\vec{a}|=1,|\vec{b}|=3,|\vec{c}|=4$. Tính $$\vec{a}.\vec{b}+\vec{b}.\vec{c}+\vec{c}.\vec{a}.$$}
+\cau{Cho tam giác $ABC$ đều cạnh $a$. Gọi $M,N,P$ là ba điểm thoả mãn $2\vt{BM}=\vt{BA}$, $3\vt{BN}=\vt{BC},8\vt{AP}=5\vt{AC}$. Chứng minh rằng $MP\perp AN$.}
+\cau{Cho điểm $I$ nằm trong đường tròn tâm $O$. Kẻ qua $I$ hai dây cung $AB$ và $CD$ vuông góc với nhau. Gọi $M$ là trung điểm của $AD$. Chứng minh rằng $BC\perp IM$.}
+\cau{Cho tứ giác $ABCD$ có hai đường chéo $A$C và $BD$ cắt nhau tại $O$. Gọi $H,K$ lần lượt là trực tâm của tam giác $ABO$ và $CDO$, $I,J$ lần lượt là trung điểm của $AD,BC$. Chứng minh $HK\perp JI$.}
+\cau{Cho hình chữ nhật $ABCD$ tâm $O$. Gọi $M$ là điểm tuỳ ý. Chứng minh rằng
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{MA}.\vt{MC}=\vt{MB}.\vt{MD}$
+	\item $MA^2+MC^2=MD^2+MB^2$
+	%\item $\vt{MA}.\vt{MC}=\vt{MB}.\vt{MD}$
+	\item $MA^2+\vt{MB}.\vt{MD}=2\vt{MA}.\vt{MO}$
+\end{enumerate}}
+\cau{Cho tam giác $ABC$ với $M$ là trung điểm $BC$. Chứng minh rằng $\vt{AB}.\vt{AC}=MA^2-MB^2$}
+\cau{Cho tam giác $ABC$ có trọng tâm $G$. Với điểm $M$ tuỳ ý, chứng minh rằng
+{\fontsize{10pt}{10pt}\selectfont$$MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2.$$}}
+\cau{Dùng một lực $\vt{F}$ có độ lớn 100 N để kéo một vật di chuyển trên một đường thẳng nằm ngang, vật đi được quãng đường dài 10 m. Xác định độ lớn của công do lực $\vt{F}$ sinh ra, biết phương của lực hợp với phương chuyển động một góc $60^\circ$.}
+\cau{Hai lực $\vt{F}_1, \vt{F}_2$ cùng tác động vào một vật như hình vẽ, và lực tổng hợp hợp với phương ngang một góc $30^\circ$.
+\hve{\tkzDefPoints{1.5/.5/A, 0/.5/B, 2/1.5/C}
+	\draw (-2,0)--(4.5,0);
+	\fill[pattern=north west lines] (-2,0)rectangle(4.5,-.5);
+	\draw[rounded corners] (-.75,0)rectangle(.75,1);
+	\draw[-latex] (0,.5)--(4,.5)node[right]{\footnotesize$\vec{d}$};
+	\draw[-latex,\maudt] (0,.5)--(2,1.5)node[above right=-3pt]{\color{black}\footnotesize$\vt{F}$};
+	\draw[-latex,\maudt] (0,.5)--(2,.5)node[above right=-3pt]{\color{black}\footnotesize$\vt{F_1}$};
+	\draw[-latex,\maudt] (0,.5)--(0,1.5)node[above right=-3pt]{\color{black}\footnotesize$\vt{F_2}$};
+	\draw[dashed] (0,1.5)--(2,1.5)--(2,.5);
+	\tkzMarkAngle[size=.5](A,B,C)}
+Lực thứ nhất có độ lớn $40\sqrt{3}$ N, lực thứ hai có độ lớn $80$ N và công sinh ra khi kéo vật đi một khoảng dài $50$ m là $a\sqrt{b}$ J. Xác định các giá trị $a$ và $b$.}
+\cau{Một vật đồng thời chịu ba lực tác động. Lực tác động thứ nhất $\vt{F}_1$ có độ lớn $1500$ N, lực tác động thứ hai $\vt{F}_2$ có độ lớn $600$ N, lực tác động thứ ba $\vt{F}_3$ có độ lớn $800$ N. Các lực này được biểu diễn bằng những vectơ như hình vẽ, với $(\vt{F}_1,\vt{F}_2)=30^\circ$, $(\vt{F}_1,\vt{F}_3)=45^\circ$, $(\vt{F}_2,\vt{F}_3)=75^\circ$.
+\hve{\draw (-2,-.5)--(4.5,-.5);
+	\fill[pattern=north west lines] (-2,-.5)rectangle(4.5,-1);
+	\tkzDefPoints{0/0/O,3/0/a}
+	\tkzDefPoint(-45:2){b}\tkzDefPoint(30:1.5){c}
+	\tkzDrawSegments[-latex,\maudt,line width=.7pt](O,a O,b O,c)
+	\draw[rounded corners] (-1.5,-.5)rectangle(0,.5);
+	\node[right] at(a) {\footnotesize$\vt{F}_1$};
+	\node[above right=-3pt] at(c) {\footnotesize$\vt{F}_2$};
+	\node[below right=-3pt] at(b) {\footnotesize$\vt{F}_3$};}\vspace*{-.5cm}
+Tính độ lớn lực tổng hợp tác động lên vật (làm tròn kết quả đến hàng đơn vị).}
+\cau{Một máy bay đang bay từ hướng đông sang hướng tây với tốc độ 500 km/h thì gặp luồng gió thổi từ hướng đông bắc sang hướng tây nam với tốc độ 40 km/h và hợp với hướng đông góc $45^\circ$.
+\hve{[scale=.9]
+	\draw[-latex,\maudt] (0,0)--(3,0)node[right]{\mau\footnotesize$\vec{v}$};
+	\draw[-latex,\maudt] (0,0)--(2,-2)node[right]{\mau\footnotesize $\vec{v}_{\text{gió}}$};
+	\draw[-latex] (-3.5,-3)--(-3.5,2)node[above]{\footnotesize Bắc};
+	\draw[-latex] (-3.5,-3)--(4,-3)node[right]{\footnotesize Đông};
+	\node[centered, rotate=-15] at(-1.3,-.1) {\includegraphics[scale=.1]{airplane2}};}
+Máy bay bị thay đổi vận tốc sau khi gặp gió thổi. Tìm vận tốc mới của máy bay.}
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Vectơ trong mặt phẳng toạ độ}
+\bddoan
+\subsection{Trục toạ độ}
+\begin{dn}
+\textit{Trục toạ độ}, ký hiệu $(O;\vec{i})$, là một đường thẳng trên đó đã xác định một điểm $O$ và một \vc $\vec{i}$ có độ dài bằng 1. Điểm $O$ được gọi là \textit{gốc toạ độ} và \vc $\vec{i}$ được gọi là \textit{\vc đơn vị} của trục. 
+\hve{\tkzDefPoints{-5/0/x', 5/0/x, 0/0/O, 2/0/i}
+	\tkzDrawSegments[-latex](x',x)
+	\tkzDrawSegments[arrows={-latex},line width=1pt,\maudt](O,i)
+	\tkzDrawPoints[size=3pt, black](O)
+	\tkzLabelPoint[above](i){\mau$\vec{i}$}\tkzLabelPoints[color=red!50!black](O)}
+Người ta còn ký hiệu trục $(O;\vec{i})$ bởi $Ox$ nếu không cần chỉ rõ điểm $O$ và \vc $\vec{i}$.
+\end{dn}
+Trên trục toạ độ $(O;\vec{i})$, xét \vc $\vec{u}$, khi đó \vc $\vec{u}$ và $\vec{i}$ cùng phương nhau, tức tồn tại số thực $a\in\R$ sao cho $\vec{u}=a\vec{i}$. Số $a$ xác định trên được gọi là \textit{toạ độ} của \vc $\vec{u}$ đối với trục $(O;\vec{i})$.
+\begin{dn}
+	Trên trục $(O;\vec{i})$, cho điểm $M$. Toạ độ \vc $\vt{OM}$ được gọi là \textit{toạ độ của điểm $M$} đối với trục $(O;\vec{i})$.
+\end{dn}
+\subsection{Hệ trục toạ độ - Toạ độ \vc trong mặt phẳng toạ độ}
+Trong mặt phẳng, cho hai trục $\left(O;\vec{i}\right),\left(O;\vec{j}\right)$ có chung gốc $O$ và vuông góc với nhau. Ta ký hiệu trục $\left(O;\vec{i}\right)$ bởi $Ox$ và $\left(O;\vec{j}\right)$ bởi $Oy$. Hệ gồm hai trục $Ox,Oy$ như vậy được gọi là \textit{hệ toạ độ $Oxy$} (hoặc \textit{hệ toạ độ Descartes}). Điểm $O$ được gọi là \textit{gốc toạ độ}, trục $Ox$ được gọi là \textit{trục hoành}, trục $Oy$ được gọi là \textit{trục tung} và mặt phẳng chứa trục toạ độ $Oxy$ được gọi là \textit{mặt phẳng toạ độ} $Oxy$.
+
+\begin{minipage}{.5\textwidth}
+\tl Trong mặt phẳng toạ độ $Oxy$, cho \vc $\vec{u}$. Vì hai \vc $\vec{i},\vec{j}$ không cùng phương nên từ Định lý 2.3.3, tồn tại duy nhất cặp $(x_0;y_0)$ sao cho
+$$\vec{u}=x_0\vec{i}+y_0\vec{j}.$$
+Từ đó dẫn đến khái niệm sau đây.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{\tkzDefPoints{-1/0/x', 3/0/x, 1/0/i, 0/-.5/y', 0/3/y, 0/0/O, 0/1/j, 2.2/2.6/u, 2.2/0/x0, 0/2.6/y0}
+	\htd
+	\tkzDrawSegments[arrows={-latex},line width=0.7pt,\maudt](O,i O,j O,u)
+	\tkzLabelPoint[above](i){$\vec{i}$}\tkzLabelPoint[below](x0){$x_0$}
+	\tkzLabelPoint[left](j){$\vec{j}$}\tkzLabelPoint[left](y0){$y_0$}
+	\tkzLabelPoint[above right](u){$\vec{u}$}
+	\tkzDrawSegments[dashed](u,x0 u,y0)}
+\end{minipage}
+\begin{dn}
+Cặp số $(x_0;y_0)$ xác định trên được gọi là \textit{toạ độ của \vc $\vec{u}$} trong hệ toạ độ $Oxy$, ký hiệu $\vec{u}(x_0;y_0)$ hoặc $\vec{u}=(x_0;y_0)$.
+\end{dn}
+Vậy, với mỗi \vc $\vec{u}$ trong mặt phẳng toạ độ $Oxy$, ta xác định được duy nhất cặp $(x_0;y_0)$ là toạ độ của $\vec{u}$. Ngược lại, với mỗi cặp số $(x_0;y_0)$, tồn tại duy nhất \vc $\vec{u}$ thoả mãn nhận $(x_0;y_0)$ làm toạ độ của nó.
+\begin{chuy}
+\begin{enumerate}
+	\item Hai \vc bằng nhau khi và chỉ khi chúng có cùng toạ độ, nghĩa là
+	$$\vec{a}(x;y)=\vec{b}(x';y')\Leftrightarrow\he{x=x'\\y=y'}$$
+	\item Từ Định nghĩa 1.5.3, toạ độ \vc $\vec{i}(1;0)$ và $\vec{j}(0;1)$.
+\end{enumerate}
+\end{chuy}
+Định lý sau đây cho ta cách xác định toạ độ của \vc tổng giữa hai vectơ, tích một số với một \vc và điều kiện để hai \vc cùng phương nhau.
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, cho hai \vc $\vec{a}(x;y)$ và $\vec{b}(x';y')$. Khi đó
+\begin{enumerate}
+	\item $\vec{a}+\vec{b}=(x+x';y+y'),~\vec{a}-\vec{b}=(x-x';y-y')$.
+	\item $k\vec{a}=(kx;ky)$ với mọi $k\in\R$.
+	\item Vectơ $\vec{b}$ cùng phương với \vc $\vec{a}$ khi và chỉ khi tồn tại $k$ sao $x'=kx$ và $y'=ky$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+Vì toạ độ $\vec{a}(x;y),~\vec{b}(x';y')$ nên theo Định nghĩa 1.5.3, khi đó
+$$\vec{a}=x\vec{i}+y\vec{j}~\text{và}~\vec{b}=x'\vec{i}+y'\vec{j}$$
+\luidong\begin{enumerate}
+	\item Ta có 
+	$$\vec{a}+\vec{b}=x\vec{i}+y\vec{j}+x'\vec{i}+y'\vec{j}
+	=(x+x')\vec{i}+(y+y')\vec{j}$$
+	Điều này kéo theo toạ độ \vc $\vec{a}+\vec{b}$ là $\vec{a}+\vec{b}=(x+x';y+y')$. Hoàn toàn tương tự ta được $\vec{a}-\vec{b}=(x-x';y-y')$.
+	\item Với mọi số thực $k$, ta có
+	$$k\vec{a}=k(x\vec{i}+y\vec{j})=kx\vec{i}+ky\vec{j}$$
+	Do đó toạ độ \vc $k\vec{a}=(kx;ky)$.
+	\item \begin{description}
+		\item[$(\Rightarrow)$] Theo giả thiết, \vc $\vec{b}$ cùng phương với $\vec{a}$, do đó tồn tại số thực $k$ sao cho 
+		$$\vec{b}=k\vec{a}\Leftrightarrow(x';y')=(kx;ky)\Leftrightarrow\he{x'=kx\\y'=ky}\vs$$
+		\item[$(\Leftarrow)$] Vì tồn tại số thực $k$ để $\he{x'=kx\\y'=ky}$ nên 
+		$\vec{b}=(kx;ky)=k\vec{a}$.Do đó hai \vc $\vec{a},\vec{b}$ cùng phương nhau.
+	\end{description}
+\end{enumerate}
+Định lý được chứng minh.
+\end{proof}
+
+Nếu $\vec{a}(x;y),~\vec{b}(x';y')$ với $xy\neq 0$, ta có thể kiểm tra hai \vc cùng phương khi và chỉ khi $$\dfrac{x'}{x}=\dfrac{y'}{y}.$$
+\subsection{Toạ độ của điểm trong mặt phẳng toạ độ}
+\begin{dn}	Trong mặt phẳng toạ độ $Oxy$, với mỗi điểm $M$, khi đó toạ độ của \vc $\vt{OM}(x;y)$ được gọi là \textit{toạ độ của điểm} $M$, ký hiệu $M(x;y)$ hoặc $M=(x;y)$.
+\end{dn}
+Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(x_M,y_M)$ và điểm $N(x_N,y_N)$, khi đó 
+$\vt{OM}(x_M,y_M),~\vt{ON}(x_N,y_N)$. Ta có
+$$\vt{MN}=\vt{ON}-\vt{OM}=(x_N-x_M;y_N-y_M).$$
+Từ đó ta có định lý sau.
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(x_M,y_M)$ và điểm $N(x_N,y_N)$, khi đó \vc $\vt{MN}$ có toạ độ
+	$$\vt{MN}=(x_N-x_M;y_N-y_M).$$
+\end{dl}
+Định lý sau cho ta biểu thức toạ độ của trung điểm đoạn thẳng $AB$ và trọng tâm tam giác $ABC$. Phép chứng minh xem như bài tập.
+\begin{dl}
+	\begin{enumerate}
+		\item Cho hai điểm $A(x_A;y_A),B(x_B;y_B)$, nếu $I$ là trung điểm $AB$ thì
+		$$x_I=\dfrac{x_A+x_B}{2};y_I=\dfrac{y_A+y_B}{2}$$
+		\item Cho tam giác $ABC$ có toạ độ $A(x_A;y_A),B(x_B;y_B)$ và $C(x_C;y_C)$, nếu $G$ là trọng tâm tam giác $ABC$ thì
+		$$x_G=\dfrac{x_A+x_B+x_C}{3};y_G=\dfrac{y_A+y_B+y_C}{3}$$
+	\end{enumerate}
+\end{dl}
+\subsection{Biểu thức toạ độ đối với tích vô hướng giữa hai \vc}
+\begin{dn}
+Trong mặt phẳng toạ độ $Oxy$, cho hai \vc $\vec{a}(x;y)$ và $\vec{b}(x';y')$. Tích vô hướng giữa hai \vc $\vec{a}$ và $\vec{b}$ xác định bởi
+$$\vec{a}.\vec{b}=xx'+yy'.$$
+\end{dn}
+Trong mặt phẳng $Oxy$, cho \vc $\vec{a}(x;y)$, theo Định nghĩa 2.5.5, ta có
+$$|\vec{a}|^2=\vec{a}^2=\vec{a}.\vec{a}=x^2+y^2\Rightarrow|\vec{a}|=\sqrt{x^2+y^2}.$$
+Từ đó ta có định lý sau.
+\begin{dl}
+Trong mặt phẳng $Oxy$, cho \vc $\vec{a}(x,y)$, độ dài \vc $\vec{a}$ xác định bởi  $$|\vec{a}|=\sqrt{x^2+y^2}.$$
+\end{dl}
+Xét hai \vc $\vec{a}(x;y)$ và $\vec{b}(x';y')$, từ định nghĩa tích vô hướng ta có
+$$\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b}).$$
+Từ Định nghĩa 2.5.5 và Định lý 2.5.4, ta có
+$$|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})=xx'+yy'
+\Leftrightarrow\cos(\vec{a},\vec{b})=\dfrac{xx'+yy'}{|\vec{a}|.|\vec{b}|}
+=\dfrac{xx'+yy'}{\sqrt{x^2+y^2}\sqrt{x'^2+y'^2}}.$$
+Công thức trên giúp ta xác định góc giữa hai \vc trong mặt phẳng toạ độ.
+\begin{hqua}
+Trong mặt phẳng toạ độ, khoảng cách giữa hai điểm $M(x_M;y_M),N(x_N,y_N)$ là
+$$MN=\left|\vt{MN}\right|=\sqrt{(x_N-x_M)^2+(y_N-y_M)^2}.$$
+\end{hqua}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Trong mặt phẳng $Oxy$, cho hai \vc $\vec{a}(1;2)$ và $\vec{b}(2;-3)$.
+\begin{enumerate}
+	\item Xác định toạ độ các \vc $\vec{c}=\vec{a}+\vec{b};~\vec{d}=\vec{a}-\vec{b};~\vec{u}=-4\vec{a}$; $\vec{w}=2\vec{a}-3\vec{b}$.
+	\item Xác định độ dài \vc $\vec{a},\vec{b}$.
+	\item Xác định góc giữa hai \vc $\vec{a},\vec{b}$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Toạ độ \vc $\vec{c}=\vec{a}+\vec{b}=(1+2;2+(-3))=(3;-1)$.\\[5pt]
+	Toạ độ \vc $\vec{d}=\vec{a}-\vec{b}=(1-2;2-(-3))=(-1;5)$.\\[5pt]
+	Toạ độ \vc $\vec{u}=-4\vec{a}=(-4.1;-4.2)=(-4;-8)$.\\[5pt]
+	Ta có $2\vec{a}=(2;4),~-3\vec{b}=(-6;9)$, khi đó toạ độ \vs
+	$$\vec{w}=2\vec{a}-3\vec{b}=(-4;13).$$
+\item Độ dài \vc $\vec{a}$ là $|\vec{a}|=\sqrt{1^2+2^2}=\sqrt{5}$.\\[5pt]
+	Độ dài \vc $\vec{b}$ là $|\vec{b}|=\sqrt{2^2+(-3)^2}=\sqrt{13}$.
+\item Tích vô hướng giữa hai \vc $\vec{a},\vec{b}$ là 
+	$\vec{a}.\vec{b}=1.2+2.(-3)=-4$.\\[5pt]
+	Mặt khác $\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})$ nên 
+	$$\cos(\vec{a},\vec{b})=\dfrac{\vec{a}.\vec{b}}{|\vec{a}|.|\vec{b}|}=\dfrac{-4}{\sqrt{5}\sqrt{13}}=-\dfrac{4\sqrt{65}}{65}\Rightarrow(\vec{a},\vec{b})\approx119,7^o.$$
+\end{enumerate}}
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho hai \vc $\vec{a}=(-5;0)$ và $\vec{b}=(4;x)$. Xác định giá trị của $x$ để hai \vc $\vec{a},\vec{b}$ cùng phương.
+\end{bt}
+\loigiai{Hai \vc $\vec{a},\vec{b}$ cùng phương khi và chỉ khi tồn tại $k\in\R$ sao cho
+	$$\vec{a}=k\vec{b}\Leftrightarrow(-5;0)=(4k;kx)\Leftrightarrow\he{-5=4k\\0=kx}
+	\Leftrightarrow\he{k=-\dfrac{5}{4}\\x=0.}$$
+	Vậy khi $x=0$ thì hai \vc $\vec{a},\vec{b}$ cùng phương.}\vspace*{.25cm}
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho ba \vc $\vec{a}=(2;1),\vec{b}=(3;4),\vec{c}=(-4;-5)$. Hãy biểu diễn \vc $\vec{c}$ theo hai \vc $\vec{a},\vec{b}$.
+\end{bt}
+\loigiai{Giả sử dạng biểu diễn \vc $\vec{c}$ theo hai \vc $\vec{a},\vec{b}$ là
+	$$\begin{aligned}
+		\vec{c}=m\vec{a}+n\vec{b}&\Leftrightarrow(-4;-5)=(2m+3n;m+4n)\\
+		&\Leftrightarrow\he{2m+3n=-4\\m+4n=-5}\Leftrightarrow\he{m=1\\n=-2.}
+	\end{aligned}$$
+Vậy $\vec{c}=\vec{a}-2\vec{b}$.}
+\begin{bt}
+Trong mặt phẳng toạ độ $Oxy$, cho ba điểm $A(-1;1),B(1;3),C(-3;2)$.
+\begin{enumerate}
+	\item Xác định toạ độ \vc $\vt{AB},\vt{AC}$, từ đó chứng minh rằng ba điểm $A,B,C$ tạo thành tam giác.
+	\item Xác định toạ độ trung điểm $M$ của $AB$ và trọng tâm $G$ của tma giác $ABC$.
+	\item Xác định giá trị góc $A$ và diện tích tam giác $ABC$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Ta có $\vt{AB}=(2;2),\vt{AC}=(-2;1)$.
+	Vì $\dfrac{2}{-2}\neq\dfrac{2}{1}$, do đó hai \vc $\vt{AB},\vt{AC}$ không cùng phương, hay ba điểm $A,B,C$ tạo thành một tam giác.
+\item Gọi $M$ là trung điểm $AB$, khi đó 
+	$$\he{x_M=\dfrac{x_A+x_B}{2}=0\\[5pt]y_M=\dfrac{y_A+y_B}{2}=2}\Rightarrow M(0;2).$$
+	Gọi $G$ là trọng tâm tam giác $ABC$, khi đó
+	$$\he{x_G=\dfrac{x_A+x_B+x_C}{3}=-1\\[5pt]y_G=\dfrac{y_A+y_B+y_C}{3}=2}\Rightarrow G(-1;2).$$
+\item Ta có $$\vt{AB}.\vt{AC}=2.(-2)+2.1=-2, \left|\vt{AB}\right|=2\sqrt{2},\left|\vt{AC}\right|=\sqrt{5}$$
+	Do đó $$\cos A=\dfrac{\vt{AB}.\vt{AC}}{\left|\vt{AB}\right|.\left|\vt{AC}\right|}=\dfrac{-2}{2\sqrt{2}.\sqrt{5}}-\dfrac{\sqrt{10}}{10}\Rightarrow\sin A=\sqrt{1-\cos^2A}=\dfrac{3\sqrt{10}}{10}.$$
+	Diện tích tam giác $ABC$ là $S_{ABC}=\dfrac{1}{2}AB.AC.\sin A=3$
+\end{enumerate}}
+\begin{bt}
+Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$. Các điểm $M(1;0),N(2;2),P(-1;3)$ lần lượt là trung điểm các cạnh $BC,CA,AB$.
+\begin{enumerate}
+	\item Xác định toạ độ các đỉnh $A,B,C$ của tam giác.
+	\item Xác định toạ độ tâm và bán kính đường tròn ngoại tiếp của tam giác $ABC$.
+	\item Xác định toạ độ trực tâm $H$ của tam giác $ABC$.
+	\item Xác định toạ độ điểm $D$ sao cho $ABCD$ tạo thành hình bình hành.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}	
+\item Gọi toạ độ các đỉnh của tam giác là $A(x_A,y_A),B(x_B,y_B),C(x_C,y_C)$. Vì $M(1;0)$, $N(2;2),P(-1;3)$ lần lượt là trung điểm $BC,CA,AB$ nên ta có các hệ phương trình
+		$$\begin{aligned}
+			\he{x_B+x_C=2\\x_C+x_A=4\\x_A+x_B=-2}
+			\Leftrightarrow\he{x_A=0\\x_B=-2\\x_C=4}~\text{và}~
+			\he{y_B+y_C=0\\y_C+y_A=4\\y_A+y_B=3}
+			\Leftrightarrow\he{y_A=5\\y_B=1\\y_C=-1.}
+		\end{aligned}$$
+		Vậy ba đỉnh của tam giác lần lượt là $A(0;5),B(-2;1),C(4;-1)$.
+\item Gọi $O(x,y)$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Ta có $\vt{BC}=(6;-2)$, $\vt{AB}=(-2;-4);\vt{PO}=(x+1;y-3),\vt{MO}=(x-1;y)$. Vì $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$ nên ta có
+	$$\begin{aligned}
+		\he{\vt{BC}.\vt{MO}=0\\\vt{AB}.\vt{PO}=0}
+		&\Leftrightarrow\he{6(x-1)-2y=0\\-2(x+1)-4(y-3)=0.}\\
+		&\Leftrightarrow\he{6x-2y=6\\2x+4y=10}
+		\Leftrightarrow\he{x=\dfrac{11}{7}\\[5pt]y=\dfrac{12}{7}}\Rightarrow
+		O\left(\dfrac{11}{7};\dfrac{12}{17}\right).
+	\end{aligned}$$
+Với $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$, bán kính đường tròn ngoại tiếp xác định bởi
+ 	$$OA=\sqrt{\left(-\dfrac{11}{7}\right)^2+\left(5-\dfrac{12}{7}\right)^2}=\dfrac{5\sqrt{26}}{7}.$$
+\item Gọi $H(x,y)$ là toạ độ trực tâm của tam giác $ABC$. Ta có $\vt{BC}=(6;-2)$, $\vt{AB}=(-2;-4),\vt{AH}=(x;y-5),\vt{CH}=(x-4;y+1)$. Vì $H$ là trực tâm của tam giác $ABC$ nên ta có
+	 $$\begin{aligned}
+	 	\he{\vt{BC}.\vt{AH}=0\\\vt{AB}.\vt{CH}=0}
+	 	&\Leftrightarrow\he{6x-2(y-5)=0\\-2(x-4)-4(y+1)=0}\\
+		&\Leftrightarrow\he{6x-2y=-10\\2x+4y=4}\Leftrightarrow\he{x=-\dfrac{8}{7}\\[5pt]y=\dfrac{11}{7}}\Rightarrow H\left(-\dfrac{8}{7};\dfrac{11}{7}\right).
+	 \end{aligned}$$
+\item Gọi $D(x;y)$ là điểm thoả mãn $ABCD$ là hình bình hành. Ta có $\vt{BA}=(2;4),\vt{CD}=(x-4;y+1)$, để $ABCD$ là hình bình hành thì
+	 $$\vt{BA}=\vt{CD}\Leftrightarrow\he{x-4=2\\y+1=4}\Leftrightarrow\he{x=6\\y=3}\Rightarrow D(6;3).$$
+\end{enumerate}}
+\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A(0;0)$, $B(4;2)$. Xác định toạ độ điểm $C$ sao cho tam giác $ABC$ vuông cân tại $C$.
+\end{bt}
+\loigiai{Gọi $C(x;y)$ là toạ độ điểm $C$ thoả mãn tam giác $ABC$ vuông cân tại $C$. Ta có $\vt{AB}=(4;2),\vt{AC}=(x;y),\vt{BC}=(x-4;y-2)$, toạ độ trung điểm $AB$ là $I(2;1)$. Để tam giác $ACB$ vuông cân tại $C$ thì $CA\perp CB$ và $C$ nằm trên đường trung trực của $AB$, hay toạ độ $C$ thoả mãn đồng thời
+	
+\begin{minipage}{.55\textwidth}
+$$\begin{aligned}
+	\he{\vt{AC}.\vt{BC}=0\\\vt{IC}.\vt{AB}=0}&\Leftrightarrow
+	\he{x(x-4)+y(y-2)=0\\4(x-2)+2(y-1)=0}\\
+	&\Leftrightarrow\he{x^2-4x+y^2-2y=0\\y=5-2x}\\
+	&\Leftrightarrow\he{x^2-4x+(5-2x)^2-2(5-2x)=0\\y=5-2x}\\
+	&\Leftrightarrow\he{5x^2-20x+15=0\\y=5-2x}
+	\Leftrightarrow\hoac{\he{x=1\\y=3}\\\he{x=3\\y=-1.}}
+\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.85]\tkzDefPoints{0/0/A, 4/2/B, 1/3/C1, 3/-1/C2}
+	\tkzDrawSegments(A,B A,C1 C1,B A,C2 C2,B)
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[above right](B)
+	\node[above] at(C1) {\footnotesize$C$};
+	\node[below] at(C2) {\footnotesize$C$};
+	\tkzMarkRightAngles[size=.15](A,C1,B A,C2,B)}
+\end{minipage}
+
+\noindent Vậy điểm $C$ thoả mãn điều kiện là $C(1;3)$ hoặc $C(3;-1)$.}\vspace*{.25cm}
+\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$, cho ba điểm $A(1;0),B(0;3),C(-3;-5)$. Xác định toạ độ điểm $M$ thuộc trục $Ox$ sao cho biểu thức $T=\left|2\vt{MA}-3\vt{MB}+2\vt{MC}\right|$ đạt giá trị nhỏ nhất.
+\end{bt}
+\loigiai{Gọi $I(x;y)$ là điểm thoả mãn $2\vt{IA}-3\vt{IB}+2\vt{IC}=\vec{0}$.
+	Ta có $\vt{IA}=(1-x;-y)$, $\vt{IB}=(-x;3-y),\vt{IC}=(-3-x;-5-y)$, và 
+	$$\begin{aligned}
+		2\vt{IA}-3\vt{IB}+2\vt{IC}=\vec{0}&\Leftrightarrow(-4-x;-19-y)=(0;0)\\
+		&\Leftrightarrow\he{x=-4\\y=-19}\Rightarrow I(-4;-19)
+	\end{aligned}$$
+	Từ giả thiết
+	$$T=\left|2\vt{MA}-3\vt{MB}+2\vt{MC}\right|=\left|\vt{MI}2\vt{IA}-3\vt{IB}+2\vt{IC}\right|=\left|\vt{MI}\right|.$$
+	Điều này kéo theo $T$ đạt giá trị nhỏ nhất khi và chỉ khi $\left|\vt{MI}\right|_{\min}$. Mặt khác, vì $M\in Ox$ nên $\left|\vt{MI}\right|_{\min}$ khi $M$ là hình chiếu của $I$ lên trục $Ox$, tức $M(-4;0)$.}\vspace*{.25cm}
+\begin{bt}
+Trên màn hình ra đa của đài kiểm soát không lưu
+
+\noindent\begin{minipage}{.4925\textwidth}
+\vspace*{-.15cm}(được xem như mặt phẳng tọa độ $Oxy$ với đơn vị trên các trục tính theo km), một máy bay chuyển động thẳng đều từ thành phố $A$ có toạ độ $(900;400)$ đến thành phố $B$ có toạ độ $(300;700)$, thời gian bay hết 4 giờ. Hãy xác định toạ độ máy bay sau 3 giờ bay.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{\draw[color=red!50!black,fill=red!5] (0,0)circle(2cm);
+	\fill[left color=red!5!white, middle color = red!20!white, right color=red!60!white] (0,0)--(32:2) arc[radius=2, start angle=32, end angle= 160]--cycle;
+	\node[centered,rotate=-45] at(-.5,1.3) {\includegraphics[scale=.05,decodearray={0 0.5 0    0 0 0    0 0.5 0.5}]{airplane}};
+	\draw[color=red!30] (-2,0)--(2,0);\draw[color=red!30] (0,-2)--(0,2);
+	\draw[color=red!50!black] (0,0)circle(1.5cm);
+	\draw[color=red!50!black] (0,0)circle(1cm);
+	\draw[color=red!50!black] (0,0)circle(.5cm);
+	\draw[color=red!50!black] (0,0)circle(.2cm);
+	\foreach \x in {10,20,30,...,370}{\tkzDefPoint(\x:2){a\x}\tkzDefPoint(\x:1.85){b\x}
+		\draw[color=red!50!black] (a\x)--(b\x);}
+	\foreach \x in {1,2,3,4,...,379}{\tkzDefPoint(\x:2){a\x}\tkzDefPoint(\x:1.91){b\x}
+		\draw[color=red!50!black] (a\x)--(b\x);}
+	\tkzDefPoint(160:2){a}\tkzDefPoint(33:2){b}\tkzDefPoints{0/0/O}}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $M(x;y)$ là toạ độ của máy bay sau 3 giờ bay. Theo giả thiết, để bay từ $A$ đến $B$ cần 4 giờ, do đó
+$$\dfrac{AB}{AM}=\dfrac{4}{3}\Rightarrow\vt{AM}=\dfrac{3}{4}\vt{AB} \Leftrightarrow(x-900;y-400)=\dfrac{3}{4}(-600;300).$$
+Từ đẳng thức trên ta xác định được $x=450$ và $y=625$, hay toạ độ máy bay sau 3 giờ là $(450;625)$.}
+\hetdoan
+\btap
+\luidong\cau{Trong mặt phẳng toạ độ $Oxy$, cho ba \vc $\vec{a}=(1;-1).\vec{b}=(0;1),\vec{c}=(3;2)$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ các \vc $\vec{a}+\vec{b}$, $3\vec{a}-4\vec{c}$, $-\vec{a}+3\vec{b}-2\vec{c}$.
+	\item Biểu diễn \vc $\vec{c}$ theo hai \vc $\vec{a}$ và $\vec{b}$.
+	\item Xác định $m,n$ sao cho $m\vec{a}+\vec{b}-n\vec{c}=\vec{0}$.
+\end{enumerate}}
+\cau{Cho hai \vc $\vec{a}=(3n-1;2n+1)$ và $\vec{b}=(-4;2)$. Xác định giá trị của $n$ sao cho
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Hai \vc $\vec{a},\vec{b}$ cùng phương nhau.
+	\item Hai \vc $\vec{a},\vec{b}$ bằng nhau.
+\end{enumerate}}
+\cau{Xác định góc giữa hai \vc $\vec{a}=(1;-2)$ và $\vec{b}=(-2;-6)$.}
+\cau{Cho hai \vc $\vec{a}=(4;1),\vec{b}=(1;4)$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giá trị $m$ để \vc $\vec{u}=\vec{a}+m\vec{b}$ vuông góc với trục hoành.
+	\item Xác định giá trị $m$ để \vc $\vec{u}=2\vec{a}-m\vec{b}$ vuông góc với \vc $\vec{w}=(-2;2)$.
+	\item Xác định giá trị $m$ để \vc $\vec{v}=n\vec{a}+\vec{b}$ tạo với \vc $\vec{c}=(1;1)$ một góc $45^o$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(1;-2)$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định hình chiếu của $M$ lên trục $Ox,Oy$.
+	\item Xác định điểm đối xứng với $M$ qua trục $Ox,Oy$.
+	\item Xác định điểm đối xứng với $M$ qua gốc $O$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho ba điểm $A(-1;2),B(0;1),C(2;4)$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $A,B,C$ lập thành tam giác.
+	\item Xác định điểm $E$ sao cho $\vt{AB}+3\vt{BE}=\vec{0}$.
+	\item Xác định điểm $D$ sao cho $ABCD$ là hình bình hành.
+	\item Xác định điểm $E$ thuộc trục $Oy$ sao cho tam giác $ACE$ vuông tại $C$. 
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ cho ba điểm $M(-1;4),N(2;1),P(-1;-1)$ lần lượt là trung điểm ba cạnh $AB,BC,CA$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định ba điểm $A,B,C$.
+	\item Chứng minh rằng trọng tâm tam giác $ABC$ và $MNP$ trùng nhau.
+	\item Tính diện tích tam giác $ABC$.
+	\item Xác định trực tâm $H$ của tam giác $ABC$.
+	\item Xác định tâm $I$ và bán kính đường tròn ngoại tiếp tam giác $ABC$. 
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ, cho hai điểm $A(2;1)$ và $B(4;3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định điểm $C\in Ox$ sao cho tam giác $ABC$ vuông tại $A$.
+	\item Xác định điểm $C$ sao cho tam giác $ABC$ vuông cân tại $C$.
+	\item Xác định điểm $D$ sao cho tam giác $ABD$ vuông cân tại $A$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ, cho ba điểm $A(1;1),B(3;5)$ và $D(-4;7)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định điểm $M\in Oy$ sao cho $$\left|\vt{MA}+\vt{MB}+2\vt{MC}\right|$$ đạt giá trị nhỏ nhất.
+	\item Xác định điểm $M\in AB$ sao cho $$\left|\vt{MA}+\vt{MB}-\vt{MC}\right|$$ đạt giá trị nhỏ nhất.
+	\item Xác định điểm $M\in Oy$ sao cho $MB+MC$ đạt giá trị nhỏ nhất.
+\end{enumerate}}
+\cau{Trong mặt phẳng $Oxy$, chọn gốc tọa độ $O$ trùng với vị trí của một giàn khoan trên biển, trục $Ox$ hướng về phía Tây, trục $Oy$ hướng về phía Nam. Một chiếc ra đa đặt tại giàn khoan và một chiếc tàu thám hiểm có tọa độ là $(30; 25)$. Khoảng cách theo đơn vị kilômét giữa chiếc ra đa và chiếc tàu thám hiểm (làm tròn kết quả đến hàng phần mười).}
+\cau{Một con thuyền rời bến từ vị trí $A(2;3)$, chuyển động thẳng đều với vận tốc (tính theo giờ) được biểu thị bởi vectơ $\vec{v}=(a;b)$, sau khi khởi hành 2 giờ thì vị trí của tàu là $B(8; 9)$. Xác định \vc $\vec{v}$.}
+\cau{Một anh shipper cần giao hàng gấp để kịp tiến độ công việc, anh lên kế hoạch sẽ giao đơn hàng đầu tiên tại điểm $M(a;b)$ cách xa mình nhất sau đó mới quay trở lại giao các điểm gần hơn. Giả sử vị trí ban đầu của anh shipper là điểm $S(1;-1)$ và anh cần giao hàng tại khu vực là một hình tròn có tâm tại điểm $I(4;3)$, bán kính $R=2$ km. Biết rằng mỗi đơn vị trên trục tọa độ tương ứng với $1$ km. Xác định giá trị $a$ và $b$.}
+\cau{Để kéo đường dây điện băng qua một hồ hình chữ nhật $ABCD$ với độ dài $AB=140$ m, $AD = 50$ m. Người ta dự định làm 5 cột điện liên tiếp thẳng hàng và cách đều nhau. Cột thứ nhất nằm trên bờ $AB$ và cách đỉnh $A$ một khoảng bằng $10$ m. Cột thứ năm nằm trên bờ $CD$ và cách đỉnh $C$ một khoảng bằng $30$ m. Xác định khoảng cách từ cột thứ tư đến bờ $AD$.}
+\cau{Trong mặt phẳng với một hệ trục tọa độ $Oxy$ cho trước (đơn vị đó lấy theo mét), một con robot di chuyển với vận tốc và hướng không đổi từ điểm $A(50; 100)$ đến điểm $B(200; 300)$ trong 10 phút thì va phải chướng ngại vật và lập tức quay đầu di chuyển theo hướng ngược lại. Nếu khi quay lại robot tăng vận tốc gấp 1,5 lần thì sau 8 phút tiếp theo, khoảng cách từ robot đến gốc tọa độ $O$ bằng bao nhiêu?}
+\cau{Trong mặt phẳng tọa độ $Oxy$, Một đài kiểm soát không lưu đặt ở gốc tọa độ $O$, đơn vị trên mỗi trục là kilomet. Một máy bay chuyển động theo đường thẳng, bay qua hai vị trí $A(-5; 5)$ và $B(2; 6)$. Biết rằng khi máy bay đến vị trí điểm $M(a; b)$ thì máy bay gần trạm kiểm soát không lưu nhất. Tính giá trị biểu thức $20a - 15b$.}
+\cau{Trên địa bàn huyện X, đồn biên phòng có đặt một trạm thông tin tại vị trí có tọa độ $H(3; 4)$ trong mặt phẳng tọa độ (đơn vị trên hai trục là ki-lô-mét). Biết trạm thông tin thu phát tín hiệu với bán kính phủ sóng $5\text{km}$. Trong đợt tuần tra, anh bộ đội bị thất lạc và không thể liên lạc được với đội biên phòng. Tuy nhiên, theo thiết bị định vị anh đang ở vị trí có tọa độ $K(27; 36)$. Anh đã di chuyển (theo đường chim bay) đoạn đường ngắn nhất tới vị trí $M(u; v)$ để có thể liên lạc với đồn biên phòng. Tính giá trị biểu thức $3u + 2v$.}\hfill
+\hetbt

@@ -1,0 +1,987 @@
+\chapter{Mệnh đề và tập hợp}
+\section{Mệnh đề}
+\bddoan
+\subsection{Mệnh đề - Mệnh đề chứa biến}
+Trong toán học, mọi lập luận và chứng minh đều bắt đầu từ những phát biểu có ý nghĩa xác định. Để diễn đạt các ý tưởng một cách rõ ràng và logic, người ta sử dụng mệnh đề – những câu khẳng định có thể được xem là đúng hoặc sai. Việc nghiên cứu mệnh đề và các phép toán logic trên mệnh đề giúp ta hiểu được cấu trúc của lập luận toán học, từ đó xây dựng nên hệ thống suy luận chặt chẽ làm nền tảng cho toàn bộ toán học.
+\begin{dn}
+	\textit{Mệnh đề} là một câu khẳng định đúng hoặc sai. Mỗi mệnh đề không thể vừa đúng hoặc vừa sai.
+\end{dn}
+Ta xét một số các ví dụ sau.
+\begin{vidu}
+	\begin{enumerate}
+		\item Câu $A:$ "\textit{$2$ là số nguyên tố}" là một mệnh đề, và đó là mệnh đề đúng.
+		\item Câu $B:$ "\textit{Phương trình $x^2-2x+1=0$ vô nghiệm}" là một mệnh đề, và đó là mệnh đề đúng.
+		\item Câu $C:$ "\textit{Hôm nay trời đẹp quá}" không phải là mệnh đề vì ta không điểm tra được tính đúng sai của nó.
+	\end{enumerate}
+\end{vidu}
+
+Trong toán học, không phải mọi trường hợp đều cho ta mệnh đề, mà một số khẳng định, tại đó tính đúng sai của nó phụ thuộc vào giá trị thay vào. Từ đó dẫn đến khái niệm sau.
+\begin{dn}
+	\textit{Mệnh đề chứa biến} là một câu chứa biến nhận giá trị trong một tập hợp nào đó sao cho ứng với mỗi giá trị của biến thuộc tập hợp đó thì ta có một mệnh đề.
+\end{dn}
+\begin{vidu}
+	Xét câu $P(n)=n^2-2n-1\geq0$ với $n\in\N$. Khi đó đây không phải là một mệnh đề, tuy nhiên khi gán giá trị của $n$ cụ thể, ta thu được các mệnh đề, ví dụ:
+	\begin{enumerate}
+		\item Với $n=1$, câu trên trở thành $P(1)=1^2-2.1-1=-2\geq0$, thấy rằng đây là một mệnh đề sai.
+		\item Với $n=3$, câu trên trở thành $P(1)=3^2-2.3-1=2\geq0$, rõ ràng đây là một mệnh đề đúng.
+	\end{enumerate}
+\end{vidu}
+\subsection{Phủ định của một mệnh đề}
+Khi tìm hiểu về mệnh đề, người ta còn quan tâm đến phủ định của nó, tức phát biểu ngược lại của mệnh đề. Việc hiểu rõ phủ định giúp ta diễn đạt các mệnh đề theo cách logic hoặc ngắn gọn hơn.
+\begin{dn}
+	Cho mệnh đề $P$, khẳng định "không phải $P$" là một mệnh đề, gọi là \textit{mệnh đề phủ định của mệnh đề $P$}, và được ký hiệu $\overline{P}$. Nếu mệnh đề $P$ đúng thì $\overline{P}$ sai, và ngược lại.
+\end{dn}
+\subsection{Mệnh đề kéo theo - mệnh đề đảo - hai mệnh đề tương đương}
+Khi ta xác lập được các mệnh đề, người ta thường tìm hiểu mối liên hệ giữa các mệnh đề đó. Bằng các liên từ biểu thị mỗi quan hệ, ta xây dựng được các phép toán mệnh đề sau.
+\begin{dn}
+	Cho hai mệnh đề $P$ và $Q$. Xét câu "\textit{Nếu $P$ thì $Q$}", khi đó câu trên là một mệnh đề, và ta gọi nó là mệnh đề kéo theo. Mệnh đề kéo theo thường ký hiệu $P\Rightarrow Q$.
+\end{dn}
+\begin{vidu}
+	Cho mệnh đề $A:$ "\textit{Hà Nội là thủ đô của Việt Nam}" và $B:$ "\textit{$3$ là số chẵn}", khi đó ta có mệnh đề kéo theo:
+	\begin{enumerate}
+		\item $A\Rightarrow B:$ "\textit{Nếu Hà Nội là thủ đô của Việt Nam thì $3$ là số chẵn} là một mệnh đề sai, vì $A$ đúng, $B$ sai.
+		\item $B\Rightarrow A:$ "\textit{Nếu $3$ là số chẵn thì Hà Nội là thủ đô của Việt Nam} là một mệnh đề đúng, vì $B$ sai, $A$ đúng.
+	\end{enumerate}
+\end{vidu}
+Khi xét mệnh đề kéo theo $P\Rightarrow Q$, ta quan tâm đến tính đúng sai của nó. Trong logic toán học, một mệnh đề kéo theo $P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai. Ta có thể biểu thị tính đúng, sai của mệnh đề kéo theo bằng bảng giá trị sau đây:
+	\begin{center}
+		\begin{tabular}{>{\centering\arraybackslash}m{2.5cm}>{\centering\arraybackslash}m{2.5cm}>{\centering\arraybackslash}m{2.5cm}}
+			\hline\hline
+			$P$& $Q$ & $P\Rightarrow Q$\\
+			\hline
+			Đúng & Đúng & Đúng \\
+			Sai & Sai & Đúng \\
+			Sai & Đúng & Đúng \\
+			Đúng & Sai & Sai \\
+			\hline\hline
+		\end{tabular}
+	\end{center}\vspace*{.3cm}
+	
+\par Thông thường, trong toán học, ta xét mệnh đề kéo theo ở dưới dạng định lý, và là mệnh đề đúng, giả sử định lý "\textit{Nếu tam giác $ABC$ vuông tại $A$ thì $\widehat{B}<90^o$}". Khi đó, các mệnh đề $P$ và $Q$ trong $P\Rightarrow Q$ được gọi dưới dạng sau.
+\begin{dn}
+	Xét định lý $P\Rightarrow Q$ trong toán học, khi đó:
+	\begin{itemize}
+		\item $P$ là \textit{giả thiết}, $Q$ là \textit{kết luận} của định lý, hoặc:
+		\item $P$ là \textit{điều kiện đủ} để có $Q$, $Q$ là \textit{điều kiện cần} để có $P$.
+	\end{itemize}
+\end{dn}
+Trong định lý "\textit{Nếu tam giác $ABC$ vuông tại $A$ thì $\widehat{B}<90^o$}", khi đó điều kiện đủ của định lý là "Tam giác $ABC$ vuông tại $A$" và điều kiện cần là "$\widehat{B}<90^o$".
+
+Cho $P$ và $Q$ là các mệnh đề, khi đó ta có mệnh đề kéo theo $P\Rightarrow Q$. Hơn nữa, ta hoàn toàn xây dựng được mệnh đề kéo theo $Q\Rightarrow P$. Mệnh đề này được định nghĩa dưới dạng.
+\begin{dn}
+	Xét mệnh đề kéo theo $P\Rightarrow Q$, khi đó câu $Q\Rightarrow P$ cũng là một mệnh đề, ta gọi đó là \textit{mệnh đề đảo} của mệnh đề $P\Rightarrow Q$. Chú ý rằng Mệnh đề đảo của mệnh đề đúng không nhất thiết là đúng.
+\end{dn}
+
+Cho các mệnh đề $P$ và $Q$, khi đó ta có bảng giá trị của $P\Rightarrow Q$ và $Q\Rightarrow P$ dạng
+\begin{center}
+	\begin{tabular}{>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{2cm}}
+		\hline\hline
+		$P$& $Q$ & $P\Rightarrow Q$& $Q\Rightarrow P$\\
+		\hline
+		Đúng & Đúng & Đúng & Đúng\\
+		Sai & Sai & Đúng & Đúng\\
+		Sai & Đúng & Đúng & Sai\\
+		Đúng & Sai & Sai & Đúng\\
+		\hline\hline
+	\end{tabular}
+\end{center}
+Từ bảng giá trị rõ mệnh đề $P\Rightarrow Q$ đúng không kéo theo mệnh đề đảo $Q\Rightarrow P$ đã đúng. Xét trường hợp cả hai mệnh đề này đều đúng, từ đó kéo theo định nghĩa sau.
+\begin{dn}
+	Xét hai mệnh đề $P\Rightarrow Q$ và $Q\Rightarrow P$. Nếu cả hai mệnh đề trên đều đúng thì ta nói $P$ và $Q$ là hai \textit{mệnh đề tương đương}, và ký hiệu $P\Leftrightarrow Q$. Mệnh đề $P\Leftrightarrow Q$ được đọc là $P$ tương đương $Q$ hoặc $Q$ tương đương $P$, hay $P$ là điều kiện cần và đủ để có $B$, hoặc $P$ khi và chỉ khi $Q$.
+\end{dn}
+Ta xét ví dụ sau đây.
+\begin{vidu}
+	Ta xét hai mệnh đề:\begin{enumerate}
+		\item "\textit{Nếu tam giác $ABC$ đều thì $\widehat{A}=\widehat{B}=\widehat{C}=60^o$}"
+		\item "\textit{Nếu tam giác $ABC$ có $\widehat{A}=\widehat{B}=\widehat{C}=60^o$ thì tam giác $ABC$ là tam giác đều}"
+	\end{enumerate}
+	Thấy rằng cả hai mệnh đề kéo theo trên đều đúng, do đó ta ta thể phát biểu theo mệnh đề tương đương, cụ thể:
+	\begin{enumerate}
+		\item "\textit{Tam giác $ABC$ đều khi và chỉ khi $\widehat{A}=\widehat{B}=\widehat{C}=60^o$}"
+		\item "\textit{Tam giác $ABC$ đều là điều kiện cần và đủ để $\widehat{A}=\widehat{B}=\widehat{C}=60^o$}"
+	\end{enumerate}
+\end{vidu}
+\subsection{Mệnh đề chứa ký hiệu $\forall$, $\exists$}
+Trong toán học, những mệnh đề chứa biến có thể được ràng buộc bởi lượng từ như “với mọi”, “tồn tại”. Lượng từ “với mọi”, được ký hiệu $\forall$, dùng để diễn tả mệnh đề đúng cho mọi giá trị của biến; trong khi lượng từ “tồn tại”, được ký hiệu $\exists$, dùng để diễn rả rằng có ít nhất một giá trị của biến làm cho mệnh đề đúng. Hai ký hiệu này giúp ta diễn đạt các phát biểu toán học một cách ngắn gọn, chính xác và tổng quát hơn.
+\begin{dn}
+	Xét mệnh đề chứa lượng từ "với mọi" có dạng "$A: \forall x\in D|P(x)$".
+	Mệnh đề trên đúng nếu với mọi $x\in D$ thì $P(x)$ là mệnh đề đúng.
+	Mệnh đề trên sai nếu tồn tại ít nhất một giá trị $x_0$ sao cho $P(x_0)$ sai.
+\end{dn}
+\begin{vidu}
+	\begin{enumerate}
+		\item Xét mệnh đề "$A:\forall x\in\R| x^2+|x|\geq0$" là một mệnh đề đúng vì với mọi số thực $x$, khi đó $x^2\geq0$ và $|x|\geq0$ nên $x^2+|x|\geq0$.
+		\item Xét mệnh đề "$B:\forall x\in\Z| x+1>0$ là một mệnh đề sai vì tồn tại $x=-2$ không thoả mãn $\left(-2+1=-1<0\right)$.
+	\end{enumerate}
+\end{vidu}
+Đối ngẫu với mệnh đề chứa lượng từ "với mọi", mệnh đề chứa lượng từ "tồn tại" có dạng.
+\begin{dn}
+	Xét mệnh đề chứa lượng từ "tồn tại" có dạng "$A: \exists x\in D|P(x)$".
+	Mệnh đề trên đúng nếu tồn tại $x\in D$ thì $P(x)$ là mệnh đề đúng.
+	Mệnh đề trên sai nếu không tồn tại một giá trị $x_0$ nào sao cho $P(x_0)$ là mệnh đề đúng.
+\end{dn}
+\begin{vidu}
+	\begin{enumerate}
+		\item Xét mệnh đề "$A:\exists x\in\R| x^2-3x+2=0$ là một mệnh đề đúng vì tồn tại $x=1$ và $x=2$ là nghiệm của phương trình $x^2-3x+2=0$.
+		\item Mệnh đề "$A:\exists x\in\R| x^2+3<0$ là một mệnh đề sai vì ta thấy rằng không tồn tại giá trị $x$ nào thoả mãn $x^2+3<0$.
+	\end{enumerate}
+\end{vidu}
+\begin{chuy}
+	\begin{enumerate}
+		\item Mệnh đề phủ định của mệnh đề "$\forall x\in D| P(x)$" là mệnh đề "$\exists x\in D| \overline{P(x)}$.
+		\item Mệnh đề phủ định của mệnh đề "$\exists x\in D| P(x)$" là mệnh đề "$\forall x\in D| \overline{P(x)}$.
+	\end{enumerate}
+\end{chuy}
+\hetdoan
+\newpage\btap
+\luidong\cau{Trong các phát biểu sau, phát biểu nào là mệnh đề? Phát biểu nào là mệnh đề chứa biến?
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $2019+1>2020$.
+	\item $x+2=30$.
+	\item $x^2+1>0$.
+	\item Tam giác đều là tam giác cân.
+	\item Số $\pi$ có lớn hơn $3$ hay không?
+	\item Hai tam giác bằng nhau khi và chỉ khi chúng có diện tích bằng nhau.
+	\item $3$ là một số nguyên tố.
+	\item Số $\pi$ có lớn hơn $3$ hay không?
+	\item Hai tam giác bằng nhau khi và chỉ khi chúng có diện tích bằng nhau.
+	\item Một tứ giác là hình thoi khi và chỉ khi nó có hai đường chéo vuông góc với nhau.
+	\item Phương trình $x^2-2016x+2017=0$ vô nghiệm.
+\end{enumerate}}
+\cau{Trong các câu sau, câu nào là mệnh đề, câu nào là mệnh đề chứa biến?
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $1<10$.
+	\item $x+1>x+2$.
+	\item $x+y=1$.
+	\item $2$ là số nguyên dương.
+\end{enumerate}}
+\cau{Phát biểu thành lời, xét tính đúng sai và lập mệnh đề phủ định của các mệnh đề dưới đây.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\exists x\in\mathbb{R}: x^2=10$.
+	\item $\forall x\in\mathbb{R}: x^2+x\ne0$.
+	\item $\forall x\in\mathbb{R}: x\le0$.
+	\item $\exists x\in\mathbb{R}: x\le0$.
+	\item $\exists x\in\mathbb{R}: x^2+5x>0$.
+	\item $\forall x\in\mathbb{R}: x^2+5x>0$.
+\end{enumerate}}
+\cau{Tìm hai giá trị thực của $x$ để từ mỗi câu sau ta được một mệnh đề đúng và một mệnh đề sai.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $x<2x$.
+	\item $x=5x$.
+	\item $x^2>0$.
+	\item $\dfrac{x}{x}>1$.
+\end{enumerate}}
+\cau{Cho mệnh đề chứa biến $P(x): x^2>3x$, xét tính đúng sai của các mệnh đề sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $P(1)$.
+	\item $P\!\left(\dfrac13\right)$.
+	\item $\forall x\in\mathbb{R},\,P(x)$.
+	\item $\exists x\in\mathbb{R},\,P(x)$.
+\end{enumerate}}
+\cau{Dùng các ký hiệu $\forall,\exists$ trước các mệnh đề chứa biến để được mệnh đề đúng.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $x+2>3$.
+	\item $a^2+3a=a+3$.
+	\item $15$ là bội của $x$.
+	\item $(x-2)^2>1$.
+	\item $x+y>1$.
+	\item $(a-b)^2=a^2-2ab+b^2$.
+	\item $(a-b)^2=a^2-b^2$.
+	\item $x^2>0$.
+	\item $(x+y)^2=x^2+2xy+y^2$.
+	\item $x^2=1$.
+	\item $x^2-5x+6=0$.
+	\item $x(y+z)=xy+xz$.
+\end{enumerate}}
+\cau{Lập mệnh đề phủ định và xét tính đúng sai của các mệnh đề sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\exists x\in\mathbb{R}: x^2-9=0$.
+	\item $\exists n\in\mathbb{N}: n+1$ chia hết cho $8$.
+	\item $\forall x\in\mathbb{R}\setminus\{0\}: x^2>0$.
+	\item $\forall n\in\mathbb{N}: n^2>n$.
+\end{enumerate}}
+\cau{Dùng ký hiệu $\forall$ hoặc $\exists$ để viết các mệnh đề sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có một số nguyên không chia hết cho chính nó.
+	\item Mọi số thực cộng với $0$ đều bằng chính nó.
+	\item Có một số hữu tỉ nhỏ hơn nghịch đảo của nó.
+	\item Mọi số nhân với $1$ đều bằng chính nó.
+\end{enumerate}}
+\cau{Sử dụng khái niệm "điều kiện cần" hoặc "điều kiện đủ" phát biểu các mệnh đề sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Hai tam giác bằng nhau có diện tích bằng nhau.
+	\item Số tự nhiên có chữ số tận cùng là $5$ thì chia hết cho $5$.
+	\item Nếu $a=b$ thì $a^2=b^2$.
+\end{enumerate}}
+\cau{Xác định tính đúng, sai của các mệnh đề sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\forall x\in\mathbb{R},\; x>2 \Rightarrow x^2>4x$.
+	\item $\forall x\in\mathbb{R},\; x>2 \Rightarrow x^2<4x$.
+	\item $\forall m,n\in\mathbb{Z},\; m,n \text{ lẻ } \Leftrightarrow m^2+n^2 \text{ chẵn}$.
+	\item $\forall x\in\mathbb{R},\; x>4 \Rightarrow x^2>2x$.
+\end{enumerate}}
+\cau{Xét tính đúng - sai của các mệnh đề sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\exists a\in\mathbb{R}: a^2=2$.
+	\item $\forall n\in\mathbb{N},\, n+1$ không chia hết cho $3$.
+	\item $\forall x\in\mathbb{R}\; \exists y\in\mathbb{R}: x+y>3 \Leftrightarrow y>x$.
+	\item $\forall x,y\in\mathbb{R},\, x+y\ge 2xy$.
+\end{enumerate}}
+\cau{Nêu mệnh đề phủ định của các mệnh đề sau và cho biết tính đúng sai của mệnh đề phủ định đó
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item "$6$ là số nguyên tố".
+	\item "$\left(\dfrac{-2}{3}\right)^{-1}$ là số nguyên".
+	\item "$\exists n\in\mathbb{N}: n^2+n$ là số chính phương".
+	\item "$\forall n\in\mathbb{N}: 2n+1$ là số lẻ".
+	\item $\exists n\in\mathbb{N}: n^2+3n$ chia hết cho $4$.
+	\item $\exists x\in\mathbb{R}: x$ chia hết cho $x+1$.
+	\item $\forall x\in\mathbb{R},\, x\ne -2: \dfrac{3}{x+2}>1$.
+	\item "Tồn tại số thực $a$ sao cho $\dfrac{a}{a+1}\le 2$".
+\end{enumerate}}
+\cau{Xét tính đúng sai của mệnh đề sau và nêu mệnh đề phủ định của nó.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\exists x\in\mathbb{R}: x^2=3x$.
+	\item $\forall n\in\mathbb{N}^*: 2n+3$ là số nguyên tố.
+	\item $\forall x\in\mathbb{R}: x^2+4x+5>0$.
+	\item $\forall x\in\mathbb{R}: x^4+2x^2+x\ge0$.
+\end{enumerate}}
+\cau{Phát biểu các mệnh đề sau với thuật ngữ "điều kiện cần", "điều kiện đủ".
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Nếu hai tam giác bằng nhau thì chúng có diện tích bằng nhau.
+	\item Nếu số nguyên dương chia hết cho $6$ thì chia hết cho $3$.
+	\item Nếu hình thang có hai đường chéo bằng nhau thì nó là hình thang cân.
+	\item Nếu tam giác $ABC$ vuông tại $A$ và $AH$ là đường cao thì $AB^2=BH\cdot BC$.
+\end{enumerate}}
+\cau{ Sử dụng thuật ngữ "điều kiện cần và đủ" để phát biểu các định lí sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Một tứ giác nội tiếp được trong một đường tròn khi và chỉ khi tổng hai góc đối diện bằng $180^\circ$.
+	\item Tam giác cân khi và chỉ khi có hai trung tuyến bằng nhau.
+\end{enumerate}}
+\cau{Trong một bảng đấu loại bóng đá có bốn đội: Mùa Xuân, Mùa Hạ, Mùa Thu và Mùa Đông. Ba dự đoán được đưa ra:
+\begin{itemize}
+	\item Đội Mùa Xuân nhì, đội Mùa Hạ nhất.
+	\item Đội Mùa Hạ nhì, đội Mùa Đông ba.
+	\item Đội Mùa Thu nhì, đội Mùa Đông tư.
+\end{itemize}
+Biết rằng trong mỗi dự đoán có một ý đúng và một ý sai. Hãy xác định thứ tự của các đội.}
+\hetbt
+%=============================================================================================
+%=============================================================================================
+%=============================================================================================
+\newpage\section{Tập hợp - Phép toán trên tập hợp}
+\bddoan
+\subsection{Tập hợp và phần tử}
+	\textit{Tập hợp}, hay (\textit{tập}) là một khái niệm cơ bản trong Toán học và không có định nghĩa về tập hợp. Các tập hợp thường được ký hiệu bằng chứ cái $A,B,C,\cdots$. Xét tập hợp $A$ và một phần tử $a$. Để chỉ ra rằng phần tử $a$ thuộc $A$, ta ký hiệu $a\in A$. Ngược lại, nếu phần tử $a$ không thuộc tập $A$ thì ta ký hiệu $a\notin A$.
+\subsection{Cách xác định tập hợp}
+Cho tập hợp $A$. Để biểu thị các phần tử của $A$, người ta thường sử dụng một trong hai cách sau:
+\begin{description}
+	\item[\itshape\color{red!50!black} Cách 1:] Liệt kê ra tất cả các phần tử của tập $A$.
+	\item[\itshape\color{red!50!black} Cách 2:] Chỉ ra một số dặc trưng của phần tử trong tập hợp.
+\end{description}
+\par Người ta thường minh hoạ tập hợp bằng cách sử dụng một hình phẳng bao quanh bởi một đường kín, gọi là sơ đồ ven.
+	\begin{multicols}{2}
+		\hve{\draw[scale=0.7, rotate=20] (0, 0) ellipse (3 and 2);
+			\tkzDefPoints{0/1/A}\tkzLabelPoints(A)}
+		\hve{\draw[scale=0.7, rotate=20] (0, 0) ellipse (3 and 2);
+			\tkzDefPoints{0/1/A}\tkzLabelPoints(A)
+			\draw[fill=red!50!black] (0,0)node[right]{$x$}circle(1pt);}
+	\end{multicols}\vspace*{-1cm}
+\subsection{Tập hợp rỗng}
+\begin{dn}
+	\textit{Tập hợp rỗng}, ký hiệu $\emptyset$ là tập hợp không chứa phần tử nào cả. Một tập hợp khác rỗng khi và chỉ khi nó chứa ít nhất một phần tử thực sự. Vậy tập $A\neq\emptyset$ khi và chỉ khi $\exists x\in A$.
+\end{dn}
+Ta chú ý tránh nhầm lẫn giữa tập $\emptyset$ và tập $\{\emptyset\}$. Tập hợp $\emptyset$ là tập hợp rỗng, trong khi $\{\emptyset\}$ là tập hợp chứa tập hợp rỗng.
+\subsection{Tập hợp con}
+\begin{dn}\label{dnghiatapcon}
+\chiac{Cho hai tập hợp $A$ và $B$. Ta nói $B$ là \textit{tập hợp con} của $A$, ký hiệu $B\subset A$ nếu mọi phần tử của $B$ đều thuộc $A$. Vậy,
+	$$B\subset A\Leftrightarrow \forall x\in B\Rightarrow x\in A.\vs$$
+	Ta cũng có thể ký hiệu $A\supset B$ để biểu thị $B$ là tập con của $A$ và đọc là $A$ chứa $B$.}
+{\vspace*{-0.8cm}
+	\hve{\draw[scale=0.8, rotate=20] (0.5, 0.5) ellipse (3 and 2);
+		\tkzDefPoints{0/1/x,0/0/B}
+		\tkzDrawCircle[line width=1pt](B,x)
+		\tkzDefPoints{2/1/A,0/0/B}\tkzLabelPoints(A,B)}}
+\end{dn}
+Từ Định nghĩa 1.2.2, ta dễ dàng chứng minh được định lý sau.
+\begin{dl}
+Cho $A$ là một tập bất kì, khi đó:
+\begin{enumerate}
+	\item $A$ cũng chính là tập con của nó, tức là $A\subset A$.
+	\item Nếu $A$ là tập con của tập $B$, $B$ là tập con của $C$ thì $A$ cũng là tập con của $C$,
+	$$\he{A\subset B\\B\subset A}\Rightarrow A\subset C.$$
+\end{enumerate}
+\end{dl}
+Ta luôn quy ước $\emptyset\subset A$ với mọi $A$. Do đó mọi tập hợp khác rỗng đều có hai tập con là $\emptyset$ và chính nó.
+\vs\subsection{Hai tập hợp bằng nhau}\vs
+\begin{dn}
+	Cho hai tập hợp $A$ và $B$. Hai tập hợp $A$ và $B$ được gọi là \textit{bằng nhau}, ký hiệu $B=A$, nếu $A$ là tập con của $B$ và $B$ cũng là tập con của $A$. Tức 
+	$$A=B\Leftrightarrow \he{A\subset B\\B\subset A}\Leftrightarrow\forall x:x\in A\Leftrightarrow x\in B.$$
+\end{dn}
+\vs\subsection{Các phép toán trên tập hợp}
+\begin{dn}
+	\chiac{\vspace*{-0.8cm}Cho hai tập hợp $A$ và $B$. Tập hợp $C$ gồm các phần tử vừa thuộc $A$, vừa thuộc $B$ được gọi là \textit{giao} của $A$ và $B$, kí hiệu $C=A\cap B$. Vậy
+		$$A\cap B=\left\{x|x\in A\enskip\text{và}\enskip x\in B\right\}$$}
+	{\vspace*{-0.75cm}\hve{[scale=0.7]\tkzDefPoints{0/0/O, 2/0/x, -1/1/A, 3/0/B}
+			\tkzLabelPoints(A,B)
+			\tkzDrawCircle(O,x)\tkzDrawCircle(x,O)
+			\begin{scope}
+				\clip (O) circle (2 cm);
+				\fill[pattern=north east lines] (x) circle (2 cm);
+		\end{scope}}
+		\filcenter $A\cap B$}
+\end{dn}
+\begin{dn}
+\chiac{\vspace*{-0.8cm}Cho hai tập hợp $A$ và $B$. Tập hợp $C$ gồm các phần tử thuộc $A$ hoặc thuộc $B$ được gọi là \textit{hợp} của $A$ và $B$, kí hiệu $C=A\cup B$. Vậy
+	$$A\cup B=\left\{x|x\in A\enskip\text{hoặc}\enskip x\in B\right\}.$$}
+{\vspace*{-0.75cm}\hve{[scale=0.7]\tkzDefPoints{0/0/O, 2/0/x, -1/1/A, 3/0/B}
+		\tkzLabelPoints(A,B)
+		\tkzDrawCircle(O,x)\tkzDrawCircle(x,O)
+		\fill[pattern=north east lines] (x) circle (2 cm) (O) circle (2 cm);}
+	\filcenter $A\cup B$}
+\end{dn}
+\begin{dn}
+\chiac{\vspace*{-0.8cm}Cho hai tập hợp $A$ và $B$. Tập hợp $C$ gồm các phần tử thuộc $A$ nhưng không thuộc $B$ được gọi là \textit{hiệu} của $A$ và $B$, kí hiệu $C=A\setminus B$. Vậy
+	$$A\setminus B=\left\{x|x\in A, x\notin B\right\}.$$}
+{\vspace*{-0.75cm}\hve{[scale=0.7]\tkzDefPoints{0/0/O, 2/0/x, -1/1/A, 3/0/B}
+		\tkzLabelPoints(A,B)
+		\tkzDrawCircle(O,x)\tkzDrawCircle(x,O)
+		\begin{scope}
+			\clip (O) circle (2 cm);
+			\fill[pattern=north east lines, even odd rule] (x) circle (2 cm) (O) circle (2 cm);
+	\end{scope}}
+	\filcenter $A\setminus B$}
+\end{dn}
+\begin{dn}
+\chiac{\vspace*{-0.8cm}Cho hai tập hợp $A$ và $B$ thoả mãn $B\subset A$. Khi đó \textit{hiệu của $A$ trong $B$} còn gọi là \textit{phần bù của $B$ trong $A$}, ký hiệu $C_AB$. Vậy
+	$$B\subset A\Rightarrow C_AB=A\setminus B.$$}
+{\vs\hve{[scale=0.6]\tkzDefPoints{0/0/O, 2/0/x, 1/0/B,-1/1/A}
+		\draw (O) ellipse (3 and 2);
+		\tkzDrawCircle[line width=0.5pt, black](B,x)
+		\tkzLabelPoints(A,B)
+		\begin{scope}
+			\clip (O) ellipse (3 and 2);
+			\fill[pattern=dots, even odd rule] (B) circle (1 cm) (O) ellipse (3 and 2);
+	\end{scope}}
+	\filcenter $C_AB$}
+\end{dn}
+\vs\subsection{Tập hợp số và biểu diễn tập số thực $\R$}
+Trong toán học, tập hợp số được xây dựng để đáp ứng nhu cầu biểu diễn và tính toán các đại lượng trong thực tế. Từ \textit{tập số tự nhiên} dùng để đếm, người ta dần mở rộng ra \textit{tập số nguyên} để biểu diễn các giá trị âm, \textit{tập số hữu tỉ} cho phân số, và \textit{tập số thực} giải quyết các bài toán trong thực tiễn. Việc hiểu mối quan hệ giữa các tập số giúp ta có cái nhìn tổng quát về hệ thống số trong toán học. Ta có thể kể đến các tập hợp số
+\par\chiac{\vspace*{-.5cm} đã biết, gồm:
+	\begin{enumerate}
+		\item Tập hợp số tự nhiên (Natural number) $\N$. 
+		\item Tập hợp số nguyên (Integer number) $\Z$.
+		\item Tập hợp số hữu tỉ (Rational number) $\Q$.  
+		\item Tập hợp số thực (Real number) $\R$. 
+	\end{enumerate}}
+{\hve{[scale=0.8]\hspace*{-2cm}\tkzDefPoints{-2/0/x, -1/0/y, 0.6/0/z, 1.7/0/k}
+		\draw (0,0) ellipse (3 and 2);
+		\draw (0.5,0) ellipse (2.4 and 1.5);
+		\draw (1,0) ellipse (1.6 and 1);
+		\draw (1.5,0) circle (0.8 cm);
+		\tkzLabelPoint[left](x){$\R$}
+		\tkzLabelPoint[left](y){$\Q$}
+		\tkzLabelPoint[left](z){$\Z$}
+		\tkzLabelPoint[left](k){$\N$}}}
+\par Khi biểu diễn các tập con của tập số thực trên trục số $\R$, ta thường dùng các ký hiệu và cách biểu diễn có dạng sau:
+\begin{multicols}{2}
+	\begin{enumerate}[wide, labelwidth=!, labelindent=0pt]
+		\item Khoảng $(a,b)=\{x\in\R|a<x<b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 2/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big($};\draw (b) node {$\big)$};
+			\foreach \x in {-3.5,-3.3,-3.1,...,-1.8,2.1,2.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a,b)}\vs
+		\item Đoạn $[a;b]=\{x\in\R|a\leq x\leq b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 2/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big[$};\draw (b) node {$\big]$};
+			\foreach \x in {-3.5,-3.3,-3.1,...,-1.8,2.1,2.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a,b)}\vs
+		\item Khoảng $(-\infty;b)=\{x\in\R|x< b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 1/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (b) node {$\big)$};
+			\foreach \x in {1.1,1.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](b)}\vs
+		\item Nửa khoảng $(-\infty;b]=\{x\in\R|x\leq b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 1/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (b) node {$\big]$};
+			\foreach \x in {1.1,1.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](b)}
+		\item Khoảng $(a;+\infty)=\{x\in\R|x>a\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 1/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big($};
+			\foreach \x in {-3.5,-3.3,...,-1.8}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a)}\vs
+		\item Nửa khoảng $[a;+\infty)=\{x\in\R|x\geq a\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 1/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big[$};
+			\foreach \x in {-3.5,-3.3,...,-1.8}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a)}\vs
+		\item Nửa khoảng $[a,b)=\{x\in\R|a\leq x<b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 2/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big[$};\draw (b) node {$\big)$};
+			\foreach \x in {-3.5,-3.3,-3.1,...,-1.8,2.1,2.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a,b)}\vs
+		\item Nửa khoảng $(a,b]=\{x\in\R|a<x\leq b\}$
+		\hve{[scale=.8]\tkzDefPoints{-3.5/0/x', 3.5/0/x, -1.8/0/a, 2/0/b}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\draw (a) node {$\big($};\draw (b) node {$\big]$};
+			\foreach \x in {-3.5,-3.3,-3.1,...,-1.8,2.1,2.3,...,3.3}\draw (\x,0) node {/};
+			\tkzLabelPoints[below=10pt](a,b)}
+	\end{enumerate}
+\end{multicols}\vspace*{-.85cm}
+\subsection{Một số bài tập}
+\begin{bt}
+	Liệt kê phần tử của các tập hợp sau:
+	\begin{enumerate}
+		\item $A=\{x\in\Q\left|(x^2-2x+1)(x^2-5)=0\right.\}.$
+		\item $B=\{x\in\Z\left|2x^3-3x^2-5x=0\right.\}.$
+		\item $C=\{x\in\N^*\left|3<n^2<30\right.\}.$
+		\item $D=\{k^2+2\left|k\in\N,k<6\right.\}.$
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}[noitemsep]
+		\item Tập hợp $A$ gồm các số hữu tỉ $x$ với $x$ là nghiệm của phương trình:
+		$$(x^2-2x+1)(x^2-5)=0\Leftrightarrow\hoac{x^2-2x+1=0\\x^2-5=0}\Leftrightarrow\hoac{x=1\\x=\pm\sqrt{5}}\Rightarrow x=1.$$
+		Vậy tập $A=\{1\}$.
+		\item Tập hợp $B$ gồm các số nguyên $x$ với $x$ là nghiệm của phương trình:
+		$$2x^3-3x^2-5x=0\Leftrightarrow x(2x^2-3x-5)=0\hoac{x^2-2x+1=0\\x^2-5=0}\Leftrightarrow\hoac{x=0\\x=1\\x=\dfrac{5}{2}}\Rightarrow \hoac{x=0\\x=1}.$$
+		Vậy tập $B=\{0;1\}$.
+		\item Tập hợp $C$ là tập các nguyên dương thoả mãn bình phương của nó lớn hơn 3 và bé hơn 30.
+		Vậy tập $C=\{2,3,4,5\}$.
+		\item Tập hợp $D$ gồm các số có dạng $k^2+2$ trong đó $k$ là các số tự nhiên bé hơn 6.\vs
+		$$D=\{k^2+2\left|k=\{0;1;2;3;4;5\}\right.\}=\{2;3;6;11;18;27\}.$$
+\end{enumerate}}
+\begin{bt}
+Xác định tập hợp bằng cách nêu các tính chất của nó:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $A=\{1;3;5;7;9\}.$
+		\item $B=\{-3;-2;-1;0;1;2;3\}.$
+		\item $C=\{-5;0;5;10\}.$
+		\item $D=\{1;2;3;4;6;9;12;18;36\}.$
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Thấy rằng tập $A$ là tập gồm các số lẻ từ 1 đến 9, do đó:\vs
+		$$A=\{2n+1\mid n\in\N,n<5\}.$$
+		\item Nhận thấy tập $B$ bao gồm các số nguyên sao cho giá trị tuyệt đối của nó không vượt quá 3, do đó:\vs
+		$$B=\{n\in\Z\mid|n|\leq3\}.$$
+		\item Nhận thấy $C$ gồm các số nguyên có dạng $5n+5$ trong đó $n=\{-2;-1;0;1\}$, do đó:\vs
+		$$C=\{5n+5\left|n\in\Z, -2\leq n\leq 1\right.\}.$$
+		\item Nhận thấy $D$ gồm các số tự nhiên là ước của 36, do đó:\vs
+		$$D=\{n\in\N\mid36~\vdots~n\}$$
+\end{enumerate}}
+\begin{bt}
+	Cho tập hợp $A=\{a;1;3\}$, hãy liệt kê tất cả các tập con của $A$.
+\end{bt}
+\loigiai{Từ giả thiết, thấy rằng số phần tử của $A$ là $n(A)=3$, do đó số tập con của $A$ là $2^3=8$.
+	\begin{itemize}
+		\item Tập con gồm 0 phần tử là $\emptyset$.
+		\item Tập con gồm 1 phần tử là $\{a\},\{1\},\{3\}$.
+		\item Tập con gồm 2 phần tử là $\{a;1\},\{a;3\},\{1;3\}$.
+		\item Tập con gồm 3 phần tử là $A=\{a;1;3\}$.
+\end{itemize}}
+\begin{bt}
+	Xác định tập hợp $A$ thoả mãn $\{a;1;2\}\subset A\subset\{a;1;2;4;5\}.$
+\end{bt}
+\loigiai{Ta xét bao hàm thức $\{a;1;2\}\subset A$.\\
+	Vì tập $\{a;1;2\}$ là tập con của $A$, do đó tập $A$ phải chứa ít nhất ba phần tử $a;1;2.\quad(1)$\\
+	Xét bao hàm thức $A\subset\{a;1;2;4;5\}$.\\
+	Vì $A$ là tập con của tập $\{a;1;2;4;5\}$, do đó tập $A$ chứa tối đa năm phần tử $a;1;2;4;5.\quad(2)$\\
+	Từ (1) và (2) ta được tập $A$ là một trong các tập sau:\vs
+	$$\{a;1;2\},\{a;1;2;4\},\{a;1;2;4;5\}.$$ }
+\begin{bt}
+	Cho hai tập hợp $A=\{n\in\N\mid n~\vdots~ 2, n~\vdots~ 3, n<30\}$ và $B=\{n\in\N\mid n~\vdots~ 6, n<30\}$. Chứng minh rằng $A=B$.
+\end{bt}
+\loigiai{
+	\textbf{\color{red!50!black}\textit{Cách 1: Liệt kê phần tử của hai tập}}\\
+	Từ giả thiết, ta có:
+	\begin{itemize}
+		\item $A=\{n\in\N\mid n~\vdots~ 2, n~\vdots~ 3, n<30\}=\{6;12;18;24\}$.
+		\item $B=\{n\in\N\mid n~\vdots~ 6, n<30\}=\{6;12;18;24\}$.
+	\end{itemize}
+	Nhận thấy mỗi phần tử của $A$ đều thuộc $B$ và ngược lại, do đó $A=B$.\\
+	\textbf{\color{red!50!black}\textit{Cách 2: Chứng minh theo bao hàm thức}}\\
+	Để chứng minh $A=B$, ta cần chứng minh rằng $\he{A\subset B\\B\subset A}$.
+	\begin{itemize}
+		\item 
+		Với mỗi phần tử $n\in A$, khi đó $n~\vdots~2, n~\vdots~3$ và $n<30$, tức là:\vs
+		$$n=2k=3q\enskip(k,q\in\N,k<15,q<10).\vs$$
+		Mặt khác, vì 2,3 là số nguyên tố nên $n=2.3p=6p$ hay $n~\vdots~6$.\\
+		Do đó $n\in B$ hay $A\subset B$.
+		\item
+		Thật vậy, với mỗi $n\in B$, khi đó $n<30$ và $n~\vdots~6$. Mặt khác với mỗi $n~\vdots~6$ thì $n~\vdots~2$ và $n~\vdots~2$.\\
+		Do đó $n\in A$, hay $B\subset A$.
+	\end{itemize}
+	Vậy $A=B$.}
+\begin{bt}
+	Cho hai tập hợp $A=\{0;1;2;3;4\}$ và $B=\{0;1;4;5;6;7;8\}$. Hãy xác định $A\cup B,A\cap B,$ $A\setminus B,B\setminus A$.
+\end{bt}
+\loigiai{$A\cup B=\{x|x\in A\enskip\text{hoặc}~x\in B\}=\{0;1;2;3;4;5;6;7;8\}.$\\
+		 $A\cap B=\{x|x\in A\enskip\text{và}~x\in B\}=\{0;1;4\}.$\\
+		 $A\setminus B=\{x|x\in A, x\notin B\}=\{2;3\}.$\\
+		 $B\setminus A=\{x|x\in B, x\notin A\}=\{5;6;7;8\}.$}
+\begin{bt}
+	Hãy xác định tập $A$ biết rằng $A\setminus B=\{1;2\},B\setminus A=\{3\}$ và $B=\{3;4;5\}$.
+\end{bt}
+\loigiai{Từ giả thiết, $A\setminus B=\{1;2\}$ nên ta có: $\{1;2\}\subset A, \{1;2\}\not\subset B.\hfill(1)$\\[8pt]
+	Mặt khác, $B\setminus A=\{3\}\Rightarrow 3\in B, 3\notin A.\hfill(2)$\\[8pt]
+	Từ (1), (2) kết hợp $B=\{3;4;5\}$ ta xác định được $A=\{1;2;4;5\}$.}
+\begin{bt}
+	Cho các tập hợp $A,B$ và $C$ bất kì. Chứng minh rằng $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+\end{bt}
+\loigiai{Để chứng minh $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$, ta cần chứng minh rằng: $$A\setminus(B\cap C)\subset(A\setminus B)\cup(A\setminus C)~\text{và}~
+		(A\setminus B)\cup(A\setminus C)\subset A\setminus(B\cap C).$$
+	\begin{itemize}
+		\item Với mỗi $x\in A\setminus(B\cap C)$, khi đó 
+		$\begin{aligned}[t]
+			\he{x\in A\\x\notin B\cap C}&\Leftrightarrow\he{x\in A\\\hoac{x\notin B\\x\notin C}}\\
+			&\Leftrightarrow\hoac{\he{x\in A\\x\notin B}\\\he{x\in A\\x\notin C}}
+			\Leftrightarrow x\in(A\setminus B)\cup(A\setminus C).
+		\end{aligned}$\\
+		Do đó $A\setminus(B\cap C)\subset(A\setminus B)\cup(A\setminus C)$.
+		\item Với mỗi $x\in(A\setminus B)\cup(A\setminus C)$, khi đó 
+		$\begin{aligned}[t]
+			\hoac{x\in A\setminus B\\x\in A\setminus C}\Leftrightarrow\hoac{\he{x\in A\\x\notin B}\\\he{x\in A\\x\notin C}}
+			&\Leftrightarrow\he{x\in A\\x\notin B\cap C}\\&\Leftrightarrow x\in A\setminus(B\cap C).
+		\end{aligned}$\\
+		Vậy $(A\setminus B)\cup(A\setminus C)\subset A\setminus(B\cap C)$.
+\end{itemize}}
+\begin{bt}
+	Cho hai tập hợp $A$ và $B$ bất kì. Chứng minh rằng $A\cup B=A\cap B$ khi và chi khi $A=B$.
+\end{bt}
+\loigiai{\luidong\begin{description}
+		\item[($\Rightarrow$)] Nếu $A\cup B=A\cap B$ thì $A=B$.\\
+		Để chứng minh $A=B$, ta cần chỉ ra rằng $\he{A\subset B\\B\subset A.}$\\
+		Với mỗi $x\in A$, khi đó $x\in A\cup B$. Mặt khác $A\cup B=A\cap B$, do đó:\vs
+		$$x\in A\cap B\Rightarrow x\in B\Rightarrow A\subset B.$$
+		Hoàn toàn tương tự ta chứng minh được $B\subset A$, hay $A=B$.
+		\item[($\Leftarrow$)] Nếu $A=B$ thì $A\cup B=A\cap B$.\\
+		Dễ thấy khi $A=B$ thì $A\cup B=A, A\cap B=A$, ta thu được điều cần chứng minh.
+\end{description}}
+\begin{bt}
+	Trong một đợt khảo sát về sở thích môn học của một lớp $10A1$, nhóm khảo sát lấy được số liệu gồm 17 bạn thích môn Toán, 16 bạn thích môn Vật Lý và 20 bạn thích môn Tiếng Anh. Biết rằng có 8 bạn thích Toán và Vật Lý, 9 bạn thích Vật Lý và Tiếng Anh, 10 bạn thích Toán và Tiếng Anh và 4 bạn thích cả ba môn.
+	\begin{enumerate}
+		\item Có bao nhiêu học sinh chỉ thích Toán, chỉ thích Lý và chỉ thích Tiếng Anh ?
+		\item Xác định số học sinh trong lớp 10A1.
+	\end{enumerate}
+\end{bt}
+\loigiai{Gọi $A$ là tập hợp học sinh thích Toán, $B$ là tập hợp học sinh thích Vật Lý và $C$ là tập hợp học sinh thích Tiếng Anh.
+	Từ giả thiết, $n(A)=17,n(B)=16,n(C)=20$, $n(A\cap B)=8$, $n(A\cap C)=10,n(B\cap C)=9$, $n(A\cap B\cap C)=4$.\\
+	\hve{[scale=0.65]\tkzDefPoints{0/0/x, 3/0/y, 1.5/2/z, 1.5/3/A, -1/0/B, 4/-1/C}
+			\tkzLabelPoints(A,B,C)
+			\draw (x) circle (2.2 cm);
+			\draw (y) circle (2.2 cm);
+			\draw (z) circle (2.2 cm);
+			\begin{scope}
+				\clip (x) circle (2.2 cm);
+				\clip (y) circle (2.2 cm);
+				\clip (z) circle (2.2 cm);
+				\fill[pattern color=black] (z) circle (2.2 cm);
+			\end{scope}
+			\begin{scope}
+				\clip (y) circle (2.2 cm);
+				\clip (z) circle (2.2 cm);
+				\fill[pattern=dots] (z) circle (2.2 cm);
+			\end{scope}
+			\begin{scope}
+				\clip (x) circle (2.2 cm);
+				\clip (z) circle (2.2 cm);
+				\fill[pattern=horizontal lines] (z) circle (2.2 cm);
+			\end{scope}
+			\begin{scope}
+				\clip (x) circle (2.2 cm);
+				\clip (y) circle (2.2 cm);
+				\fill[pattern=north west lines] (x) circle (2.2 cm);
+	\end{scope}}
+\begin{enumerate}
+		\item Số học sinh chỉ thích Toán của lớp là:\vs
+		$$\begin{aligned}
+			n(\text{Toán})&=n(A)-n(A\cap B)-n(A\cap C)+n(A\cap B\cap C)\\
+			&=17-8-10+4=3\enskip\text{(học sinh)}
+		\end{aligned}\vs$$
+		Số học sinh chỉ thích Vật lý của lớp là:\vs
+		$$\begin{aligned}
+			n(\text{Lý})&=n(B)-n(A\cap B)-n(B\cap C)+n(A\cap B\cap C)\\
+			&=16-8-9+4=3\enskip\text{(học sinh)}
+		\end{aligned}\vs$$
+		Số học sinh chỉ thích Tiếng Anh của lớp là:\vs
+		$$\begin{aligned}
+			n(\text{T.Anh})&=n(C)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C)\\
+			&=20-10-9+4=5\enskip\text{(học sinh)}
+		\end{aligned}\vs$$
+		\item Số học sinh của lớp là:\vs
+		$$\begin{aligned}
+			n&=n(A)+n(B)+n(C)-n(A\cap B)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C)\\
+			&=17+16+20-8-9-10+4=30\enskip\text{(học sinh)}
+		\end{aligned}\vs$$
+\end{enumerate}}
+\begin{bt}
+	Cho hai tập hợp $A=(-2;4),B=[1;6]$.
+	\begin{enumerate}
+		\item Biểu diễn tập hợp $A$, $B$ trên trục số.
+		\item Xác định và biểu diễn các tập hợp $A\cup B, A\cap B, A\setminus B, B\setminus A$ trên trục số.
+		\item Xác định và biểu diễn tập $C_\R A, C_\R B$ trên trục số.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Tập $A=(-2;4)$ được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		\draw (A) node{$\big($}; \draw (B) node{$\big)$};
+		\foreach \x in {-3,-2.8,...,-2.2,4.2,4.4,...,6.8}{\draw(\x,0) node {/};}}\vs
+	 Tập $B=[1;6]$ được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		\draw (C) node{$\big[$}; \draw (D) node{$\big]$};
+		\foreach \x in {-3,-2.8,...,0.8,6.2,6.4,...,6.8}{\draw(\x,0) node {/};}}\vs
+	\item Tập $A\cup B=(-2;4)\cup[1;6]=(-2;6]$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		\draw[-] (1,-0.15)--(1,0.15);\draw[-] (4,-0.15)--(4,0.15);
+		\draw (A) node{$\big($}; \draw (D) node{$\big]$};
+		\foreach \x in {-3,-2.8,...,-2.2,6.2,6.4,...,6.8}{\draw(\x,0) node {/};}}\vs
+	Tập $A\cap B=(-2;4)\cap[1;6]=[1;4)$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		\draw[-] (-2,-0.15)--(-2,0.15);\draw[-] (6,-0.15)--(6,0.15);
+		\draw (C) node{$\big[$}; \draw (B) node{$\big)$};
+		\foreach \x in {-3,-2.8,...,0.8,4.2,4.4,...,6.8}{\draw(\x,0) node {/};}}
+	Tập $A\setminus B=(-2;4)\setminus[1;6]=(-2;1)$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		\draw[-] (4,-0.15)--(4,0.15);\draw[-] (6,-0.15)--(6,0.15);
+		\draw (A) node{$\big($}; \draw (C) node{$\big)$};
+		\foreach \x in {-3,-2.8,...,-2.2,1.2,1.4,...,6.8}{\draw(\x,0) node {/};}}
+	Tập $B\setminus A=[1;6]\setminus(-2;4)=[4;6]$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		\draw[-] (-2,-0.15)--(-2,0.15);\draw[-] (1,-0.15)--(1,0.15);
+		\draw (B) node{$\big[$}; \draw (D) node{$\big]$};
+		\foreach \x in {-3,-2.8,...,3.8,6.2,6.4,...,6.8}{\draw(\x,0) node {/};}}
+	\item Tập $C_\R A=\R\setminus(-2;4)=(-\infty;-2]\cup[4;+\infty)$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-2$}
+		\tkzLabelPoint[below=8pt](B){$4$}
+		%\tkzLabelPoint[below=8pt](C){$1$}
+		%\tkzLabelPoint[below=8pt](D){$6$}
+		%\draw[-] (-2,-0.15)--(-2,0.15);\draw[-] (1,-0.15)--(1,0.15);
+		\draw (A) node{$\big]$}; \draw (B) node{$\big[$};
+		\foreach \x in {-1.8,-1.6,...,3.8}{\draw(\x,0) node {/};}}
+	Tập $C_\R B=\R\setminus[1;6]=(-\infty;1)\cup(6;+\infty)$ và được biểu diễn trên trục số dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, 4/0/B, 1/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		%\tkzLabelPoint[below=8pt](A){$-2$}
+		%\tkzLabelPoint[below=8pt](B){$4$}
+		\tkzLabelPoint[below=8pt](C){$1$}
+		\tkzLabelPoint[below=8pt](D){$6$}
+		%\draw[-] (-2,-0.15)--(-2,0.15);\draw[-] (1,-0.15)--(1,0.15);
+		\draw (C) node{$\big)$}; \draw (D) node{$\big($};
+		\foreach \x in {1.2,1.4,...,5.8}{\draw(\x,0) node {/};}}
+\end{enumerate}}
+\begin{bt}
+Cho các tập hợp $A=\{x\in\R||x+2|<2\},B=\{x\in\R||x+4|\geq3\},C=[-5;3)$.
+\begin{enumerate}
+	\item Biểu diễn tập $A,B,C$ lần lượt trên trục số.
+	\item Xác định và biểu diễn các tập hợp $A\cap B, B\cup C, A\cap B\cup C, (A\cup B)\cap(B\cup C)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Tập $\begin{aligned}[t]
+		A=\{x\in\R||x+2|<2\}&=\{x\in\R|-2<x+2<2\}\\
+		&=\{x\in\R|-4<x<0\}=(-4;0)
+	\end{aligned}$\\ và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, 0/0/A, 4/0/B}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-4$}
+		\tkzLabelPoint[below=8pt](B){$0$}
+		\draw (A) node{$\big($}; \draw (B) node{$\big)$};
+		\foreach \x in {-3,-2.8,...,-0.2,4.2,4.4,...,6.8}{\draw(\x,0) node {/};}}\vs
+	Tập $\begin{aligned}[t]
+		B=\{x\in\R||x+4|\geq3\}
+		&=\left\{x\in\R\left| \hoac{x+4\geq3\\x+4\leq-3}\right.\right\}\\
+		&=\left\{x\in\R\left| \hoac{x\geq-1\\x\leq-7}\right.\right\}
+		=(-\infty;-7]\cup[-1,+\infty)
+	\end{aligned}$\\ và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, 0/0/A, 4/0/B}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-7$}
+		\tkzLabelPoint[below=8pt](B){$-1$}
+		\draw (A) node{$\big]$}; \draw (B) node{$\big[$};
+		\foreach \x in {0.2,0.4,...,3.8}{\draw(\x,0) node {/};}}\vs
+	Tập $C=[-5;3)$ được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -1/0/A, 4/0/B}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-5$}
+		\tkzLabelPoint[below=8pt](B){$3$}
+		\draw (A) node{$\big[$}; \draw (B) node{$\big)$};
+		\foreach \x in {-3,-2.8,...,-1.2,4.2,4.4,...,6.8}{\draw(\x,0) node {/};}}\vs
+	\item Tập $A\cap B=(-4;0)\cap(-\infty;-7]\cup[-1,+\infty)=[-1;0)$ và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, 0/0/A, 2.25/0/B, 5/0/C, 5.75/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-7$}
+		\tkzLabelPoint[below=8pt](B){$-4$}
+		\tkzLabelPoint[below=8pt](C){$-1$}
+		\tkzLabelPoint[below=8pt](D){$0$}
+		\draw (C) node{$\big[$}; \draw (D) node{$\big)$};
+		\draw[-] (0,-0.15)--(0,0.15);\draw[-] (2.25,-0.15)--(2.25,0.15);
+		\foreach \x in {-3,-2.8,...,4.8,5.95,6.15,...,6.8}{\draw(\x,0) node {/};}}
+	Tập $B\cup C=(-\infty;-7]\cup[-1,+\infty)\cup[-5;3)=(-\infty;-7]\cup[-5,+\infty)$ và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, -0.5/0/B, 3/0/C, 6/0/D}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-7$}
+		\tkzLabelPoint[below=8pt](B){$-5$}
+		\tkzLabelPoint[below=8pt](C){$-1$}
+		\tkzLabelPoint[below=8pt](D){$3$}
+		\draw (A) node{$\big]$}; \draw (B) node{$\big[$};
+		\draw[-] (3,-0.15)--(3,0.15);\draw[-] (6,-0.15)--(6,0.15);
+		\foreach \x in {-1.8,-1.6,...,-0.7}{\draw(\x,0) node {/};}}\vs
+	Tập $A\cap B\cup C=(-4;0)\cap(-\infty;-7]\cup[-1,+\infty)\cup[-5;3)=[-1;0)\cup[-5;3)=[-5;3) $ và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, -0.5/0/B, 0.25/0/C, 3/0/D, 3.75/0/E, 6/0/F}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-7$}
+		\tkzLabelPoint[below=8pt](B){$-5$}
+		\tkzLabelPoint[below=8pt](C){$-4$}
+		\tkzLabelPoint[below=8pt](D){$-1$}
+		\tkzLabelPoint[below=8pt](E){$0$}
+		\tkzLabelPoint[below=8pt](F){$3$}
+		\draw (B) node{$\big[$}; \draw (F) node{$\big)$};
+		\draw[-] (-2,-0.15)--(-2,0.15);\draw[-] (0.25,-0.15)--(0.25,0.15);
+		\draw[-] (3,-0.15)--(3,0.15);\draw[-] (3.75,-0.15)--(3.75,0.15);
+		\foreach \x in {-3,-2.8,...,-0.7,6.2,6.4,6.6,6.8}{\draw(\x,0) node {/};}}\vs
+	Tập $(A\cup B)\cap(B\cup C)$
+	\begin{itemize}
+		\item $A\cup B=(-4;0)\cup(-\infty;-7]\cup[-1,+\infty)=(-\infty;-7]\cup[-1,+\infty)$ 
+		\item $B\cup C= (-\infty;-7]\cup[-1,+\infty)\cup[-5;3)=(-\infty;-7]\cup[-5,+\infty)$
+	\end{itemize}
+	$\Rightarrow(A\cup B)\cap(B\cup C)=(-\infty;-7]\cup[-1,+\infty)$  và được biểu diễn dạng:
+	\hve{\tkzDefPoints{-3/0/x', 7/0/x, -2/0/A, -0.5/0/B, 0.25/0/C, 3/0/D, 3.75/0/E, 6/0/F}
+		\tkzDrawSegments[->](x',x)
+		\tkzLabelPoints[right](x)
+		\tkzLabelPoint[below=8pt](A){$-7$}
+		\tkzLabelPoint[below=8pt](B){$-5$}
+		\tkzLabelPoint[below=8pt](C){$-4$}
+		\tkzLabelPoint[below=8pt](D){$-1$}
+		\tkzLabelPoint[below=8pt](E){$0$}
+		\tkzLabelPoint[below=8pt](F){$3$}
+		\draw (A) node{$\big]$}; \draw (D) node{$\big[$};
+		\draw[-] (-0.5,-0.15)--(-0.5,0.15);\draw[-] (0.25,-0.15)--(0.25,0.15);
+		\draw[-] (3.75,-0.15)--(3.75,0.15);\draw[-] (6,-0.15)--(6,0.15);
+		\foreach \x in {-1.8,-1.6,...,2.8}{\draw(\x,0) node {/};}}\vs
+\end{enumerate}}
+\begin{bt}
+Cho hai tập hợp $A=(m-1;5)$ và $B=(3;+\infty)$ với $m$ là tham số thực. Xác định giá trị tham số sao cho:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $A\cap B=\emptyset$.
+		\item $A\setminus B=\emptyset$.
+	\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Để $A\cap B=\emptyset$, ta xét hai khả năng xảy ra của $A$.
+	\begin{description}
+		\item[\color{red!50!black}\itshape Khả năng 1:] $A=\emptyset\Leftrightarrow m-1\geq5\Leftrightarrow m\geq6$.\\
+		Dễ thấy $A\cap B=\emptyset\cap B=\emptyset$.
+		\item[\color{red!50!black}\itshape Khả năng 2:] $A\neq\emptyset\Leftrightarrow m-1<5\Leftrightarrow m<6$.\\
+		Dễ thấy khi $m<6$ thì điểm $\{5\}\in A$. Mặt khác $\{5\}\in B$ nên khi $m<6$ thì $A\cap B\neq\emptyset$
+	\end{description}
+	Vậy khi $m\geq6$ thì $A\cap B=\emptyset$.
+	\item Để $A\setminus B=\emptyset$, ta xét hai khả năng xảy ra của $A$.
+	\begin{description}
+		\item[\color{red!50!black}\itshape Khả năng 1:] $A=\emptyset\Leftrightarrow m-1\geq5\Leftrightarrow m\geq6$.\\
+		Dễ thấy $A\setminus B=\emptyset\cap B=\emptyset$.
+		\item[\color{red!50!black}\itshape Khả năng 2:] $A\neq\emptyset\Leftrightarrow m-1<5\Leftrightarrow m<6$.\\
+		Để $A\setminus B=\emptyset$ thì $A\subset B$, hay:
+		$$(m-1;5)\subset (3;+\infty)\Leftrightarrow m-1\geq3\Leftrightarrow m\geq4$$
+		\hve{\tkzDefPoints{0/0/x', 11/0/x, 3/0/A,  4/0/B, 7/0/C}
+			\tkzDrawSegments[->](x',x)
+			\tkzLabelPoints[right](x)
+			\tkzLabelPoint[below=8pt](A){$3$}
+			\tkzLabelPoint[below=8pt](B){$m-1$}
+			\tkzLabelPoint[below=8pt](C){$5$}
+			\draw (A) node{$\big($}; \draw (B) node{$\big($};\draw (C) node{$\big)$};
+			\foreach \x in {0,0.2,...,2.8}{\draw(\x,0) node {/};}}\vs
+		Kết hợp điều kiện ta được $4\leq m<6$
+	\end{description}
+	Vậy khi $m\geq4$ thì $A\setminus B=\emptyset$.
+\end{enumerate}}
+\hetdoan
+\btap
+\luidong\cau{Viết các tập hợp sau bằng cách liệt kê các phần tử:
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item $A=\{x\in\Z\left||x|<5\right.\}$.
+	\item $B=\{x\in\R\left|(x^2-3x+1)(x^2-3x+2)=0\right.\}$.
+	\item $C=\{x\in\N\left|x\vdots 5, x\leq30\right.\}$.
+	\item $D=\{x\in\N\left|1<x<10\right.\}$.
+	\item $E=\{x\in\Z\left|(2x^2-3x+1)(x+5)=0\right.\}$.
+	\item $F=\{x\in\Z\left||2x+1|=5\right.\}$.
+	\item $G=\{x\in\Q\left||2x+1|=5\right.\}$.
+\end{enumerate}}
+\cau{Viết các tập hợp sau bằng cách liệt kê các phần tử:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\{2k\left|k\in\N,|k|\leq4\right.\}$.
+	\item $B=\{n^2+1\left|n\in\N,2n^2+3n+1=0\right.\}$.
+	\item $C=\left\{\dfrac{n}{2n+1}\left|n\in\Z,|n|\leq3\right.\right\}$.
+	\item $D=\left\{2k+1\left|k\in\Z,\dfrac{4}{k-1}\in\Z\right.\right\}$.
+	\item $E=\{n^3+3\left|n\in\N,n<5\right.\}$.
+\end{enumerate}}
+\cau{Viết các tập hợp sau bằng cách chỉ ra tính chất đặc trưng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\{2;3;5;7;11;13\}$.
+	\item $B=\{0;\pm1;\pm2;\pm3;\pm4;\pm5\}$.
+	\item $C=\left\{1;\dfrac{1}{2};\dfrac{1}{3};\dfrac{1}{4};\dfrac{1}{5};\dfrac{1}{6}\right\}$.
+	\item $D=\left\{\dfrac{2}{3};\dfrac{3}{8};\dfrac{4}{15};\dfrac{5}{24};\dfrac{6}{35};\dfrac{7}{48}\right\}$.
+\end{enumerate}}
+\cau{Cho hai tập hợp $A=\{1;3;5\}$ và $B=\{0;1;3;4;5;7\}$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Số tập con của tập hợp $A$ là bao nhiêu? Liệt kê số tập hợp con của tập hợp $A$.
+	\item Số tập con của tập hợp $B$ là bao nhiêu? Liệt kê số tập hợp con gồm 3 phần tử của tập $B$.
+	\item Chứng minh rằng $A\subset B$.
+	\item Xác định tập hợp $C$ sao cho $A\subset C\subset B$.
+	\item Gọi $D$ là tập có dạng $D=\{1;3;5;a\}$. Xác định các giá trị của a sao cho $A\subset D\subset B$.
+	\item Xác định tập hợp $E$ sao cho $E\subset A$. Khi đó $E\subset B$ không ?
+\end{enumerate}}
+\cau{ Xét quan hệ bao hàm giữa hai tập hợp $A$ và $B$ sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\{x\in\R|x^2=9\}$ và $B=\{x\in\Z\left||x|=3\right.\}$.
+	\item $A=\{x\in\N|x\leq2\}$ và $B=\{n-1|n\in\N,1\leq n\leq3\}$.
+	\item $A=\{x\in\Z|(x+1)(2x^2-3x+1)=0\}$ và $B=\{x\in\R\setminus\{0\}|x^2+x=0\}$.
+	\item $A=\{x\in\N|18\vdots n\}$ và $B=\{1;2;3;6;9;18\}$.
+	\item $A=\{2k+3|k\in\Z\}$ và $B=\{4k+6|k\in\Z\}$.
+	\item $A=\{x|x\enskip\text{là hình bình hành}\}$ và \\$B=\{x|x\enskip\text{là tứ giác có hai cạnh đối song song}\}$.
+\end{enumerate}}
+\cau{ Cho tập $A=\{0;1;2;3\}$ và $B=\{1;2;3;5;7;9;11\}$. Xác định $A\cup B,A\cap B,$ $A\setminus B,B\setminus A$.}
+\cau{ Cho hai tập hợp $A=\{ n\in \Z| |n|\leq4\}$ và $B=\{ k+1| k\in \Z,-5\leq k\leq 6 \}$. Xác định $A\cup B,A\cap B$, $A\setminus  B,B\setminus  A$}
+\cau{ Cho tập $E=\{1;2;3;4;5;6;7;8;9\}$, $A=\{ 1;2;3;4\},B=\{2,4,6,8\}$.
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item Chứng minh rằng $A\subset E$ và $B\subset E$.
+	\item Xác định $C_EA,C_EB,C_E(A\cup B),C_E(A\cap B), C_EA\cap C_EB$.
+\end{enumerate}}
+\cau{ Cho các tập hợp $A\{1;3;5;7\},B=\{ 1;2;3\},C=\{ 3;4;5;6\}$. Xác định các tập hợp:
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $( A\cup B )\cap C$.
+	\item $A\cap( B\cup C )$.
+	\item $A\setminus(B\cap C)$.
+	\item $(A\setminus B)\cup(A\setminus C)$.
+\end{enumerate}\end{multicols}}
+\cau{ Xác định tập $A, B$ biết rằng $A\setminus B=\{ 1;5;7;8\}, B\setminus A=\{2;10\}$ và $A\cap B=\{3;6;9\}$.}
+\cau{ Cho hai tập hợp $A=\{1;2\},B=\{1;2;3;4\}$. Xác định tất cả các tập hợp $X$ sao cho $A\cup X=B$.}
+\luidong\cau{ Cho $A, B, C$ là các tập hợp bất kì. Chứng minh rằng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$.
+	\item $(A\setminus B)\cup(B\setminus A)=(A\cup B)\setminus(A\cap B)$.
+	\item Nếu $A\subset B$ thì $A\cup B=B, A\cap B=A$.
+	\item Nếu $A\setminus B=\emptyset$ thì $A\subset B$.
+\end{enumerate}}
+\cau{ Giả sử $A, B, E$ là tập hợp bất kì thoả mãn điều kiện  $A\subset E,B\subset E$. Chứng minh rằng:\vs
+$$C_E(A\cup B)=C_EA\cap C_EB\vs$$}
+\cau{ Để phục vụ cho một hội nghị quốc tế, ban tổ chức đã huy động đến hội trường 40 người thông dịch viên tiếng Anh, 35 người thông dịch được tiếng Pháp, biết rằng trong nhóm đó có 20 người có thể thông thạo cả hai thứ tiếng. 
+	\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+		\item Ban tổ chức đã huy động tất cả bao nhiêu thông dịch viên.
+		\item Trong nhóm thông dịch viên, có bao nhiêu người chỉ thông dịch được một thứ tiếng ?
+\end{enumerate}}
+\cau{Trong một đợt phỏng vấn đề sở thích cá nhân, trong đó ban tổ chức đưa ra hai phương án gồm sử dụng Internet hoặc đọc sách. Sau khi thu thập đủ thông tin, người ta thống kê được rằng trong nhóm được phỏng vấn, có 35 người thích sử dụng Internet, 20 người thích đọc sách, 10 người thích cả hai và có 15 người không đưa ra ý kiến.
+	\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+		\item Số người được hỏi là bao nhiêu ?
+		\item Số người chỉ thích sử dụng Internet, chỉ thích đọc sách là bao nhiêu ?
+\end{enumerate}}
+\cau{Kết quả thi Học sinh giỏi (HSG) của một trường THPT được thu thập như sau: Có 8 em đạt HSG môn Toán, 6 em đạt HSG môn Vật lý, 10 em đạt HSG môn Tiếng anh. Biết rằng có 3 em đạt hai môn Toán và Tiếng Anh, 2 em đạt hai môn Toán và Vật Lý, 1 em đạt hai môn Tiếng Anh và Vật Lý và có 6 em không đạt giải. Giả thiết rằng mỗi em chỉ thi hai môn.
+	\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+		\item Số học sinh tham gia thi HSG của trường đó là bao nhiêu ?
+		\item Có bao nhiêu em học sinh chỉ đạt môn môn ? Trong đó bao nhiêu em đạt môn Toán, bao nhiêu em đạt môn Vật lý và bao nhiêu em đạt môn Tiếng Anh.
+\end{enumerate}}
+\cau{Trong một hội nghị có 100 đại biểu tham dự. Mỗi đại biểu có thể sử dụng ít nhất một trong ba thứ tiếng: Nga, Trung Quốc và Anh. Biết rằng có 30 đại biểu chỉ nói được tiếng Anh, 40 đại biểu nói được tiếng Nga, 45 đại biểu nói được tiếng Trung Quốc và 10 đại biểu chỉ nói được hai thứ tiếng Nga và Trung Quốc. Hỏi có bao nhiêu đại biểu nói được cả ba thứ tiếng?}
+\cau{Lớp 10A có 35 học sinh làm bài kiểm tra Toán. Đề bài gồm có 3 bài toán. Sau khi kiểm tra, cô giáo tổng hợp được kết quả như sau:  Có 20 em giải được bài toán thứ nhất, 14 em giải được bài toán thứ hai, 10 em giải được bài toán thứ ba, 5 em giải được bài toán thứ hai và thứ ba, 2 em giải được bài toán thứ nhất và thứ hai, 6 em làm được bài toán thứ nhất và thứ ba, chỉ có 1 học sinh đạt điểm 10 vì đã giải được cả 3 bài. Hỏi lớp học đó có bao nhiêu học sinh không giải được bài toán nào?}
+\cau{Cho hai tập hợp $A=(-\infty;4)$ và $B=[-8;12]$.
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item Biểu diễn tập hợp $A$ và $B$ trên trục số.
+	\item Xác định và biểu diễn các tập hợp $A\cup B, A\cap B, A\setminus B, B\setminus A$ trên trục số.
+	\item Xác định và biểu diễn các tập hợp $C_\R A, C_\R B$ trên trục số.
+\end{enumerate}}
+\cau{Cho các tập hợp $A=(-10;4], B=[-6;10]$, $C=(2;+\infty)$
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item Biểu diễn tập hợp $A, B$ và $C$ trên trục số.
+	\item Xác định và biểu diễn các tập hợp $A\cup B, A\cup C, A\cap B, B\cap C, B\cup C$ trên trục số.
+	\item Xác định và biểu diễn các tập hợp $(A\cup B)\cap C, A\cup B\cup C, (A\cap C)\cup B$ trên trục số.
+	\item Xác định và biểu diễn các tập hợp $C_\R A, C_\R B, C_\R C, A\cap C_\R B, C_\R A\cup C_\R B$ trên trục số.
+\end{enumerate}}
+\cau{Cho hai tập hợp $A=\{x\in\R||x+1|>3\}, B=\{x\in\R||x+2|\leq1\}$.
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item Xác định và biểu diễn tập hợp $A, B$ trên trục số.
+	\item Xác định và biểu diễn $A\cup B, A\cap B$ trên trục số.
+\end{enumerate}}
+\cau{Cho hai tập hợp $A=[-4;1], B=[-3;m]$. Xác định các giá trị tham số m để:
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item $A\cap B=[-3;1]$.
+	\item $A\cup B=A$.
+\end{enumerate}}
+\cau{Cho hai tập hợp $A=(m-1;5), B=(3;+\infty)$ với $m$ là tham số thực. Xác định giá trị tham số $m$ để $A\setminus B=\emptyset$.}
+\cau{Cho hai tập hợp $A=(-4;3), B=(m-7;m)$. Xác định m để $A\cap B=B$.}
+\cau{Cho hai tập hợp $A=(-\infty;a), B=[b;+\infty)$. Xác định điều kiện của $a$ và $b$ sao cho:
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item $A\cap B=\emptyset$.
+	\item $A\cup B=\R$.
+	\item $\R\setminus A=B$.
+	\item $(\R\setminus A)\cap (\R\setminus B)=\emptyset$.
+\end{enumerate}}
+\cau{Cho hai tập hợp $A=(-3;5], B=[m;+\infty)$. Xác định giá trị tham số m để:
+
+\begin{enumerate}[labelindent=5pt,wide, labelwidth=!,label*=\textit{\alph*})]
+	\item $A\cap B=[-2;5]$.
+	\item $A\cap B$ chỉ có duy nhất một phần tử.
+	\item $A\cap B=\emptyset$.
+	\item $A\cap B$ có vô số phần tử.
+\end{enumerate}}
+\hetbt

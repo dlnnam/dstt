@@ -1,0 +1,59 @@
+# ===== Thông tin chung =====
+title: Toán THPT
+tagline: "Tự học Toán lớp 10, 11, 12"
+description: >-
+  Bài học Toán THPT lớp 10, 11, 12: lý thuyết, ví dụ, bài tập, hình vẽ và gia sư AI.
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+
+# TODO: sửa hai dòng dưới cho đúng repository của bạn.
+#  - Repo dạng <user>.github.io : url = https://<user>.github.io, baseurl = ""
+#  - Repo dự án (vd. ca-notes)  : url = https://<user>.github.io, baseurl = "/ca-notes"
+url: "https://duonglengocnam2001.github.io"
+baseurl: "/tailieu"
+
+github_username: duonglengocnam2001
+
+# ===== Chatbot =====
+chat_endpoint: ""   # dán địa chỉ Cloudflare Worker, xem chat-worker/HUONG-DAN.md
+
+# ===== Bài viết =====
+permalink: /notes/:title/
+words_per_minute: 200
+posts_per_page: 10        # số bài mỗi trang ở /notes/
+related_posts_count: 3
+
+# ===== Xử lý Markdown =====
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+sass:
+  style: compressed
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - chat-worker
+  - README.md
+  - nguon
+  - tools
+  - build
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  toc_levels: 2..3

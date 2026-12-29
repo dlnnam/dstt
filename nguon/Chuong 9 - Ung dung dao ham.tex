@@ -1,0 +1,1504 @@
+\chapter{Ứng dụng đạo hàm khảo sát hàm số}
+\section{Tính đơn điệu của hàm số}
+\bddoan
+\tl Trong Chương 2, chúng ta đã đề cập đến tính đơn điệu của hàm số, tuy nhiên khi sử dụng định nghĩa để chứng minh tính đơn điệu của hàm số $y=f(x)$ trên tập $D$ đôi khi khó khăn. Do đó khi ứng dụng đạo hàm của hàm số, ta giải quyết được vấn đề đó một cách khá triệt để.
+\subsection{Điều kiện cần và đủ để hàm số đơn điệu}
+\begin{dl}
+	Cho hàm số $y=f(x)$ xác định và có đạo hàm $y=f'(x)$ trên $D$. Khi đó:
+	\begin{enumerate}
+		\item Nếu $f'(x)>0~\forall x\in D$ thì hàm số đồng biến trên $D$.
+		\item Nếu $f'(x)<0~\forall x\in D$ thì hàm số nghịch biến trên $D$.
+		\item Nếu $f'(x)=0~\forall x\in D$ thì hàm số không đổi trên $D$, tức tồn tại $c\in\R$ sao cho $f(x)=c~\forall x\in D$.
+	\end{enumerate}
+\end{dl}
+\subsection{Định lý mở rộng về tính đơn điệu của hàm số}
+\begin{dl}
+	Cho hàm số $y=f(x)$ xác định và có đạo hàm $y=f'(x)$ trên $D$. Khi đó:
+	\begin{enumerate}
+		\item Nếu $f'(x)\geq0~\forall x\in D$ và $f'(x)=0$ tại hữu hạn điểm trên $D$ thì hàm số đồng biến trên $D$.
+		\item Nếu $f'(x)\leq0~\forall x\in D$ và $f'(x)=0$ tại hữu hạn điểm trên $D$ thì hàm số nghịch biến trên $D$.
+	\end{enumerate}
+\end{dl}
+\subsection{Phương pháp xét tính đồng biến, nghịch biến của hàm số}
+Để xét tính đơn điệu của hàm số $y=f(x)$, ta thực hiện theo các bước:
+\begin{description}
+	\item[\itshape\mau Bước 1:] Tìm tập xác định $D$ của hàm số.
+	\item[\itshape\mau Bước 2:] Xác định $f'(x)$ và tìm các điểm $x_i$ làm cho $f'(x)=0$ hoặc không xác định.
+	\item[\itshape\mau Bước 3:] Sắp xếp các điểm $x_i$ theo thứ tự tăng dần và lập bảng xét dấu của $f'(x)$, bảng biến thiên của hàm số $y=f(x)$.
+	\item[\itshape\mau Bước 4:] Kết luận tính đồng biến, nghịch biến của hàm số.
+\end{description}
+\subsection{Một số bài tập}
+\begin{bt}
+	Khảo sát khoảng đơn điệu của các hàm số sau:\vs
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $y=x^3-2x^2+x+1$.
+			\item $y=-x^3+3x^2-1$.
+			\item $y=-x^4+4x^2-2$.
+			\item $y=\dfrac{1}{4}x^4-2x^2-5$.
+		\end{enumerate}
+	\end{multicols}
+\end{bt}\vs
+\loigiai{\luidong\begin{enumerate}
+\item Xét hàm số $y=x^3-2x^2+x+1$ xác định trên $D=\R$.\\
+	Ta có $y'=3x^2-4x+1$, $y'=0\Leftrightarrow3x^2-4x+1=0\Leftrightarrow\hoac{x=1\\x=\dfrac{1}{3}}$.\\
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true, espcl=3,lgt=.8]{$x$/1,$y'$/.8,$y$/2.5}{$-\infty$, $\dfrac{1}{3}$,$1$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,+,}
+		\tkzTabVar{-/$-\infty$, +/$\dfrac{31}{27}$, -/$1$, +/$+\infty$}}
+	Vậy hàm số đồng biến trên $\left(-\infty;\dfrac{1}{3}\right)$ và $(1;+\infty)$, nghịch biến trên $\left(\dfrac{1}{3};1\right)$.
+\item Xét hàm số $y=-x^3+3x^2-1$x ác định trên $D=\R$.\\
+	Ta có $y'=-3x^2+6x$, $y'=0\Leftrightarrow-3x^2+6x=0\Leftrightarrow\hoac{x=0\\x=2}$.\\
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true, espcl=3,lgt=.8]{$x$/.8,$y'$/.8,$y$/2.5}{$-\infty$, $0$,$2$,$+\infty$}
+		\tkzTabLine{,-,0,+,0,-,}
+		\tkzTabVar{+/$+\infty$, -/$-1$, +/$3$, -/$-\infty$}}
+	Vậy hàm số đồng biến trên $(0;1)$, nghịch biến trên $(-\infty;0)$ và $(1;+\infty)$.
+\item Xét hàm số $y=-x^4+4x^2-2$ xác định trên $D=\R$.\\
+	Ta có $y'=-4x^3+8x$, $y'=0\Leftrightarrow-4x^3+8x=0\Leftrightarrow \hoac{x=0\\x=\pm\sqrt{2}}$.\\
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,espcl=2.3,lgt=1]{$x$/.8,$y'$/.8,$y$/2.5}{$-\infty$,$-\sqrt{2}$,$0$,$\sqrt{2}$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,+,0,-,}
+		\tkzTabVar{-/$-\infty$,+/$2$, -/$-2$, +/$2$, -/$-\infty$}}
+	Vậy hàm số đã cho đồng biến trên $(-\infty;-\sqrt{2})$ và $(0;\sqrt{2})$, nghịch biến trên $(-\sqrt{2};0)$ và $(-\sqrt{2};+\infty)$.
+\item Xét hàm số $y=\dfrac{1}{4}x^4-2x^2-5$ xác định trên $D=\R$.\\
+	Ta có $y'=x^3-4x$, $y'=0\Leftrightarrow x^3-4x=0\Leftrightarrow \hoac{x=0\\x=\pm2}$.\\
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,espcl=2.3,lgt=1]{$x$/.8,$y'$/.8,$y$/2.5}{$-\infty$,$-2$,$0$,$2$,$+\infty$}
+		\tkzTabLine{,-,0,+,0,-,0,+,}
+		\tkzTabVar{+/$+\infty$,-/$-9$, +/$-5$, -/$-9$, +/$+\infty$}}
+	Vậy hàm số đã cho đồng biến trên $(-2;0)$ và $(2:+\infty)$, nghịch biến trên $(-\infty;-2)$ và $(0;2)$.
+\end{enumerate}}
+\begin{bt}
+	Khảo sát khoảng đơn điệu của các hàm số sau:\vs
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $y=\dfrac{x-1}{x+1}$
+			\item $y=\dfrac{2x+1}{x-1}$
+		\end{enumerate}
+	\end{multicols}
+\end{bt}\vs
+\loigiai{\luidong\begin{enumerate}
+\item Xét hàm số $y=\dfrac{x-1}{x+1}$ xác định trên $D=\R\setminus\{-1\}$.\\[5pt]
+	Ta có $y'=\dfrac{2}{(x+1)^2}>0~\forall x\in D,$ hay hàm số đồng biến trên $(-\infty;-1)$ và $(-1;+\infty)$.
+\item Xét hàm số $y=\dfrac{2x+1}{x-1}$ xác định trên $D=\R\setminus\{1\}$.\\[5pt]
+	Ta có $y'=\dfrac{-3}{(x-1)^2}<0~\forall x\in D,$ hay hàm số nghịch biến trên $(-\infty;1)$ và $(1;+\infty)$.
+\end{enumerate}}
+\begin{bt}
+	Khảo sát khoảng đơn điệu của hàm số $y=x+\dfrac{4}{x}$ trên tập xác định. 
+\end{bt}
+\loigiai{Điều kiện xác định của hàm số $D=\R\setminus\{0\}$.\\[6pt]
+Ta có $\begin{aligned}[t]
+	&y'=1-\dfrac{4}{x^2}=\dfrac{x^2-4}{x^2}, y'=0\Leftrightarrow\dfrac{x^2-4}{x^2}=0\Rightarrow x^2-4=0\Leftrightarrow x=\pm2.
+\end{aligned}$\\[5pt]
+Bảng biến thiên của hàm số:
+\hve{\tkzTabInit[nocadre=true,espcl=2.5,lgt=1.2]{$x$/.8,$y'$/.8,$y$/2.5}{$-\infty$,$-2$,$0$,$2$,$+\infty$}
+	\tkzTabLine{,+,0,-,d,-,0,+,}
+	\tkzTabVar{-/$-\infty$,+/$-4$, -D+/$-\infty$/$+\infty$, -/$4$, +/$+\infty$}}
+Vậy hàm số đồng biến trên $(-\infty;-1)$ và $(1:+\infty)$, nghịch biến trên $(-1;0)$ và $(0;1)$.}
+\begin{bt}
+	Khảo sát khoảng đơn điệu của hàm số $y=\sqrt{\dfrac{x-1}{x+1}}$ trên tập xác định. 
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=(-\infty;-1)\cup[1;+\infty)$.\\[5pt]
+	Ta có $$y'=\dfrac{\dfrac{2}{(x+1)^2}}{2\sqrt{x+1}}=\dfrac{1}{(x+1)^2\sqrt{x+1}}.$$
+	Thấy rằng $y'>0~\forall x\in D$, do đó hàm số luôn đồng biến trên $(-\infty;-1)$ và $(1;+\infty)$.}\vspace*{.25cm}
+\begin{bt}
+	Khảo sát khoảng đơn điệu của hàm số $y=\dfrac{2x-3}{\sqrt{x^2-1}}$ trên tập xác định. 
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=(-\infty;-1)\cup(1;+\infty)$.\\[5pt]
+	Ta có $$\begin{aligned}[t]
+		y'=\dfrac{(2x-3)'\sqrt{x^2-1}-\left(\sqrt{x^2-1}\right)'(2x-3)}{x^2-1}
+		&=\dfrac{2\sqrt{x^2-1}-\dfrac{x(2x-3)}{\sqrt{x^2-1}}}{x^2-1}\\
+		&=\dfrac{3x-2}{(x^2-1)\sqrt{x^2-1}}.
+	\end{aligned}$$
+	Thấy rằng $y'=0\Leftrightarrow\dfrac{3x-2}{(x^2-1)\sqrt{x^2-1}}\Rightarrow x=\dfrac{2}{3}~\notin D$.
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,espcl=3.5,lgt=.8]{$x$/0.8,$y'$/1,$y$/2}{$-\infty$,$-1$,$1$,$+\infty$}
+		\tkzTabLine{,-,d,h,d,+,}
+		\tkzTabVar{+/$-2$,-DH/$-\infty$,D-/$-\infty$, +/$2$}}
+	Vậy hàm số đồng biến trên $(1;+\infty)$ và nghịch biến trên $(-\infty;-1)$.}\vspace*{.25cm}
+\begin{bt}
+	Cho hàm số $y=f(x)$ xác định trên $\R$ và có đạo hàm $f'(x)=(x+1)^2(x-1)^3(2-x)$. Khảo sát khoảng đơn điệu của hàm số trên $\R$.
+\end{bt}
+\loigiai{Ta có $$f'(x)=0\Leftrightarrow(x+1)^2(x-1)^3(2-x)=0\Leftrightarrow x=\{-1;1;2\}.$$
+	Bảng xét dấu của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,espcl=2.5,lgt=1.2]{$x$/0.8,$y'$/0.8}{$-\infty$,$-1$,$1$,$2$,$+\infty$}
+		\tkzTabLine{,-,0,-,0,+,0,-,}}
+	Vậy, hàm số đồng biến trên $(1;2)$, nghịch biến trên $(-\infty;1)$ và $(2;+\infty)$.}
+\begin{bt}
+Sau khi phát hiện một loại bệnh, các chuyen gia y tế ước tính số người nhiễm bệnh kể từ ngày xuất hiện bênh nhân đầu tiên đến ngày thứ $t$ xác định bởi hàm số
+$$f(t)=180t+42t^2-t^3.$$
+Nếu xem $f(t)$ là hàm số xác định trên đoạn $[0;30]$ thì đạo hàm $f'(t)$ được xem là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$. Trong 30 ngày, có bao nhiêu ngày mà tốc độ truyền bệnh tăng? bao nhiêu ngày mà tốc độ truyền bệnh giảm?
+\end{bt}
+\loigiai{Xét hàm số $y=f'(t)=180+84t-3t^2$ với $t\in[0;30]$, khi đó số ngày mà tốc độ truyền bệnh tăng tương ứng với hàm $f'(t)$ đồng biến, và số ngày mà tốc độ truyền bệnh giảm tương ứng với hàm $f'(t)$ nghịch biến.
+
+Ta có $f''(t)=84-6t,f''(t)=0\Leftrightarrow t=14$. Bảng biến thiên của hàm số trên $[0;30]$ có dạng
+\hve{\tkzTabInit[nocadre,espcl=4,lgt=1.2]{$t$/.8,$f''(t)$/.8,$f'(t)$/2.5}{$0$,$14$,$30$}
+	\tkzTabLine{,+,-,}
+	\tkzTabVar{-/$180$,+/$768$,-/$0$}}
+Từ bảng biến thiên, tốc độ nhiễm bệnh tăng trong 14 ngày đầu tiên và giảm trong 16 ngày sau đó.}
+\begin{bt}
+Công suất $\mathcal{P}$ (đơn vị $W$) của một mạch điện được cung\\[5pt]
+\begin{minipage}{.55\textwidth}
+	cấp bởi một nguồn pin 12 $V$ được cho bởi công thức 
+	$$\mathcal{P}(I)=15I-1,5I^2,~0\leq I\leq 10,$$
+	với $I$ ($A$) là cường độ dòng điện. Biết công suất $\mathcal{P}$ tăng trong khoảng cường độ dòng điện từ $0$ đến $\mathcal{P}_M$ thì giảm. Xác định giá trị của $P_M$?
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.6,\maudt]
+		\draw (0,.3)--(0,2)--(6,2)--(6,-2)--(0,-2)--(0,-.45);
+		\draw[fill=white](5.6,-1.2)rectangle(6.4,1.2);
+		\foreach \x in {.15,-.15,-.45}{\draw (-.5,\x)--(.5,\x);}
+		\foreach \x in {.3,0,-.3}{\draw (-.25,\x)--(.25,\x);}
+		\node[right] at(.5,0) {12 $V$};}
+\end{minipage}
+\end{bt}
+\loigiai{Xét hàm số $\mathcal{P}(I)=15I-1,5I^2$ trên đoạn $[0;10]$, khi đó công suất $\mathcal{P}$ tăng tương ứng với hàm số $\mathcal{P}(I)$ đồng biến.
+
+Ta có $\mathcal{P}'(I)=15-3I,\mathcal{P}'(I)=0\Leftrightarrow I=5$. Bảng biến thiên của hàm số trên đoạn $[0;10]$ có dạng
+\hve{\tkzTabInit[nocadre,espcl=4,lgt=1.2]{$I$/.8,$\mathcal{P}'(I)$/.8,$\mathcal{P}(I)$/2.5}{$0$,$5$,$10$}
+	\tkzTabLine{,+,-,}
+	\tkzTabVar{-/$0$,+/$\text{37,5}$,-/$0$}}
+Từ bảng biến thiên, công suất $\mathcal{P}$ tăng lên trong đoạn từ $0$ đến $5$, hay $\mathcal{P}_M=5$ ($A$).}
+\hetdoan
+\btap
+\luidong\cau{Khảo sát tính đơn điệu trên tập xác định của các hàm số sau:
+\begin{enumerate}
+	\item $y=-x^3+3x^2-4$
+	\item $y=-x^3+3x-5$
+	\item $y=2x^3+3x^2+1$
+	\item $y=2x^3+6x^2+6x-2$
+	\item $y=x^3-4x^2+5x-2$
+	\item $y=\dfrac{x^3}{3}-x^2+x$ 
+	\item $y=x^3+3x+1$	
+	\item $y=-x^3+3x^2-3x$
+	\item $y=\dfrac{1}{3}x^3+\dfrac{3}{2}x^2-2x-1$	
+	\item $y=-x^3+6x^2-9x+2$
+\end{enumerate}}
+\cau{Khảo sát tính đơn điệu trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=-2x^4-1$.
+	\item $y=-\dfrac{1}{4}x^4+2x^2-5$.
+	\item $y=-x^4+2x^2+2$.
+	\item $y=x^4+4x^2+3$.
+	\item $y=2\left(x-3\right)^4+1$.
+	\item $y=x^4-2x^2-7$.
+	\item $y=x^4-3x^2+2$.
+	\item $y=x^4-2x^2+3$.
+	\item $y=-x^4+4x^2+1$.
+	\item $y=-x^4+2x^2+2$.
+\end{enumerate}}
+\cau{Khảo sát tính đơn điệu trên tập xác định của các hàm số sau:
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{2x+1}{2-x}$.
+	\item $y=\dfrac{3-x}{x+1}$.
+	\item $y=\dfrac{8-x}{x+3}$.
+	\item $y=\dfrac{3x-1}{x+1}$.
+	\item $y=\dfrac{-x+1}{x-3}$.
+	\item $y=\dfrac{3x+2}{5x+7}$.
+	\item $y=\dfrac{5}{x-2}$.
+	\item $y=\dfrac{x+1}{2-x}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Khảo sát tính đơn điệu trên tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{x^2-2x+1}{x-2}$.		
+	\item $y=\sqrt{x^2+1}$.	
+	\item $y=\sqrt{-x^2+2x}$. 
+	\item $y=\sqrt{25-x^2}$.
+	\item $y=\dfrac{x}{x^2+1}$.
+	\item $y=x-2\sqrt{x}+2$.
+	\item $y=\sqrt{6-x-x^2}$.
+	\item $y=x\sqrt{4-x}$.
+	\item $y=\sqrt{3+2x-x^2}$.
+	\item $y=\dfrac{x}{\sqrt{x^2+1}}$.	
+	\item $y=\left(x^2-1\right)^2+2$.
+	\item $y=\dfrac{-x^2+2x+1}{x+2}$.
+\end{enumerate}}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có bảng biến thiên như hình vẽ
+\hve{\tkzTabInit[nocadre=true,espcl=2,lgt=.8]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$1$,$2$,$+\infty$}
+	\tkzTabLine{,+,0,-,d,+}
+	\tkzTabVar{-/,+/$3$,-/$0$,+/}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R\setminus\{1\}$ và có bảng biến thiên như hình vẽ
+\hve{\tkzTabInit[nocadre=true,espcl=3,lgt=.8]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$1$,$+\infty$}
+	\tkzTabLine{,+,d,+,}
+	\tkzTabVar{-/$3$,+D-//,+/$3$}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R\setminus\{1\}$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có bảng biến thiên như hình vẽ
+\hve{\tkzTabInit[nocadre=true,espcl=2,lgt=.8]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$0$,$2$,$+\infty$}
+	\tkzTabLine{,-,0,+,0,-}
+	\tkzTabVar{+/,-/$-1$,+/$3$,-/}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R\setminus\{0\}$ và có bảng biến thiên như hình vẽ
+\hve{\tkzTabInit[nocadre=true,espcl=1.55,lgt=.8]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$-1$,$0$,$1$,$+\infty$}
+	\tkzTabLine{,+,0,-,d,-,0,+,}
+	\tkzTabVar{-/,+/$-4$,-D+//,-/$0$,+/}}
+Xác định các khoảng đơn điệu của hàm số trên $\R\setminus\{0\}$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có bảng xét dấu đạo hàm $f'(x)$ như hình vẽ
+\hve{\tkzTabInit[nocadre,espcl=1.2,lgt=.8]{$x$/.7,$y'$/.7}{$-\infty$,$-2$,$-1$,$0$,$1$,$+\infty$}
+	\tkzTabLine{,-,0,+,0,+,0,-,0,+,}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R\setminus\{0\}$ và có bảng xét dấu đạo hàm $f'(x)$ như hình vẽ
+\hve{\tkzTabInit[nocadre,espcl=1.2,lgt=.8]{$x$/.7,$y'$/.7}{$-\infty$,$0$,$1$,$3$,$5$,$+\infty$}
+	\tkzTabLine{,+,d,+,0,-,d,-,d,+,}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R\setminus\{0\}$.}
+\cau{Cho hàm số bậc ba có đồ thị như hình vẽ\vs
+\hve{[scale=.9]\tkzDefPoints{0/0/O, -2.5/0/x', 2.5/0/x, 0/-2/y', 0/2/y}
+	\htd
+	\draw[shift={(-1,0)}] (0pt,2pt)--(0pt,-2pt) node[below]{\footnotesize $-1$};
+	\draw[shift={(1,0)}] (0pt,2pt)--(0pt,-2pt) node[above]{\footnotesize $1$};
+	\draw[shift={(0,1)}] (2pt,0pt)--(-2 pt,0pt) node[right]{\footnotesize $1$};
+	\draw[shift={(0,-1)}] (2pt,0pt)--(-2 pt,0pt) node[left]{\footnotesize $-1$};
+	\draw[domain=-2.2:2.2,smooth,\maudt] plot (\x,{0.5*(\x)^3-1.5*\x});
+	\foreach \X/\Y in {-1/1,1/-1}{\draw[dashed](\X,0)--(\X,\Y)--(0,\Y);}}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R$.}
+\cau{Cho hàm số bậc bốn có đồ thị như hình vẽ\vs
+\hve{[scale=.4]\tkzDefPoints{0/0/O, -7/0/x', 4/0/x, 0/-6.1/y', 0/4/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,fill=black](O)%\tkzLabelPoints[below left](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[shift={(0,-2)}] (2pt,0pt)--(-2 pt,0pt) node[left]{\footnotesize $-2$};
+	\draw[shift={(0,2)}] (2pt,0pt)--(-2 pt,0pt) node[right]{\footnotesize $2$};
+	\draw[shift={(0,-5.2)}] (2pt,0pt)--(-2 pt,0pt) node[right]{\footnotesize $-6$};
+	\draw[domain=-6.308:3.203, smooth,\maudt] plot (\x,{0.05*(\x)^4+0.27*(\x)^3-0.5*(\x)^2-1.84*\x+0.88});
+	\foreach \x/\y in {-1.1/2,1.8/-2,-4.7/-5.2}{\draw[dashed] (\x,0)--(\x,\y)--(0,\y);}
+	\node[below] at(-1.1,0) {\footnotesize$-1$};
+	\node[above] at(-4.7,0) {\footnotesize$-5$};
+	\node[above] at(1.8,0) {\footnotesize$2$};}\vs
+Xác định các khoảng đơn điệu của hàm số trên $\R$.}
+\cau{Cho hàm số có đồ thị trên $[-1;3]$ như hình vẽ\vs
+\hve{[scale=.8]\tkzDefPoints{0/0/O, -1.5/0/x',3.5/0/x, 0/-2/y', 0/3.5/y}
+	\htd
+	\foreach \x in {-1,3}{\tdx;}
+	\draw[shift={(2,0)}] (0pt,2pt)--(0pt,-2pt) node[above]{\footnotesize $2$};
+	\draw[shift={(0,-2)}] (2pt,0pt)--(-2 pt,0pt) node[left]{\footnotesize $-2$};
+	\draw[shift={(0,1)}] (2pt,0pt)--(-2 pt,0pt) node[right]{\footnotesize $1$};
+	\draw[shift={(0,2)}] (2pt,0pt)--(-2 pt,0pt) node[above left]{\footnotesize $2$};
+	\draw[shift={(0,3)}] (2pt,0pt)--(-2 pt,0pt) node[left]{\footnotesize $3$};
+	\draw[domain=-1:2,smooth,\maudt] plot (\x,{-(\x)^2+2});
+	\draw[domain=2:3,smooth,\maudt] plot (\x,{5*\x-12});
+	\foreach \X/\Y in {-1/1,2/-2,3/3}{\draw[dashed](\X,0)--(\X,\Y)--(0,\Y);}}
+Xác định các khoảng đơn điệu của hàm số trên đoạn $[-1;3]$.}
+\cau{Giả sử lợi nhuận của một cửa hàng trong ngày thứ $x$ của một tháng nào đó được cho bởi công thức $$h(x)=-2x^2+40x+700~(\text{nghìn đồng}).$$
+Giả sử tháng đó có 30 ngày, hỏi có bao nhiêu ngày trong tháng đó cửa hàng có lợi nhuận tăng so với lợi nhuận ngày liền trước đó?}
+\cau{Một khách sạn có 50 phòng cho thuê. Giả sử doanh thu (tức là tổng số tiền thu được) là
+$$T(x)=-\dfrac{1}{38}x^2+2x~(\text{triệu đồng}),$$
+trong đó $x$ là số phòng được cho thuê. Có bao nhiêu giá trị của $x$ để doanh thu $T(x)$ tăng?}
+\cau{Một chất điểm chuyển động thẳng trên một trục số nằm ngang có chiều dương hướng sang phải theo quy luật
+	$$s(t)=-2t^3+24t^2+42t-3,~0\leq t\leq 10,$$
+với $t$ (giây) là thời gian tính từ lúc bắt đầu chuyển động và $s(t)$ (m) là vị trí của chất điểm tại thời điểm $t$. Hỏi kể từ lúc bắt đầu chuyển động, chất điểm chuyển động sang phải trong khoảng thời gian bao nhiêu giây?}
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Cực trị của hàm số}
+\bddoan
+\subsection{Định nghĩa điểm cực trị của hàm số}
+\begin{dn}
+Cho hàm số $y=f(x)$ xác định và liên tục trên $(a;b)$.
+\begin{enumerate}
+	\item Điểm $x_0\in(a;b)$ được gọi là \textit{điểm cực đại} của hàm số $f(x)$ nếu tồn tại số dương $h$ bé tuỳ ý sao cho $f(x)<f(x_0)$ với mọi $x\in(x_0-h;x_0+h)\setminus\{x_0\}$.
+	\item Điểm $x_0\in(a;b)$ được gọi là \textit{điểm cực tiểu} của hàm số $f(x)$ nếu tồn tại số dương $h$ bé tuỳ ý sao cho $f(x)>f(x_0)$ với mọi $x\in(x_0-h;x_0+h)\setminus\{x_0\}$.
+\end{enumerate}
+\end{dn}
+
+Nếu $x_0$ là điểm cực đại (tương ứng điểm cực tiểu) của hàm số $f(x)$ thì giá trị $y=f(x_0)$ được gọi là \textit{giá trị cực đại} hoặc \textit{cực đại} (tương ứng \textit{giá trị cực tiểu} hoặc \textit{cực tiểu}). Ta gọi chung điểm cực đại, điểm cực tiểu của hàm số $y=f(x)$ là \textit{điểm cực trị} của hàm số.
+
+Nếu $x_0$ là điểm cực đại và cực đại (tương ứng điểm cực tiểu và cực tiểu) của hàm số $y=f(x)$ thì điểm $M(x_0;f(x_0))$ được gọi là \textit{điểm cực đại} (tương ứng \textit{điểm cực tiểu}) \textit{của đồ thị hàm số}.\\
+\begin{minipage}{.45\textwidth}
+\hve{\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-1/y', 0/4/y}
+	\htd
+	\draw[domain=-0.5:3.1,\maudt] plot (\x,{-(\x)^2+2.5*\x+2}) node[above right]{$f(x)$};
+	\draw[dashed] (0,3.56)--(1.25,3.56)--(1.25,0);
+	\node[left] at (0,3.56){$f(x_0$)};
+	\node[below] at (1.25,0){$x_0$};
+	\draw[fill=black](1.25,3.56) circle (2pt) node[above] {$M$};}
+\centering\itshape\small$M$ là điểm cực đại của đồ thị hàm số
+\end{minipage}
+\begin{minipage}{.45\textwidth}
+\hve{\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-1/y', 0/4/y}
+	\htd
+	\draw[domain=-0.5:3.1,\maudt] plot (\x,{(\x)^2-2.5*\x+2}) node[right]{$f(x)$};
+	\draw[dashed] (0,0.44)--(1.25,0.44)--(1.25,0);
+	\node[left] at (0,0.44){$f(x_0$)};
+	\node[below] at (1.25,0){$x_0$};
+	\draw[fill=black](1.25,0.44) circle (2pt) node[above] {$M$};}
+\centering\itshape \small$M$ là điểm cực tiểu của đồ thị hàm số
+\end{minipage}
+\subsection{Điều kiện cần và đủ để hàm số đạt cực trị tại $x_0$}
+Định lý sau cho ta điều kiện cần để điểm $x=x_0$ là cực trị của hàm số $y=f(x)$ nếu đạo hàm $f'(x)$ tồn tại.
+\begin{dl}
+Cho hàm số $y=f(x)$ đạt cực trị tại điểm $x_0$. Khi đó, nếu $f(x)$ có đạo hàm tại $x_0$ thì $f'(x_0)=0$.
+\end{dl}
+Điều ngược lại của định lý cơ bản không đúng, tức tồn tại hàm số có đạo hàm bằng 0 tại $x_0$ nhưng không đạt cực trị tại $x_0$ và tồn tại hàm số đạt cực trị tại $x_0$ nhưng không tồn tại đạo hàm tại đó. Thật vậy, xét hàm số $y=x^3$, thấy rằng $f'(x)=x^2\geq0~\forall x\in\R$, do đó hàm số luôn đồng biến trên $\R$, tuy nhiên tại $x_0=0$ thì $f(x_0)=0$. Ngược lại, xét hàm số $y=|x|$, nhận thấy $f(0)=0$ và $f(x)>0~\forall x\neq0$, do đó từ định nghĩa $x_0=0$ là điểm cực tiểu của hàm số $y=|x|$. Tuy nhiên hàm số không tồn tại đạo hàm tại $x_0=0$.
+
+Định lý sau cho ta điều kiện đủ để hàm số đạt cực trị tại điểm $x=x_0$.
+\begin{dl}
+Cho hàm số $y=f(x)$ liên tục trên khoảng $(a;b)$ chứa điểm $x_0$ và có đạo hàm $f'(x)$ trên các khoảng $(a;x_0)$ và $(x_0;b)$. Khi đó
+\begin{enumerate}
+	\item Nếu $f'(x)<0~\forall x\in(a;x_0)$ và $f'(x)>0~\forall x\in(x_0;b)$ thì hàm số đạt cực tiểu tại $x_0$.
+	\item Nếu $f'(x)>0~\forall x\in(a;x_0)$ và $f'(x)<0~\forall x\in(x_0;b)$ thì hàm số đạt cực đại tại $x_0$.
+\end{enumerate}
+\end{dl}
+Định lý 9.2.2 có thể phát biểu lại dưới dạng đơn giản sau.
+\begin{dl}
+Cho hàm số $y=f(x)$ liên tục và có đạo hàm trên các khoảng $(x_0-h;x_0)$ và $(x_0;x_0+h)$ với mọi số dương $h$. Khi đó
+\begin{enumerate}
+	\item Nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì hàm số đạt cực tiểu tại $x_0$.
+	\item Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì hàm số đạt cực tiểu tại $x_0$.
+\end{enumerate}
+\end{dl}
+Định lý 1.2.3 có thể minh hoạ thông qua cách cho bảng biến thiên như sau.\\[5pt]
+\begin{minipage}{.45\textwidth}
+\hve{\tkzTabInit[nocadre=true,espcl=2.3,lgt=1.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/2.2}{$a$,$x_0$,$b$}
+	\tkzTabLine{,-,,+,}
+	\tkzTabVar{+/,-/$f(x_0)$,+/}}
+\centering\itshape\small Hàm số đạt cực tiểu tại $x_0$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{\tkzTabInit[nocadre=true,espcl=2.3,lgt=1.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/2.2}{$a$,$x_0$,$b$}
+	\tkzTabLine{,+,,-,}
+	\tkzTabVar{-/,+/$f(x_0)$,-/}}
+\centering\itshape\small Hàm số đạt cực đại tại $x_0$
+\end{minipage}
+\begin{dl}
+Cho hàm số $y=f(x)$ xác định và có đạo hàm cấp hai trên $D$ chứa $x_0$. Khi đó
+\begin{enumerate}
+	\item Nếu $f'(x_0)=0$ và $f''(x_0)<0$ thì $x_0$ là điểm cực đại của hàm số.
+	\item Nếu $f'(x_0)=0$ và $f''(x_0)>0$ thì $x_0$ là điểm cực tiểu của hàm số.
+\end{enumerate}
+\end{dl}
+\subsection{Quy tắc xác định điểm cực trị của hàm số}
+Các quy tắc sau cho ta kỹ thuật tìm cực trị của hàm số $y=f(x)$ trên khoảng $(a;b)$.
+\begin{description}
+\item[\itshape\mau Quy tắc 1:] Xác định thông qua bảng xét dấu đạo hàm $f'(x)$ và bảng biến thiên.
+\begin{description}
+	\item[\itshape\mau Bước 1:] Tìm $f'(x)$.
+	\item[\itshape\mau Bước 2:] Tìm các điểm $x_i(i=1,2,...)$ tại đó $f'(x_i)=0$ hoặc hàm số liên tục nhưng không có đạo hàm.
+	\item[\itshape\mau Bước 3:]  Xét dấu $f'(x)$. Nếu $f'(x)$ đổi dấu qua các điểm $x_i$ thì hàm số đạt cực trị tại $x_i$.
+\end{description}
+\newpage\item[\itshape\mau Quy tắc 2:] Xác định thông qua dấu của đạo hàm cấp hai $f''(x)$.
+\begin{description}
+	\item[\itshape\mau Bước 1:] Tìm $f'(x)$.
+	\item[\itshape\mau Bước 2:] Tìm các điểm $x_i(i=1,2,...)$ tại đó $f'(x_i)=0$.
+	\item[\itshape\mau Bước 3:] Tìm $f''(x)$. Nếu $f''(x_i)<0$ thì $x_i$ là điểm cực đại của hàm số và nếu $f''(x_i)>0$ thì $x_i$ là điểm cực tiểu của hàm số.
+\end{description}
+\end{description}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định cực trị trên tập xác định của các hàm số sau:\vs
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $y=x^3-2x^2+7x+1$
+		\item $y=-x^3+3x^2-3x+2$
+		\item $y=2x^3+3x^2-12x+2$
+		\item $y=-x^3+6x^2-9x-3$
+	\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Xét hàm số $y=x^3-2x^2+7x+1$ xác định trên $\R$. Ta có 
+	$$y'=3x^2-6x+7=3(x-1)^2+4>0~\forall x\in\R,$$ do đó hàm số đã cho luôn đồng biến trên $\R$.
+	Vậy hàm số không có điểm cực trị.
+\item Xét hàm số $y=-x^3+3x^2-3x+2$ xác định trên $\R$. Ta có 
+	$$y'=-3x^2+6x-3=-3(x-1)^2\leq0~\forall x\in\R,$$ do đó hàm số đã cho nghịch biến trên $\R$. Vậy hàm số không có điểm cực trị.
+\item Xét hàm số $y=2x^3+3x^2-12x+2$ xác định trên $\R$. Ta có 	
+	$$y'=6x^2+6x-12,y'=0\Leftrightarrow6x^2+6x-12=0\Leftrightarrow\hoac{x=1\\x=-2.}$$
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2.8]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.5}{$-\infty$,$-2$,$1$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,+,}
+		\tkzTabVar{-/$-\infty$,+/$22$,-/$-5$,+/$+\infty$}}
+	Từ bảng biến thiên, hàm số đạt cực đại tại $x_{\text{CĐ}}=-2,y_{\text{CĐ}}=22$ và đạt cực tiểu tại $x_{\text{CT}}=1,y_{\text{CT}}=-5$.
+\item Xét hàm số $y=-x^3+6x^2-9x-3$ xác định trên $\R$. Ta có
+	$$y'=-3x^2+12x-9,y'=0\Leftrightarrow-3x^2+12x-9=0\Leftrightarrow\hoac{x=1\\x=3.}$$
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2.8]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.5}{$-\infty$,$1$,$3$,$+\infty$}
+		\tkzTabLine{,-,0,+,0,-,}
+		\tkzTabVar{+/$+\infty$,-/$-7$,+/$-3$,-/$-\infty$}}
+	Từ bảng biến thiên, hàm số đạt cực đại tại $x_{\text{CĐ}}=3,y_{\text{CĐ}}=-3$ và đạt cực tiểu tại $x_{\text{CT}}=1,y_{\text{CT}}=-7$.
+\end{enumerate}}
+\begin{bt}
+Xác định cực trị trên tập xác định của hàm số $y=-x^4+x^2+2$.
+\end{bt}
+\loigiai{Xét hàm số $y=-x^4+x^2+2$ xác định trên $\R$. Ta có 
+	$$y'=-4x^3+2x=-2x(2x^2-1), ~y'=0\Leftrightarrow-2x(2x^2-1)=0\Leftrightarrow\hoac{x=0\\x=\pm\dfrac{\sqrt{2}}{2}.}$$
+	Bảng biến thiên trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2.5]{$x$/1.2,$f'(x)$/0.7,$f(x)$/2.5}{$-\infty$,$-\dfrac{\sqrt{2}}{2}$,$0$,$\dfrac{\sqrt{2}}{2}$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,+,0,-,}
+		\tkzTabVar{-/$-\infty$, +/$\dfrac{9}{4}$, -/$2$, +/$\dfrac{9}{4}$, -/$-\infty$}}
+	Từ bảng biến thiên, hàm số đạt đạt cực đại tại $x_{\text{CĐ}}=-\dfrac{\sqrt{2}}{2},y_{\text{CĐ}}=\dfrac{9}{4}$ hoặc $x_{\text{CĐ}}=\dfrac{\sqrt{2}}{2},y_{\text{CĐ}}=\dfrac{9}{4}$ và đạt cực tiểu tại $x_{\text{CT}}=0,y_{\text{CT}}=2$.}\vspace*{.25cm}
+\begin{bt}
+Xác định cực trị trên tập xác định của hàm số$y=\dfrac{x+1}{x-1}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{1\}$.
+	Ta có $$y'=\dfrac{-2}{(x-1)^2}<0~\forall x\in D,$$ do đó hàm số luôn nghịch biến trên từng khoảng xác định. Vậy hàm số đã cho không có cực trị.}\vspace*{.25cm}
+\begin{bt}
+Xác định cực trị trên tập xác định của hàm số $y=\dfrac{x^2+2x-2}{x-1}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{1\}$.
+Ta có $$\begin{aligned}[t]
+	&y'=\dfrac{(2x+2)(x-1)-(x^2+2x-2)}{(x-1)^2}=\dfrac{x^2-2x}{(x-1)^2},\\[5pt]
+	&y'=0\Leftrightarrow\dfrac{x^2-2x}{(x-1)^2}=0\Rightarrow x^2-2x=0\Leftrightarrow\hoac{x=0\\x=2.}
+\end{aligned}$$
+Bảng biến thiên trên tập xác định của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2.5]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.5}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+	\tkzTabLine{,+,0,-,d,-,0,+,}
+	\tkzTabVar{-/$-\infty$, +/$2$, -D+/$-\infty$/$+\infty$, -/$6$, +/$+\infty$}}\vs
+Từ bảng biến thiên, hàm số đạt đạt cực đại tại $x_{\text{CĐ}}=0,y_{\text{CĐ}}=2$ và đạt cực tiểu tại $x_{\text{CT}}=2,y_{\text{CT}}=6$.}\vspace*{.25cm}
+\begin{bt}
+Xác định cực trị trên tập xác định của hàm số$y=\sqrt{x^2-2x}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus[0;2]$. Ta có $$\begin{aligned}[t]
+	&y'=\dfrac{2x-2}{2\sqrt{x^2-2x}}=\dfrac{x-1}{\sqrt{x^2-2x}},\\[5pt]
+	&y'=0\Leftrightarrow\dfrac{x-1}{\sqrt{x^2-2x}}=0\Rightarrow x-1=0\Leftrightarrow x=1.
+\end{aligned}$$
+Bảng biến thiên trên tập xác định của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=3.5]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.5}{$-\infty$,$0$,$2$,$+\infty$}
+	\tkzTabLine{,-,d,h,d,+,}
+	\tkzTabVar{+/$+\infty$,-H/$0$,-/$0$,+/$+\infty$}}
+Từ bảng biến thiên, hàm số đã cho không có cực trị.}\vspace*{.25cm}
+\begin{bt}
+Cho hàm số $y=f(x)$ xác định trên $\R$ và có đạo hàm $f'(x)=(x-2)^2(x-4)^3(x+2)$. Xác định các điểm cực trị của hàm số.
+\end{bt}
+\loigiai{Ta có $$f'(x)=0\Leftrightarrow(x-2)^2(x-4)^3(x+2)=0
+	\Leftrightarrow\hoac{x=-2\\x=2\\x=4.}$$
+	Bảng xét dấu $f'(x)$ trên tập xác định của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2.5]{$x$/0.8,$f'(x)$/0.8}{$-\infty$,$-2$,$2$,$4$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,-,0,+,}}
+	Từ bảng xét dấu, hàm số đạt cực đại tại $x_{\text{CĐ}}=-2$ và đạt cực tiểu tại $x_{\text{CT}}=4$.}\vspace*{.25cm}
+\begin{bt}
+	Biết rằng đồ thị hàm số bậc ba $y=\dfrac{1}{3}x^3+2x^2+3x+1$ có hai điểm cực trị $A$ và $B$, viết phương trình đường thẳng đi qua hai điểm cực trị đó.
+\end{bt}
+\loigiai{Xét hàm số $y=\dfrac{1}{3}x^3+2x^2+3x+1$ xác định trên $\R$. Ta có $$y'=x^2+4x+3,~y'=0\Leftrightarrow x^2+4x+3=0\Leftrightarrow\hoac{x=-1\\x=-3.}$$
+Bảng biến thiên trên tập xác định của hàm số có dạng\\
+\begin{minipage}{.5\textwidth}
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/2.2}{$-\infty$,$-1$,$-3$,$+\infty$}
+		\tkzTabLine{,+,0,-,0,+,}
+		\tkzTabVar{-/$-\infty$,+/$1$,-/$\footnotesize-\dfrac{1}{3}$,+/$+\infty$}}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[xscale=.8]\tkzDefPoints{-5/0/x', 1/0/x, 0/0/O, 0/-1/y', 0/2/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[above right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=-4.2:0.28,smooth,\maudt] plot(\x,{(1/3)*(\x)^3+2*(\x)^2+3*\x+1});
+	\draw[dashed] (-3,0)node[below]{$\footnotesize-3$}--(-3,1)node[above]{\footnotesize$A$}--(0,1);
+	\draw[dashed] (-1,0)node[above]{$\footnotesize-1$}--(-1,-1/3)node[below]{\footnotesize$B$}--(0,-1/3);
+	\draw[domain=-4.5:0,smooth] plot(\x,{(-2/3)*(\x)-1});}
+\end{minipage}\\
+Từ bảng biến thiên, đồ thị hàm số có hai điểm cực trị lần lượt là $A(-3;1)$ và $B\left(-1;-\dfrac{1}{3}\right)$. Giả sử phương trình đường thẳng đi qua $A,B$ có dạng $y=ax+b$, ta có hệ phương trình
+$$\he{-3a+b=1\\-a+b=-\dfrac{1}{3}}\Leftrightarrow\he{a=-\dfrac{2}{3}\\b=-1}\Rightarrow y=-\dfrac{2}{3}x-1.$$}
+\begin{bt}
+Một vật chuyển động theo quy luật $s(t)=-\dfrac{1}{2}t^3+6t^2$ với $t$ là khoảng thời gian tính từ khi vật bắt đầu chuyển động, $s(t)$ là quãng đường vật di chuyển được trong khoảng thời gian $t$. Xác định vận tốc lớn nhất của vật trong $6$ giây đầu tiên kể từ khi bắt đầu chuyển động.
+\end{bt}
+\loigiai{Phương trình vận tốc của vật theo thời gian $t$ dạng
+$$v(t)=s'(t)=-\dfrac{3}{2}t^2+12t.$$
+Xét hàm số $v(t)=-\dfrac{3}{2}t^2+12t$ trên đoạn $[0;6]$, ta có
+$$v'(t)=-3t+12,~v'(t)=0\Leftrightarrow t=4.$$
+Bảng biến thiên trên $[0;6]$ của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$t$/0.7,$v'(t)$/0.7,$v(t)$/2.2}{$0$,$4$,$6$}
+	\tkzTabLine{,+,,-,}
+	\tkzTabVar{-/$0$,+/$24$,-/$18$}}
+Từ bảng biến thiên, vận tốc lớn nhất của vật trong $6$ giây đầu tiên là $v_{\max}=24$ khi $t=4$.}
+\begin{bt}
+Một cửa hàng cà phê bán cà phê espresso, nhận thấy rằng lợi nhuận của cửa hàng $P(x)$ (tính theo đơn vị triệu đồng/ngày) phụ thuộc vào giá bán $x$ (chục nghìn đồng) mỗi ly espresso. Qua khảo sát, cửa hàng mô tả lợi nhuận theo hàm số $P(x)=-2x^4+36x^2-90$. Xác định giá của mỗi ly espresso để lợi nhuận tối ưu nhất.
+\end{bt}
+\loigiai{Xét hàm số $P(x)=-2x^4+36x^2-90$ xác định trên đoạn $[0;+\infty)$. Ta có
+$$P'(x)=-8x^3+72x,~P'(t)=0\Leftrightarrow\hoac{x=0\\x=3.}$$
+Bảng biến thiên trên $[0;+\infty)$ của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$x$/0.7,$P'(t)$/0.7,$P(t)$/2.2}{$0$,$3$,$+\infty$}
+	\tkzTabLine{,+,-,}
+	\tkzTabVar{-/$-90$,+/$72$,-/}}
+Vậy nếu bán mỗi ly espresso với giá 3 chục nghìn đồng thì lợi nhuận đạt tối ưu.}\vspace*{.25cm}
+\begin{bt}
+Nồng độ $C$ của một hoá chất sau $t$ giờ tiêm vào\\[5pt]
+\begin{minipage}{.48\textwidth}
+	cơ thể được xác định bởi công thức $$C(t)=\dfrac{120t}{54+t^3}$$
+	với $t\geq0$. Sau khoảng bao nhiêu giờ kể từ khi tiêm thì nồng độ hoá chất trong máu là lớn nhất?
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.8cm}\hve{[yscale=.6, xscale=.45, declare function={f(\x)=(120*\x)/(54+(\x)^3);}]
+	\tkzDefPoints{0/0/O, -1/0/x', 11/0/x, 0/-1/y', 0/5/y}
+	\htd
+	\draw[domain=0:11,smooth,\maudt] plot(\x,{f(\x)});
+	\node[above,color=red!50!black] at(3,{f(3)}) {\footnotesize$C_{max}$};}
+\end{minipage}
+\end{bt}
+\loigiai{Xét hàm số $C(t)=\dfrac{120t}{54+t^3}$ với $t\geq0$. Ta có
+$$C'(t)=\dfrac{120(54-2t^3)}{(54+t^3)^2},~C'(t)=0\Leftrightarrow t=3.$$
+Bảng biến thiên trên $[0;+\infty)$ của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$x$/0.7,$C'(t)$/0.7,$C(t)$/2.2}{$0$,$3$,$+\infty$}
+	\tkzTabLine{,+,-,}
+	\tkzTabVar{-/$0$,+/$\footnotesize\dfrac{40}{9}$,-/}}
+Vậy sau khi tiêm $3$ giờ thì nồng độ thuốc trong máu là cao nhất.}
+\hetdoan
+\btap
+\luidong\cau{Xác định các điểm cực trị của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=x^3-x^2+4x+1$.
+	\item $y=2x^3-5x^2+4x+2$.
+	\item $y=-x^3+6x^2-9x-4$.
+	\item $y=x^3-3x^2-9x+2$.
+	\item $y=x^4-x^2+3$.
+	\item $y=-x^4+2x^2-2$.
+	\item $y=-x^4-x^2+1$.
+	\item $y=3x^4+2x^2-10$.
+	\item $y=\dfrac{x^4}{4}-\dfrac{3}{2}x^2+2$.
+	\item $y=\dfrac{x^2-3}{x-2}$.
+	\item $y=\dfrac{x^2-2x+2}{x-1}$.
+	\item $y=\sqrt{x^2-x+1}$.
+	\item $y=\sqrt{(x+1)^2(x+2)}$.
+\end{enumerate}}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có đạo hàm $f'(x)$. Xác định các điểm cực trị của hàm số trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f'(x)=2x^2(x-1)^3(x-3)$.
+	\item $f'(x)=-x^4(x+1)(x-4)$.
+	\item $f'(x)=x(x+1)^2(2x-1)^5$.
+	\item $f'(x)=(x+1)^2(x-4)+3x(x+1)$.
+\end{enumerate}}
+\cau{Cho hàm số $y=\dfrac{1}{3}x^3-2x^2+3x-1$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng đồ thị hàm số có hai điểm cực trị $A$ và $B$.
+	\item Xác định khoảng cách giữa $A$ và $B$.
+	\item Viết phương trình đường thẳng đi qua $A,B$.
+	\item Xác định khoảng cách từ gốc toạ độ $O$ đến $AB$, xác định diện tích tam giác $AOB$.
+\end{enumerate}}
+\cau{Cho hàm số $y=-x^4+4x^2+1$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng đồ thị hàm số có ba điểm cực trị $A,B$ và $C$.
+	\item Nhận xét gì về tam giác $ABC$, tính diện tích tam giác.
+	\item Viết phương trình đường thẳng đi qua hai điểm cực đại của đồ thị hàm số.
+\end{enumerate}}
+\cau{Cho hàm số $y=f(x)$ có đồ thị như hình vẽ\vs
+\hve{[scale=.8]\tkzDefPoints{0/0/O, -1.5/0/x', 3.5/0/x, 0/-3/y', 0/3/y}
+	\htd
+	\foreach \x in {1,3}{\tdx;}
+	\draw[shift={(-1,0)}] (0pt,2pt)--(0pt,-2pt) node[above]{\footnotesize $-1$};
+	\draw[shift={(2,0)}] (0pt,2pt)--(0pt,-2pt) node[above]{\footnotesize $2$};
+	\draw[shift={(0,-2)}] (2pt,0pt)--(-2 pt,0pt) node[below left]{\footnotesize $-2$};
+	\draw[shift={(0,2)}] (2pt,0pt)--(-2 pt,0pt) node[above left]{\footnotesize $3$};
+	\draw[domain=-1.1:3.1,smooth,\maudt]plot (\x,{(\x)^3-3*(\x)^2+2});
+	\foreach \X/\Y in {-1/-2,2/-2,3/2}{\draw[dashed](\X,0)--(\X,\Y)--(0,\Y);}}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ các điểm cực trị $A$ và $B$ của đồ thị hàm số.
+	\item Xác định khoảng cách giữa $A$ và $B$.
+	\item Viết phương trình đường thẳng đi qua $A,B$.
+\end{enumerate}}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có bảng biến thiên như hình vẽ
+\hve{[scale=.7]\tkzTabInit[nocadre=true,espcl=2.3,lgt=1.4]{$x$/0.8,$f'(x)$/0.8,$f(x)$/4}{$-\infty$,$-4$,$-2$,$2$,$+\infty$}
+	\tkzTabLine{,-,0,+,0,-,0,+,}
+	\path
+	(N12) node[shift={(0,-0.3)}](A){$+\infty$}
+	(N23) node[shift={(0,0.8)}](B){$1$}
+	(N32) node[shift={(0,-1.4)}](C){$2$}
+	(N43) node[shift={(0,0)}](D){$-4$}
+	($(N41)!.6!(N51)$)node[shift={(0,0.3)}](e){$4$}
+	(e) node[shift={(0,-2.35)}](E){$6$}
+	(N52) node[shift={(0,-0.3)}](F){$+\infty$};
+	\foreach \x/\y in {A/B,B/C,C/D,D/E,E/F}{\draw[arrows={-latex}](\x)--(\y);}}
+Xác định các điểm cực trị của hàm số trên tập xác định.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có bảng xét dấu đạo hàm $f'(x)$ như hình vẽ
+\hve{\tkzTabInit[nocadre,espcl=1.2,lgt=.8]{$x$/.7,$y'$/.7}{$-\infty$,$-1$,$0$,$2$,$3$,$+\infty$}
+	\tkzTabLine{,-,0,-,0,+,0,+,0,-,}}\vs
+Xác định các điểm cực trị của hàm số trên $\R$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R\setminus\{0\}$ và có bảng xét dấu đạo hàm $f'(x)$ như hình vẽ
+\hve{\tkzTabInit[nocadre,espcl=1.2,lgt=.8]{$x$/.7,$y'$/.7}{$-\infty$,$-1$,$1$,$3$,$6$,$+\infty$}
+	\tkzTabLine{,+,d,-,0,+,d,+,d,-,}}\vs
+Xác định các điểm cực trị của hàm số trên $\R\setminus\{0\}$.}
+\cau{Cho hàm số $y=f(x)$ xác định trên $\R$ và có đồ thị đạo hàm $f'(x)$ như hình vẽ
+\hve{[scale=.6]\tkzDefPoints{0/0/O, -2.5/0/x', 6/0/x, 0/-1.5/y', 0/4/y}
+	\htd
+	\draw[shift={(3.78,0)}] (0pt,2pt)--(0pt,-2pt) node[below]{\footnotesize $2$};
+	\draw[shift={(5.67,0)}] (0pt,2pt)--(0pt,-2pt) node[below]{\footnotesize $3$};
+	\draw[shift={(-1.89,0)}] (0pt,2pt)--(0pt,-2pt) node[below left]{\footnotesize $-1$};
+	\draw[domain=-2.25:6,smooth,\maudt] plot (\x,{0.07*(\x)^4-0.52*(\x)^3+0.32*(\x)^2+2.44*\x});}\vs
+Xác định các điểm cực trị của hàm số trên $\R$.}
+\cau{Một vật chuyển động với vận tốc $v(t)$ (m/s) được xác định bởi hàm số $$v(t)=-t^3+3t^2,$$ với $t\geq 0$. Xác định vận tốc lớn nhất mà vật đạt được trong khoảng 3 giây kể từ khi vật bắt đầu chuyển động.}
+\luidong\cau{Một xưởng sản xuất nón bảo hiểm có hàm chi phí sản xuất cho $x$ chiếc nón là $$C(x)=0,01x^2+20x+1000~(\text{nghìn đồng}).$$ Biết rằng giá bán mỗi chiếc nón là 50 nghìn đồng. Hãy xác định số lượng nón cần sản xuất để xưởng đạt lợi nhuận tối đa.}
+\cau{Giả sử tổng chi phí sản xuất $x$ sản phẩm $A$ mỗi ngày tại một nhà máy được cho bởi hàm số
+$$C(x)=\dfrac{1}{4}x^2+3x+400~(\text{nghìn đồng}),$$
+trong đó $0\leq x\leq50$. Giả sử thêm rằng toàn bộ sản phẩm được bán hết với giá $p(x)=900-6x$ (nghìn đồng). Xác định sản lượng $x$ để chi phí trung bình (chi phí sản xuất một sản phẩm) thấp nhất.}
+\cau{Khi chất thải hữu cơ được đổ vào một cái ao, quá trình ôxy hóa xảy ra sẽ làm giảm hàm lượng Oxygen trong nước. Theo thời gian, tự nhiên sẽ phục hồi lại mức oxygen về giá trị bình thường. Giả sử hàm lượng oxygen được được cho bởi hàm số
+$$P(t)=100\dfrac{t^2+10t+100}{t^2+20t+100}~\%$$
+trong đó $t\geq0$. Xác định thời điểm mà tại đó hàm lượng oxygen thấp nhất.}
+\cau{Hai chất điểm $A$ và $B$ chuyển động thẳng đều, biết chất điểm $A$ đi xa điểm $O$ và chất điểm $B$ đi về phía điểm $O$ (xem hình vẽ)
+\hve{[scale=.8]\tkzDefPoints{0/0/O, -6/0/x, -4.8/0/B, -3/0/B'}
+	\tkzDefPoint(150:7.2){x'}\tkzDefPoint(150:6){A}\tkzDefPoint(150:2.3){A'}
+	\draw[\maudt] (x')--(O)--(x);
+	\draw[dashed](A)--(B);\draw(A')--(B');
+	\tkzMarkAngle[size=.6](x',O,x)
+	\tkzLabelAngle[pos=.9](x',O,x){\footnotesize$30^\circ$}
+	\tkzLabelPoints[above right](A)\tkzLabelPoints(B)
+	\tkzLabelPoints[above right](A')\tkzLabelPoints(B')
+	\tkzLabelPoints[right](O)}
+Biết rằng vận tốc $v_B=\dfrac{1}{\sqrt{3}}v_A$ và góc $AOB=30^\circ$. Xác định giá trị góc $BAO$ khi khoảng cách giữa hai chất điểm $A$ và $B$ nhỏ nhất.}\hfill
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Giá trị lớn nhất - nhỏ nhất của hàm số}
+\bddoan
+\subsection{Định nghĩa}
+\begin{dn}
+Cho hàm số $y=f(x)$ xác định trên $D$.
+\begin{enumerate}
+	\item Số thực $M$ được gọi là \textit{giá trị lớn nhất} của hàm số $y=f(x)$ trên $D$, ký hiệu $\underset{D}{\max}f(x)=M$, nếu $f(x)\leq M~\forall x\in D$ và tồn tại $x_0\in D$ sao cho $f(x_0)=M$.
+	\item Số thực $m$ được gọi là \textit{giá trị nhỏ nhất} của hàm số $y=f(x)$ trên $D$, ký hiệu $\underset{D}{\min}f(x)=m$, nếu $f(x)\geq m~\forall x\in D$ và tồn tại $x_0\in D$ sao cho $f(x_0)=m$.
+\end{enumerate}
+\end{dn}
+Tránh nhầm lẫn giữa giá trị lớn nhất, nhỏ nhất của hàm số với cực đại, cực tiểu của hàm số. Nếu hàm số có giá trị lớn nhất (tương ứng giá trị nhỏ nhất) thì giá trị đó là duy nhất. Ngược lại, một hàm số có thể có nhiều cực đại (tương ứng cực tiểu).
+\subsection{Định lý về sự tồn tại giá trị lớn nhất, giá trị nhỏ nhất của hàm số}
+\begin{dl}
+Cho hàm số $y=f(x)$ xác định và liên tục trên đoạn $[a;b]$.
+\begin{enumerate}
+	\item Hàm số luôn tồn tại giá trị lớn nhất, giá trị nhỏ nhất trên đoạn $[a;b]$.
+	\item Nếu hàm số luôn đồng biến trên $[a;b]$ thì $$M=\underset{D}{\max}f(x)=f(b),~m=\underset{D}{\min}f(x)=f(a).$$
+	\item Nếu hàm số luôn nghịch biến trên $[a;b]$ thì $$M=\underset{D}{\max}f(x)=f(a),~m=\underset{D}{\min}f(x)=f(b).$$
+\end{enumerate}
+\end{dl}\vs
+\subsection{Quy tắc xác định giá trị lớn nhất, nhỏ nhất của hàm số}
+\begin{description}
+\item[\itshape\mau Quy tắc 1:] Để tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=f(x)$ trên $D$ ta xác định theo các bước: 
+\begin{description}
+	\item[\itshape\mau Bước 1:] Tính $y'=f'(x)$ và xác định các điểm $x_i$ trên khoảng $D$, tại đó $f'(x)=0$ hoặc $f'(x)$ không xác định.
+	\item[\itshape\mau Bước 2:] Lập bảng biến thiên của hàm số.
+	\item[\itshape\mau Bước 3:] Từ bảng biến thiên, kết luận về giá trị lớn nhất, nhỏ nhất.
+\end{description}
+\item[\itshape\mau Quy tắc 2:] Để tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=f(x)$ trên $[a,b]$, ta xác định theo các bước:
+\begin{description}
+	\item[\itshape\mau Bước 1:] Tính $y'=f'(x)$ và xác định các điểm $x_i$ trên khoảng $(a;b)$, tại đó $f'(x)=0$ hoặc $f'(x)$ không xác định.
+	\item[\itshape\mau Bước 2:] Tính các giá trị $f(a),f(b),f(x_i)$.
+	\item[\itshape\mau Bước 3:] Xác định giá trị lớn nhất M và giá trị nhỏ nhất m, với $$\begin{aligned}
+		M&=\underset{[a,b]}{\max}f(x)=\max\{f(a),f(b),f(x_i)\},\\
+		m&=\underset{[a,b]}{\min}f(x)=\min\{f(a),f(b),f(x_i)\}.
+	\end{aligned}$$
+\end{description}
+\end{description}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định giá trị lớn nhất, giá trị nhỏ nhất (nếu có) của các hàm số trên tập $\mathcal{K}$ trong các trường hợp:
+\begin{enumerate}
+	\item Hàm số $f(x)=\dfrac{x}{x+3}$ trên $\mathcal{K}=[-2;3]$.
+	\item Hàm số $f(x)=\dfrac{x^2+4}{x}$ trên $\mathcal{K}=[-3;-1]$.
+	\item Hàm số $f(x)=3x+\dfrac{4}{x^2}$ trên $\mathcal{K}=(0:+\infty)$.
+	\item Hàm số $f(x)=3\sqrt{x-1}+4\sqrt{5-x}$ trên tập xác định.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Xét hàm số $f(x)=\dfrac{x}{x+3}$ liên tục trên $\mathcal{K}=[-2;3]$. Ta có 	
+	$$f'=\dfrac{3}{(x+3)^2}>0~\forall x\in[-2;3].$$ 
+	Vậy hàm số luôn đồng biến trên $[-2;3]$. Áp dụng Định lý 9.3.1, khi đó $$\underset{[-2;3]}{\max}f(x)=f(3)=\dfrac{1}{2}, \underset{[-2;3]}{\min}f(x)=f(-2)=-2.$$
+\item Xét hàm số $f(x)=\dfrac{x^2+4}{x}$ liên tục trên $[-3;1]$. Ta có
+	$$f'(x)=\dfrac{x^2-4}{x^2},f'(x)=0\Leftrightarrow\dfrac{x^2-4}{x^2}=0\Rightarrow x^2-4=0\Leftrightarrow x=\pm2.$$
+	Xét trên $[-2;3]$ ta có $f(-3)=-\dfrac{13}{3};f(-2)=-4$ và $f(-1)=-5$. Vậy $$\underset{[-3;1]}{\max}f(x)=f(-2)=-4,\underset{[-3;1]}{\min}f(x)=f(-1)=-5.$$
+\item Xét hàm số $f(x)=3x+\dfrac{4}{x^2}$ liên tục trên $(0:+\infty)$. Ta có 
+	$$\begin{aligned}
+		&f'(x)=3-\dfrac{8}{x^3}=\dfrac{3x^3-8}{x^3},\\
+		&f'(x)=0\Leftrightarrow\dfrac{3x^3-8}{x^3}=0\Rightarrow3x^3-8=0\Leftrightarrow x=\sqrt[3]{\dfrac{8}{3}}.
+	\end{aligned}$$
+	Bảng biến thiên của hàm số trên $(0:+\infty)$ có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=4.5]{$x$/1.1,$f'(x)$/.8,$f(x)$/2.2}{$0$,$\sqrt[3]{\dfrac{8}{3}}$,$+\infty$}
+		\tkzTabLine{,-,0,+,}
+		\tkzTabVar{+/$+\infty$,-/$3\sqrt[3]{9}$,+/$+\infty$}}
+	Từ bảng biến thiên, khi đó $$\underset{(0:+\infty)}{\min}f(x)=f\left(\sqrt[3]{\dfrac{8}{3}}\right)=3\sqrt[3]{9}.$$
+\item Xét hàm số $f(x)=3\sqrt{x-1}+4\sqrt{5-x}$ xác định trên $D=[1;5]$. Ta có 
+	$$\begin{aligned}[t]
+		&f'(x)=\dfrac{3}{2\sqrt{x-1}}-\dfrac{2}{\sqrt{5-x}}=\dfrac{3\sqrt{5-x}-4\sqrt{x-1}}{2\sqrt{(x-1)(5-x)}},\\
+		&f'(x)=0\Leftrightarrow\dfrac{3\sqrt{5-x}-4\sqrt{x-1}}{2\sqrt{(x-1)(5-x)}}=0\Rightarrow3\sqrt{5-x}=4\sqrt{x-1}\Leftrightarrow x=\dfrac{61}{25}.
+	\end{aligned}$$
+	Bảng biến thiên của hàm số trên $[1;5]$ có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=4.5]{$x$/1.1,$f'(x)$/.8,$f(x)$/2.2}{$1$,$\dfrac{61}{25}$,$5$}
+		\tkzTabLine{d,-,0,+,d}
+		\tkzTabVar{-/$8$,+/$10$,-/$6$}}
+	Từ bảng biến thiên, khi đó $$\underset{[1;5]}{\max}f(x)=f\left(\dfrac{61}{25}\right)=10~\text{và}~ \underset{[1;5]}{\max}f(x)=f(5)=6.$$
+\end{enumerate}}
+\newpage\begin{bt}
+Tìm giá trị lớn nhất, giá trị nhỏ nhất (nếu có) của hàm số $$f(x)=3\sin x-4\sin^3x$$ trên đoạn $\left[-\dfrac{\pi}{2};\dfrac{\pi}{2}\right]$.
+\end{bt}
+\loigiai{Đặt $\sin x=t$, theo giả thiết, vì $x\in\left[-\dfrac{\pi}{2};\dfrac{\pi}{2}\right]$ nên $t\in[-1;1]$. Hàm số đã cho trở thành $$f(t)=-4t^3+3t,~t\in[-1;1].$$
+Ta có $$f'(x)=-12t^2+3,~f'(x)=0\Leftrightarrow-12t^2+3=0\Leftrightarrow t=\pm\dfrac{1}{2}.$$
+Xét hàm số trên $[-1;1]$ ta có $f(-1)=f\left(\dfrac{1}{2}\right)=1,f\left(-\dfrac{1}{2}\right)=f(1)=-1$.
+Vậy $$\begin{aligned}[t]
+	&\underset{[-1;1]}{\max}f(x)=1~\text{tại}~\hoac{\sin x=-1\\\sin x=\dfrac{1}{2}}\Leftrightarrow\hoac{x=-\dfrac{\pi}{2}\\[8pt]x=\dfrac{\pi}{6}},\\
+	&\underset{[-1;1]}{\min}f(x)=-1~\text{tại}~\hoac{\sin x=1\\\sin x=-\dfrac{1}{2}}\Leftrightarrow\hoac{x=\dfrac{\pi}{2}\\[8pt]x=-\dfrac{\pi}{6}}.
+\end{aligned}$$}
+\begin{bt}
+	Một chất điểm chuyển động theo quy luật $s(t)=-\dfrac{1}{2}t^3+9t^2$ với $t$ tính bằng giây là khoảng thời gian kể từ khi chuyển động và $s$ tính bằng m là quãng đường vật đi được trong khoảng thời gian đó. Xác định vận tốc lớn nhất của vật trong 10 giây đầu chuyển động.
+\end{bt}
+\loigiai{Phương trình vận tốc tức thời của vật có dạng
+	$$v(t)=s'(t)=-\dfrac{3}{2}t^2+18t~(\text{m/s})$$
+	Xét hàm số $v(t)=-\dfrac{3}{2}t^2+18t$ với $t\in(0;10]$. Bảng biến thiên trên $(0;10]$ của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.1]{$t$/0.8,$v(t)$/2.5}{$0$,$6$,$10$}
+		\tkzTabVar{-/$0$,+/$54$,-/$30$}}\vs
+	Vậy trong 10 giây kể từ khi chuyển động, vận tốc cực đại của vật là 54 m/s lúc $t=6$.}
+\begin{bt}
+Một doanh nghiệp sản xuất $x$ sản phẩm ($x\in\N,1\leq x\leq 4500$) mỗi tháng thì doanh thu nhận được khi bán hết số sản phẩm là
+$$R(x)=-0,02x^2+300x~\text{(nghìn đồng)}.$$
+Biết rằng chi phí sản xuất bình quân cho mỗi sản phẩm là $TC(x)=\dfrac{30000}{x}+200$ (nghìn đồng). Giả sử rằng số sản phẩm sản xuất ra luôn được bán hết. Xác định số sản phẩm cần sản xuất để lợi nhuận thu được là lớn nhất.
+\end{bt}
+\loigiai{Với số sản phẩm được sản xuất mỗi tháng là $x$ ($x\in\N,1\leq x\leq 4500$) thì chi phí mà doanh nghiệp cần bỏ ra là
+$$C(x)=xTC(x)=x\left(\dfrac{30000}{x}+200\right)=200x+30000~\text{(nghìn đồng)}.$$
+Với hàm doanh thu $R(x)$ thì lợi nhuận thu được của doanh nghiệp sau khi bán hết $x$ sản phẩm là
+$$P(x)=R(x)-C(x)=-0,02x^2+100x-30000~\text{(nghìn đồng)}.$$
+Xét hàm số $P(x)=-0,02x^2+100x-30000$ trên $[1;4500]$. Ta có 
+$$P'(x)=-0,04x+100,~P'(x)=0\Leftrightarrow x=2500.$$
+Bảng biến thiên trên $[1;4500]$ của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.1]{$x$/0.8,$P'(x)$/.8,$P(x)$/2.5}{$0$,$2500$,$4500$}
+	\tkzTabLine{,+,0,-,}
+	\tkzTabVar{-/$-30000$,+/$95000$,-/$15000$}}\vs
+Vậy doanh thu lớn nhất là $95000$ (nghìn đồng) khi sản xuất 2500 sản phẩm.}
+\begin{bt}
+Cho một tấm nhôm hình vuông cạnh 12 cm.\\[5pt]
+\noindent\begin{minipage}{.438\textwidth}
+	Người ta cắt ở bốn góc bốn hình vuông bằng nhau, mỗi hình vuông cạnh $x$ cm rồi gập tấm nhóm lại như hình vẽ để được một cái hộp hình chữ nhật. Xác định giá trị của $x$ để thể tích khối hộp lớn nhất.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{[scale=.85]\def\y{1}
+		\fill[pattern=north west lines] (0,0)rectangle(0.5,.5);
+		\fill[pattern=north west lines] (2.5,0)rectangle(3,.5);
+		\fill[pattern=north west lines] (0,2.5)rectangle(0.5,3);
+		\fill[pattern=north west lines] (2.5,2.5)rectangle(3,3);
+		\tkzDefPoints{4.5/1.5/A, 7.5/1.5/B, 6.5/0.75/C, 3.5/0.75/D}
+		\coordinate (A') at ($(A)+(0,\y)$);
+		\coordinate (B') at ($(B)+(0,\y)$);
+		\coordinate (C') at ($(C)+(0,\y)$);
+		\coordinate (D') at ($(D)+(0,\y)$);
+		\tkzDrawSegments(B,B' C,C' D,D' B,C C,D A',B' A',D' B',C' C',D')
+		\tkzDrawSegments[dashed](A,A' A,B A,D)
+		\draw (0,0) rectangle (3,3);
+		\draw (0.5,0)--(0.5,3);\draw (2.5,0)--(2.5,3);
+		\draw (0,0.5)--(3,0.5);\draw (0,2.5)--(3,2.5);}
+\end{minipage}
+\end{bt}
+\loigiai{Khi cắt bốn góc của hình vuông lớn bởi 4 hình vuông nhỏ cạnh $x~(0<x<6)$, ta thu được một hình vuông cạnh $12-2x$ là đáy của hình hộp chữ nhật.\\[5pt]
+	Dễ thấy hình hộp chữ nhật có chiều cao $h=x$. Diện tích mặt đáy hình hộp chữ nhật là $$S=(12-2x)^2=144-48x+4x^2.$$
+	Thể tích khối hộp chữ nhật là $$V=S.h=(4x^2-48x+144)x=4x^3-48x^2+144x.$$
+	Xét hàm số $f(x)=4x^3-48x^2+144x$ trên khoảng $(0;6)$.
+	Ta có $$f'(x)=12x^2-96x+144,f'(x)=0\Leftrightarrow 12x^2-96x+144=0\Leftrightarrow\hoac{x=6\\x=2.}$$
+	Bảng biến thiên trên $(0;6)$ của hàm số có dạng
+	\hve{\tkzTabInit[nocadre=true,lgt=1.2,espcl=3]{$x$/1,$f'(x)$/1,$f(x)$/2.5}{$0$,$2$,$6$,$+\infty$}
+		\tkzTabLine{t,+,0,-,0,h,}
+		\tkzTabVar{-/$0$, +/$128$, -H/$0$}}
+	Từ bảng biến thiên, thấy rằng khi $x=2$ cm thì $V_{\max}=128~\text{cm}^3$.}
+\hetdoan
+\btap
+\luidong\cau{Xác định giá trị lớn nhất, giá trị nhỏ nhất (nếu có) của các hàm số sau
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item  $f(x)=x^2-1$ trên $[-3;3]$.
+	\item $f(x)=\dfrac{x-5}{x-3}$ trên $[4;7]$.
+	\item $f(x)=\sin x(1+\cos x)$ trên $[0;\pi]$.
+	\item $f(x)=4x+5+\dfrac{4}{x}$ trên $\left(\dfrac{1}{2};3\right]$.
+	\item $f(x)=\dfrac{x^2+3}{x-1}$ trên $[2;4]$.
+	\item $f(x)=x-\sqrt{x}$ trên $[0;3]$.
+	\item $f(x)=\sqrt{7-4x}$ trên $[-1;1]$.
+	\item $f(x)=\dfrac{x^2+x+4}{x+1}$ trên $[0;3]$.
+	\item $f(x)=\sqrt{7-4x}$ trên tập xác định.
+	\item $f(x)=\sqrt{2-x^2}-x$ trên tập xác định.
+	\item $f(x)=x\sqrt{1-x^2}$ trên tập xác định.
+	\item $f(x)=2\sin^2x-\cos x+1$ trên tập xác định.
+	\item $f(x)=\dfrac{3-2\sin^2x}{2\cos^2x-3}$ trên tập xác định.
+	\item $f(x)=-x(x-1)(x+1)$ trên tập xác định.
+\end{enumerate}}
+\cau{Một chất điểm chuyển động theo phương trình $S(t)=-t^3+9t^2+21t+9$, trong đó $t$ tính bằng giây và $S$ tính bằng m. Xác định thời điểm mà tại đó vận tốc đạt giá trị lớn nhất.}
+\cau{Một vật chuyển động theo quy luật 
+$$v(t)=-\dfrac{1}{3}t^3+4t^2+9t~\text{(m/s)},$$
+với $t$ là khoảng thời gian kể từ khi bắt đầu chuyển động (đơn vị: giây). Xác định vận tốc lớn nhất của vật trong 12 giây đầu tiên kể từ khi chuyển động.}
+\cau{Diện tích một trang của một cuốn sách là $600$ cm$^2$. Do yêu cầu kĩ thuật, cần để lề trên và lề dưới là 2 cm, lề trái là 3 cm và lề phải là 2 cm. Xác định diện tích lớn nhất của phần chữ in vào cuốn sách được.}
+\cau{Giả sử tổng chi phí sản xuất $x$ sản phẩm ($0\leq x\leq 50$) mỗi ngày tại một nhà máy được cho bởi 
+$$C(x)=\dfrac{x^2}{4}+3x+400~(\text{nghìn đồng}).$$
+Biết rằng toàn bộ sản phẩm được bán hết với giá $900-6x$ nghìn đồng/sản phẩm. Xác định sản lượng để lợi nhuận thu về đạt cực đại.}
+\cau{Một công ty bất động sản có 40 căn hộ cho thuê. Biết rằng nếu cho thuê mỗi căn hộ với giá 3.000.000 đồng một tháng thì mọi căn hộ đều có người thuê và cứ tăng thêm giá cho thuê mỗi căn hộ 100.000 đồng một tháng (theo quy định hợp đồng) thì sẽ có một căn bị bỏ trống. Hãy xác định thu nhập cao nhất mà công ty có thể thu được trong một tháng.}
+\cau{Ông $A$ dự định dùng hết $6,5~\text{m}^2$ kính để làm một bể cá có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chièu rộng (giả sử các mối ghép không đáng kể). Xác định dung tích lớn nhất của bể cá mà ông $A$ có thể làm được.}
+\cau{Bác Bình có một tấm thép mỏng hình tròn, tâm $O$, bán kính 4 dm. Bác định cắt ra một hình quạt tròn tâm $O$, quấn rồi hàn ghép hai mép của hình quạt tròn lại để tạo thành một đồ vật dạng mặt nón tròn quay (hình vẽ).
+\hve{[scale=.8]\tkzDefPoint(-30:1.8){A}\tkzDefPoint(-150:1.8){B}
+	\tkzDefPoints{0/0/O}
+	\draw (B)--(0,0)--(A);
+	\draw (0,0) circle (1.8cm);
+	\draw (4,1.5) ellipse (1.5cm and 0.4 cm);
+	\tkzDrawSector[fill=black!20](O,B)(A)
+	\draw (5.5,1.5)--(4,-1.8)--(2.5,1.5);
+	\draw[dashed](4,-1.8)--(4,1.5);
+	\draw[dashed](2.5,1.5)--(4,1.5);
+	\tkzLabelPoints[above](O)
+	\node[left] at (4,0){$h$};\node[above right=-4pt] at (3.25,1.5){$r$};} 
+Xác định dung tích lớn nhất có thể của đồ vật mà bác Bình tạo (giả sử phần mối hàn và độ dày của thấm thép không đáng kể). Biết rằng thể tích khối nón được xác định bởi công thức $V=\dfrac{1}{3}\pi r^2h$ với $r$ là bán kính đường tròn đáy và $h$ là chiều cao khối nón.}
+\cau{Một con thuyền rời bến $O(0;0)$ trên một bờ sông, luôn đi với vận tốc không đổi 20 dặm/giờ hướng về bến $A(1000;0)$ (phía đông của $O$), đồng thời nước sông chảy ngược lên phía bắc với tốc độ 5 dặm/giờ. Người ta cho rằng đường đi của thuyền xác định bởi hàm số
+$$y=500\left[\left(\dfrac{1000-x}{1000}\right)^{3/4}-\left(\dfrac{1000-x}{1000}\right)^{5/4}\right],$$
+với $0\leq x\leq 1000$. Xác định độ lệch bắc lớn nhất mà thuyền đạt được trong suốt hành trình.}
+\cau{Anh An muốn di chuyển từ điểm $A$ đến điểm $B$ ở hai bên bờ sông càng nhanh càng tốt. Để di chuyển từ $A$ đến $B$, anh An có thể chèo thuyền hoặc chạy bộ. Biết nếu chèo thuyền thì vận tốc chèo thuyền của anh An là 6 km/h và nếu chạy bộ thì vận tốc chạy bộ là 8 km/h.
+\hve{[scale=.9]\tkzDefPoints{-1/3/A, -1/0/C, 4/0/B}
+	\fill[cyan!10] (-2,0)rectangle(5,3);
+	\draw (-2,3)--(5,3);\draw (-2,0)--(5,0);
+	\draw[latex-latex] (A)--(C);
+	\draw[latex-latex] ($(C)-(0,.75)$)--($(B)-(0,.75)$);
+	\draw[dashed] (C)--($(C)-(0,.75)$);
+	\draw[dashed] (B)--($(B)-(0,.75)$);
+	\node[below] at (1.5,-.75) {\footnotesize$8$ km};
+	\node[left] at (-1,1.5) {\footnotesize$3$ km};
+	\tkzDrawPoints[size=3pt,black](A,B,C)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[below right](B)
+	\tkzLabelPoints[below left](C)
+	\draw[-latex,\maudt] (A)--(B);}\vs
+Với $AC=3$ km, $BC=8$ km và vận tốc dòng nước không đáng kể so với vận tốc chèo thuyền. Xác định khoảng thời gian (giờ) để anh An đến điểm $B$ nhanh nhất.}
+\cau{Khi chế tạo một biến áp AC, một lõi sắt dạng hình chữ thập được đặt vào cuộn dây (hình vẽ).
+\hve{[scale=.65]\tkzDefPoints{0/0/O, 2.5/2/a, 2.5/0/x}
+	\draw[\maudt](-2.5,-2)--(-2.5,2)--(-2,2)--(-2,2.5)--(2,2.5)--(2,2) 
+	--(2.5,2)--(2.5,-2)--(2,-2)--(2,-2.5)--(-2,-2.5)--(-2,-2)--cycle;
+	\draw (0,0)circle(3.201562cm);
+	\draw[dashed](-3.5,0)--(4,0);\draw[dashed](0,-3.5)--(0,3.5);
+	\draw[latex-latex](3.8,0)--(3.8,2);\draw[latex-latex](0,-1)--(2.5,-1);
+	\draw[line width=.2pt](2.5,2)--(4,2);
+	\node[right] at(3.8,1) {\footnotesize$y$};
+	\node[below] at(1.25,-1) {\footnotesize$x$};
+	\tkzDrawSegment(O,a)\tkzLabelSegment[above](O,a){$a$}
+	\tkzMarkAngle[size=1,-latex](x,O,a)
+	\tkzLabelAngle[pos=1.3](x,O,a){\footnotesize$\theta$}}\vs
+Giả sử bán kính cuộn dây là $a$, hãy xác định góc $\theta$ để tổng diện tích bề mặt lõi sắt là lớn nhất.}
+\cau{Bạn Hoa thường đi bơi ở hồ Sky Garden cạnh nhà, hồ bơi có thiết kế là một hình chữ nhật với chiều dài 25 m, chiều rộng $15,5$ m và bên cạnh đó là một hình bán nguyệt đường kính 10 m. Trong một lần, Hoa thực hiện một chu trình là bơi theo đoạn thẳng $AC$ rồi bơi tiếp đoạn thẳng $CM$, với $M$ là một vị trí bất kỳ trên hình bán nguyệt. Ngay sau đó bạn đi bộ theo một hướng qua điểm $D$ dọc bờ của hồ bơi để quay lại vị trí $A$ và kết thúc chu trình (tham khảo hình vẽ).\vs
+\hve{[scale=.45]
+	\tkzDefPoints{0/0/O, 2/0/D, -2/0/C, 10/-6.25/A}
+	\tkzDefPoint(100:2){M}
+	\tkzDrawArc[fill=cyan!10,line width=.5pt](O,D)(C)
+	\draw[fill=cyan!10,line width=.5pt](D)--(10,0)--(A)--(-2,-6.25)--(C);
+	\draw[latex-latex] (-2,3.5)--(2,3.5);\node[above] at(0,3.5) {\footnotesize$10$ m};
+	\draw[latex-latex] (11,0)--(11,-6.25);\node[right] at(11,-3.125) {\footnotesize$15,5$ m};
+	\draw[latex-latex] (10,-7.25)--(-2,-7.25);\node[below] at(4,-7.25) {\footnotesize$25$ m};
+	\draw[dashed,\maudt] (A)--(C)--(M);
+	\tkzLabelPoints[below right](A)\tkzLabelPoints[left](C)
+	\tkzLabelPoints[above](M)\tkzLabelPoints[above right](D)}\vs
+Biết rằng vận tốc bơi của Hoa là $2,4$ km/h và vận tốc đi bộ là $4,8$ km/h. Hãy xác định thời gian (phút) chậm nhất để Hoa thực hiện xong chu trình của mình.}
+\hfill
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\newpage\section{Đường tiệm cận của đồ thị hàm số}
+\bddoan
+\subsection{Đường tiệm cận đứng và đường tiệm cận ngang}
+\begin{dn}
+Cho hàm số $y=f(x)$ xác định trên $D$ là một khoảng vô hạn. Khi đó\\[5pt]
+\begin{minipage}{.6\textwidth}
+\begin{enumerate}
+	\item Đường thẳng $y=y_0$ được gọi là \textit{đường tiệm cận ngang} của đồ thị hàm số $y=f(x)$ một thoả mãn ít nhất một trong hai điều kiện
+	$$\lim\limits_{x\to-\infty}f(x)=y_0~~\text{hoặc}~\lim\limits_{x\to+\infty}f(x)=y_0.$$
+	\item Đường thẳng $x=x_0$ được gọi là \textit{đường tiệm cận đứng} của đồ thị hàm số $y=f(x)$ một thoả mãn ít nhất một trong các điều kiện
+	$$\begin{aligned}
+		&\lim\limits_{x\to x_0^-}f(x)=+\infty~\text{hoặc}\lim\limits_{x\to x_0^+}f(x)=+\infty,\\
+		&\lim\limits_{x\to x_0^-}f(x)=-\infty~\text{hoặc}\lim\limits_{x\to x_0^+}f(x)=-\infty.
+	\end{aligned}$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+\hve{[scale=.35]\tkzDefPoints{0/0/O, -6.5/0/x', 7/0/x, 0/-8/y', 0/8/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below left=-4pt](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[dashed,\maudt](-6.5,-1)--(7,-1) node[right]{$x=x_0$};
+	\draw[dashed,\maudt](1,-8)--(1,8) node[right]{$y=y_0$};
+	\draw[domain=-6.5:7/9,samples=200,\maudt] plot (\x,{(\x+1)/(1-\x)});
+	\draw[domain=9/7:7,samples=200,\maudt] plot (\x,{(\x+1)/(1-\x)});}
+\end{minipage}
+\end{dn}
+Xét hàm số có dạng $$y=\dfrac{P(x)}{Q(x)}=\dfrac{a_nx^n+a_{n-1}x^{n-1}+...+a_1x+a_0}{b_mx^m+b_{m-1}x^{m-1}+...+b_1x+b_0},$$ với $P(x)$, $Q(x)$ là các đa thức không có nghiệm chung. Gọi $m,n$ lần lượt là bậc của các đa thức $P(x)$ và $Q(x)$. Khi đó:
+\begin{enumerate}
+\item Nếu $m<n$ thì hàm số không có tiệm cận ngang.
+\item Nếu $m>n$ thì hàm số có đường tiệm cận ngang $y=0$.
+\item Nếu $m=n$ thì hàm số có đường tiệm cận ngang $y=\dfrac{a_n}{b_m}$.
+\item Nếu đồ thị hàm số có tiệm cận ngang, khi đó có tối đa 2 đường tiệm cận ngang.
+\item Nếu phương trình $Q(x)=0$ có nghiệm $x=x_0$ thì đường thẳng $x=x_0$ chính là đường tiệm cận đứng của đồ thị hàm số. Số nghiệm $x_i$ của phương trình $Q(x)=0$ chính là số đường tiệm cận đứng của đồ thị hàm số.
+\item Nếu $x=x_0$ là đường tiệm cận đứng của đồ thị hàm số thì $\he{P(x_0)\neq0\\Q(x_0)=0}$.
+\item Đồ thị hàm số có thể không có đường tiệm cận đứng, có hữu hạn đường tiệm cận đứng hoặc có vô hạn đường tiệm cận đứng.
+\end{enumerate}
+\newpage\subsection{Đường tiệm cận xiên của đồ thị hàm số}
+\begin{dn}
+\chiac{\vspace*{-2cm}Cho hàm số $y=f(x)$ xác định trên $D$ là một khoảng vô hạn. Đường thẳng $y=ax+b$ $a\neq0$ được gọi là đường tiệm cận xiên của đồ thị hàm số $y=f(x)$ nếu
+$$\begin{aligned}
+	&\lim\limits_{x\to+\infty}\left[f(x)-(ax+b)\right]=0\\
+	\text{hoặc}~&\lim\limits_{x\to-\infty}\left[f(x)-(ax+b)\right]=0.
+\end{aligned}$$}
+{\vspace*{-0.5cm}\hve{[scale=.2]\tkzDefPoints{0/0/O, -14/0/x', 16/0/x, 0/-16/y', 0/14/y}
+	\htd
+	\draw[domain=-0.319:16, samples=200,\maudt] plot (\x,{((\x)^2-3*\x+4)/(2*\x+1)});
+	\draw[domain=-14:-0.706, samples=200,\maudt] plot (\x,{((\x)^2-3*\x+4)/(2*\x+1)});
+	\draw[domain=-14:16,dashed,\maudt] plot (\x,{0.5*\x-7/4});
+	\draw[dashed](-0.5,14)--(-0.5,-16);}}
+\end{dn}
+Định lý sau cho ta phương pháp xác định đường tiệm cận xiên của đồ thị hàm số.
+\begin{dl}
+Đường thẳng $y=ax+b$ là \textit{đường tiệm cận xiên} của đồ thị hàm số $y=f(x)$ khi và chỉ khi:
+$$\begin{aligned}
+&a=\lim\limits_{x\to+\infty}\dfrac{f(x)}{x}~\text{và}~b=\lim\limits_{x\to+\infty}\left[f(x)-ax\right]\\
+\text{hoặc}~&a=\lim\limits_{x\to-\infty}\dfrac{f(x)}{x}~\text{và}~b=\lim\limits_{x\to-\infty}\left[f(x)-ax\right].
+\end{aligned}$$
+\end{dl}
+\begin{proof} 
+Xét trường hợp $a=\lim\limits_{x\to+\infty}\dfrac{f(x)}{x}~\text{và}~b=\lim\limits_{x\to+\infty}\left[f(x)-ax\right]$, trường hợp còn lại hoàn toàn tương tự.
+\begin{description}
+\item[$(\Leftarrow)$] Dễ dàng ta có 
+$$b=\lim\limits_{x\to+\infty}\left[f(x)-ax\right]
+\Leftrightarrow\lim\limits_{x\to+\infty}\left[f(x)-(ax+b)\right]=0,$$
+hay đường thẳng $y=ax+b$ là đường tiệm cận xiên của đồ thị hàm số.
+\item[$(\Rightarrow)$] Với đường thẳng $y=ax+b$ là đường tiệm cận xiên của đồ thị hàm số, từ định nghĩa
+$$\begin{aligned}
+	\lim\limits_{x\to+\infty}\left[f(x)-(ax+b)\right]=0
+	&\Leftrightarrow\lim\limits_{x\to+\infty}\left[\dfrac{f(x)-(ax+b)}{x}\right]=0\\
+	&\Leftrightarrow\lim\limits_{x\to+\infty}\left[\dfrac{f(x)}{x}-a-\dfrac{b}{x}\right]=0.
+\end{aligned}\vs$$
+Mặt khác, khi $x\to+\infty$ thì $\dfrac{b}{x}\to0$, do đó giới hạn trên tương đương với
+$$\lim\limits_{x\to+\infty}\left[\dfrac{f(x)}{x}-a\right]=0
+\Leftrightarrow\lim\limits_{x\to+\infty}\dfrac{f(x)}{x}=a.$$
+Từ giới hạn $\lim\limits_{x\to+\infty}\left[f(x)-(ax+b)\right]=0$ ta thu được $b=\lim\limits_{x\to+\infty}\left[f(x)-ax\right]$.
+\end{description}
+Định lý được chứng minh.
+\end{proof}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định các đường tiệm cận của đồ thị hàm số $f(x)=\dfrac{x-3}{3x-2}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\left\{\dfrac{2}{3}\right\}$.\\
+Xét các giới hạn $$\lim\limits_{x\to+\infty}f(x)=\lim\limits_{x\to+\infty}\dfrac{x-3}{3x-2}=\dfrac{1}{3} \text{và} \lim\limits_{x\to-\infty}f(x)=\lim\limits_{x\to-\infty}\dfrac{x-3}{3x-2}=\dfrac{1}{3}.$$
+Vậy đồ thị hàm số nhận đường thẳng $y=\dfrac{1}{3}$ làm đường tiệm cận ngang.\\
+Xét giới hạn $$\lim\limits_{x\to\frac{3}{2}^+}f(x)
+=\lim\limits_{x\to\frac{3}{2}^+}\dfrac{x-3}{3x-2}=-\infty.$$
+Vậy đồ thị hàm số nhận đường thẳng $x=\dfrac{3}{2}$ làm đường tiệm cận đứng.}\vspace*{.25cm}
+\begin{bt}
+	Xác định các đường tiệm cận của đồ thị hàm số $f(x)=\dfrac{2x}{x^2-5x+6}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{2;3\}$.\\
+Xét các giới hạn $$\lim\limits_{x\to+\infty}f(x)=\lim\limits_{x\to+\infty}\dfrac{2x}{x^2-5x+6}=0 ~\text{và}~\lim\limits_{x\to-\infty}f(x)=\lim\limits_{x\to-\infty}\dfrac{2x}{x^2-5x+6}=0.$$
+Vậy đồ thị hàm số nhận đường thẳng $y=0$ làm đường tiệm cận ngang.\\
+Xét các giới hạn $$\begin{aligned}[t]
+	&\lim\limits_{x\to2^+}f(x)
+	=\lim\limits_{x\to2^+}\dfrac{2x}{x^2-5x+6}=+\infty,~
+	\lim\limits_{x\to3^+}f(x)
+	=\lim\limits_{x\to3^+}\dfrac{2x}{x^2-5x+6}=+\infty.
+\end{aligned}$$
+Vậy đồ thị hàm số nhận đường thẳng $x=2$ và $x=3$ làm đường tiệm cận đứng.}\vspace*{.25cm}
+\begin{bt}
+	Xác định các đường tiệm cận của đồ thị hàm số $f(x)=\dfrac{x+3}{x^2+4x+3}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{-1;3\}$.\\
+	Xét các giới hạn $$\lim\limits_{x\to+\infty}f(x)=\lim\limits_{x\to+\infty}\dfrac{x+3}{x^2+4x+3}=0~ \text{và}~\lim\limits_{x\to-\infty}f(x)=\lim\limits_{x\to-\infty}\dfrac{x+3}{x^2+4x+3}=0.$$
+	Vậy đồ thị hàm số nhận đường thẳng $y=0$ làm đường tiệm cận ngang.\\
+	Xét các giới hạn $$\begin{aligned}[t]
+		&\lim\limits_{x\to-1^+}f(x)
+		=\lim\limits_{x\to-1^+}\dfrac{x+3}{x^2+4x+3}=+\infty,\\
+		&\lim\limits_{x\to-3^+}f(x)
+		=\lim\limits_{x\to-3^+}\dfrac{x+3}{x^2+4x+3}
+		=\lim\limits_{x\to-3^+}\dfrac{x+3}{(x+3)(x+1)}
+		=\lim\limits_{x\to-3^+}\dfrac{1}{x+1}=-\dfrac{1}{2},\\
+		&\lim\limits_{x\to-3^-}f(x)
+		=\lim\limits_{x\to-3^-}\dfrac{x+3}{x^2+4x+3}
+		=\lim\limits_{x\to-3^-}\dfrac{x+3}{(x+3)(x+1)}
+		=\lim\limits_{x\to-3^-}\dfrac{1}{x+1}=-\dfrac{1}{2}.
+	\end{aligned}$$
+	Vậy đồ thị hàm số nhận đường thẳng $x=-1$ làm đường tiệm cận đứng.}\vspace*{.25cm}
+\begin{bt}
+	Xác định các đường tiệm cận của đồ thị hàm số $f(x)=x+2-\dfrac{1}{x-3}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{3\}$.\\
+	Xét giới hạn $$\lim\limits_{x\to3^+}f(x)
+	=\lim\limits_{x\to3^+}\left(x+2-\dfrac{1}{x-3}\right)
+	=\lim\limits_{x\to3^+}\left(x+2\right)-\lim\limits_{x\to3^+}\dfrac{1}{x-3}
+	=-\infty.$$
+	Vậy đồ thị hàm số nhận đường thẳng $x=3$ làm đường tiệm cận đứng.\\
+	Xét các giới hạn 
+	$$\begin{aligned}
+		&a=\lim\limits_{x\to+\infty}\dfrac{f(x)}{x}
+		=\lim\limits_{x\to+\infty}\left[1+\dfrac{2}{x}-\dfrac{1}{x(x-3)}\right]=1\\[5pt]
+		&b=\lim\limits_{x\to+\infty}\left(x+2-\dfrac{1}{x-3}-x\right)
+		=\lim\limits_{x\to+\infty}\left(2-\dfrac{1}{x-3}\right)=2
+	\end{aligned}$$
+	Theo Định lý 9.4.1, đồ thị hàm số nhận đường thẳng $y=x+2$ làm đường tiệm cận xiên.}
+\begin{bt}
+	Xác định các đường tiệm cận của đồ thị hàm số $f(x)=\dfrac{x^2}{x+1}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R\setminus\{0;2\}$.\\
+	Xét giới hạn $$\lim\limits_{x\to0^+}f(x)
+	=\lim\limits_{x\to0^+}\dfrac{x^3+2}{x(x-2)}
+	=+\infty.$$
+	Vậy đồ thị hàm số nhận đường thẳng $x=-1$ làm đường tiệm cận đứng.\\
+	Hàm số đã cho có thể viết lại dạng $$f(x)=\dfrac{x^2}{x+1}=\dfrac{x^2-1}{x+1}+\dfrac{1}{x+1}=x-1+\dfrac{1}{x+1}.$$
+	Xét giới hạn
+	$$\lim\limits_{x\to+\infty}\left[f(x)-(x-1)\right]
+	=\lim\limits_{x\to+\infty}\left[x-1+\dfrac{1}{x+1}-(x-1)\right]
+	=\lim\limits_{x\to+\infty}\dfrac{1}{x+1}=0.$$
+	Vậy đồ thị hàm số nhận đường thẳng $y=x-1$ làm đường tiệm cận xiên.}
+\begin{bt}
+	Xác định các đường tiệm cận của đồ thị hàm số $f(x)=\dfrac{\sqrt{x-2}}{x^2-4x+3}$.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=[2;+\infty)\setminus\{3\}$.\\
+	Xét giới hạn $$\lim\limits_{x\to+\infty}f(x)
+	=\lim\limits_{x\to+\infty}\dfrac{\sqrt{x-2}}{x^2-4x+3}=0.$$
+	Vậy đồ thị hàm số nhận đường thẳng $y=0$ làm đường tiệm cận ngang.\\
+	Xét giới hạn $$\lim\limits_{x\to3^+}f(x)=\lim\limits_{x\to3^+}\dfrac{\sqrt{x-2}}{x^2-4x+3}=+\infty.$$
+	Vậy đồ thị hàm số nhận đường thẳng $x=3$ làm đường tiệm cận đứng.}\vspace*{.25cm}
+\begin{bt}
+Một bể chứa 5000 lít nước tinh khiết. Người ta bơm vào bể đó nước muối có nồng độ 30 gam muối cho mỗi lít nước với tốc độ 25 lít/phút. Hãy xác định nồng độ muối trong bể nếu thời gian bơm vào đủ lớn.
+\end{bt}
+\loigiai{Gọi $t$ là thời gian bơm nước muối vào bể (phút, $t\geq 0$), sau thời gian $t$ thì lượng nước muối chảy vào bể là $$V_m=25t~(\text{lít})$$
+Nồng độ muối trong bể sau thời gian $t$ xác định bởi tỉ số lượng muối trong bể và lượng nước trong bể, tức
+$$C(t)=\dfrac{30V_m}{5000+V_m}=\dfrac{750t}{5000+25t}.$$
+Khi thời gian bơm đủ lớn, tức $t\to+\infty$, ta có giới hạn
+$$\lim\limits_{x\to+\infty}C(t)=\lim\limits_{x\to+\infty}\dfrac{750t}{5000+25t}=30.$$
+Vậy nồng độ muối trong bể nếu thời gian bơm vào đủ lớn là $30$.}
+\begin{bt}
+Giả sử số lượng của một quần thể nấm men tại môi trường nuôi cấy trong phòng thí nghiệm được mô hình hoá bằng hàm số $$P(t)=\dfrac{a}{b+e^{-0,75t}},~t\geq0,$$
+trong đó $a,b\in\R$ và $t$ (giờ) là thời gian kể từ khi nuôi cấy. Biết rằng ngay khi nuôi cấy, quần thể có 20 tế bào và tốc độ tăng trưởng lúc đó là 12 tế bào/giờ. Nếu theo mô hình này thì số lượng nấm men không vượt quá bao nhiêu?
+\end{bt}
+\loigiai{Tốc độ tăng trưởng nấm men trong môi trường nuôi cấy xác định bởi 
+$$P'(t)=\dfrac{0,75a.e^{-0,75t}}{(b+e^{-0,75t})^2}.$$
+Theo giả thiết, ngay khi nuôi cấy, quần thể có 20 tế bào và tốc độ tăng trưởng lúc đó là 12 tế bào/giờm nên ta có hệ phương trình
+$$\he{P(0)=20\\P'(0)=12}\Leftrightarrow\he{\dfrac{a}{b+1}=20\\\dfrac{0,75a}{(b+1)^2}=12}
+	\Leftrightarrow\he{a=25\\b=\dfrac{1}{4}.}$$
+Vậy phương trình mô tả số lượng quần thể nấm men trong môi trường nuôi cấy là
+$$P(t)=\dfrac{100}{1+4e^{-0,75t}}.$$
+Với thời gian nuôi cấy càng lớn, khi đó số lượng nấm men không vượt quá giá trị được xác định bởi giới hạn
+$$\lim\limits_{t\to+\infty}P(t)=\lim\limits_{t\to+\infty}\dfrac{100}{1+4e^{-0,75t}}=100.$$}
+\hetdoan
+\btap
+\luidong\cau{Xác định các đường tiệm cận của các đồ thị hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{3x+1}{x-1}$.
+	\item $y=\dfrac{3x+5}{x+1}$.
+	\item $y=\dfrac{3x+5}{x-2}$.
+	\item $y=\dfrac{x+4}{x-1}$.
+	\item $y=\dfrac{x^2-3x+2}{x^2-1}$.
+	\item $y=\dfrac{x^2-x}{x^2-4x+3}$.
+	\item $y=\dfrac{x^2-1}{x^2-3x+2}$.
+	\item $y=\dfrac{x^2-4}{2x^2-5x+2}$.
+	\item $y=\dfrac{2x-1}{x^2-3x+2}$.
+	\item $y=\dfrac{x^2+1}{x+2}$.
+	\item $y=\dfrac{x^3+2x^2+x+1}{2x^2+2x}$.
+	\item $y=\dfrac{x^3+x+2}{x^2}$.
+	\item $y=\dfrac{2x-1}{x^2}+x-3$.
+	\item $y=\dfrac{x^3+x+1}{x^2-1}$.
+\end{enumerate}}
+\cau{Xác định các đường tiệm cận của các đồ thị hàm số sau
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{\sqrt{x^2+4}}{x-2}$.
+	\item $y=\dfrac{\sqrt{x^2+3x-4}}{\sqrt{x}-x}$.
+	\item $y=\dfrac{x}{\sqrt{x^2-9}}$.
+	\item $y=\dfrac{2x+3}{\sqrt{4x^2+x-5}}$.
+	\item $y=\dfrac{\sqrt{4-x^2}}{x^2-3x-4}$.
+	\item $y=\dfrac{\sqrt{x+2}}{x+3}$.	
+	\item $y=\dfrac{2x+\sqrt{4x^2-x+5}}{x+2}$.
+	\item $y=x+\sqrt{x^2+1}$.
+	\item $y=\sqrt{x^2+x+1}$.
+	\item $y=x-\sqrt{x^2+x+1}$.
+\end{enumerate}}
+\cau{Số lượng sản phẩm bán được của một công ty trong $x$ tháng được mô tả bởi công thức
+$$S(x)=200\left(5-\dfrac{9}{2+x}\right),~x\geq1.$$
+Khi thời gian tăng lên, số lượng sản phẩm lớn nhất mà công ty có thể bán được là bao nhiêu?}
+\cau{Một bể chứa 1000 lít nước tinh khiết. Người ta bơm vào bể đó nước muối có nồng độ 15 gam muối cho mỗi lít nước với tốc độ 20 lít/phút. Biết rằng nồng độ muối trong bể sau t phút (tính bằng tỉ số của khối lượng muối trong bể và thể tích nước trong bể, đơn vị: gam/lít) là một hàm số $f(t)$, thời gian $t$ tính bằng phút. Khi thời gian bơm vào bể đủ lớn, nồng độ muối trong bể không vượt quá giá trị nào?}
+\cau{Một công ty sản xuất máy tính đã xác định được rằng, tính trung bình một nhân viên có thể lắp
+ráp được $$N(t)=\dfrac{50t}{t+4},~t\geq0,$$ bộ phận mỗi ngày sau $t$ ngày đào tạo. Xem $N(t)$ là một hàm số xác định trên $[0;+\infty)$, khi số ngày đào tạo tăng lên, hãy tính số bộ phận một nhân viên lắp ráp tối đa không vượt quá bao nhiêu?}\hfill
+\hetbt
+%======================================================================
+%======================================================================
+%======================================================================
+\section{Khảo sát và vẽ đồ thị một số hàm số thường gặp}
+\bddoan
+\subsection{Phương pháp khảo sát và vẽ đồ thị hàm số}
+Để khảo sát và vẽ đồ thị hàm số $y=f(x)$, ta thực hiện theo các bước:
+\begin{description}
+\item[\itshape\mau Bước 1:] Tìm tập xác định $D$ của hàm số, xác định đạo hàm $f'(x)$.
+\item[\itshape\mau Bước 2:] Xác định chiều biến thiên của hàm số:
+\begin{itemize}
+	\item Xác định các điểm $x_i$ tại đó đạo hàm $f'(x)=0$ hoặc không xác định.
+	\item Xét dấu đạo hàm và biểu diễn chiều biến thiên.
+\end{itemize}
+\item[\itshape\mau Bước 3:] Xác định các điểm cực trị và cực trị của hàm số (nếu có).
+\item[\itshape\mau Bước 4:] Tìm các giới hạn tại vô cùng, giới hạn vô cùng và tiệm cận của đồ thị hàm số (nếu có).
+\item[\itshape\mau Bước 5:] Lập bảng biến thiên và bảng giá trị, vẽ đồ thị hàm số.
+\end{description}
+
+Sau khi vẽ đồ thị hàm số, cần chú ý biểu diễn các đặc điểm của đồ thị hàm số.
+\begin{enumerate}
+	\item Các đường tiệm cận của đồ thị hàm số (nếu có).
+	\item Xác định một số điểm đặc biệt của đồ thị, như giao điểm của đồ thị với các trục toạ độ (nếu có hoặc xác định đơn giản).
+	\item Chỉ ra trục và tâm đối xứng (nếu có).
+\end{enumerate}
+\subsection{Điểm uốn của đồ thị hàm số}
+\begin{dn}
+\begin{minipage}{.6\textwidth}
+	Cho hàm số $y=f(x)$ có đồ thị là đường cong $(C)$. Điểm $U(x_0,f(x_0))$ được gọi là \textit{điểm uốn} của đồ thị hàm số nếu tồn tại khoảng $(a;b)$ chứa $x_0$ sao cho hai nhánh của đồ thị trên khoảng $(a;x_0)$, $(x_0;b)$ nằm về hai phía của tiếp tuyến của đồ thị tại $U$. Hay nói cách khác, tiếp tuyến của đồ thị tại điểm uốn xuyên qua đồ thị.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.5]\tkzDefPoints{0/0/O, -4/0/x', 5.5/0/x, 0/-5/y', 0/2.5/y, 1/-2/U}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](U,O)\tkzLabelPoints[above right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[domain=-3.2:5.4,samples=100,\maudt] plot (\x,{(1/8)*((\x)^3-3*(\x)^2-9*\x-5)})node[above]{\footnotesize$(C)$};
+	\draw[domain=-2:3.2,samples=900] plot (\x,{(-4/3)*\x-2/3});
+	\draw[dashed] (0,-2)--(1,-2)--(1,0);
+	\node[right] at (1,-2) {$U$};}
+\end{minipage}
+\end{dn}
+Định lý sau cho ta cách để xác định điểm uốn của đồ thị hàm số.
+\begin{dl}
+Cho hàm số $y=f(x)$ có đạo hàm cấp hai $f''(x)$ chứa điểm $x_0$. Điểm $U(x_0,f(x_0))$ là điểm uốn của đồ thị hàm số $y=f(x)$ nếu $ f''(x_0)=0$ và $f''(x)$ đổi dấu khi $x$ qua điểm $x_0$.
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Khảo sát và vẽ đồ thị hàm số bậc ba $y=x^3+x+1$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+	\item Xét hàm số $y=x^3+x+1$ xác định trên $\R$.
+\end{itemize}
+\begin{minipage}{.55\textwidth}
+\begin{itemize}[leftmargin=0.5cm]
+	\item Giới hạn tại vô cùng $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=+\infty,
+		\lim\limits_{x\to-\infty}f(x)=-\infty.
+	\end{aligned}$$
+	Ta có $y'=3x^2+1>0~\forall x\in\R$, hàm số luôn đồng biến trên $\R$.
+	Bảng biến thiên hàm số có dạng\vspace*{.25cm}
+	\hve{\tkzTabInit[nocadre=true,espcl=6,lgt=1.2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.2}{$-\infty$,$+\infty$}
+		\tkzTabLine{,+,}
+		\tkzTabVar{-/$-\infty$,+/$+\infty$}}
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{\tkzDefPoints{0/0/O, -2/0/x', 2/0/x, 0/-2/y', 0/5/y}
+	\htd
+	\foreach \x in {-2,-1,1}{\tdx;}
+	\foreach \y in {-2,-1,1,2,3,4}{\tdy;}
+	\draw[domain=-1.21:1.38, smooth,\maudt] plot (\x,{(\x)^3+\x+1}) node[right]{$f(x)$};
+	\draw[dashed] (1,0)--(1,3)--(0,3);
+	\draw[dashed] (-1,0)--(-1,-1)--(0,-1);
+	\node[below right] at (0,1) {$U$};}
+\end{minipage}\\
+\begin{itemize}[leftmargin=0.5cm]
+	\item Đồ thị hàm số cắt trục tung tại điểm $(0;1)$ và đi qua các điểm $(-1;1)$, $(1;3)$.
+	\item Ta có $y''=6x,~y''=0\Leftrightarrow x=0$, do đó đồ thị hàm số có điểm uốn $U(0;1)$.
+\end{itemize}}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số bậc ba $y=-x^3+3x^2-3x+2$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+	\item Xét hàm số $y=-x^3+3x^2-3x+2$ xác định trên $\R$.
+\end{itemize}
+\begin{minipage}{.55\textwidth}
+\begin{itemize}[leftmargin=0.5cm]
+	\item Giới hạn tại vô cùng $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=-\infty,
+		\lim\limits_{x\to-\infty}f(x)=+\infty.
+	\end{aligned}$$
+	Ta có $$\begin{aligned}[t]
+		&y'=-3x^2+6x-3=-3(x-1)^2\leq0~\forall x\in\R\\
+		&y'=0\Leftrightarrow x=1.
+	\end{aligned}$$ 
+	Bảng biến thiên hàm số có dạng\vspace*{.25cm}
+	\hve{\tkzTabInit[nocadre=true,espcl=3,lgt=1.2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.2}{$-\infty$,$1$,$+\infty$}
+		\tkzTabLine{,-,0,-,}
+		\tkzTabVar{+/$+\infty$,R,-/$-\infty$}}
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{\tkzDefPoints{0/0/O, -1/0/x', 3/0/x, 0/-3/y', 0/5/y}
+	\htd
+	\foreach \x in {-1,1,2}{\tdx;}
+	\foreach \y in {-3,-2,-1,1,2,3,4}{\tdy;}
+	\draw[domain=-0.59:2.58, smooth,\maudt] plot (\x,{-(\x)^3+3*(\x)^2-3*\x+2}) node[right]{$f(x)$};
+	\draw[dashed] (1,0)--(1,1)--(0,1);
+	\node[above]at (1,1) {$U$};}
+\end{minipage}\\
+\begin{itemize}[leftmargin=0.5cm]
+	\item Đồ thị hàm số cắt trục tung tại điểm $(0;2)$ và cắt trục hoành tại điểm $(2;0)$.
+	\item Ta có $y''=-6x+6,~y''=0\Leftrightarrow x=1$, do đó đồ thị hàm số có điểm uốn $U(1;1)$.
+\end{itemize}}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số bậc ba  $y=-x^3+3x+2$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+	\item Xét hàm số  $y=-x^3+3x+2$ xác định trên $\R$.
+\end{itemize}
+\begin{minipage}{.55\textwidth}
+\begin{itemize}[leftmargin=0.5cm]
+	\item Giới hạn tại vô cùng\vs $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=-\infty,
+		\lim\limits_{x\to-\infty}f(x)=+\infty.
+	\end{aligned}$$
+	Ta có\vs $$\begin{aligned}[t]
+		&y'=-3x^2+3,
+		~y'=0\Leftrightarrow x=\pm1.
+	\end{aligned}$$ 
+	Bảng biến thiên hàm số có dạng\vspace*{.25cm}
+	\hve{\tkzTabInit[nocadre=true,espcl=2,lgt=1.2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.2}{$-\infty$,$-1$,$1$,$+\infty$}
+		\tkzTabLine{,-,0,+,0,-,}
+		\tkzTabVar{+/$+\infty$, -/$0$,+/$4$,-/$-\infty$}}
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-1cm}\hve{[scale=.85]\tkzDefPoints{0/0/O, -3/0/x', 3/0/x, 0/-2/y', 0/6/y}
+	\htd
+	\foreach \x in {-3,-2,-1,1}{\tdx;}
+	\draw[shift={(2,0)}] (0pt,2pt)--(0pt,-2pt) node[below left]{2};
+	\foreach \y in {-2,-1,2,3,4,5,6}{\tdy;}
+	\draw[shift={(0,1)}] (2pt,0pt)--(-2 pt,0pt) node[right]{$1$};
+	\draw[domain=-2.19:2.2, smooth,\maudt] plot (\x,{-(\x)^3+3*(\x)+2}) node[right]{$f(x)$};
+	\draw[dashed] (1,0)--(1,4)--(0,4);
+	\draw[dashed] (-2,0)--(-2,4)--(0,4);
+	\node[right]at (0,2) {$U$};}
+\end{minipage}\\
+\begin{itemize}[leftmargin=0.5cm]
+\item Đồ thị cắt trục tung tại điểm $(0;2)$, cắt trục hoành tại hai điểm $(-1;0),(2;0)$ và đi qua điểm $(-2;4),(1;4)$.
+\item Ta có $y''=-6x,~y''=0\Leftrightarrow x=0$, do đó đồ thị hàm số có điểm uốn $U(0;2)$.
+\end{itemize}}\vspace*{-.5cm}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số $y=\dfrac{x}{2x+1}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+	\item Xét hàm số $y=\dfrac{x}{2x+1}$ xác định trên $\R\setminus\left\{-\dfrac{1}{2}\right\}$.
+\end{itemize}
+\begin{minipage}{.5\textwidth}
+\vspace*{-1cm}\begin{itemize}[leftmargin=0.5cm]
+	\item Xét các giới hạn $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=\lim\limits_{x\to-\infty}f(x)=\dfrac{1}{2},\\
+		&\lim\limits_{x\to-\frac{1}{2}^+}f(x)=-\infty,\lim\limits_{x\to-\frac{1}{2}^-}f(x)=+\infty.
+	\end{aligned}$$
+	Đồ thị hàm số nhận đường thẳng $y=\dfrac{1}{2}$ làm tiệm cận ngang và đường thẳng $x=-\dfrac{1}{2}$ làm tiệm cận đứng.
+	Ta có $$\begin{aligned}[t]
+		y'=\dfrac{1}{(2x+1)^2}>0~\forall x\in\R.
+	\end{aligned}$$ 
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.7]\tkzDefPoints{0/0/O, -4/0/x', 4/0/x, 0/-4/y', 0/5/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[below right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\foreach \x in {-4,-3,-2,-1,1,2,3}{\tdx;}
+	\foreach \y in {-4,-3,-2,-1,1,2,3}{\draw[shift={(0,\y)}] (2pt,0pt)--(-2 pt,0pt) node[right]{\footnotesize $\y$};}
+	\draw[dashed] (-4,0.5)--(4,0.5);
+	\draw[dashed] (-0.5,-4)--(-0.5,5);
+	\draw[domain=-4:-5/9,samples=100,\maudt] plot (\x,{(\x)/(2*\x+1)});
+	\draw[domain=-4/9:4,samples=100,\maudt] plot (\x,{(\x)/(2*\x+1)});
+	\node[above left] at (-0.5,0.5){\footnotesize $I$};}
+\end{minipage}\\[-1cm]
+\begin{itemize}[leftmargin=0.5cm]
+\item[] Bảng biến thiên hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$x$/1,$f'(x)$/0.8,$f(x)$/2}{$-\infty$,$-\dfrac{1}{2}$,$+\infty$}
+	\tkzTabLine{,+,d,+,}
+	\tkzTabVar{-/$\dfrac{1}{2}$,+D-/$+\infty$/$-\infty$,+/$\dfrac{1}{2}$}}
+\item Đồ thị hàm số đi qua gốc toạ độ và điểm $(-1;1)$.
+\item Đồ thị hàm số nhận điểm $I\left(-\dfrac{1}{2};\dfrac{1}{2}\right)$ là giao điểm của tiệm cận ngang và tiệm cận đứng làm tâm đối xứng.
+\end{itemize}}\vspace*{-.5cm}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số $y=\dfrac{2x+1}{x-1}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+	\item Xét hàm số $y=\dfrac{2x+1}{x-1}$ xác định trên $\R\setminus\left\{1\right\}$.
+\end{itemize}
+\begin{minipage}{.5\textwidth}
+\begin{itemize}[leftmargin=0.5cm]
+	\item Xét các giới hạn $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=\lim\limits_{x\to-\infty}f(x)=2,\\
+		&\lim\limits_{x\to1^+}f(x)=+\infty,\lim\limits_{x\to1^-}f(x)=-\infty.
+	\end{aligned}$$
+	Đồ thị hàm số nhận đường thẳng $y=2$ làm tiệm cận ngang và đường thẳng $x=1$ làm tiệm cận đứng.
+	Ta có $$\begin{aligned}[t]
+	y'=\dfrac{-3}{(x-1)^2}<0~\forall x\in\R.
+	\end{aligned}$$ 
+\end{itemize}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.35]\tkzDefPoints{0/0/O, -8/0/x', 10/0/x, 0/-8/y', 0/10/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,black](O)\tkzLabelPoints[above right=-3pt](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw[dashed] (-8,2)--(10,2);
+	\draw[dashed] (1,-8)--(1,10);
+	\foreach \x in {-8,-6,-4,-2,2,4,6,8}{\tdx;}
+	\foreach \y in {-8,-6,-4,-2,2,4,6,8}{\tdy;}
+	\draw[domain=-8:7/10,smooth,\maudt] plot (\x,{(2*\x+1)/(\x-1)});
+	\draw[domain=11/8:10,smooth,\maudt] plot (\x,{(2*\x+1)/(\x-1)});
+	\node[above left=-3pt] at (1,2){\footnotesize $I$};
+	\draw[dashed] (-2,0)--(-2,1)--(0,1);
+	\draw[dashed] (2,0)--(2,5)--(0,5);
+	\draw[dashed] (4,0)--(4,3)--(0,3);}
+\end{minipage}
+\newpage\begin{itemize}[leftmargin=0.5cm]
+\item[] Bảng biến thiên hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.2}{$-\infty$,$1$,$+\infty$}
+	\tkzTabLine{,-,d,-,}
+	\tkzTabVar{+/$2$,-D+/$-\infty$/$+\infty$,-/$2$}}
+\item Đồ thị hàm số đi qua gốc toạ độ và điểm $(-1;1)$ và nhận điểm $I\left(-\dfrac{1}{2};\dfrac{1}{2}\right)$ là giao điểm của tiệm cận ngang và tiệm cận đứng làm tâm đối xứng.
+\end{itemize}}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số $y=\dfrac{x^2+2x+2}{x+1}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+\item Xét hàm số $y=\dfrac{x^2+2x+2}{x+1}$ xác định trên $D=\R\setminus\{-1\}$.
+\item Xét các giới hạn $$\begin{aligned}[t]
+		&\lim\limits_{x\to+\infty}f(x)=+\infty,~\lim\limits_{x\to-\infty}f(x)=-\infty,\\
+		&\lim\limits_{x\to-1^+}f(x)=+\infty,~\lim\limits_{x\to-1^-}f(x)=-\infty
+	\end{aligned}$$
+	Đồ thị hàm số nhận đường thẳng $x=-1$ làm đường tiệm cận đứng và đường thẳng $y=x+1$ làm đường tiệm cận xiên. 
+	Ta có $$y'=\dfrac{x^2+2x}{(x+1)^2},~y'=0\Leftrightarrow\hoac{x=0\\x=-2.}$$
+	\begin{minipage}{.5\textwidth}
+		Bảng biến thiên của hàm số có dạng
+		\hve{\tkzTabInit[nocadre=true,espcl=1.6,lgt=1.2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2.5}{$-\infty$,$-2$,$-1$,$0$,$+\infty$}
+			\tkzTabLine{,+,0,-,d,-,0,+,}
+			\tkzTabVar{-/$-\infty$,+/$-2$,-D+/$-\infty$/$+\infty$,-/$2$,+/$+\infty$}}
+\item Đồ thị hàm số cắt trục tung tại điểm $(0;2)$.
+\item Đồ thị nhận giao điểm $I(-1;0)$ của tiệm cận đứng và tiệm cận xiên làm tâm đối xứng.
+	\end{minipage}
+	\begin{minipage}{.4\textwidth}
+		\hve{[scale=.62]\tkzDefPoints{0/0/O,-5/0/x', 4/0/x, 0/-5/y', 0/5/y}
+			\htd
+			\foreach \x in {-5,-4,-3,-2,1,2,3}{\tdx;}
+			\foreach \y in {-5,-4,-3,-2,-1,1,3,4}{\tdy;}
+			\draw[domain=-5:4,dashed] plot (\x,{\x+1});
+			\draw[domain=-5:-1.2,smooth,\maudt] plot (\x,{((\x)^2+2*\x+2)/(\x+1)});
+			\draw[domain=-0.79:4,smooth,\maudt] plot (\x,{((\x)^2+2*\x+2)/(\x+1)});
+			\draw[dashed] (-1,-5)--(-1,5);
+			\node[above left] at (-1,0){$I$};}
+	\end{minipage}
+\end{itemize}}
+\begin{bt}
+Xác định hàm số bậc ba $y=ax^3+bx^2+cx+d$\\
+\begin{minipage}{.5\textwidth}
+\vspace*{-2cm}có đồ thị như hình bên.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.9,declare function={f(\x)=(1/3)*(\x)^3-2*(\x)^2+3*\x+1;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 5/0/x, 0/-1/y', 0/3/y}
+	\htd
+	\draw[domain=-.49:4.2,smooth,\maudt] plot(\x,{f(\x)});
+	\draw[dashed] (1,0)node[below]{\footnotesize$1$}--(1,{f(1)})--(0,{f(1)})node[left]{\footnotesize$2$};
+	\draw[dashed] (3,0)node[below]{\footnotesize$3$}--(3,{f(3)})--(0,1)node[left]{\footnotesize$1$};}
+\end{minipage}
+\end{bt}
+\loigiai{Từ hình vẽ, đồ thị hàm số đi qua điểm $A(0;1),B(1,2)$ và $C(3;1)$, đồng thời hàm số nhận $x=1$ và $x=3$ làm điểm cực trị.\\
+Vì đồ thị hàm số đi qua điểm $A(0;1),B(1,2)$ và $C(3;1)$ nên ta có hệ
+$$\he{d=1\\27a+9b+3c+d=1\\a+b+c+d=2}\Leftrightarrow\he{d=1\\9a+3b+c=0\\a+b+c=1.}$$
+Lại có $y'=3ax^2+2bx+c$ và hàm số nhận $x=1$ nên $x=1$ là nghiệm của phương trình $y'=0$, tức
+$$3a+2b+c=0.$$
+Vậy ta có hệ phương trình
+$$\he{9a+3b+c=0\\a+b+c=1\\3a+2b+c=0}\Leftrightarrow\he{a=\dfrac{1}{4}\\b=-\dfrac{3}{2}\\ c=\dfrac{9}{4}.}$$
+Hàm số bậc ba đã cho có dạng $y=\dfrac{1}{4}x^3-\dfrac{3}{2}x^2+\dfrac{9}{4}x+1$.}\vspace*{.25cm}
+\begin{bt}
+Một vậy chuyển động với quãng đường $S(t)$ (m)\\
+\begin{minipage}{.472\textwidth}
+\vspace*{-1.75cm}vật đi được sau khoảng thời gian $t$ (tính theo giây), với $t\geq0$ được mô tả là một hàm số bậc ba có đồ thị như hình vẽ. Hỏi trong 10 giây đầu tiên, khoảng thời gian vật chuyển động nhanh dần kéo dài bao nhiêu giây?
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.5,xscale=.6,declare function={f(\x)=(1/5)*(\x-2)^3+8/5;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 6/0/x, 0/-1/y', 0/9/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\node[right]at(x){$t$ (s)};\node[above]at(y){$S(t)$ (m)};
+	\draw[dashed] (2,0)node[below]{\footnotesize$4$} --(2,{f(2)})--(0,{f(2)})node[left]{\footnotesize$\dfrac{8}{3}$};
+	\draw[dashed] (4,0)node[below]{\footnotesize$8$} --(4,{f(4)})--(0,{f(4)})node[left]{\footnotesize$\dfrac{112}{3}$};
+	\draw[dashed] (5,0)node[below]{\footnotesize$10$} --(5,{f(5)})--(0,{f(5)})node[left]{\footnotesize$\dfrac{260}{3}$};
+	\draw[domain=0:5.33333333,smooth,\maudt] plot(\x,{f(\x)});}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi phương trình quãng đường vật đi được sau khoảng thời gian $t$ có dạng
+$$S(t)=at^3+bt^2+ct+d,~t\geq0,~a,b,c,d\in\R.$$
+Từ giả thiết, đồ thị hàm số $S(t)$ xác định trên $[0;+\infty)$ đi qua điểm $O(0;0),A\left(4;\dfrac{8}{3}\right)$, $B\left(8;\dfrac{112}{3}\right),C\left(10;\dfrac{260}{3}\right)$ nên ta có hệ phương trình
+$$\he{d=0\\64a+16b+4c+d=\dfrac{8}{3}\\512a+64b+8c+d=\dfrac{112}{3}\\1000a+100b+10c+d=\dfrac{260}{3}}\Leftrightarrow\he{a=\dfrac{1}{6}\\b=-1\\c=2\\d=0}\Rightarrow S(t)=\dfrac{1}{6}t^3-t^2+2t.$$
+Phương trình vận tốc của vật có dạng
+$$v(t)=S'(t)=\dfrac{1}{2}t^2-2t+2.$$
+Xét hàm số $v(t)=\dfrac{1}{2}t^2-2t+2$ trên đoạn $[0;10]$, bảng biến thiên của hàm số có dạng
+\hve{\tkzTabInit[nocadre=true,espcl=4,lgt=1.2]{$t$/0.8,$v(t)$/2.5}{$0$,$2$,$10$}
+	\tkzTabVar{+/$2$, -/$0$,+/$32$}}
+Từ bảng biến thiên, vật chuyển động nhanh dần đều trong 8 giây.}
+\hetdoan
+\btap
+\luidong\cau{Khảo sát và vẽ đồ thị các hàm số bậc ba sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=x^3-1$.
+	\item $y=x^3-x^2+3x+2$.
+	\item $y=\dfrac{1}{3}x^3-2x^2+3x+1$.
+	\item $y=-\dfrac{1}{3}x^3+x^2-2x-\dfrac{2}{3}$.
+	\item $y=x^3+3x^2-2$.
+	\item $y=-x^3+3x^2-1$.
+\end{enumerate}}
+\cau{Khảo sát và vẽ đồ thị các hàm số sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{2x+3}{x-1}$.
+	\item $y=\dfrac{x-1}{x+2}$.
+	\item $y=\dfrac{x^2-2x-3}{x-2}$.
+	\item $y=\dfrac{2x^2+5x+4}{x+2}$.
+\end{enumerate}
+\end{multicols}\vs}
+\cau{Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình dưới đây\vs
+\hve{[scale=.85,declare function={f(\x)=(\x)^3-3*\x+1;}]
+	\tkzDefPoints{0/0/O, -3/0/x', 3/0/x, 0/-2/y', 0/4/y}
+	\htd
+	\draw[domain=-2.1:2.1,smooth,\maudt] plot(\x,{f(\x)});
+  	\draw[dashed] (-1,0)node[below]{\footnotesize$-1$} --(-1,{f(-1)})--(0,{f(-1)})node[right]{\footnotesize$3$};
+  	\draw[dashed] (1,0)node[above]{\footnotesize$1$} --(1,{f(1)})--(0,{f(1)})node[left]{\footnotesize$-1$};}\vs
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định hàm số $y=f(x)$.
+	\item Số nghiệm thực của phương trình $f(x)=1$.
+	\item Số nghiệm thực của phương trình $f(x)=3$.
+	\item Số nghiệm thực của phương trình $f(x)=-2$.
+	\item Số nghiệm thực của phương trình $$f^2(x)-3f(x)+2=0.$$
+\end{enumerate}}
+\newcolumn\luidong\cau{Xác định hàm số bậc ba $y=ax^3+bx^2+cx+d$ có đồ thị như hình dưới đây\vs
+\hve{[scale=.8,declare function={f(\x)=(\x)^3-3*(\x)^2+2;}]
+	\tkzDefPoints{0/0/O, -2/0/x', 4/0/x, 0/-3/y', 0/3/y}
+	\htd
+	\draw[domain=-1.1:3.1,smooth,\maudt] plot(\x,{f(\x)});}\vs
+Trong các giá trị $a,b,c,d$, có bao nhiêu giá trị dương.}
+\cau{Cho hàm số $y=\dfrac{ax+b}{cx+d}$ có đồ thị như hình dưới đây\vs
+\hve{[scale=.6, declare function={f(\x)=(\x+1)/(\x-1);}]
+	\tkzDefPoints{0/0/O, -5/0/x', 6/0/x, 0/-5/y', 0/6/y}
+	\htd
+	\draw[domain=1.4:6, smooth,\maudt] plot(\x,{f(\x)});
+	\draw[domain=-5:2/3, smooth,\maudt] plot(\x,{f(\x)});
+	\draw[domain=-5:6,dashed] plot(\x,1);
+	\draw[domain=-5:6,dashed] plot(1,\x);
+	\node[below right] at(1,0) {\footnotesize$1$};
+	\node[above] at(-1,0) {\footnotesize$-1$};
+	\node[above left] at(0,1) {\footnotesize$1$};
+	\node[below left] at(0,-1) {\footnotesize$-1$};}\vs
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định hàm số $y=f(x)$.
+	\item Số nghiệm thực của phương trình $f(x)=2$.
+	\item Số giao điểm của đồ thị hàm số $y=f(x)$ với đường thẳng $y=2x+1$.
+\end{enumerate}}
+\cau{Cho hàm số $y=ax+2+\dfrac{b}{x+c}$ có đồ thị như hình vẽ
+\hve{[scale=.5, declare function={f(\x)=-1*\x+2-1/(\x-1);}]
+	\tkzDefPoints{0/0/O, -6/0/x', 8/0/x, 0/-6/y', 0/8/y}
+	\htd
+	\draw[domain=-5.854101:.854101,samples=100,\maudt] plot(\x,{f(\x)});
+	\draw[domain=1.1458:7.854101,samples=100,\maudt] plot(\x,{f(\x)});
+	\draw[domain=-6:8,dashed] plot(\x,{-1*\x+2});
+	\draw[domain=-6:8,dashed] plot(1,\x);
+	\node[below left=-2pt] at(1,0) {\footnotesize$1$};
+	\node[above] at(2,0) {\footnotesize$2$};
+	\node[below left=-2pt] at(0,2) {\footnotesize$2$};
+	\node[below right=-2pt] at(0,3) {\footnotesize$3$};
+	\draw[dashed] (2,0)--(2,-1)--(0,-1)node[left=-2pt]{\footnotesize$-1$};}
+Xác định tổng $a+b+c$.}
+\cau{Lát cắt của một vùng đất được mô hình hóa bởi hàm bậc ba $y=f(x)$ có đồ thị như hình vẽ (đơn vị trên các trục là km).\vs
+\hve{[scale=.7,declare function={f(\x)=-.25*\x*(\x-2)*(\x-5.5);}]
+	\tkzDefPoints{0/0/O, -1/0/x', 7/0/x, 0/-1.5/y', 0/5/y}
+	\fill[pattern=north west lines] plot[domain=2:5.5](\x,{f(\x)})--(2,0)--cycle;
+	\fill[cyan!20] plot[domain=0:2](\x,{f(\x)})--(0,0)--cycle;
+	\node[centered] at(.9,-.5) {\footnotesize\mau \textit{Hồ}};
+	\htd
+	\draw[domain=-1.017134:5.77519,smooth,\maudt] plot(\x,{f(\x)});
+	\node[below right=-3pt] at(2,0) {\footnotesize$M$};
+	\node[above right=-3pt] at(5.5,0) {\footnotesize$N$};}\vs
+Biết khoảng cách $OM=2$ km; độ rộng của núi $MN=3,5$ km. Độ sâu của hồ nước là $450$ m. Chiều cao của ngọn núi là bao nhiêu mét? (làm tròn đến hàng đơn vị).}
+\cau{Đường đi của một khinh khí cầu được gắn trong hệ trục tọa độ là một đường cong bậc hai trên bậc nhất có đồ thị cắt trục hoành tại hai điểm có tọa độ là $(1;0)$ và $(8;0)$ với đơn vị trên hệ trục tọa độ là $1$ (km). Biết rằng điểm cực đại của đồ thị hàm số là điểm $(6;5)$. Hỏi khi khí cầu đi qua điểm cực đại và cách mặt đất 3875 (m) thì khí cầu cách gốc tọa độ theo phương ngang bao nhiêu? (đơn vị: km)}
+\cau{Trong một công viên có một hồ nước và một đường đi lát gạch hoa. Thiết lập hệ trục $Oxy$ như hình vẽ.\vs
+\hve{[declare function={f(\x)=(2*\x+1)/(\x-1);},scale=.7]
+	\draw[black!10] (-1,-1)grid(8,8);
+	\draw[domain=1.5:8,smooth,\maudt]plot(\x,{f(\x)});
+	\draw[domain=-1:5,smooth,\maudt]plot(\x,{-1*\x+4});
+	\tkzDefPoints{0/0/O, -1/0/x', 8/0/x, 0/-1/y', 0/8/y, 3.541381265149166/3.1804604217163126/C, 2.1804604220240416/4.541381264841437/D, 0.8195395785913022/3.180460421408698/A, 2.1804604217164267/1.8195395782835733/B}
+	\htd
+	\tkzDrawPoints[size=3pt,black](A,B,C,D)
+	\draw(B)node[below left]{\footnotesize$B$}--(C) node[above right]{\footnotesize$C$}--(D)node[above right]{\footnotesize$D$}--(A)node[below left]{\footnotesize$A$};}\vs
+Kiến trúc sư thấy rằng bờ hồ có thể coi như một nhánh của đồ thị hàm số $y=\dfrac{2x+1}{x-1}$ và đường đi khi đó ứng với đường thẳng $(d):y=-x+4$. Để đảm bảo ánh sáng, kiến trúc sư muốn đặt 2 cột đèn trên bờ hồ và 2 cột đèn trên đường đi sao cho 4 cột đèn này tạo thành một hình vuông. Tính khoảng cách giữa hai cột đèn trên bờ hồ.}\hfill
+\hetbt

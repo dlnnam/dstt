@@ -1,0 +1,28 @@
+---
+layout: page
+title: Tìm bài học
+permalink: /tim-kiem/
+---
+<h1>Tìm bài học</h1>
+<input id="q" type="search" class="tim" placeholder="Ví dụ: cực trị, vectơ" aria-label="Từ khoá">
+<ul id="kq"></ul>
+<script>
+(function () {
+  var q = document.getElementById('q'), kq = document.getElementById('kq'), ds = [];
+  var base = {{ site.baseurl | jsonify }};
+  function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  function run() {
+    var k = n(q.value.trim()); kq.textContent = '';
+    ds.filter(function (b) { return !k || b.k.indexOf(k) >= 0; }).forEach(function (b) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = base + b.permalink; a.textContent = 'Lớp ' + b.grade + ': ' + b.title;
+      li.appendChild(a); kq.appendChild(li);
+    });
+  }
+  q.value = new URLSearchParams(location.search).get('q') || '';
+  q.addEventListener('input', run);
+  fetch(base + '/assets/bai-hoc.json').then(function (r) { return r.json(); }).then(function (d) {
+    ds = d; ds.forEach(function (b) { b.k = n(b.title + ' ' + b.chapter_title + ' ' + b.text); }); run();
+  }).catch(function () { kq.textContent = 'Không tải được danh sách bài.'; });
+})();
+</script>

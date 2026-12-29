@@ -1,0 +1,1713 @@
+\chapter{Quan hệ vuông góc trong không gian}
+\bddoan
+\vs\tl Chương 4 đã xây dựng lý thuyết về quan hệ song song trong không gian, từ đó ta có các khái niệm về đường thẳng song đường thẳng, đường thẳng song song mặt phẳng, mặt mặt song song mặt phẳng hay các khái niệm về hình hộp, hình chóp cụt được xây dựng. Ở chương này, ta sẽ xác định các quan hệ vuông góc trong không gian, từ đó xây dựng các khái niệm về góc, khoảng cách và thể tích.
+\hetdoan
+\section{Hai đường thẳng vuông góc trong không gian}
+\bddoan
+\subsection{Góc giữa hai đường thẳng trong không gian}
+\begin{dn}
+Trong không gian cho hai đường thẳng $a,b$. \textit{Góc giữa hai đường thẳng} $a,b$, ký hiệu $(a,b)$, là góc tạo bởi hai đường thẳng $a',b'$ cùng đi qua một điểm và lần lượt song song với $a$ và $b$.
+\end{dn}
+\noindent\begin{minipage}{.55\textwidth}
+\tl Từ định nghĩa, để xác định góc giữa đường thẳng $a$ và $b$, qua điểm $O$ bất kỳ, dựng các đường thẳng $a'$ song song $a$, $b'$ song song $b$. Khi đó
+$$(a,b)=(a',b').$$
+Hơn nữa, $0^\circ\leq(a,b)\leq 90^\circ$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.7]\tkzDefPoints{0/0/A, 4/4/B, 1/-0.5/C, 5/-1.5/D, 2/1/E, 6/0/F, 2/0/G, 6/4/H}
+	\tkzInterLL(E,F)(G,H)\tkzGetPoint{O}
+	\tkzDrawPoint[size=3pt,black](O)
+	\tkzMarkAngle[size=.7](F,O,H)
+	\tkzDrawSegments[line width=.5pt,\maudt](A,B C,D)
+	\tkzDrawSegments(E,F G,H)
+	\tkzLabelLine[above](A,B){$a$}
+	\tkzLabelLine[below](C,D){$b$}
+	\tkzLabelLine[above](G,H){$a'$}
+	\tkzLabelLine[below](E,F){$b'$}
+	\tkzLabelPoints[below=2pt](O)}
+\end{minipage}
+\subsection{Hai đường thẳng vuông góc}
+\begin{dn}
+	Trong không gian, hai đường thẳng $a,b$ được gọi là \textit{vuông góc nhau}, ký hiệu $a\perp b$, nếu góc giữa chúng bằng $90^\circ$.
+\end{dn}
+Ta dễ dàng chứng minh được định lý sau.
+\begin{dl}
+Trong không gian, cho hai đường thẳng song song. Nếu một đường thẳng vuông góc với đường thẳng này thì nó cũng vuông góc với đường thẳng kia.
+\end{dl}
+\begin{chuy}
+Hai đường thẳng vuông góc có thể cắt hoặc chéo nhau.
+\end{chuy}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, các tam giác $SAB,SAD,SAC$ là các tam giác vuông tại $A$. Biết rằng $SA=a\sqrt{3},AB=a,AD=3a$. Xác định góc giữa các đường thẳng
+\begin{multicols}{3}
+\begin{enumerate}
+	\item $SD$ và $BC$.
+	\item $SB$ và $CD$.
+	\item $SC$ và $BD$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Theo giả thiết, vì $ABCD$ là hình chữ nhật nên $BC\ssong AD$. Điều này kéo theo
+	$$(SD,BC)=(SD,AD)=\goc{SDA}.$$
+Xét tam giác $SAD$ vuông tại $A$, ta có
+$$\tan\goc{SDA}=\dfrac{SA}{AD}=\dfrac{\sqrt{3}}{3}\Rightarrow (SD,BC)=\goc{SDA}=30^\circ.$$
+\end{enumerate}
+\begin{minipage}{.53\textwidth}
+\begin{enumerate}[start=2]
+\item Vì $ABCD$ là hình chữ nhật nên $AB\ssong CD$. Do đó $$(SB,DC)=(SB,AB)=\goc{SBA}.$$
+Xét tam giác $SAB$ vuông tại $A$, ta có 
+$$\tan\goc{SBA}=\dfrac{SA}{AB}=\sqrt{3}.$$
+Điều này kéo theo $(SD,BC)=\goc{SBA}=60^\circ$.
+\item Trong mặt phẳng $(SAC)$, qua $O$ dựng đường thẳng song song với $SC$ cắt $SA$ tại $M$. Khi đó $$(SC,BD)=(OM,BD).$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.37\textwidth}
+\hve{[scale=.7]\hspace*{-.3cm}\tkzDefPoints{0/0/A, 5/-.5/B, 3.5/-2/C, -1.5/-1.5/D, 0/5/S}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDefMidPoint(S,A)\tkzGetPoint{M}
+	\tkzDrawSegments(S,B S,C S,D B,C C,D)
+	\tkzDrawSegments[dashed](S,A A,B A,D A,C B,D O,M M,D)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)	
+	\tkzLabelPoints[above right](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints(O)
+	\tkzLabelPoints[above right](M)
+	\tkzMarkRightAngles[size=.25](S,A,B S,A,D S,A,C)
+	\tkzMarkAngle[size=.7,\maudt](A,D,S)
+	\tkzMarkAngle[mark=||, size=.7,\maudt](S,B,A)
+	\tkzMarkAngle[mark=x, size=.5,\maudt](B,O,M)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,O)}
+\end{minipage}
+\begin{enumerate}
+\item [] Trong hình chữ nhật $ABCD$, ta có 
+	$$AC=BD=\sqrt{AD^2+DC^2}=a\sqrt{10}\Rightarrow DO=\dfrac{DB}{2}=\dfrac{a\sqrt{10}}{2}.$$
+Xét tam giác $SAC$ vuông tại $A$ có $$SC=\sqrt{SA^2+AC^2}=a\sqrt{13}.$$
+Dễ dàng chứng minh được $OM$ là đường trung bình trong tam giác $SAC$, do đó $$MO=\dfrac{SC}{2}=\dfrac{a\sqrt{13}}{2}.$$
+Xét tam giác $MAD$ vuông tại $A$ có $$MD=\sqrt{MA^2+AD^2}=\sqrt{\left(\dfrac{SA}{2}\right)^2+AD^2}
+=\dfrac{a\sqrt{39}}{2}.$$
+Áp dụng Định lý cos (Định lý 1.2.1) trong tam giác $MOD$ ta có 
+$$\begin{aligned}
+	\cos\goc{MOD}=\dfrac{MO^2+OD^2-DM^2}{2OM.OD}
+	=-\dfrac{4\sqrt{130}}{65}\Rightarrow\goc{MOD}\approx134,5^\circ.
+\end{aligned}$$
+Mặt khác, vì $\goc{MOD}$ là góc tù nên $$(SC,BD)=(OM,BD)=180^\circ-\goc{MOD}\approx45,5^\circ.$$
+\end{enumerate}}
+\newpage\begin{bt}
+Cho tứ diện $ABCD$, gọi $M,N$ là trung điểm $BC,$
+	
+\noindent\begin{minipage}{.491\textwidth}
+\vspace*{-2.8cm}$AD$. Biết $AB=CD=2a,MN=a\sqrt{3}$. Xác định góc giữa hai đường thẳng $AB$ và $CD$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.8]\tkzDefPoints{0/0/B, 4/0/C, 1/-1.5/D, 1/3/A}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(A,D)\tkzGetPoint{N}
+	\tkzDefMidPoint(B,D)\tkzGetPoint{P}
+	\tkzDrawSegments(A,B A,C A,D B,D C,D N,P)
+	\tkzDrawSegments[dashed](B,C M,N P,M)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints(D)
+	\tkzLabelPoints[above right=-4pt](M)\tkzLabelPoints[above left=-4pt](N)
+	\tkzLabelPoints[below left](P)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,M,N,P)}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $P$ là trung điểm $BD$. Trong tam giác $ABD$, vì $N,P$ là trung điểm $AD,BD$ nên $NP$ là đường trung bình trong tam giác $ABD$, do đó $$PN\ssong AB~\text{và}~NP=\dfrac{AB}{2}=a.$$
+	
+Tương tự ta được $PM$ là đường trung bình trong tam giác $BCD$, hay 
+$$PM\ssong DC~\text{và}~PM=\dfrac{DC}{2}=a.$$ 
+
+Điều này kéo theo $(AB,CD)=(NP,PM)$. Áp dụng Định lý cos (Định lý 1.2.1) vào tam giác $\goc{PMN}$ ta có $$\cos NPM=\dfrac{PN^2+PM^2-MN^2}{2PM.PN}=-\dfrac{1}{2}\Rightarrow NPM=120^\circ.$$
+Lại có $\goc{NPM}=120^\circ$ là góc tù nên $(NP,PM)=180^\circ-\goc{NPM}=60^\circ$.}\vspace*{.25cm}
+\begin{bt}
+Cho hình hộp $ABCD.A'B'C'D$ có các mặt đều là hình vuông cạnh $a$. Gọi $M,N$ lần lượt là trung điểm $CD,A'D'$. Xác định góc giữa các đường thẳng
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $AC$ và $B'D'$.
+	\item $AA'$ và $DC'$.
+	\item $A'C'$ và $CD'$.
+	\item $B'M$ và $C'N$.
+\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Theo giả thiết, $AC\ssong A'C'$, do đó 
+\end{enumerate}
+\begin{minipage}{.55\textwidth}
+\begin{enumerate}[start=2]
+\item []$$(AC,B'D')=(A'C',B'D')=90^\circ.$$
+\item Vì $AA'D'D$ là hình vuông nên $AA'\ssong DD'$, do dó $(AA',D'C)=(DD',D'C)$. Xét hình vuông $D'DCC'$, ta có $$(AA',D'C)=(DD',D'C)=\goc{DD'C}=45^\circ.$$
+\item Vì $A'C'\ssong AC$ nên $(A'C',CD')=(D'C,AC).$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-1cm}\hve{[scale=.8]\def\x{0}\def\y{4}
+	\tkzDefPoints{-0.5/0/A, 3.5/-.5/B, 2.2/-2/C, -1.8/-1.5/D}
+	\coordinate (A') at ($(A)+(\x,\y)$);
+	\coordinate (B') at ($(B)+(\x,\y)$);
+	\coordinate (C') at ($(C)+(\x,\y)$);
+	\coordinate (D') at ($(D)+(\x,\y)$);
+	\tkzDefMidPoint(C,D)\tkzGetPoint{M}
+	\tkzDefMidPoint(A',D')\tkzGetPoint{N}
+	\coordinate (P) at ($(D)!1/4!(A)$);
+	\tkzDrawPolygon(A',B',C',D')
+	\tkzDrawSegments(B,B' C,C' D,D' B,C C,D A',C' B',D' D',C C',N)
+	\tkzDrawSegments[dashed](A,A' A,B A,D A,C D',A B',M M,P P,B' P,B M,B)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[above](A')
+	\tkzLabelPoints[right](B)\tkzLabelPoints[right](B')
+	\tkzLabelPoints[right](C)\tkzLabelPoints[right](C')
+	\tkzLabelPoints[left](D)\tkzLabelPoints[left](D')
+	\tkzLabelPoints(M)\tkzLabelPoints[above left](N)
+	\tkzLabelPoints[above](P)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',M,P,N)}
+\end{minipage}
+\begin{enumerate}[start=4]
+\item []Dễ dàng xác định được $AC=AD'=D'C=a\sqrt{2}$, do đó tam giác $D'AC$ là tam giác đều, hay $(A'C',CD')=(D'C,AC)=60^\circ$.
+\item Trong mặt phẳng $ABCD$, gọi $P$ là điểm nằm trên $DA$ thoả mãn $DA=4DP$, khi đó $PM\ssong NC'$. Điều này kéo theo $(C'N,B'M)=(B'M,MP)$.
+
+Xét tam giác $DMP$ vuông tại $D$ có $$PM=\sqrt{DM^2+DP^2}=\sqrt{\left(\dfrac{DC}{2}\right)^2+\left(\dfrac{DA}{4}\right)^2}=\dfrac{a\sqrt{5}}{4}.$$
+Tương tự ta được $BM=\dfrac{a\sqrt{5}}{2},~PB=\dfrac{5a}{4}, ~B'P=\dfrac{a\sqrt{41}}{4}$, $B'M=\dfrac{3a}{2}.$
+
+Trong tam giác $PMB'$, vì $$PB'^2=\dfrac{41a^2}{16}=PM^2+MB'^2$$ nên tam giác $PMB'$ vuông tại $M$, hay $$(C'N,B'M)=(B'M,MP)=\goc{PMB'}=90^\circ.$$
+\end{enumerate}}
+\hetdoan
+\btap
+\luidong\cau{Cho tứ diện $ABCD$, gọi $M,N$ là trung điểm $BC,AD$. Biết $AB=CD=2a,MN=a\sqrt{3}$. Xác định góc giữa hai đường thẳng $AB$ và $CD$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình thang vuông tại $A,D$, $AD=DC=a,AB=2a$, $SA$ vuông góc với $AB$ và $AD$. Biết $SA=\dfrac{2a\sqrt{3}}{3}$. Xác định góc giữa hai đường thẳng $CD$ và $SB$, $SB$ và $BC$.}
+\cau{Cho tứ diện đều $ABCD$ cạnh $a$, $I$ là trung điểm $AD$. Xác định góc giữa hai đường thẳng $AB$ và $CI$}
+\cau{Cho hình chóp $S.ABC$ có $SA=SB=SA=AB=AC=a$ và $BC=a\sqrt{2}$. Xác định góc giữa $SC$ và $AB$.}
+\cau{Cho hình chóp $S.ABCD$ có tất cả các cạnh đều bằng $a$. Gọi $I,J$ lần lượt là trung điểm $SC$ và $BC$. Xác định góc giữa $IJ$ và $CD$.}
+\cau{Cho tứ diện $ABCD$ có $AB=AC=AD=1$, $\goc{BAC}=60^\circ,\goc{BAD}=90^\circ$, $\goc{DAC}=120^\circ$. Gọi $G$ là trọng tâm tam giác $BCD$. Góc định góc giữa hai đường thẳng $AG$ và $CD$.}
+\cau{Cho hình lập phương $ABCD.A'B'C'D'$ có $M,N$ là trung điểm $A'D'$ và $CD$. Xác định góc tạo bởi các đường thẳng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $AA'$ và $B'D'$.
+	\item $B'C'$ và $AC$.
+	\item $A'C$ và $BD$.
+	\item $A'D$ và $AC$.
+	\item $D'N$ và $CB'$.
+	\item $MN$ và $BB'$.
+\end{enumerate}}
+\cau{Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều và mặt bên là hình chữ nhật. Biết $AB=a$ và $AA'=a\sqrt{2}$. Xác định góc giữa các đường thẳng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $AB$ và $CC'$.
+	\item $A'B'$ và $C'B$.
+	\item $AB'$ và $CC'$
+	\item $AB'$ và $BC'$
+	\end{enumerate}}\hfill
+\hetbt
+%======================================================
+%======================================================
+%======================================================
+\section{Đường thẳng vuông góc với mặt phẳng}
+\bddoan
+\subsection{Đường thẳng vuông góc với mặt phẳng}
+\begin{dn}
+Trong không gian, cho đường thẳng $d$ và mặt phẳng $(P)$. Đường thẳng $d$ được gọi là \textit{vuông góc} với mặt phẳng $(P)$ (hoặc mặt phẳng $(P)$ \textit{vuông góc} với $d$), ký hiệu $d\perp(\alpha)$, nếu $d$ vuông góc với mọi đường thẳng nằm trong $(P)$.
+\end{dn}
+Như vậy, nếu đường thẳng $d\perp(P)$ thì với mọi đường thẳng $\tg$ nằm trong $(P)$, khi đó $d\perp\tg$.
+\subsection{Điều kiện đủ để đường thẳng vuông góc với mặt phẳng}
+Định lý sau đây cho ta điều kiện đủc để xác định đường thẳng vuông góc với mặt phẳng.
+\begin{dl}
+	Nếu một đường thẳng vuông góc với hai đường thẳng cắt nhau thuộc cùng một mặt phẳng thì nó vuông góc với mặt phẳng đó.
+\end{dl}
+Hệ quả sau được suy ra trực tiếp từ Định lý 5.2.1.
+\begin{hqua}
+	Nếu một đường thẳng vuông góc với hai cạnh của một tam giác thì nó cũng vuông góc với cạnh thứ ba của tam giác đó.
+\end{hqua}
+\subsection{Một số tính chất trong quan hệ vuông góc}
+\begin{dl}
+	Có một và chỉ một phẳng phẳng $(P)$ chứa điểm $O$ cho trước và vuông góc với đường thẳng $d$.
+\end{dl}
+\begin{dl}
+	Có một và chỉ một đường thẳng $d$ đi qua điểm $O$ cho trước và vuông góc với mặt phẳng $(P)$.
+\end{dl}
+Trong không gian, cho đoạn thẳng $AB$, với $O$ là trung điểm $AB$, từ Định lý 5.2.2, tồn tại duy nhất mặt phẳng $(P)$ qua $O$ đồng thời vuông góc với đoạn thẳng $AB$. Từ đó dẫn đến khái niệm sau.
+\begin{dn}
+Cho đoạn thẳng $AB$ có trung điểm $I$. Mặt phẳng $(\alpha)$ đi qua $I$ và vuông góc với đường thẳng $AB$ được gọi là mặt phẳng trung trực của $AB$.
+\end{dn}
+Dễ dàng chứng minh được, mọi điểm $M$ nằm trên mặt phẳng trung trực của $AB$ thì cách đều $A$ và $B$, tức $MA=MB$.
+\begin{dl}
+\begin{enumerate}
+	\item Nếu đường thẳng $a$ vuông góc với mặt phẳng $(P)$ thì mọi đường thẳng $d$ song song với $a$ cũng vuông góc với $(P)$.
+	\item Hai đường thẳng cùng vuông góc với một mặt phẳng thì song song với nhau.
+\end{enumerate}
+\end{dl}
+\begin{dl}
+\begin{enumerate}
+	\item Nếu $a$ vuông góc với mặt phẳng $(P)$ thì $a$ cũng vuông góc với mọi mặt phẳng song song $(P)$.
+	\item Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.
+\end{enumerate}
+\end{dl}
+\begin{dl}\begin{enumerate}
+	\item Nếu đường thẳng $a$ song song với mặt phẳng $(P)$ thì đường thẳng $b$ cũng vuông góc với $(P)$ cũng vuông góc với $a$.
+	\item Nếu một đường thẳng và một mặt phẳng không chứa đường thẳng đó cùng vuông góc với một đường thẳng khác thì chúng song song với nhau.
+\end{enumerate}
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy là hình vuông tâm
+
+\noindent\begin{minipage}{.51\textwidth}
+\vspace*{-1.5cm}$O$ cạnh $a$, $SA$ vuông góc với đáy.
+\begin{enumerate}
+	\item Chứng minh rằng $BD\perp(SAC)$.
+	\item Gọi $M,N$ lần lượt là trung điểm $SC,SD$. Chứng minh rằng $MN\perp(SAD)$.
+	\item Cho $SA=a\sqrt{3}$. Xác định góc giữa hai đường thẳng $SB,CN$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.9]
+	\tkzDefPoints{0/0/A, 3.5/0/B, 2.5/-1.3/C, -1/-1.3/D, 0/4/S}
+	\tkzDefMidPoint(S,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(S,D)\tkzGetPoint{N}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzMarkRightAngles[size=0.2](S,A,D S,A,B)
+	\tkzDrawSegments(S,B S,C S,D D,C C,B M,N N,C)
+	\tkzDrawSegments[dashed](S,A A,B A,D B,D A,C O,N)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints[right](M)
+	\tkzLabelPoints[left](N)\tkzLabelPoints(O)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,N,O)}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Vì $SA\perp(ABCD)$ và $BD\subset(ABCD)$ nên $SA\perp BD$. Mặt khác, vì $ABCD$ là hình vuông nên $BD\perp AC$.
+
+	Ta có $SA\perp BD,AC\perp BD$ và $AC\cap BD=O$ nên từ Định lý 5.2.1, $BD\perp(SAC)$
+\item Vì $M,N$ lần lượt là trung điểm $SC,SD$ nên $MN$ là đường trung bình trong tam giác $SDC$, hay $MN\ssong DC$.
+
+	Vì $SA\perp(ABCD)$ và $DC\subset(ABCD)$ nên $SA\perp DC$. Ta có $DC\perp SA,DC\perp AD$ và $AD\cap SA=A$ nên từ Định lý 5.2.1, $DC\perp(SAC)$. Mặt khác, vì $MN\ssong DC$ nên $MN\perp(SAC)$.
+\item Trong mặt phẳng $SDB$, vì $O,N$ là trung điểm $BD,SD$ nên $ON\ssong SB$. Điều này kéo theo $(SB,NC)=(NO,NC)$.
+
+	Dễ dàng xác định được $SB=2a,OC=\dfrac{a\sqrt{2}}{2},SD=2a$ và $CN=a$.
+	Áp dụng định lý $\cos$ (Định lý 1.2.1) trong tam giác $NOC$ ta được
+	$$\cos\goc{ONC}=\dfrac{NC^2+NO^2-OC^2}{2ON.NC}=\dfrac{3}{4}\Rightarrow\goc{ONC}\approx41^\circ.$$
+\end{enumerate}}
+\begin{bt}
+Cho tứ diện $ABCD$ có $DA\perp(ABC)$, tam giác $ABC$ cân tại $A$ với $AB=AC=a$, $BC=\dfrac{6a}{5}$. Gọi $M$ là trung điểm $BC$, dựng $AH\perp MD$ với $H$ thuộc $MD$.
+\begin{enumerate}
+	\item Chứng minh rằng $AH\perp(BCD)$.
+	\item Cho $AD=\dfrac{4a}{5}$. Xác góc giữa hai đường thẳng $AC$ và $DM$.
+	\item Gọi $G_1,G_2$ là trọng tâm tam giác $ABC$ và $DBC$. Chứng minh rằng $G_1G_2\perp(ABC)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Vì tam giác $ABC$ cân tại $A$ và $M$ là trung điểm $BC$ nên $AM\perp BC$. Lại có $AD\perp(ABC)$ và $DA\subset(ABC)$ nên $DA\perp BC$. 
+	
+	Ta có $DA\cap AM=A$, $BC\perp AD,BC\perp AM$, do đó đường thẳng $BC\perp(DAM)$, hay $BC\perp AH$ (Vì $AH\subset(DAM)$).
+	
+ 	Vì $AH\perp DM,AH\perp BC$ và $DM\cap BC=M$ nên $AH\perp(DBC)$.
+\end{enumerate}
+\begin{minipage}{.55\textwidth}
+\begin{enumerate}[start=2]
+\item Trong mặt phẳng $(ABC)$, gọi $N$ là trung điểm $AB$, khi đó $MN$ là đường trung bình trong tam giác $ABC$, hay $MN\ssong AC$ và $2MN=AC$. Điều này kéo theo
+$$(AC,DM)=(MN,DM)=\varphi.$$
+Trong tam giác $DAB$ vuông tại $A$ có
+$$\begin{aligned}
+	&DN=\sqrt{AD^2+\left(\dfrac{AB}{2}\right)^2}
+	=\dfrac{a\sqrt{89}}{10},\\
+	&DB=\sqrt{AD^2+AB^2}=\dfrac{a\sqrt{41}}{5}.
+\end{aligned}$$
+
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.8]\hspace*{-.3cm}\tkzDefPoints{0/0/A, 5/0/C, 1/-2/B, 0/4/D}
+	\tkzDefTriangleCenter[centroid](A,B,C)\tkzGetPoint{G1}
+	\tkzDefTriangleCenter[centroid](D,B,C)\tkzGetPoint{G2}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\coordinate (H) at ($(D)!2/5!(M)$);
+	\tkzDefMidPoint(B,A)\tkzGetPoint{N}
+	\tkzDrawSegments(D,A A,B B,C C,D D,B D,M D,N)
+	\tkzDrawSegments[dashed](A,C A,H G1,G2 A,M M,N)
+	\tkzLabelPoints[left](A)\tkzLabelPoints(B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints[above](D)
+	\tkzLabelPoints[below right=-4pt](M)\tkzLabelPoints[above right=-2pt](H)
+	\tkzLabelPoints[below left](N)
+	\node[above right=-4pt]at (G1) {$G_1$};\node[above right=-4pt]at(G2) {$G_2$};
+	\tkzMarkRightAngles[size=.2](D,A,C D,A,B A,M,B A,H,M)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,M,N,H,G1,G2)}
+\end{minipage}
+\begin{enumerate}[start=3]
+\item[]Trong tam giác $DBC$ cân tại $D$ có $DM=\sqrt{DB^2+BM^2}=\dfrac{4a\sqrt{2}}{5}$.\\
+Áp dụng định lý $\cos$ (Định lý 1.2.1) trong tam giác $DNM$ có 
+$$\cos\goc{DMN}=\dfrac{DM^2+MN^2-DN^2}{2DM.MN}=\dfrac{2\sqrt{2}}{5}\Rightarrow \goc{DMN}\approx55^\circ\Rightarrow\varphi\approx55^\circ.$$
+\item Vì $G_1,G_2$ là trọng tâm tam giác $ABC,DBC$ nên $$\dfrac{MG_1}{MA}=\dfrac{MG_2}{MD}=\dfrac{1}{3}\Rightarrow G_1G_2\ssong AD.$$
+Mà $AD\perp(ABC)\Rightarrow G_1G_2\perp(ABC)$.
+\end{enumerate}}
+\begin{bt}
+\textit{Tam diện thuận} $O.ABC$ là một tứ diện có ba cạnh $OA$,
+
+\noindent\begin{minipage}{9.4cm}
+\vspace*{-1cm}$OB,OC$ đôi một vuông góc với nhau. Gọi $H$ là điểm thoả mãn $OH\perp(ABC)$.
+\begin{enumerate}
+	\item Chứng minh rằng $H$ là trực tâm tam giác $ABC$.
+	\item Chứng minh rằng $$\dfrac{1}{OH^2}=\dfrac{1}{OA^2}+\dfrac{1}{OB^2}+\dfrac{1}{OC^2}.$$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.7]\tkzDefPoints{0/0/O, 4/-.5/B, 0/5/A, -2/-1/C}
+	\coordinate (M) at ($(A)!1.5/4!(B)$);
+	\coordinate (N) at ($(B)!1.5/4!(C)$);
+	\tkzInterLL(C,M)(A,N)\tkzGetPoint{H}
+	\tkzDrawSegments(A,B A,C B,C C,M A,N)
+	\tkzDrawSegments[dashed](O,A O,B O,C O,H)
+	\tkzLabelPoints[above left](O)\tkzLabelPoints[above](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[below left](C)
+	\tkzLabelPoints[above right](M)\tkzLabelPoints[below](N)
+	\tkzLabelPoints[below right](H)
+	\tkzMarkRightAngles[size=.3](A,O,C A,O,B C,O,B O,H,N)
+	\tkzDrawPoints[size=2pt,black](A,B,C,O,M,N,H)}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Theo giả thiết, vì $OABC$ là tam diện thuận nên $OA\perp OC\perp OB$, điều này kéo theo $OA\perp(OBC)$. Mặt khác, vì $BC\subset(OBC)$ nên $OA\perp BC$.
+
+	Với $H$ là điểm thoả mãn $OH\perp(ABC)$ nên $OH\perp BC$. Ta có $BC\perp AO, BC\perp OH$ và $AO\cap HO=O$, do đó $BC\perp(AOH)$, hay $BC\perp AH$ (vì $AH\subset(AOH)$).
+	
+	Hoàn toàn tương tự ta chứng minh được $AB\perp CH$. Vậy $H$ là trực tâm của tam giác $ABC$.
+\item Trong tam giác $ABC$ gọi $N,M$ lần lượt là chân đường cao kẻ từ $A$ và $C$ của tam giác. Xét tam giác $AON$ vuông tại $O$ có 
+	\begin{equation*}
+		\dfrac{1}{OH^2}=\dfrac{1}{OA^2}+\dfrac{1}{ON^2}.\tag{1}
+	\end{equation*}
+	Vì $BC\perp(AON)$ nên $ON\perp BC$. Xét tam giác $OBC$ vuông tại $O$ có 
+	\begin{equation*}
+		\dfrac{1}{ON^2}=\dfrac{1}{OC^2}+\dfrac{1}{OB^2}.\tag{2}
+	\end{equation*}
+	Từ (1) và (2) ta được $$\dfrac{1}{OH^2}=\dfrac{1}{OA^2}+\dfrac{1}{OB^2}+\dfrac{1}{OC^2}.$$
+\end{enumerate}}
+\begin{bt}
+Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh $a$, cạnh bên $AA'$ vuông góc với đáy và $AA'=a$.
+\begin{enumerate}
+	\item Gọi $I$ là trung điểm $BC$. Chứng minh rằng $AI\perp BC'$.
+	\item Gọi $M$ là trung điểm $BB'$. Chứng minh $BC'\perp AM$.
+	\item Gọi $K$ là điểm nằm trên $A'B'$ sao cho $4B'K=A'B'$ và $J$ là trung điểm $B'C'$. Chứng minh $AM\perp MK$ và $AM\perp KJ$.	
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Vì tam giác $ABC$ đều và $I$ là trung điểm $BC$ nên
+\end{enumerate}
+\begin{minipage}{9.4cm}
+\begin{enumerate}[start=2]
+\item []$AI\perp BC$. Theo giả thiết, vì $CC'\perp(ABC)$ và $AI\subset(ABC)$ nên $CC'\perp AI$.
+
+	Mặt khác $CC'\cap CB=C$ nên $AI\perp(CC'B'B)$, hay $AI\perp BC'$.
+\item Trong mặt phẳng $(BB'C'C)$, vì $M,I$ lần lượt là trung điểm $BB',BC$ nên $MI$ là đường trung bình trong tam giác $BCB'$, hay $MI\ssong B'C$, điều này kéo theo $MI\perp BC'$.
+
+	Vì $AI\perp BC'$ và $AI\cap IM=I$ nên $BC'\perp(AMI)$, do đó $AM\perp BC'$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-.5cm}\hve{[scale=.9]\def\x{0}\def\y{4}
+	\tkzDefPoints{0/0/A, 4/0/B, 1.5/-1.5/C}
+	\coordinate (A') at ($(A)+(\x,\y)$);
+	\coordinate (B') at ($(B)+(\x,\y)$);
+	\coordinate (C') at ($(C)+(\x,\y)$);
+	\tkzDefMidPoint(B,C)\tkzGetPoint{I}
+	\tkzDefMidPoint(B,B')\tkzGetPoint{M}
+	\coordinate (K) at ($(B')!1/4!(A')$);
+	\tkzDefMidPoint(B',C')\tkzGetPoint{J}
+	\tkzDefMidPoint(A',B')\tkzGetPoint{P}
+	\tkzDrawSegments(A,A' B,B' C,C' A,C C,B A',B' A',C' B',C' B,C' M,I K,J C',P)
+	\tkzDrawSegments[dashed](A,B A,I A,M A,K M,K)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[right](B)
+	\tkzLabelPoints(C)\tkzLabelPoints[left](A')
+	\tkzLabelPoints[right](B')\tkzLabelPoints[below left](C')
+	\tkzLabelPoints[right](M)\tkzLabelPoints[below right](I)
+	\tkzLabelPoints(J)\tkzLabelPoints[above](K,P)
+	\tkzDrawPoints[size=2pt,black](A,B,C,A',B',C',I,J,K,P,M)}
+\end{minipage}
+\begin{enumerate}[start=3]
+\item Từ giả thiết ta được $AA'B'B$ là hình vuông, ta dễ dàng xác định được
+$$AK=\dfrac{5a}{4},AM=\dfrac{a\sqrt{5}}{2},KM=\dfrac{a\sqrt{5}}{4}.$$
+Thấy rằng $$AM^2+KM^2=\dfrac{25a^2}{16}=AK^2,$$ do đó tam giác $AKM$ vuông tại $M$, hay $KM\perp AM$.
+\end{enumerate}}
+\begin{bt}
+	Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA$ vuông góc với đáy và $SA=2a$. Mặt phẳng $(P)$ đi qua $B$ và vuông góc với $SC$. Xác định diện tích thiết diện tạo bởi mặt phẳng $(P)$ và hình chóp.
+\end{bt}
+\loigiai{Trong $(ABC)$, gọi $P$ là trung điểm $AC$, khi đó $BK\perp AC$.
+
+\noindent\begin{minipage}{10cm}
+\vspace*{-.3cm}Mặt khác $SA\perp BP$ nên $PB\perp(SAC)\Rightarrow PB\perp SC$.\\
+Trong $(SBC)$, gọi $K$ là hình chiếu của $B$ lên $SC$.\\[5pt]
+Ta có $$\he{PB\perp SC\\BK\perp SC\\KB\cap BP=B}\Rightarrow SC\perp(PKB).$$
+Vậy mặt phẳng $(P)$ là $(PKB)$ và thiết diện tạo bởi $(P)$ và hình chóp là tam giác $PBK$.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-.5cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 1/-1.5/C, 0/4/S}
+	\tkzDefMidPoint(A,C)\tkzGetPoint{P}
+	\coordinate (K) at ($(C)!1/3!(S)$);
+	\fill[color=black!20] (K)--(P)--(B);
+	\tkzDrawSegments(S,A S,B S,C A,C B,C B,K K,P)
+	\tkzDrawSegments[dashed](A,B B,P)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+	\tkzLabelPoints[below left](P)\tkzLabelPoints[above right](K)
+	\tkzMarkRightAngles[size=.2](A,P,B C,K,B)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,P,K)}
+\end{minipage}
+Dễ thấy $\tg SAC\sim\tg PKC$, do đó $$\dfrac{PK}{SA}=\dfrac{PC}{SC}\Rightarrow PK=\dfrac{PC.SA}{SC}=\dfrac{\dfrac{a}{2}.2a}{a\sqrt{5}}=\dfrac{a\sqrt{5}}{5}.$$
+Theo giả thiết, tam giác $ABC$ đều, có $P$ là trung điểm $AC$ nên $PB=\dfrac{AC\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{2}$.\\[5pt]
+Ta có $PB\perp(SAC)$ nên $PB\perp PK$, do đó $$S_{PBK}=\dfrac{1}{2}PK.PB=\dfrac{a^2\sqrt{15}}{20}.$$}
+\hetdoan
+\btap
+\luidong\cau{Cho tứ diện $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC)$ và tam giác $ABC$ vuông tại $B$. Gọi $AH$ là đường cao của tam giác $SAB$. Chứng minh rằng $BC\perp(SAB)$ và $AH\perp(SBC)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I,J$ lần lượt là trung điểm của $AB,BC$. Biết rằng $SA=SC,SB=SD$. Chứng minh rằng $SO\perp(ABCD)$ và $IJ\perp(SBD)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. Mặt bên $(SAB)$ là tam giác đều và $SC=a\sqrt{2}$. Gọi $H,K$ lần lượt là trung điểm $AB,AD$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $SH\perp(ABCD)$.
+	\item Chứng minh rằng $AC\perp SK,CK\perp SD$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, mặt bên $SAB$ là tam giác đều, $SCD$ là tam giác vuông cân đỉnh $S$. Gọi $I, J$ lần lượt là trung điểm các cạnh $AB, CD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh $SI\perp(SCD),SJ\perp(SAB)$.
+	\item Gọi $H$ là hình chiếu của $S$ lên $IJ$. Chứng minh $SH\perp AC$.
+	\item Gọi $M$ là điểm thuộc $CD$ sao cho $BM\perp SA$. Xác định độ dài $AM$ theo $a$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có $SA\perp(ABCD)$, $SA=a$, đáy $ABCD$ là hình thang vuông đường cao $AB=BC=a,AD=2a$ và $M$ là trung điểm $AD$.
+Chứng minh tam giác $SDC$ vuông tại $C$.}
+\cau{Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và tam giác $ABC$ không vuông. Gọi $H,K$ lần lượt là trực tâm của tam giác $ABC$ và $SBC$. Chứng minh rằng $AH,SK,BC$ đồng quy và $SC\perp(BHK)$, $HK\perp(SBC)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, $SA$ vuông góc với đáy. Gọi $H,I,K$ lần lượt là hình chiếu của $A$ lên $SB,SC,SD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $CD\perp(SAD)$ và $BD\perp(SAC)$.
+	\item Chứng minh rằng $SC\perp(AHK)$ và $I$ thuộc $(AHK)$.
+	\item Chứng minh $HK\perp AI$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, $SO\perp(ABCD)$. Gọi $E$ là điểm đối xứng với $D$ qua trung điểm $I$ của $SA$. Gọi $M,N$ lần lượt là trung điểm $AE$ và $BC$. Chứng minh rằng $MN\perp BD$. }
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp(ABCD)$ và $SA=a\sqrt{2}$. Dựng đường cao $AH$ của tam giác $SAB$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $3SH=2SB$.
+	\item Gọi $(\alpha)$ là mặt phẳng qua $A$ và vuông góc $SB$. Xác định thiết diện tạo bởi $(\alpha)$ và hình chóp.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $B$, biết $AB=BC=a$, $AD=2a$ và $SA$ vuông góc với $(ABCD)$, $SA=2a$. Gọi $M$ là điểm nằm trên $AB$. Gọi $(\alpha)$ và mặt phẳng qua $M$ và vuông góc $AB$. Xác định diện tích thiết diện tạo bởi $(P)$ và hình chóp. Thiết diện đó là hình gì?}
+\cau{Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$ và $SA=SB=SC=b$. Gọi $G$ là trọng tâm tam giác $ABC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $SG\perp(ABC)$. Xác định giá trị $SG$. Từ đó có được hình chóp đều là hình chóp có đáy là tứ giác đều, các cạnh bên bằng nhau và hình chiếu từ đỉnh xuống đáy là tâm của đa giác đáy.
+	\item Xét mặt phẳng $(P)$ đi qua $A$ và vuông góc với đường thẳng $SC$. Tìm hệ thức liên hệ giữa $a$ và $b$ để $(P)$ cắt $SC$ tại $C_1$ nằm giữa $S$ và $C$.
+\end{enumerate}}
+\cau{Cho tứ diện $S.ABC$ có $ABC$ là tam giác vuông cân tại $B$, $AB=a$, $SA$ vuông góc với đáy và $SA=a\sqrt{3}$. Gọi $M$ là điểm tuỳ ý trên cạnh $AB$ sao cho $AM=x~(0<x<a)$. Gọi $(\alpha)$ là mặt phẳng qua $M$ và vuông góc với $AB$. Xác định $x$ để diện tích thiết diện tạo bởi $(\alpha)$ và hình chóp đạt giá trị lớn nhất.}\hfill
+\hetbt
+%======================================================
+%======================================================
+%======================================================
+\section{Góc giữa đường thẳng và mặt phẳng}
+\bddoan
+\subsection{Phép chiếu vuông góc và định lý ba đường vuông góc}
+\begin{dn}
+\chiac{\tl Cho đường thẳng $d$ vuông góc với mặt phẳng $(\alpha)$. Phép chiếu song song với đường thẳng $d$ lên mặt phẳng $(\alpha)$ được gọi là \textit{phép chiếu vuông góc} lên $(\alpha)$.\\
+	\tl Hình chiếu của đường thẳng $\tg$ lên mặt phẳng $(\alpha)$ là
+	đường thẳng đi qua hình chiếu $A’$ và $B’$ của điểm $A$ và $B$ nằm trên đường thẳng $\tg$ lên mặt phẳng $(\alpha)$.}
+{\hve{[scale=.9]\tkzDefPoints{0/0/A, 4.2/0/B, 3.2/-1.5/C, -1/-1.5/D}
+		\tkzDrawPolygon(A,B,C,D)
+		\tkzMarkAngle[size=.8](C,D,A)
+		\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}
+		\draw (3,1.5)--(3,-0.8);\draw[dashed](3,-1.5)--(3,-0.8);
+		\draw (3,-2.5)--(3,-1.5);
+		\draw[\maudt] (0,1.69)--(2.25,0.83);
+		\draw[\maudt] (0,-1)--(2,-0.5); \draw[dashed] (0.5,1.5)--(0.5,-0.87);
+		\draw[dashed] (1.8,1)--(1.8,-0.55);
+		\node[above right] at (3,1.5) {$d$};
+		\node[above] at (0.5,1.5) {$A$};\node[above] at (1.8,1) {$B$};
+		\node[below] at (0.5,-0.87) {$A'$};\node[below] at (1.8,-0.55) {$B'$};}}
+\end{dn}
+\begin{dl}[title={Định lý \thetcbcounter (Định lý ba đường vuông góc)}]
+Cho đường thẳng $a$ nằm trong mặt phẳng $(\alpha)$ và $b$ là đường thẳng không thuộc $(\alpha)$ và không vuông góc với $(\alpha)$. Gọi $b’$ là hình chiếu vuông góc của $b$ trên $(\alpha)$. Khi đó $a$ vuông góc với $b$ khi và chỉ khi $a$ vuông góc với $b’$.
+\end{dl}
+\subsection{Góc giữa đường thẳng và mặt phẳng}
+\begin{dn}
+Cho đường thẳng $d$ và mặt phẳng $(\alpha)$.
+\begin{enumerate}
+	\item Nếu đường thẳng $d$ vuông góc với mặt phẳng $(\alpha)$ thì ta nói rằng góc giữa đường thẳng $d$ và mặt phẳng $(\alpha)$ bằng $90^\circ$.
+	\item Nếu $d$ không vuông góc với đường thẳng $(\alpha)$ thì góc giữa $d$ và hình chiếu $d’$ của nó trên $(\alpha)$ gọi là góc giữa đường thẳng $d$ và mặt phẳng $(\alpha)$.
+\end{enumerate}
+\end{dn}
+\noindent\begin{minipage}{8cm}
+\vspace*{-.5cm}\tl Khi $d$ không vuông góc với $(\alpha)$ và $d$ cắt $(\alpha)$ tại $O$, ta lấy điểm $A$ tuỳ ý trên $d$ khác với $O$. Gọi $H$ là hình chiếu vuông góc của $A$ lên $(\alpha)$ và $\varphi $ là góc giữa $d$ và $(\alpha)$ thì $\goc{AOH}=\varphi$.
+\end{minipage}
+\begin{minipage}{6cm}
+\hve{[scale=.7]\tkzDefPoints{0/0/x, 5/0/y, 3.5/-2/z, -1.5/-2/t, -0.5/1.8/d, 4.7/-2.3/d', 0.5/1/A, 0.5/-1.5/H, 3.02/-0.98/O}
+	\tkzInterLL(d,d')(y,z)\tkzGetPoint{m}
+	\tkzDrawSegments[dashed](m,O)
+	\tkzDrawSegments(A,H H,O d,O d',m)
+	\tkzDrawPolygon(x,y,z,t)
+	\tkzMarkAngle[size=.8](z,t,x)
+	\tkzLabelAngle[pos=.5](z,t,x){$\alpha$}
+	\tkzLabelPoints[above](d)\tkzLabelPoints[above right](O)
+	\tkzLabelPoints[above right=-2pt](A)\tkzLabelPoints[left](H)
+	\tkzMarkAngle[size=.5](A,O,H)
+	\tkzLabelAngle[pos=.7](A,O,H){$\varphi$}
+	\tkzMarkRightAngle[size=.2](A,H,O)}
+\end{minipage}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Hình chiếu vuông góc của $S$ lên mặt phẳng $(ABCD)$ là trung điểm $M$ của $AB$. Biết rằng $SA=AB$. Xác định góc giữa hai đường  thẳng $SC$ và mặt phẳng $(ABCD)$.
+\end{bt}
+\loigiai{Theo giả thiết, vì $M$ là hình chiếu của $S$ lên $(ABCD)$
+
+\noindent\begin{minipage}{9cm}
+nên $(SC,(ABCD))=(SC,CM)=\goc{SCM}$.
+
+Xét tam giác $MDC$ có $CM=\sqrt{DM^2+DC^2}=\dfrac{a\sqrt{5}}{2}$.\\[5pt]
+Xét tam giác $SMA$ có $SM=\sqrt{SA^2-AM^2}=\dfrac{a\sqrt{3}}{2}$.\\[5pt]
+Trong tam giác $SMC$ vuông tại $M$ có 
+$$\tan\goc{SCM}=\dfrac{SM}{MC}=\dfrac{\sqrt{3}}{\sqrt{5}}\Rightarrow\goc{SCM}\approx42^\circ.$$
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.65]\tkzDefPoints{0/0/A, 5/-.5/B, 3/-2/C, -2/-1.5/D, -1/-0.75/M, -1/5/S}
+	\tkzDrawSegments(S,B S,C S,D B,C C,D)
+	\tkzDrawSegments[dashed](S,A S,M A,B A,D M,C)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above right](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[below left](D)\tkzLabelPoints[above left=-2pt](M)
+	\tkzMarkAngle[size=.7](S,C,M)
+	\tkzMarkRightAngles[size=.4](S,M,A S,M,C)
+	\tkzDrawPoints[size=3pt,black](S,A,B,C,D,M)}
+\end{minipage}\hspace*{5cm}}\vspace*{.25cm}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$, cạnh $a$, $\goc{BAD}=120^\circ$. Gọi $H$ là trung điểm $OA$, biết rằng $SH$ vuông góc với $(ABCD)$ và $SH=a\sqrt{2}$.
+\begin{enumerate}
+	\item Xác định góc giữa $SD$ và $BH$.
+	\item Xác định góc tạo bởi $SB$ với mặt phẳng $(SAC)$.
+	\item Xác định góc tạo bởi $SA$ và mặt phẳng $(SBD)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\hve{[scale=.7]\tkzDefPoints{0/0/A, 5/-.5/B, 3/-2.5/C, -2/-2/D}
+		\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+		\tkzDefMidPoint(A,O)\tkzGetPoint{H}
+		\coordinate(S) at($(H)+(0,6)$);
+		\tkzDefMidPoint(O,C)\tkzGetPoint{P}
+		\coordinate (K) at ($(S)!2.5/4!(O)$);
+		\tkzDrawSegments(S,B S,C S,D B,C C,D)
+		\tkzDrawSegments[dashed](S,A A,B A,D S,H A,C B,D H,B S,O D,P S,P A,K)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-4pt](A)
+		\tkzLabelPoints[right](B)\tkzLabelPoints[below right](C)
+		\tkzLabelPoints[below left](D)\tkzLabelPoints(O)
+		\tkzLabelPoints[below left=-4pt](H)
+		\tkzLabelPoints[above right=-3pt](P)
+		\tkzLabelPoints[above left=-4pt](K)
+		\tkzMarkRightAngles[size=.2](D,O,A A,K,O S,H,O)
+		\tkzDrawPoints[size=3pt,black](S,A,B,C,D,K,O,P,H)}
+\begin{enumerate}
+\item Trong mặt phẳng $(ABCD)$, gọi $P$ là trung điểm $OC$, ta dễ dàng chứng minh được $BH\ssong DP$. Do đó $(SD,BH)=(SD,DP)$.
+	
+	Vì $ABCD$ là hình thoi và $\goc{DAC}=120^\circ$, khi đó tam giác $ADC$ đều cạnh $a$.
+	Với $O$ là trung điểm $AC$ khi đó $$OP=\dfrac{a}{4},DO=\dfrac{a\sqrt{3}}{2}\Rightarrow DP=DH=\sqrt{DO^2+OP^2}=\dfrac{a\sqrt{13}}{4}.$$
+	Xét tam giác $SHD$ vuông tại $H$ có $$SD=\sqrt{SH^2+HD^2}=\dfrac{3a\sqrt{5}}{4}.$$
+	Xét tam giác $SHP$ vuông tại $H$ có
+	$$SP=\sqrt{SH^2+HP^2}=\dfrac{3a}{2}.$$
+	Áp dụng định lý hàm số $\cos$ trong tam giác $SDP$ ta có
+	$$\cos\goc{SDP}=\dfrac{SD^2+DP^2-SP^2}{2SD.DP}=\dfrac{11}{3\sqrt{65}}\Rightarrow\goc{SDP}\approx63^\circ$$
+\item Vì $ABCD$ là hình thoi nên $OB\perp AC$, mặt khác $SH\perp OB$, do đó $OB\perp(SAC)$.
+	Gọi $\varphi$ là góc tạo bởi $SB$ và $(SAC)$, khi đó $$\varphi=(SB,(SAC))=(SB,SO)=\goc{BSO}.$$
+	Dễ dàng chứng minh được $HB=DP$, do đó $$SD=SB=\dfrac{3a\sqrt{5}}{4},DO=OB=\dfrac{a\sqrt{3}}{2}.$$
+	Trong tam giác $SOB$ vuông tại $O$ có $$\sin\goc{OSB}=\dfrac{OB}{SB}=\dfrac{\dfrac{a\sqrt{3}}{2}}{\dfrac{3a\sqrt{5}}{4}}=\dfrac{2}{\sqrt{15}}\Rightarrow\varphi\approx31^\circ.$$
+\item Trong mặt phẳng $SAC$, gọi $K$ là hình chiếu của $A$ lên $SO$. Vì $BD\perp SH,BD\perp AC$ nên $BD\perp(SAC)$, do đó $AK\perp BD$.
+	Mặt khác, vì $AK\perp SO,SO\cap DB=O$ nên $AK\perp(SDB)$.
+	
+	Gọi $\alpha$ là góc tạo bởi $SA,(SDB)$, khi đó $$\alpha=(SA,(SDB))=(SA,SK)=\goc{SAO}.$$
+	Từ giả thiết, $SH$ là đường trung trực của $AO$, do đó tam giác $SAO$ cân tại $S$ và $$SO=SA=\sqrt{SH^2+HO^2}=\dfrac{a\sqrt{33}}{4}.$$
+	Áp dụng định lý hàm số $\cos$ trong tam giác $ASO$ có
+	$$\cos\goc{ASO}=\dfrac{SA^2+SO^2-AO^2}{2SA.SO}=\dfrac{31}{33}\Rightarrow\alpha=\goc{ASO}\approx20^\circ.\vspace*{-.5cm}$$
+\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $B$ với $AB=BC=2a$, $AD=3a$. Biết rằng hình chiếu của $S$ lên mặt phẳng $(ABCD)$ là điểm $H$ nằm trên $AB$ với $AH=2BH$ và $SH=a\sqrt{3}$.
+\begin{enumerate}
+	\item Xác định góc tạo bởi $SD$ và $(ABCD)$.
+	\item Xác định góc tạo bởi $SC$ và $(SHD)$.
+	\item Xác định góc tạo bởi $SB$ và $(SHD)$.
+	\item Xác định góc tạo bởi $BC$ và $(SHD)$.
+\end{enumerate}
+\end{bt}
+\loigiai{
+	
+\vspace*{-.5cm}\begin{minipage}{9cm}
+\hve{[scale=.85]\tkzDefPoints{0/0/A, 6/0/D, 2/-2/B, 5.5/-2/C, 1/5/S}
+	\coordinate (H) at ($(B)!1/3!(A)$);
+	\coordinate (K) at ($(H)!1/3!(D)$);
+	\tkzInterLL(H,D)(B,C)\tkzGetPoint{P}
+	\tkzDefLine[parallel=through B](C,K)\tkzGetPoint{z}
+	\tkzInterLL(B,z)(P,H)\tkzGetPoint{M}
+	\coordinate (N) at ($(S)!1/3!(A)$);
+	\tkzDrawSegments(S,A S,B S,C S,D A,B B,C C,D S,H H,P B,P B,M S,M)
+	\tkzDrawSegments[dashed](A,D C,K S,K H,D)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[below](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[above right=-2pt](H)
+	\tkzLabelPoints[left](P)\tkzLabelPoints(K)
+	\tkzLabelPoints[above left](M)
+	\tkzMarkRightAngles[size=.2](S,H,B C,K,D B,M,P D,A,B A,B,C)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,P,M,H,K)}
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{[scale=1.4]\tkzDefPoints{0/0/A, 3/0/D, 2/-2/C, 0/-2/B}
+	\coordinate (H) at ($(B)!1/3!(A)$);
+	\tkzDefPointBy[projection=onto H--D](C)\tkzGetPoint{K}
+	\tkzDrawSegments(A,B B,C C,D D,A C,K H,D H,C)
+	\tkzLabelPoints[above left](A)
+	\tkzLabelPoints[below left](B)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[above right](D)\tkzLabelPoints[left](H)
+	\tkzLabelPoints[above](K)
+	\tkzMarkRightAngles[size=.2](D,A,B A,B,C C,K,H)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,H,K)}
+\end{minipage}
+\begin{enumerate}
+\item Vì $H$ là hình chiếu của $S$ lên $(ABCD)$ nên $(SD,(ABCD))=(SD,HD)=\goc{SDH}$.
+	
+	Xét tam giác $AHD$ vuông tại $A$ ta có
+	$$HD=\sqrt{AD^2+AH^2}=\sqrt{(3a)^2+\left(\dfrac{4a}{3}\right)^2}=\dfrac{a\sqrt{97}}{3}.$$
+	Trong tam giác $SHD$ vuông tại $H$ có
+	$$\tan\goc{SDH}=\dfrac{SH}{HD}=\dfrac{a\sqrt{3}}{\dfrac{a\sqrt{97}}{3}}=\dfrac{3\sqrt{291}}{97}\Rightarrow(SD,(ABCD))=\goc{SDH}\approx28^\circ.$$
+\item Trong mặt phẳng $(ABCD)$, gọi $K$ là hình chiếu của $C$ lên $HD$. Khi đó ta chứng minh được $CK\perp(SHD)$. Do đó $$(SC,(SHD))=(SC,SK)=\goc{CSK}.$$ Xét hình thang $ABCD$, ta có 
+	$$\begin{aligned}[t]
+		S_{ABCD}=S_{AHD}+S_{DHC}+S_{HBC}&\Rightarrow S_{DHC}=S_{ABCD}-S_{AHD}-S_{HBC}\\
+		&\Rightarrow S_{DHC}=\dfrac{1}{2}CK.HD=\dfrac{7a^2}{3}\Rightarrow CK=\dfrac{14a}{\sqrt{97}}.
+		\end{aligned}$$
+	Trong tam giác $BHC$ có $HC=\dfrac{2a\sqrt{10}}{3}$.
+	Xét tam giác $SKC$ vuông tại $K$ có $$\sin\goc{KSC}=\dfrac{KC}{SC}=\dfrac{\dfrac{14a}{\sqrt{97}}}{\dfrac{a\sqrt{67}}{3}}=\dfrac{42\sqrt{6499}}{6499}\Rightarrow\goc{KSC}=31^\circ.$$
+\item Trong mặt phẳng $(ABCD)$, gọi $P$ là giao điểm giữa $DH$ và $BC$, từ $B$ dựng $BM$ vuông góc với $DP$ tại $M$, khi đó $BM\ssong CK$, hay $BM\perp(SHD)$. Điều này kéo theo 	
+	$$(SB,(SHD))=(SB,SM)=\goc{BSM}.$$
+	Vì $\tg AHD\sim\tg BHP$ nên $$\dfrac{PB}{AD}=\dfrac{BH}{AH}=\dfrac{1}{2}\Rightarrow PB=\dfrac{AD}{2}=\dfrac{3BC}{4}.$$
+	Vì $BM\ssong CK$, nên $$\dfrac{MB}{CK}=\dfrac{PB}{PC}\Rightarrow MB=\dfrac{PB}{PC}.CK=\dfrac{6a}{\sqrt{97}}.$$
+	Xét tam giác $SHB$ vuông tại $H$ có $$SB=\sqrt{SH^2+HB^2}=\dfrac{a\sqrt{31}}{3}.$$
+	Trong tam giác $SMB$ vuông tại $M$ có
+	$$\cos\goc{SBM}=\dfrac{BM}{SB}=\dfrac{18\sqrt{3007}}{3007}\Rightarrow\goc{SBM}\approx19^\circ.$$
+\item Dễ có $(BC,(SHHD))=(CP,PK)=\goc{CPK}$. Trong tram giác $PBH$ có 
+	$$\tan\goc{HPB}=\dfrac{HB}{PB}=\dfrac{\dfrac{2a}{3}}{\dfrac{3a}{2}}=\dfrac{4}{9}\Rightarrow\goc{BPH}\approx24^\circ.\vspace*{-.5cm}$$	
+\end{enumerate}}\vspace*{-.25cm}
+\hetdoan
+\btap
+\luidong\cau{Cho hình vuông $ABCD$ và tam giác đều $SAB$ không nằm trong mặt phẳng $(ABCD)$. Biết rằng hình chiếu vuông góc của $S$ lên $(ABCD)$ trùng với trung điểm $H$ của $AB$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định góc hợp bởi $SC$ và $(ABCD)$.
+	\item Xác định góc hợp bởi $SB$ và $(SAD)$.
+	\item Xác định góc hợp bởi $SH$ và $(SCD)$. 
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, tâm $O$. Hình chiếu của $S$ lên $(ABCD)$ trùng $O$. Gọi $M,N$ lần lượt là trung điểm $SA,BC$. Xác định góc tạo bởi $MN$ và $(SBD)$ biết rằng góc giữa $MN$ và $(ABCD)$ là $60^\circ$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA$ vuông góc với đáy và $SA=a\sqrt{2}$. Xác định góc giữa $SC$ và $(SAB)$, $AC$ và $(SBC)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a, SA=a\sqrt{6}$ và vuông góc với đáy. Xác định góc tạo bởi
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $SC$ và $(ABCD)$.
+	\item $SC$ và $(SAB)$.
+	\item $SB$ và $(SAC)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$ vuông tại $C$, $SA$ vuông góc với đáy. Biết rằng $SA=AC=a,AB=2a$. Xác định góc tạo bởi:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $SA,SC,SB$ với mặt phẳng $(ABC)$.
+	\item $BC,BA,BS$ với mặt phẳng $(SAC)$.
+	\item $CH,CA,CB,CS$ với mặt phẳng $(SAB)$ với C$H$ là đường cao trong tam giác $ABC$.
+	\item $AK,AS,AC$ với mặt phẳng $(SBC)$ với $AK$ là đường cao trong tam giác $SAC$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA$ vuông góc với đáy và $SA=a\sqrt{2}$. Xác định góc giữa:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $SC$ và mặt phẳng $(ABCD)$.
+	\item $SC$ và mặt phẳng $(SAB)$.
+	\item $SB$ và mặt phẳng $(SAC)$.
+	\item $SB$ và $CM$ với $M$ là trung điểm $AD$.
+	\item $SC$ và $DN$ với $N$ là điểm nằm trên $BC$ thoả mãn $BN=2NC$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, hình chiếu vuông góc của $S$ lên mặt phẳng $(ABCD)$ là trọng tâm $G$ của tam giác $ABD$, biết rằng $SG=2a$. Xác định góc tạo bởi:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $SA$ và $DB$.
+	\item $SC$ và mặt phẳng $(ABCD)$.
+	\item $AD$ và mặt phẳng $(SAC)$.
+	\item $SD$ và mặt phẳng $(ABCD)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A,B$ và $AB=BC=a$, $AD=2a$. Cạnh $SA$ vuông góc với đáy là $SA=a\sqrt{2}$. Xác định góc giữa:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $SC$ và mặt phẳng $(SAB)$.
+	\item $SD$ và mặt phẳng $(SAC)$.
+	\item $AC$ và mặt phẳng $(SAD)$.
+\end{enumerate}}
+\hetbt
+%======================================================
+%======================================================
+%======================================================
+\section{Hai mặt phẳng vuông góc}
+\bddoan
+\subsection{Góc giữa hai mặt phẳng}
+\begin{dn}
+	Cho hai mặt phẳng $(\alpha)$ và $(\beta)$. Trên hai mặt phẳng lần lượt lấy các đường thẳng $a,b$ tương ứng vuông góc với $(\alpha)$ và $(\beta)$. góc giữa hai đường thẳng $a,b$ được gọi là \textit{góc giữa $(\alpha)$ và $(\beta)$}.
+\end{dn}
+\noindent\begin{minipage}{9cm}
+\vspace*{-2cm}\tl Giả sử $(\alpha),(\beta)$ cắt nhau theo giao tuyến $\tg$. Trên $\tg$ xác định điểm $O$, dựng lần lượt hai đường thẳng $a\subset(\alpha),b\subset(\beta)$ qua $O$ vuông góc với $\tg$, khi đó góc giữa $(a,b)$ là góc giữa $(\alpha),(\beta)$. Giả sử $\varphi=((\alpha),(\beta))$, khi đó $0\leq\varphi\leq90^\circ$.
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C,-1/-1.5/D, 1/2/x, 0/0.5/y, 2/-3.5/z, 3/-2/t, 0/-1/k, 3/-1/l, 0.5/0.66/q, 2.08/-2.49/e}
+	\tkzInterLL(x,t)(A,B)\tkzGetPoint{u}
+	\tkzInterLL(x,t)(C,D)\tkzGetPoint{v}
+	\tkzInterLL(y,z)(A,B)\tkzGetPoint{p}
+	\tkzInterLL(y,z)(C,D)\tkzGetPoint{n}
+	\tkzInterLL(k,l)(y,z)\tkzGetPoint{k1}
+	\tkzInterLL(k,l)(u,n)\tkzGetPoint{k2}
+	\tkzInterLL(q,e)(C,D)\tkzGetPoint{q1}
+	\tkzInterLL(q,e)(u,n)\tkzGetPoint{q2}
+	\tkzInterLL(k,l)(q,e)\tkzGetPoint{O}
+	\tkzDrawSegments(A,p u,B B,C C,D D,A x,y y,z z,t t,v x,u k,k1 k2,l q,q2 q1,e)
+	\tkzDrawLine[add=.3 and 0.3](n,u)
+	\node[below left] at ($(n)!-0.3!(u)$) {$\tg$};
+	\tkzDrawSegments[dashed](u,p u,v k1,k2 q1,q2)
+	\tkzMarkRightAngles[size=.2](k,O,n n,O,e)
+	\tkzMarkAngles[size=.7](C,D,A y,x,t)
+	\tkzLabelAngle[pos=.5](C,D,A){$\alpha$}
+	\tkzLabelAngle[pos=.5](y,x,t){$\beta$}
+	\tkzLabelPoints[above=2pt](O)
+	\node[above] at (q) {$b$};
+	\node[above] at (k) {$a$};}
+\end{minipage}
+\subsection{Góc nhị diện}
+\begin{dn}
+	Hình gồm hai nửa mặt phẳng $(\alpha),(\beta)$ có chung bờ $\tg$ được gọi là \textit{góc nhị diện}, ký hiệu $[\alpha,\tg,\beta]$. Đường thẳng $\tg$ và các nửa mặt phẳng $(\alpha),(\beta)$ tương ứng được gọi là \textit{cạnh} và \textit{mặt} của góc nhị diện.
+\end{dn}
+\noindent\begin{minipage}{9cm}
+	\vspace*{-1cm}\tl Từ một điểm $O$ thuộc cạnh $\tg$ của góc nhị diện $[\alpha,\tg,\beta]$, dựng các tia $Oa,Ob$ tương ứng thuộc $(\alpha),(\beta)$ và vuông góc với $\tg$. Góc $\goc{aOb}$ được gọi là \textit{góc phẳng của góc nhị diện $[\alpha,\tg,\beta]$}. Hơn nữa, số đo của góc phẳng $[\alpha,\tg,\beta]$ không phụ thuộc vào vị trí của điểm $O$.
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{[scale=.9]\tkzDefPoints{0/0/A, 2.5/0/B, 1.5/-1.5/C, -1/-1.5/D, -0.5/2.5/x, -1.5/1/y, -0.85/1.16/a, -0.47/-0.71/O, 1.43/-0.71/b}
+	\tkzDrawSegments(B,C C,D A,B A,x x,y y,D a,O O,b)
+	\tkzMarkAngles[size=.7](y,x,A A,B,C)
+	\tkzLabelAngle[pos=.5](y,x,A){$\alpha$}
+	\tkzLabelAngle[pos=.5](A,B,C){$\beta$}
+	\tkzDrawLine[add=.3 and .3](D,A)
+	\node[left] at ($(D)!-0.28!(A)$) {$\tg$};
+	\node[above] at (b) {$b$};
+	\node[right] at (a) {$a$};
+	\tkzLabelPoints[below right](O)
+	\tkzMarkRightAngles[size=.2](A,O,b a,O,A)}
+\end{minipage}\vspace*{-.3cm}
+\begin{chuy}
+\begin{enumerate}
+	\item Đặt $\gamma=[\alpha,\tg,\beta]$, khi đó $0\leq\gamma\leq180^\circ$. Nếu $\gamma$ nhọn thì $\gamma=((\alpha),(\beta))$.
+	\item Với hai điểm $M,N$ không thuộc $\tg$, ta ký hiệu $[M,\tg,N]$ là góc nhị diện có cạnh $\tg$ và các mặt tương ứng chứa $M,N$.
+\end{enumerate}
+\end{chuy}
+\subsection{Hai mặt phẳng vuông góc}
+\begin{dn}
+	Hai mặt phẳng được gọi là \textit{vuông góc nhau} nếu góc giữa chúng bằng $90^\circ$. Hai mặt phẳng $(\alpha),(\beta)$ vuông góc nhau được ký hiệu $(\alpha)\perp(\beta)$.
+\end{dn}
+Định lý sau cho ta điều kiện cần và đủ để  vuông góc nhau.
+\begin{dl}
+Điều kiện cần và đủ để  vuông góc với nhau là mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia.
+\end{dl}
+\begin{hqua}
+\begin{enumerate}
+	\item  Nếu  vuông góc với nhau thì bất cứ đường thẳng nào nằm trong mặt phẳng này và vuông góc với giao tuyến thì cũng vuông góc với mặt phẳng kia.
+	\item  Cho hai mặt phẳng $(\alpha)$ và $(\beta)$ vuông góc với nhau. Nếu từ một điểm thuộc mặt phẳng $(\alpha)$ ta dựng một đường thẳng vuông góc với mặt phẳng $(\beta)$ thì đường thẳng này nằm trong mặt phẳng $(\alpha)$.
+\end{enumerate}
+\end{hqua}
+\begin{dl}
+	Nếu hai mặt phẳng cắt nhau và cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó.
+\end{dl}
+\subsection{Một số hình lăng trụ đặc biệt}
+\begin{dn}
+\begin{minipage}{10cm}
+	\tl \textit{Hình lăng trụ đứng} là hình lăng trụ có các cạnh bên vuông góc với các mặt đáy. Độ dài các cạnh bên được gọi là chiều cao của hình lăng trụ đứng.
+	\begin{itemize}
+		\item Hình lăng trụ đứng có đáy là tam giác, tứ giác, ngũ giác,... được gọi là hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác, hình lăng trụ đứng ngũ giác,...
+		\item Hình lăng trụ đứng có đáy là một đa giác đều được gọi là \textit{hình lăng trụ đều}.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{3.6cm}
+	\hve{[scale=.7]\hspace*{.5cm}\def\x{0},\def\y{4.5}
+		\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C, 1/-1/D}
+		\coordinate (A') at ($(A)+(\x,\y)$);
+		\coordinate (B') at ($(B)+(\x,\y)$);
+		\coordinate (C') at ($(C)+(\x,\y)$);
+		\coordinate (D') at ($(D)+(\x,\y)$);
+		\tkzDrawPolygon(A',B',C',D')
+		\tkzDrawSegments(A,A' B,B' C,C' D,D' A,D D,C C,B)
+		\tkzDrawSegments[dashed](A,B)}
+\end{minipage}\vspace*{.15cm}
+\begin{itemize}
+	\item Hình lăng trụ đứng có đáy là hình bình hành được là \textit{hình hộp đứng}.
+	\item Hình lăng trụ đứng có đáy là hình chữ nhật được gọi là \textit{hình hộp chữ nhật}.
+	\item Hình lăng trụ đứng có đáy là hình vuông và các mặt bên đều là hình vuông được gọi là \textit{hình lập phương}.
+\end{itemize}
+\end{dn}
+\subsection{Hình chóp đều và hình chóp cụt đều}
+\begin{dn}
+\begin{minipage}{10cm}
+	\tl Một hình chóp được gọi là \textit{hình chóp đều} nếu nó có đáy là một đa giác đều và có chân đường cao trùng với tâm của đa giác đáy.
+	\begin{itemize}
+		\item Hình chóp đều có các mặt bên là những tam giác cân bằng
+		nhau. Các mặt bên tạo với mặt đáy các góc bằng nhau.
+		\item Các cạnh bên của hình đều tạo với mặt đáy các góc bằng nhau.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{3.6cm}
+	\hve{[scale=.8]\hspace*{.3cm}\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C, 2.33/4/S}
+		\tkzDefMidPoint(A,B)\tkzGetPoint{x}
+		\tkzDefMidPoint(A,C)\tkzGetPoint{y}
+		\tkzInterLL(C,x)(B,y)\tkzGetPoint{O}
+		\tkzDrawSegments(S,A S,B S,C A,C C,B)
+		\tkzDrawSegments[dashed](S,O A,B O,A O,B O,C)
+		\tkzMarkRightAngles[size=.2](S,O,A S,O,B S,O,C)
+		\tkzMarkSegments[mark=||](S,A S,B S,C)}
+\end{minipage}
+\end{dn}
+\begin{dn}
+\begin{minipage}{10cm}
+	\tl Phần của hình chóp đều nằm giữa các đáy và một thiết diện song song với đáy và cắt các cạnh bên của hình chóp đều được gọi là \textit{hình chóp cụt đều}.
+	\begin{itemize}
+		\item Các mặt bên của hình chóp cụt đều là các hình thang cân, hai đáy là hai đa giác đều đồng dạng.
+		\item Đoạn thẳng nối hai tâm của đáy được gọi là đường cao của hình chóp cụt đều. Độ dài đường cao được gọi là chiếu cao của hình chóp cụt đều.
+	\end{itemize}
+\end{minipage}
+\begin{minipage}{3.6cm}
+	\hve{[yscale=.5,scale=.9]\hspace*{.3cm}
+		\tkzDefPoint(0:2){A1}
+		\tkzDefPoint(60:2){A2}
+		\tkzDefPoint(120:2){A3}
+		\tkzDefPoint(180:2){A4}
+		\tkzDefPoint(240:2){A5}
+		\tkzDefPoint(300:2){A6}
+		\tkzDefPoints{0/0/O, 0/8/S}
+		\coordinate (B1) at ($(A1)!1.5/3!(S)$);
+		\tkzDefLine[parallel=through B1](A1,A2)\tkzGetPoint{x1}
+		\tkzInterLL(B1,x1)(S,A2)\tkzGetPoint{B2}
+		\tkzDefLine[parallel=through B2](A2,A3)\tkzGetPoint{x2}
+		\tkzInterLL(B2,x2)(S,A3)\tkzGetPoint{B3}
+		\tkzDefLine[parallel=through B3](A3,A4)\tkzGetPoint{x3}
+		\tkzInterLL(B3,x3)(S,A4)\tkzGetPoint{B4}
+		\tkzDefLine[parallel=through B4](A4,A5)\tkzGetPoint{x4}
+		\tkzInterLL(B4,x4)(S,A5)\tkzGetPoint{B5}
+		\tkzDefLine[parallel=through B5](A5,A6)\tkzGetPoint{x5}
+		\tkzInterLL(B5,x5)(S,A6)\tkzGetPoint{B6}
+		\tkzDrawSegments(B1,A1 B4,A4 B5,A5 B6,A6 A4,A5 A5,A6 A6,A1 B1,B4 B2,B5 B3,B6)
+		\tkzDrawSegments[dashed](B2,A2 B3,A3 A1,A2 A2,A3 A3,A4 A1,A4 A2,A5 A3,A6)
+		\tkzDrawPolygon(B1,B2,B3,B4,B5,B6)
+		\draw[dashed] (0,0)--(0,4);}	
+\end{minipage}
+\end{dn}
+\newpage\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông
+
+\noindent\begin{minipage}{9.25cm}
+	\vspace*{-2cm}tại $C$. Tam giác $SAC$ là tam giác đều và nằm trong mặt phẳng vuông góc với $(ABC)$. Gọi $I$ là trung điểm $SC$. Chứng minh $(SBC)\perp(SAC)$ và $(ABI)\perp(SBC)$.
+\end{minipage}
+\begin{minipage}{5cm}
+	\vspace*{-1cm}\hve{[scale=.7]\def\x{2}
+		\tkzDefPoints{0/0/A, 5/0/B, \x/-1.4/C, {\x/2}/3.6/S}
+		\tkzDefMidPoint(A,C)\tkzGetPoint{H}
+		\tkzDefMidPoint(S,C)\tkzGetPoint{I}
+		\tkzDrawSegments(S,A S,B S,C S,H A,C C,B A,I I,B)
+		\tkzDrawSegments[dashed](A,B)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+		\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+		\tkzLabelPoints[below left](H)\tkzLabelPoints[above right](I)
+		\tkzMarkRightAngles[size=.2](S,H,C A,C,B A,I,C)
+		\tkzDrawPoints[size=2pt,black](S,A,B,C,I,H)}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $H$ là trung điểm $AC$, theo giả thiết tam giác $SAC$ đều nên $SH\perp AC$. Mặt khác, vì $(SAC)\perp(ABC)$ nên $SH\perp(ABC)$
+\begin{itemize}
+	\item Vì $SH\perp(ABC)$ nên $SH\perp BC$.
+	Lại có $BC\perp AC$ và $AC\cap SH=H$ nên $BC\perp(SAC)$, hay $(SBC)\perp(SAC)$.
+	\item Vì $BC\perp(SAC)$ nên $BC\perp AI$. Mặt khác, vì $AI\perp SC,~SC\cap BC$ nên $AI\perp(SBC)$, hay $(SAC)\perp(SBC)$ 
+\end{itemize}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. Biết rằng $SA\perp(ABC)$. Gọi $M,N$ lần lượt là hai điểm trên $BC,SD$ sao cho $MB=\dfrac{a}{2},SN=\dfrac{3a}{4}$. Chứng minh $(SAM)\perp(SMN)$.
+\end{bt}
+\loigiai{Trong mặt phẳng $ABCD$, ta có
+
+\begin{minipage}{9cm}
+	$$\begin{aligned}
+		&MN=\sqrt{NC^2+CM^2}=\dfrac{a\sqrt{5}}{4};\\
+		&AM=\sqrt{AB^2+BM^2}=\dfrac{a\sqrt{5}}{2};\\
+		&AN=\sqrt{AD^2+DN^2}=\dfrac{5a}{4}.
+	\end{aligned}$$
+	Thấy rằng $AM^2+MN^2=AN^2$, do đo tam giác $AMN$ vuông tại $M$. 
+	
+	Ta có, vì $SA\perp MN,MN\perp AM$ và $SA\cap AM=A$ nên $NM\perp(SAM)$. Mặt khác $MN\subset(SMN)$ nên $(SMN)\perp(SAM)$.
+\end{minipage}
+\begin{minipage}{5cm}
+	\hve{[scale=.7]\tkzDefPoints{0/0/A, 4/-.3/B, 2/-1.8/C, -2/-1.5/D, 0/5/S}
+		\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+		\coordinate (N) at ($(D)!3/4!(C)$);
+		\tkzDrawSegments(S,B S,C S,D B,C C,D S,M S,N)
+		\tkzDrawSegments[dashed](S,A A,B A,D A,M M,N A,N)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)
+		\tkzLabelPoints[right](B)\tkzLabelPoints[below right](C)
+		\tkzLabelPoints[below left](D)\tkzLabelPoints[below right](M)
+		\tkzLabelPoints(N)
+		\tkzMarkRightAngles[size=.2](A,M,N S,A,B S,A,D)
+		\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,N)}
+\end{minipage}\hspace*{15cm}}\vspace*{.25cm}
+\begin{bt}
+Cho tứ diện $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, $SA\perp(ABC)$ và $SA=\dfrac{3a}{2}$. Xác định góc giữa hai mặt phẳng $(SBC),(ABC)$ và góc nhị diện $[S,BC,A]$.
+\end{bt}
+\loigiai{Trong mặt phẳng $(ABC)$, gọi $M$ là trung điểm $BC$.
+
+\noindent\begin{minipage}{8.95cm}
+	Ta có $(SCB)\cap(ABC)=BC$. Theo giả thiết, vì $SA\perp(ABC)$ nên $SA\perp BC$. Mặt khác, $ABC$ là tam giác đều nên $AM\perp BC$, do đó $BC\perp(SAM)$.
+	
+	Ta có $(SAM)\cap(ABC)=AM,(SAM)\cap(SBC)=SM$ do đó 
+	$$\begin{aligned}
+		&[S,BC,A]=\goc{SMA},\\
+		&((SBC),(ABC))=(SM,AM).
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{5cm}
+	\vspace*{-1cm}\hve{[scale=.72]\tkzDefPoints{0/0/A, 5/0/B, 3/-1.5/C, 0/4/S}
+		\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+		\tkzDrawSegments(S,A S,B S,C A,C C,B S,M)
+		\tkzDrawSegments[dashed](A,B A,M)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+		\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+		\tkzLabelPoints[below right](M)
+		\tkzDrawPoints[size=2pt,black](S,A,B,C,M)}
+\end{minipage}
+
+\noindent Tam giác $ABC$ đều có $AM=\dfrac{AB\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{2}$. Xét tam giác $SAM$ vuông tại $M$ có
+$$\tan\goc{SMA}=\dfrac{SA}{AM}=\dfrac{\dfrac{3a}{2}}{\dfrac{a\sqrt{3}}{2}}=\sqrt{3}\Rightarrow[S,BC,A]=\goc{SMA}=60^\circ.$$
+Vì $\goc{SMA}$ là góc nhọn nên $((SBC),(ABC))=[S,BC,A]=60^\circ$.}\vspace*{.25cm}
+\begin{bt}
+Cho hình lập phương $ABCD.A'B'C'D$ cạnh $a$. Gọi $O$ là tâm hình vuông $ABCD$.
+\begin{enumerate}
+	\item Xác định góc tạo bởi mặt phẳng $(ABC'D'),(ABCD)$.
+	\item Xác định góc phẳng của các góc nhị diện $[C,BD,C'],[A,BD,C']$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Ta có $(ABCD)\cap(ABC'D')=AB$. Dễ dàng chứng minh được $AB\perp(BB'C'C)$. Vì $(BB'C'C)\cap(ABCD)=BC,(BB'C'C)\cap(ABC'D')=BC'$ nên
+	$$((ABC'D'),(ABCD))=(BC,BC')=45^\circ.$$
+\end{enumerate}
+\begin{minipage}{9cm}
+	\begin{enumerate}[start=2]
+		\item Ta có $(C'BD)\cap(BCD)=BD$. Dễ dàng chứng minh được $BD\perp(CC'O)$.\\[5pt]
+		Ta có $\he{(CC'O)\cap(BC'D)=OC'\\(CC'O)\cap(BCD)=OC}$.\\[5pt]
+		\sr $[C,BD,C']=\goc{C'OC}$.\\
+		Trong mặt phẳng $(ABCD)$ có $$OC=\dfrac{AC}{2}=\dfrac{a\sqrt{2}}{2}.$$
+		Xét tam giác $COC'$ vuông tại $C$ ta có
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{5cm}
+	\hve{[scale=.75]\def\x{0}\def\y{4}
+		\tkzDefPoints{0/0/A, 4/-1/D, 2.5/-3.2/C, -1.5/-2.2/B}
+		\coordinate (A') at ($(A)+(\x,\y)$);
+		\coordinate (B') at ($(B)+(\x,\y)$);
+		\coordinate (C') at ($(C)+(\x,\y)$);
+		\coordinate (D') at ($(D)+(\x,\y)$);
+		\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+		\tkzDrawPolygon(A',B',C',D')
+		\tkzDrawSegments(C,C' B,B' D,D' B,C C,D B,C' C',D)
+		\tkzDrawSegments[dashed](A,A' A,B A,D A,D' B,D A,C O,C')
+		\tkzLabelPoints[above left](A)\tkzLabelPoints[below left](B)
+		\tkzLabelPoints[below right](C)\tkzLabelPoints[right](D)
+		\tkzLabelPoints[above left](A')\tkzLabelPoints[below left](B')
+		\tkzLabelPoints[right](C')\tkzLabelPoints[above right](D')
+		\tkzLabelPoints(O)
+		\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',O)}
+\end{minipage}
+\begin{enumerate}
+	\item []$$\tan\goc{C'OC}=\dfrac{OC}{CC'}=\dfrac{\sqrt{2}}{2}
+	\Rightarrow[C,BD,C']=\goc{C'OC}\approx35^\circ.$$
+	Dễ dàng thấy rằng hai góc nhị diện $[A,BD,C']$ và $[C,BD,C']$ bù nhau, do đó
+	$$[A,BD,C']=180^\circ-[C,BD,C']\approx145^\circ.\vs$$
+\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2a$, $O$ là tâm của đáy. Biết rằng hình chiếu vuông góc của $S$ lên $(ABCD)$ là trung điểm $H$ của $OA$ và $(SD,(ABCD))=60^\circ$. Gọi $M$ là trung điểm $SA$. Xác định góc giữa mặt phẳng $(SCD),(MBC)$ với $(ABCD)$.
+\end{bt}
+\loigiai{Vì $H$ là chân hình chiếu của $S$ lên $(ABCD)$ nên
+$$(SD,(ABCD))=(SD,DH)=\goc{SDH}=60^\circ.$$
+Trong mặt phẳng $(ABCD)$, gọi $P,Q$ lần lượt là hình chiếu của $H$ lên $DC,CQ$, khi đó $PC=CQ=\dfrac{3a}{2},QB=\dfrac{a}{2}$. Xét tam giác $HPD$ có $$HB=\sqrt{HQ^2+QB^2}=\dfrac{a\sqrt{10}}{2}.$$
+Trong tam giác $SHD$ có $SH=HD.\tan\goc{SDH}=\dfrac{a\sqrt{30}}{2}.$
+\hve{\tkzDefPoints{0/0/A, 3.5/-1.3/B, 1/-2.4/C, -2.5/-1.1/D, 4/0/p}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDefMidPoint(A,O)\tkzGetPoint{H}
+	\tkzDefLine[orthogonal=through H](A,p)\tkzGetPoint{z}
+	\coordinate (S) at ($(z)!1/9!(H)$);
+	\tkzDefLine[parallel=through H](A,D)\tkzGetPoint{x}
+	\tkzInterLL(H,x)(C,D)\tkzGetPoint{P}
+	\tkzDefMidPoint(S,A)\tkzGetPoint{M}
+	\tkzDefLine[parallel=through H](A,B)\tkzGetPoint{y}
+	\tkzInterLL(H,y)(B,C)\tkzGetPoint{Q}
+	\tkzInterLL(S,H)(M,C)\tkzGetPoint{I}
+	\tkzDrawSegments(B,C C,D S,B S,C S,D S,P)
+	\tkzDrawSegments[dashed](A,B A,D A,C B,D S,A S,H H,P H,D M,B M,C H,Q I,Q)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-2pt](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints[below](C)
+	\tkzLabelPoints[left](D)\tkzLabelPoints[below](O)		\tkzLabelPoints[below](H)\tkzLabelPoints[left=-2pt](M)
+	\tkzLabelPoints[below right](Q)\tkzLabelPoints[left=0pt](I)
+	\tkzLabelPoints(P)
+	\tkzMarkRightAngles[size=.2](S,H,Q S,H,P S,H,D H,P,D)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,I,P,O,H,Q)}
+\begin{itemize}
+	\item Ta có $(SCD)\cap(ABCD)=DC$.
+	Dễ thấy $HP\perp DC,SH\perp DC$ và $SH\cap HP=H$ nên $DC\perp(SHP)$.
+	Thấy rằng $\he{(SHP)\cap(SDC)=SP\\(SHP)\cap(ABCD)=PH}$, do đó
+	$$((SDC),(ABCD))=(SP,PH)=\goc{SPH}.$$
+	Trong tam giác $SHP$ vuông tại $H$ có
+	$$\tan\goc{SPH}=\dfrac{SH}{PH}=\dfrac{\dfrac{a\sqrt{30}}{2}}{\dfrac{3a}{2}}=\dfrac{\sqrt{30}}{3}\Rightarrow((SDC),(ABCD))=\goc{SPH}\approx68^\circ.$$
+	\item Ta có $(SCB)\cap(ABCD)=BC$.
+	Trong mặt phẳng $(SAC)$, gọi $I$ là giao điểm giữa $SH$ và $CM$.
+	Áp dụng định lý Menelaus trong tam giác $SAH$ có 
+	$$\dfrac{SM}{MA}.\dfrac{AC}{CH}.\dfrac{HI}{IS}=1\Rightarrow
+	\dfrac{HI}{IS}=\dfrac{MA}{SM}.\dfrac{CH}{AC}=\dfrac{3}{4}
+	\Rightarrow IH=\dfrac{3}{7}SH=\dfrac{3a\sqrt{30}}{14}.$$
+	Dễ dàng chứng minh được $(SHQ)\perp BC$.
+	Thấy rằng $\he{(SHQ)\cap(MBC)=IQ\\(SHQ)\cap(ABCD)=HQ}$, do đó
+	$$((MBC),(ABCD))=(IQ,HQ)=\goc{IQH}.$$
+	Xét tam giác $IHQ$ vuông tại $H$ có
+	$$\tan\goc{IQH}=\dfrac{IH}{HQ}=\dfrac{\dfrac{3a\sqrt{30}}{14}}{\dfrac{3a}{2}}=\dfrac{\sqrt{30}}{7}\Rightarrow\goc{IQH}\approx42^\circ.$$
+\end{itemize}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông. Mặt bên $SAB$ là tam giác đều và nằm trong mặt phẳng vuông góc với đáy. Gọi $I$ là trung điểm $AB$, gọi $(P)$ là mặt phẳng chứa $DI$ và vuông góc với $(SBC)$, $M$ là giao điểm giữa $(P)$ và $SC$. Xác định thiết diện tạo bởi mặt phẳng $(P)$ và hình chóp, và tỉ số $\dfrac{CM}{CS}$.
+\end{bt}
+\loigiai{
+\hve{[scale=.8]\tkzDefPoints{0/0/A, 5/0/D, 3.5/-1.5/C, -1.5/-1.5/B, -0.75/5/S}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{I}
+	\coordinate (H) at ($(B)!1/4!(S)$);
+	\tkzInterLL(B,C)(I,D)\tkzGetPoint{P}
+	\tkzInterLL(P,H)(S,C)\tkzGetPoint{M}
+	\fill[color=black!20] (I)--(H)--(M)--(D);
+	\tkzDrawSegments(S,B S,C S,D B,C C,D B,P P,M M,D)
+	\tkzDrawSegments[dashed](S,A A,B A,D S,I D,I I,H I,P)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[right](D)\tkzLabelPoints[below right](C)
+	\tkzLabelPoints[below left](B)\tkzLabelPoints[below](I)
+	\tkzLabelPoints[above left](H)\tkzLabelPoints[left](P)
+	\tkzLabelPoints[above right](M)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,M,H,I,P)}
+Trong mặt phẳng $(SAB)$, từ $I$ dựng $IH$ vuông góc với $SB$ tại $H$\vs $$\Rightarrow\dfrac{1}{IH^2}=\dfrac{1}{SI^2}+\dfrac{1}{IB^2}\Rightarrow IH=\dfrac{a\sqrt{3}}{4}$$
+Dễ dàng chứng minh được $BC\perp(SAB)\Rightarrow BC\perp IH$. Ta có $IH\perp SB,IH\perp BC$, do đó $IH\perp(SBC)$. Điều này kéo theo mặt phẳng $(P)$ qua $ID$ và vuông góc với $(SBC)$ là mặt phẳng $(DIH)$.\\[5pt]
+Trong mặt phẳng $(ABCD)$, gọi $P$ là giao điểm giữa $BC$ và $DI$. Trong mặt phẳng $(SBC)$, kéo dài $PH$ cắt $SC$ tại $M$, ta được thiết diện tạo bởi mặt phẳng $(P)$ và hình chóp là tứ diện $IHMD$.\\
+Trong tam giác $SIB$ có $\dfrac{SH}{SB}=\dfrac{SI^2}{SB^2}=\dfrac{3}{4}$.\\
+Trong mặt phẳng $(ABCD)$, vì $IB\ssong CD$ nên $\dfrac{PB}{PC}=\dfrac{1}{2}$.\\
+Áp dụng định lý Menelaus vào tam giác $SBC$ có
+$$\dfrac{SM}{MC}.\dfrac{CP}{PB}.\dfrac{BH}{HS}=1\Rightarrow
+\dfrac{SM}{MC}=\dfrac{PB}{CP}.\dfrac{HS}{BH}=\dfrac{3}{2}\Rightarrow \dfrac{CM}{SC}=\dfrac{2}{5}.$$}
+\hetdoan
+\btap
+\luidong\cau{Cho hình chóp tứ giác đều $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA=SB=SC=SD=a$. Tính góc giữa $(SAB)$ và $(SAD)$.}
+\cau{Xác định góc tạo bởi hai mặt kề nhau của tứ diện đều $ABCD$ cạnh $a$.}
+\cau{\fontsize{12pt}{18pt}\selectfont Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A,B$ với $AB=BC=a$, $AD=\dfrac{5a}{2}$. Hình chiếu vuông góc của $S$ lên mặt phẳng $(ABCD)$ là điểm $H$ nằm trên $AB$ thoả mãn $BH=2AH$. Biết rằng $(SB,(ABCD))=45^o$. Gọi $I$ là điểm nằm trên $SA$ sao cho $SI=2IA$. Xác định góc tạo bởi mặt phẳng $(SCD)$ và $(ABCD)$, $(IBC)$ với $(ABCD)$.}
+\cau{Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $2a$, $I$ là điểm trên cạnh $BC$ sao cho $CI=2BI$. Hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$ là trung điểm $H$ của $AI$. Biết rằng $(SB,(ABC))=60^o$. Xác định góc giữa hai mặt phẳng $(NAB)$ và $(ABC)$, góc nhị diện $[N,AB,C]$ trong đó $N$ là trung điểm $SI$.}
+\cau{Cho tứ diện $ABCD$ có tam giác $ABC$ đều, tam giác $DBC$ vuông cân tại $D$. Biết $AB=2a,AD=a\sqrt{7}$. Xác định góc nhị diện $[A,BC,D]$ và góc giữa hai mặt phẳng $(ABC),(DBC)$.}
+\cau{Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông cân tại $B$ với $AB=BC=a$, biết rằng $SA$ vuông góc với đáy và $SA=a$. Gọi $E,F$ lần lượt là trung điểm $AB,AC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định góc giữa $(SAC)$ và $(SBC)$.
+	\item Xác định góc giữa $(SEF)$ và $(SBC)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $2a$, $SA$ vuông góc với đáy và $SA=a\sqrt{2}$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định góc giữa $(SCD)$ và $(ABCD)$.
+	\item Xác định góc giữa $(SBD)$ và $(ABCD)$.
+	\item Xác định góc giữa $(SID)$ và $(ABCD)$ với $I$ là trung điểm $BC$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $2a$, $I$ là trung điểm $BC$. Hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$ là điểm $H$ thuộc $AI$ với $IH=2HA$ và $SH=2a$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định góc giữa $BC$ và $SA$.
+	\item Xác định góc giữa $(SBC)$ và $(ABC)$.
+	\item Xác định góc giữa $(SAB)$ và $(ABC)$.
+\end{enumerate}}
+\cau{Cho lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$, $AA'$ vuông góc với đáy và $AA'=a$. Xác định góc giữa $(ABC')$ và $(BCA')$.}
+\cau{Cho hình lập phương $ABCD.A'B'C'D'$ có tâm $O$. Gọi $I$ là tâm của hình vuông $A'B'C'D'$ và điểm $M$ nằm trên $OI$ sao cho $MO=2MI$. Xác định giá trị $\cos$ góc tạo bởi hai mặt phẳng $(MC'D')$ và $(MAB)$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ cạnh $a$, cạnh $SO$ vuông góc với đáy. Gọi $I$ là trung điểm $CD$, $\varphi$ là góc tạo bởi $SI$ và mặt phẳng $(BCD)$. Gọi $(P)$ là mặt phẳng qua $AB$ và vuông góc với $(SCD)$. Xác định thiết diện tạo bởi $(P)$ và hình chóp. Tính diện thiết diện theo $a$ và $\varphi$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông tâm $O$ cạnh $a$, cạnh bên $SA$ vuông góc với đáy. Gọi $(\alpha)$ là mặt phẳng qua $A$ vuông góc với $SC$. Mặt phẳng $(\alpha)$ cắt $SC$ tại $I$.	
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định giao điểm $K$ giữa $(\alpha)$ và $SO$.
+	\item Chứng minh rằng $(SBD)\perp(SAC)$.
+	\item Chứng minh rằng $BD\ssong(\alpha)$.
+	\item Xác định thiết diện tạo bởi mặt phẳng $(\alpha)$ và hình chóp.
+\end{enumerate}}
+\cau{Cho hình lăng trụ đứng $ABCD.A'B'C'D'$ có đáy là hình thoi cạnh $a$, $\goc{ABC}=60^o$. Gọi $M$ là trung điểm $BB'$. Xác tích thiết diện tạo bởi mặt phẳng $(A'DM)$ với hình lăng.}
+\cau{Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều, $SA$ vuông góc với đáy và $SA=AB=a$. Gọi $M$ là trung điểm $SB$, $N$ là điểm nằm trên $SC$ sao cho $SN=2NC$. Gọi $(P)$ là mặt phẳng chứa $MN$ và vuông góc với $(ABC)$. Xác định diện tích thiết diện tạo bởi $(P)$ và hình chóp.}\hfill
+\hetbt
+%======================================================
+%======================================================
+%======================================================
+\section{Khoảng cách trong không gian}
+\bddoan
+\subsection{Khoảng cách từ điểm đến đường thẳng}
+\begin{dn}
+\chiac{Cho điểm $O$ là một đường thẳng $d$. \textit{Khoảng cách} từ $O$ đến đường thẳng $d$, ký hiệu $d(O,d)$, là khoảng cách giữa $O$ và hình chiếu $H$ của $O$ lên $d$. Khi $O\in d$, ta quy ước $d(O,d)=0$.}
+{\vspace*{-0.5cm}\hve{[rotate=20]\tkzDefPoints{-3/0/x', 1.5/0/x, -1/1.8/O, -1/0/H}
+	\tkzDrawSegments(x',x O,H)
+	\tkzMarkRightAngle[size=.2](O,H,x)
+	\tkzLabelPoints[above](O)\tkzLabelPoints[below](H)
+	\node[right] at (x) {$d$};
+	\tkzDrawPoints[size=2pt,black](O,H)}}
+\end{dn}
+\subsection{Khoảng cách từ điểm đến mặt phẳng}
+\begin{dn}
+	\chiac{Cho điểm $O$ và mặt phửng $(P)$. \textit{Khoảng cách} từ $O$ đến mặt phẳng $(P)$, ký hiệu $d(O,(P))$, là khoảng cách giữa $O$ là hình chiếu $H$ của $O$ lên $(P)$. Khi $O\in(P)$, ta quy ước $d(O,(P))=0$.}
+	{\vspace*{-0.5cm}\hve{\tkzDefPoints{0/0/A, 4/0/B, 3/-1/C, -1/-1/D, 2/1.5/O, 2/-0.3/H, 1/-0.6/M}
+			\tkzInterLL(O,H)(A,B)\tkzGetPoint{x}
+			\tkzInterLL(O,M)(A,B)\tkzGetPoint{y}
+			\tkzDrawSegments(A,y x,B B,C C,D D,A O,H x,y)
+			\tkzLabelPoints[above](O)\tkzLabelPoints[right](H)
+			%		\tkzLabelPoints[left](M)
+			\tkzMarkRightAngle[size=.2](O,H,M)
+			\tkzMarkAngle[size=.75](C,D,A)
+			\tkzLabelAngle[pos=.5](C,D,A){$P$}
+			\tkzDrawPoints[size=2pt,black](O,H)}}
+\end{dn}
+Định lý sau cho ta mối liên hệ giữa khoảng cách giữa hai điểm đến cùng một mặt phẳng. Phép chứng minh xem như bài tập.
+\begin{dl}
+	\chiac{\vspace*{-1.8cm}Cho đoạn thẳng $AB$ cắt mặt phẳng $(P)$ tại $I$. Khi đó
+		$$\dfrac{d(A,(P))}{d(B,(P))}=\dfrac{AI}{BI}$$}
+	{\vspace*{-0.8cm}\hve{\tkzDefPoints{0/0/A1, 4/0/B1, 3/-1/C, -1/-1/D, 3/1/A, 3/-0.3/H, 0.2/-1.8/B, 0.2/-0.5/M}
+			\tkzInterLL(A,H)(A1,B1)\tkzGetPoint{x}
+			\tkzInterLL(A,B)(A1,B1)\tkzGetPoint{y}
+			\tkzInterLL(B,M)(C,D)\tkzGetPoint{z}
+			\tkzInterLL(A,B)(C,D)\tkzGetPoint{t}
+			\tkzInterLL(A,B)(M,H)\tkzGetPoint{I}
+			\tkzDrawSegments(A1,y x,B1 B1,C C,D D,A1 A,H M,H B,z B,t I,A)
+			\tkzDrawSegments[dashed](x,y z,M t,I)
+			\tkzLabelPoints[above](A)\tkzLabelPoints[right](H)
+			\tkzLabelPoints[above](M)
+			\tkzMarkRightAngles[size=.2](A,H,M B,M,H)
+			\tkzMarkAngle[size=.75](C,D,A1)
+			\tkzLabelAngle[pos=.5](C,D,A1){$P$}
+			\tkzLabelPoints[below right](I)\tkzLabelPoints(B)}}
+\end{dl}
+\subsection{Khoảng cách giữa đường thẳng và mặt phẳng song song}
+\begin{dn}
+	\chiac{Cho đường thẳng $d$ song song với mặt phẳng $(P)$. Khoảng cách $d(d,(P))$ từ đường thẳng $d$ đến mặt phẳng $(P)$ là khoảng cách từ một điểm bất kỳ trên $d$ đến mặt phẳng $(P)$.}
+	{\hve{\tkzDefPoints{0/0/A1, 4/0/B1, 3/-1/C, -1/-1/D, -0.1/1/x', 3.5/1.2/x, 0.5/1.04/A, 2.75/1.17/B, 0.5/-0.4/M, 2.75/-0.2/N}
+			\tkzInterLL(A,M)(A1,B1)\tkzGetPoint{z}
+			\tkzInterLL(B,N)(A1,B1)\tkzGetPoint{t}
+			\tkzDrawSegments(A1,z t,B1 B1,C C,D D,A1 x',x A,M B,N M,N)
+			\tkzDrawSegments[dashed](z,t)
+			\tkzMarkAngle[size=.75](C,D,A1)
+			\tkzLabelAngle[pos=.5](C,D,A1){$P$}
+			\tkzMarkRightAngles[size=.2](A,M,N)
+			\tkzLabelPoints[above](A,B)
+			\tkzLabelPoints(M,N)
+			\node[left] at (x') {$d$};}}
+\end{dn}
+\subsection{Khoảng cách giữa mặt phẳng song song}
+\begin{dn}
+	\chiac{\vspace*{-1cm}Khoảng cách $d((P),(Q))$ giữa hai mặt phẳng song song $(P)$ và $(Q)$ là khoảng cách từ một điểm bất kỳ thuộc mặt phẳng này đến mặt phẳng kia.}
+	{\vspace*{-.5cm}\hve{\def\x{0}\def\y{-1.7}
+			\tkzDefPoints{0/0/A, 4/0/B, 3/-1/C, -1/-1/D, 1/-0.4/M}
+			\coordinate (A') at ($(A)+(\x,\y)$);
+			\coordinate (B') at ($(B)+(\x,\y)$);
+			\coordinate (C') at ($(C)+(\x,\y)$);
+			\coordinate (D') at ($(D)+(\x,\y)$);
+			\coordinate (H) at ($(M)+(\x,\y)$);
+			\tkzInterLL(M,H)(C,D)\tkzGetPoint{x}
+			\tkzDrawPolygons(A,B,C,D A',B',C',D')
+			\tkzDrawSegments(x,H)\tkzDrawSegments[dashed](M,x)
+			\tkzLabelPoints[left](M)
+			\tkzLabelPoints(H)
+			\tkzMarkAngles[size=.75](C,D,A C',D',A')
+			\tkzLabelAngle[pos=.5](C,D,A){$P$}
+			\tkzLabelAngle[pos=.5](C',D',A'){$Q$}
+			\tkzMarkRightAngles[size=.2](M,H,B')}}
+\end{dn}\vs
+\subsection{Khoảng cách giữa hai đường thẳng chéo nhau}
+\begin{dn}
+	Cho hai đường thẳng chéo nhau $a$ và $b$. Đường thẳng $\tg$ cắt hai đường thẳng $a,b$, đồng thời vuông góc với cả hai đường thẳng đó được gọi là \textit{đường vuông góc chung} của $a$ và $b$.
+\end{dn}
+\noindent\begin{minipage}{9cm}
+	\vspace*{-2cm}\tl Giả sử đường vuông góc chung $\tg$ cắt $a,b$ lần lượt tại $M,N$ thì độ dài $MN$ được gọi là \textit{khoảng cách giữa hai đường thẳng chéo nhau} $a,b$.
+\end{minipage}
+\begin{minipage}{5cm}
+	\hve{[scale=.6]\tkzDefPoints{1/1/x', 5/2/x, 0/-1/y', 4/-3/y, 4/3/A, 1/-3/B}
+		\tkzInterLL(x',x)(A,B)\tkzGetPoint{M}
+		\tkzInterLL(y',y)(A,B)\tkzGetPoint{N}
+		\tkzDrawSegments(x',x y',y A,B)
+		\node[right] at (x) {$a$};\node[right] at (y) {$b$};
+		\node[below left] at (B) {$\tg$};
+		\tkzLabelPoints[above left](M)\tkzLabelPoints[right=4pt](N)
+		\tkzMarkRightAngles[size=.3](x,M,B A,N,y')}
+\end{minipage}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng
+	
+	\noindent\begin{minipage}{9.3cm}
+		\vspace*{-3.2cm} $3a$, cạnh bên bằng $2a$. Xác định khoảng cách từ đỉnh $S$ đến mặt phẳng $(ABC)$.
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 1/-1.5/C}
+			\tkzDefMidPoint(C,B)\tkzGetPoint{M}
+			\tkzDefMidPoint(A,C)\tkzGetPoint{N}
+			\tkzInterLL(A,M)(B,N)\tkzGetPoint{O}
+			\coordinate (S) at ($(O)+(0,3.5)$);
+			\tkzDrawSegments(S,A S,B S,C A,C C,B)
+			\tkzDrawSegments[dashed](A,B A,M B,N)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](S,O)
+			\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+			\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+			\tkzLabelPoints(O)\tkzLabelPoints[below right](M)
+			\tkzDrawPoints[size=2pt,black](S,A,B,C,O,M)}
+	\end{minipage}
+\end{bt}
+\loigiai{Vì hình chóp $S.ABC$ đều nên hình chiếu của $S$ lên đáy là tâm $O$ của tam giác $ABC$. Xét tam giác $ABC$ đều cạnh $3a$, ta có $$OB=\dfrac{2}{3}AM=\dfrac{2}{3}.\dfrac{3a\sqrt{3}}{2}=a\sqrt{3}.$$
+	Xét tam giác $SOB$, khi đó $$d(S,(ABC))=SO=\sqrt{SB^2-OB^2}=a.$$}
+\begin{bt}
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, biết rằng $SA$ vuông góc với đáy và $SA=a\sqrt{2}$. Gọi $E$ là trung điểm $AB$ và $F$ là điểm nằm trên $AB$ sao cho $FA=2FB$. Xác định:
+	\begin{enumerate}
+		\item Khoảng cách từ $B$ đến $(SAC)$.
+		\item Khoảng cách từ $E$ đến $(SBC)$.
+		\item Khoảng cách từ $F$ đến $(SBC)$.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Trong mặt phẳng $(ABC)$, gọi $N$ là trung điểm
+	\end{enumerate}
+	\begin{minipage}{8.9cm}
+		\begin{enumerate}[start=2]
+			\item[] $AC$, khi đó $BN\perp (SAC)$. Điều này kéo theo $d(B,(SAC))=BN$. Mặt khác, vì tam giác $ABC$ đều cạnh $a$ nên $$d(B,(SAC))=BN=\dfrac{AC\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{2}.$$
+		\end{enumerate}
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\vspace*{-3.5cm}\hve{[scale=.8]\tkzDefPoints{0/0/A, 5/0/C, 2/-1.5/B, 0/5/S}
+			\tkzDefMidPoint(A,B)\tkzGetPoint{E}
+			\coordinate (F) at ($(B)!1/3!(A)$);
+			\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+			\tkzDefMidPoint(A,C)\tkzGetPoint{N}
+			\coordinate (H) at ($(S)!8/11!(M)$);
+			\tkzDrawSegments(S,A S,B S,C A,B C,B S,M)
+			\tkzDrawSegments[dashed](A,C A,M)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](A,H B,N)
+			\tkzDrawPoints[size=2pt,black](S,A,B,C,N,M,H,E,F)
+			\tkzLabelPoints[above](S)\tkzLabelPoints[right](C)
+			\tkzLabelPoints(B)\tkzLabelPoints[left](A)
+			\tkzLabelPoints[below left](E,F)
+			\tkzLabelPoints[below right](M)\tkzLabelPoints[above](N)
+			\tkzLabelPoints[above right](H)
+			\tkzMarkRightAngles[size=.2](A,H,S B,N,C A,M,B)}
+	\end{minipage}
+	\begin{enumerate}[start=2]
+		\item Trong mặt phẳng $(ABC)$, gọi $M$ là trung điểm $BC$, khi đó $BC\perp(SAM)$, hay $(SBC)\perp(SAM)$. Ta có $(SAM)\cap(SBC)=SM$.\\
+		Trong mặt phẳng $(SAM)$, dựng $AH\perp SM$. Điều này kéo theo $AH\perp(SBC)$, hay $d(A,(SBC))=AH$. Xét tam giác $SAM$ vuông tại $A$ có
+		$$\dfrac{1}{AH^2}=\dfrac{1}{SA^2}+\dfrac{1}{AM^2}=\dfrac{11}{6a^2}\Rightarrow AH=\dfrac{a\sqrt{66}}{11}.$$
+		Ta có $$\dfrac{d(A,(SBC))}{d(E,(SBC))}=\dfrac{AB}{EB}=2\Rightarrow d(E,(SBC))=\dfrac{d(A,(SBC))}{2}=\dfrac{a\sqrt{66}}{22}.$$
+		\item Từ ý 2, ta có $$\dfrac{d(A,(SBC))}{d(F,(SBC))}=\dfrac{AB}{FB}=3\Rightarrow d(F,(SBC))=\dfrac{d(A,(SBC))}{3}=\dfrac{a\sqrt{66}}{33}.$$
+\end{enumerate}}
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, với $AB=2a,AD=a\sqrt{3}$. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Xác định
+	\begin{enumerate}
+		\item Khoảng cách từ $A$ đến $(SBC)$.
+		\item Khoảng cách từ $A$ đến $(SCD)$.
+		\item Khoảng cách từ $A$ đến $(SBD)$.
+	\end{enumerate}
+\end{bt}
+\loigiai{
+	\luidong\begin{enumerate}
+		\item Trong mặt phẳng $(SAB)$, gọi $N$ là trung điểm
+	\end{enumerate}	
+	\begin{minipage}{8.8cm}
+		\vspace*{-.5cm}\begin{enumerate}
+			\item[] $SB$, khi đó $AN\perp SB$ và $AN=a\sqrt{3}$.
+			Dễ dàng chứng minh được $BC\perp(SAB)$, do đó $BC\perp NA$. Điều này kéo theo $AN\perp(SBC)$ hay $$d(A,(SBC))=AN=a\sqrt{3}.$$
+		\end{enumerate}	
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\vspace*{-3cm}\hve{\tkzDefPoints{0/0/A, 3/0/D, 1.5/-1/C, -1.5/-1/B, -0.75/4/S}
+			\tkzDefMidPoint(A,B)\tkzGetPoint{H}
+			\tkzDefMidPoint(S,B)\tkzGetPoint{N}
+			\tkzDefMidPoint(C,D)\tkzGetPoint{Q}
+			\coordinate(I) at($(S)!1.2/3!(Q)$);
+			\coordinate (P) at ($(B)!2.3/7!(D)$);
+			\coordinate (T) at ($(S)!3/5!(P)$);
+			\tkzDrawSegments(S,B S,C S,D B,C C,D S,Q)
+			\tkzDrawSegments[dashed](S,A A,B A,D S,H H,Q B,D H,P S,P)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](A,N H,T H,I)
+			\tkzLabelPoints[above](S)\tkzLabelPoints[above right](A)
+			\tkzLabelPoints[below left](B)\tkzLabelPoints[below right](C)
+			\tkzLabelPoints[right](D)\tkzLabelPoints[above left=-4pt](H)
+			\tkzLabelPoints[above left](N)\tkzLabelPoints[below right](Q)
+			\tkzLabelPoints[right](I)\tkzLabelPoints[below](P)
+			\tkzLabelPoints[right](T)
+			\tkzMarkRightAngles[size=.15](A,N,B S,H,Q H,I,Q H,P,D H,T,S)
+			\tkzDrawPoints[size=2pt,black](S,A,B,C,D,N,H,P,T,I,Q)}
+	\end{minipage}
+	\begin{enumerate}[start=2]
+		\item Gọi $H$ là trung điểm $AB$, khi đó $SH\perp(ABCD)$.
+		Trong mặt phẳng $(ABCD)$, gọi $Q$ là trung điểm $CD$, khi đó $DC\perp(SHQ)$.\\
+		Ta có $(SHQ)\cap(SCD)=SQ$. Trong tam giác $SHQ$, dựng $HI\perp SQ$ tại $I$, dễ dàng chứng minh được $HI\perp(SCD)$, hay $d(H,(SCD))=HI$.\\
+		Vì tam giác $SAB$ đều nên $SH=a\sqrt{3}$.
+		Trong tam giác $SHQ$ vuông tại $H$ có
+		$$\begin{aligned}
+			&\dfrac{1}{HI^2}=\dfrac{1}{SH^2}+\dfrac{1}{HQ^2}=\dfrac{2}{3a^2}
+			\Rightarrow d(H,(SCD))=HI=\dfrac{a\sqrt{6}}{2}.
+		\end{aligned}$$
+		Vì $AB\ssong CD$ nên $AB\ssong(SCD)$, điều này kéo theo $$d(A,(SCD))=d(H,(SCD))=\dfrac{a\sqrt{6}}{2}.$$
+		\item Xét tam giác $ABD$ vuông tại $A$ có $BD=\sqrt{AB^2+AD^2}=a\sqrt{7}$\\
+		Gọi $d(A,BD)$ là khoảng cách từ $A$ đến $BD$, khi đó $$\dfrac{1}{\left[d(A,BD)\right]^2}=\dfrac{1}{AB^2}+\dfrac{1}{AD^2}=\dfrac{7}{12a^2}\Rightarrow d(A,BD)=\dfrac{2a\sqrt{21}}{7}$$
+		Vì $H$ là trung điểm $AB$ nên $d(H,BD)=\dfrac{d(A,BD)}{2}=\dfrac{a\sqrt{21}}{7}$.\\[5pt]
+		Trong mặt phẳng $(ABCD)$, gọi $P$ là hình chiếu của $H$ lên $BD$.
+		Vì $SH\perp(ABCD)$ nên $BD\perp(SHP)$.
+		Ta có $(SHP)\cap(SBD)=SH$.
+		Trong mặt phẳng $(SHP)$, dựng $HT$ vuông góc với $SP$ tại $T$, khi đó $d(H,(SBD))=HT$.
+		Xét tam giác $SHP$ vuông tại $H$ có
+		$$\dfrac{1}{HT^2}=\dfrac{1}{SH^2}+\dfrac{1}{HP^2}=\dfrac{8}{3a^2}\Rightarrow d(H,(SBD))=HT=\dfrac{a\sqrt{6}}{4}.$$
+		Với $AH\cap(SBD)=B$, ta có $$\dfrac{d(A,(SBD))}{d(H,(SBD))}=\dfrac{AB}{BH}=2\Rightarrow d(A,(SBD))=2d(H,(SBD))=\dfrac{a\sqrt{6}}{2}.$$
+\end{enumerate}}
+\begin{bt}
+	Cho hình lăng trụ đứng $ABC.A'B'C'$ có $AB=1,AC=2,AA'=3$ và $\goc{BAC}=120^o$. Gọi $N$ điểm trên $CC'$ sao cho  $CN=2C'N$. Xác định khoảng cách từ $B'$ đến $(A'BN)$.
+\end{bt}
+\loigiai{Trong $(BB'C'C)$, kéo dài $BN$ cắt $B'C'$ tại $P$,\\
+	\begin{minipage}{7.8cm}
+		khi đó mặt phẳng $(A'NB)$ trở thành $(A'PB)$.\\
+		Trong mặt phẳng $(A'B'C')$, gọi $K$ là hình chiếu của $B'$ lên $A'P$.\\
+		\sr $(B'KB)\perp A'P\Rightarrow(KB'B)\perp(A'NB)$.\\
+		Ta có $(A'BN)\cap(BB'K)=KB$.\\
+		Trong mặt phẳng $(BB'K)$, gọi $H$ là hình chiếu của $B$ lên $BK$, khi đó $B'H\perp(A'NB)$\\
+		\sr $d(B,(A'NB))=B'H$.
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\hve{[scale=.7]\def\x{0}\def\y{4}
+			\tkzDefPoints{0/0/A, 5/0/C, 2/-1/B}
+			\coordinate (A') at ($(A)+(\x,\y)$);
+			\coordinate (B') at ($(B)+(\x,\y)$);
+			\coordinate (C') at ($(C)+(\x,\y)$);
+			\coordinate (M) at ($(B')!1/4!(B)$);
+			\coordinate (N) at ($(C')!1/3!(C)$);
+			\tkzInterLL(B,N)(B',C')\tkzGetPoint{P}
+			\coordinate (K) at ($(A')!-1/3!(P)$);
+			\coordinate (H) at ($(K)!1/3!(B)$);
+			\tkzInterLL(A',A)(K,B)\tkzGetPoint{x}
+			\tkzDrawSegments(A,B B,C A,x B,B' C,C' A',B' A',C' B',C' B,P C',P K,P B',K B,K)
+			\tkzDrawSegments[dashed](A,C A',N x,A' B,A')
+			\tkzDrawSegments[\maudt](B',H)
+			\tkzLabelPoints[left](A)\tkzLabelPoints[below](B)
+			\tkzLabelPoints[right](C)\tkzLabelPoints[above left](A')	\tkzLabelPoints[below right](B')\tkzLabelPoints[below right](C')
+			\tkzLabelPoints[right](P)\tkzLabelPoints[left](K)
+			\tkzLabelPoints[below left](H)\tkzLabelPoints[below right](N)
+			\tkzMarkRightAngles[size=.2](B',H,B B',K,P B,B',K)
+			\tkzDrawPoints[size=2pt,black](A,B,C,A',B',C',K,H,N)}
+	\end{minipage}\\
+	Áp dụng định lý $\cos$ trong tam giác $A'B'C'$ ta được
+	$$\begin{aligned}
+		&B'C'=\sqrt{A'C'^2+A'B'^2-2A'B'.A'C'.\cos120^o}=\sqrt{7}\\
+		&\cos\goc{A'B'P} =\dfrac{A'B'^2+B'C'^2-A'C'^2}{2A'B.B'C}=\dfrac{2\sqrt{7}}{7}\Rightarrow\sin\goc{A'B'P}=\dfrac{\sqrt{21}}{7}.
+	\end{aligned}$$
+	Vì $C'N\ssong BB'$ nên $\dfrac{PC'}{PB}=\dfrac{C'N}{BB'}=\dfrac{1}{3}\Rightarrow PB'=3PC'\Rightarrow PB'=\dfrac{3}{2}B'C=\dfrac{3\sqrt{7}}{2}.$\\
+	Áp dụng định lý $\cos$ trong tam giác $A'B'P$ ta có
+	$$A'P=\sqrt{A'B'^2+B'P^2-2A'B'.B'P\cos\goc{A'B'P}}=\dfrac{\sqrt{43}}{2}.$$
+	Vì $B'K\perp A'P$ nên $\begin{aligned}[t]
+		S_{B'A'P}&=\dfrac{1}{2}A'B'.B'P.\sin\goc{A'B'P}=\dfrac{1}{2}KB'.A'P\\
+		\Rightarrow& KB'=\dfrac{A'B'.B'P.\sin\goc{A'B'P}}{A'P}=\dfrac{3\sqrt{129}}{43}.
+	\end{aligned}$\\
+	Xét tam giác $B'BK$ vuông tại $B'$ có $$\dfrac{1}{B'H^2}=\dfrac{1}{B'K^2}+\dfrac{1}{B'B^2}=\dfrac{46}{27}\Rightarrow B'H=\dfrac{3\sqrt{138}}{46}.$$}
+\begin{bt}
+	Cho hình lăng trụ đứng $ABC.A'B'C'$ có tam giác $ABC$ vuông tại $B$, $BA=2a,BC=a$, $AA'=a$. Trên $AB$ lấy điểm $M$ sao cho $AM=3BM$. Xác định $d(A',(B'MC))$.
+\end{bt}
+\loigiai{Trong mặt phẳng $(A'B'BA)$, gọi $I$ là giao điểm giữa $A'B$ và $B'M$.	Vì $A'B\ssong BM$ nên $$\begin{aligned}[t]
+		\dfrac{A'I}{IB}=\dfrac{A'B'}{BM}=\dfrac{1}{4}&\Rightarrow
+		\dfrac{d(A,(B'CM))}{d(B,(B'CM))}=\dfrac{A'I}{IB}=\dfrac{1}{4}\\
+		&\Rightarrow d(A,(B'CM))=4d(B,(B'CM)).
+	\end{aligned}$$
+	\begin{minipage}{9cm}
+		Trong mặt phẳng $(ABC)$, gọi $K$ là hình chiếu của $B$ lên $CM$.\\
+		\sr $(B'BK)\perp CM\Rightarrow(B'BK)\perp(CMB')$.\\
+		Ta có $(B'BK)\cap(CMB')=KB'$.
+		Trong mặt phẳng $BB'K$, gọi $H$ là hình chiếu của $B$ lên $B'K$.\\
+		\sr $d(B,(B'MC))=BH$.\\
+		Xét tam giác $MBC$ vuông tại $B$ có:
+		$$\dfrac{1}{BK^2}=\dfrac{1}{BM^2}+\dfrac{1}{CB^2}=\dfrac{5}{a^2}\Rightarrow BK=\dfrac{a\sqrt{5}}{5}.$$
+	\end{minipage}
+	\begin{minipage}{6cm}
+		\hve{[scale=.9]\def\x{0}\def\y{4}
+			\tkzDefPoints{0/0/A, 4/-.8/B, .5/-1.5/C}
+			\coordinate (A') at ($(A)+(\x,\y)$);
+			\coordinate (B') at ($(B)+(\x,\y)$);
+			\coordinate (C') at ($(C)+(\x,\y)$);
+			\coordinate (M) at ($(B)!1/4!(A)$);
+			\coordinate (K) at ($(M)!1/5!(C)$);
+			\coordinate (H) at ($(B')!2/5!(K)$);
+			\tkzInterLL(A',B)(B',M)\tkzGetPoint{I}
+			\tkzDrawSegments(A,A' B,B' C,C' A',B' A',C' C',B' A,C C,B B',C)
+			\tkzDrawSegments[dashed](A,B B',M M,C  B,K B',K)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](B,H)
+			\tkzLabelPoints[left](A)\tkzLabelPoints[below](C)
+			\tkzLabelPoints[right](B)\tkzLabelPoints[above left](A')	\tkzLabelPoints[below right](C')\tkzLabelPoints[above right](B')
+			\tkzLabelPoints[above right](M)\tkzLabelPoints[above left=-2pt](K)
+			\tkzLabelPoints[left](H)
+			\tkzMarkRightAngles[size=.2](A,B,C B,K,C B',B,K B,H,B')
+			\tkzDrawPoints[size=2pt,black](A,B,C,A',B',C',K,M,H)}
+	\end{minipage}
+	
+	\noindent Trong tam giác $B'BK$ vuông tại $B$ có $$\dfrac{1}{BH^2}=\dfrac{1}{BK^2}+\dfrac{1}{B'B^2}=\dfrac{6}{a^2}\Rightarrow BH=\dfrac{a\sqrt{6}}{6}.$$
+	Vậy $d(A,(B'CM))=4d(B,(B'CM))=4BH=\dfrac{2a\sqrt{6}}{3}$.}\vspace*{.25cm}
+\begin{bt}
+	Cho tứ diện $ABCD$ có $AB=a$, các cạnh còn tại bằng $3a$. Xác định khoảng cách giữa hai đường thẳng $AB$ và $CD$.
+\end{bt}
+\loigiai{Gọi $M$ là trung điểm $CD$.\\
+	\begin{minipage}{9cm}
+		Vì tam giác $ADC$ đều nên $AM\perp DC$ và $AM=\dfrac{3a\sqrt{3}}{2}$.\\[5pt]
+		Tam giác $BDC$ đều nên $BM\perp DC$ và $BM=\dfrac{3a\sqrt{3}}{2}$.\\[5pt]
+		Từ đó ta được $DC\perp(ABM)$ hay $AB\perp DC$.\\
+		Trong mặt phẳng $ABM$, dựng $MH\perp AB$. Dễ dàng chứng minh được $MH$ là đường vuông góc chung giữa $AB$ và $CD$, do đó $d(AB,CD)=MH$.\\
+		Xét tam giác $AMH$ có $$MH=\sqrt{AM^2-AH^2}=\dfrac{a\sqrt{26}}{2}.$$
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\hve{\tkzDefPoints{0/0/B, 4/0/C, 1/-1.5/D, 2.5/3/A}
+			\tkzDefMidPoint(C,D)\tkzGetPoint{M}
+			\tkzDefMidPoint(A,B)\tkzGetPoint{H}
+			\tkzDrawSegments(A,B A,C A,D B,D C,D A,M)
+			\tkzDrawSegments[dashed](B,C B,M)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](M,H)
+			\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+			\tkzLabelPoints(D)\tkzLabelPoints[right](C)
+			\tkzLabelPoints[below right](M)\tkzLabelPoints[above left](H)
+			\tkzMarkRightAngles[size=.2](B,M,D A,M,C M,H,A)
+			\tkzDrawPoints[size=2pt,black](A,B,C,D,M,H)}
+	\end{minipage}\hspace*{5cm}}
+\begin{bt}
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $M,N$ lần lượt là trung điểm $AC$ và $B'C'$. Xác định khoảng cách giữa $MN$ và $B'D'$. 
+\end{bt}
+\loigiai{Vì $BD\ssong D'B'$ nên $d(D'P',MN)=d(D'P',(NBD))$. Trong mặt phẳng $(A'B'C'D')$, gọi $Q$ là trung điểm $C'D'$, do đó $QN\ssong DB$ hay mặt phẳng $(DNB)$ là mặt phẳng $(DQNB)$.\\[.25cm]
+	\begin{minipage}{9cm}
+		Gọi $O,P$ lần lượt là giao tuyến của $A'C'$ với $B'D',QN$, khi đó $P$ là trung điểm $C'O$.\\
+		Vì $OP\perp QN, OM\perp QN$ nên $OP\perp(DQNB)$, điều này kéo theo $(OPM)\perp(DQNB)$.\\
+		Ta có $(MOP)\cap(DQNB)=PM$.
+		Trong $(POM)$, gọi $H$ là hình chiếu của $O$ lên $MP$.\\
+		\sr $OH\perp(DQNB)\Rightarrow d(O,(DQNB))=OH$.\\
+		Xét hình vuông $A'B'C'D'$ có $$A'C'=a\sqrt{2}\Rightarrow OP=\dfrac{a\sqrt{2}}{4}.$$
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\hve{[scale=.6]\def\x{0}\def\y{5}
+			\tkzDefPoints{0/0/C, 5/-1/B, 3/-3/A, -2/-2/D}
+			\coordinate (A') at ($(A)+(\x,\y)$);
+			\coordinate (B') at ($(B)+(\x,\y)$);
+			\coordinate (C') at ($(C)+(\x,\y)$);
+			\coordinate (D') at ($(D)+(\x,\y)$);
+			\coordinate (H) at ($(B)!2/3!(D)$);
+			\tkzInterLL(A,C)(B,D)\tkzGetPoint{M}
+			\tkzDefMidPoint(B',C')\tkzGetPoint{N}
+			\tkzDefMidPoint(D',C')\tkzGetPoint{Q}
+			\tkzInterLL(A',C')(Q,N)\tkzGetPoint{P}
+			\tkzInterLL(A',C')(D',B')\tkzGetPoint{O}
+			\coordinate (H) at ($(P)!1/4!(M)$);
+			\tkzDrawPolygon(A',B',C',D')
+			\tkzDrawSegments(B,B' A,A' D,D' B,A A,D B',D' Q,N A',C')
+			\tkzDrawSegments[dashed](C,C' C,B C,D A,C B,D M,N Q,D M,P O,M N,B)
+			\tkzDrawSegments[dashed,\maudt, line width=.5pt](H,O)
+			\tkzLabelPoints[below](A)\tkzLabelPoints[right](B)
+			\tkzLabelPoints[above right](C)\tkzLabelPoints[below left](D)
+			\tkzLabelPoints[below left](A')\tkzLabelPoints[above right](B')
+			\tkzLabelPoints[above left](C')\tkzLabelPoints[above left](D')
+			\tkzLabelPoints(M)\tkzLabelPoints[above](N)
+			\node[fill=white, above right, inner sep=1pt]at(P){$P$};\tkzLabelPoints[above left](Q)
+			\tkzLabelPoints[above](O)\tkzLabelPoints[left](H)
+			\tkzMarkRightAngles[size=.2](M,O,P C',P,Q O,H,M)
+			\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',M,O,N,H,P,Q)}
+	\end{minipage}\\
+	Xét tam giác $MOP$ vuông tại $O$ có:
+	$$\dfrac{1}{OH^2}=\dfrac{1}{OP^2}+\dfrac{1}{OM^2}=\dfrac{9}{a^2}\Rightarrow d(D'P',MN)=OH=\dfrac{a}{3}.$$}
+\begin{bt}{\mau (Công thức DKH)}
+	Cho hình chóp $S.ABC$, gọi $H$ là hình chiếu của $S$ lên $(ABC)$ và $D$ là hình chiếu của $A$ lên $BC$. Trong mặt phẳng $(ABC)$, gọi $K$ là giao điểm của $AH$ và $BC$. Chứng minh rằng
+	$$\dfrac{1}{d^2(SA,BC)}=\dfrac{1}{AD^2}+\dfrac{k^2}{SH^2},$$
+	trong đó $k=\dfrac{AH}{AK}.$
+\end{bt}
+\loigiai{Từ $A$, dựng tia $Ax$ song song $BC$, khi đó $d(SA,BC)=d(BC,(SAx))$. Lại có $K\in BC$ nên
+	$$d(SA,BC)=d(BC,(SAx))=d(K,(SAx)).$$
+	Từ giả thiết, với $k=\dfrac{AH}{AK}$, ta có
+	$$\dfrac{d(K,(SAx))}{d(H,(SAx))}=\dfrac{AK}{AH}=\dfrac{1}{k}\Rightarrow kd(K,(SAx))=d(H,(SAx)).$$
+	\hve{[scale=1.2]\tkzDefPoints{0/0/A, 1/-1.5/B, 4.5/-.8/C, 1.5/-.5/H, -2.8/-1/B'}
+		\coordinate(S)at($(H)+(0,3.5)$);
+		\tkzInterLL(A,H)(B,C)\tkzGetPoint{K}
+		\coordinate(D)at($(B)!.8/3!(C)$);
+		\tkzDefLine[parallel=through H](A,D)\tkzGetPoint{y}
+		\tkzInterLL(A,B')(H,y)\tkzGetPoint{H'}
+		\coordinate(I) at($(S)!1.7/3!(H')$);
+		\coordinate(x) at($(A)!1.7/3!(B')$);
+		\tkzDrawSegments(S,A S,B S,C A,B B,C A,x)
+		\tkzDrawSegments[dashed](S,H A,C A,D A,K A,H' H,H' S,H')
+		\tkzDrawSegments[dashed,\maudt, line width=.5pt](H,I)
+		\tkzLabelPoints[above](S)\tkzLabelPoints[above left=-2pt](A)
+		\tkzLabelPoints(B)\tkzLabelPoints[right](C)
+		\tkzLabelPoints[below](H)\tkzLabelPoints(D)
+		\tkzLabelPoints[below right](K)
+		\tkzLabelPoints[above right=-3pt](H')\tkzLabelPoints[right](I)
+		\tkzMarkRightAngles[size=.15](A,D,B A,H',H H,I,S S,H,H')}
+	Trong mặt phẳng $(ACB)$, gọi $H'$ là hình chiếu của $H$ lên $Ax$, dễ dàng chứng minh được $(SHH')\perp(SAx)$. Trong $(SHH')$, gọi $I$ là hình chiếu của $H$ lên $SH'$, khi đó $$d(H,(SAx))=IH.$$
+	Vì $\tg AH'H\sim\tg KDA$ nên
+	$$\dfrac{H'H}{AD}=\dfrac{AH}{AK}=k\Rightarrow HH'=kAD.$$
+	Xét tam giác $SHH'$ vuông tại $H$ có
+	$$\begin{aligned}
+		\dfrac{1}{HI^2}=\dfrac{1}{HH'^2}+\dfrac{1}{SH^2}
+		&\Rightarrow\dfrac{1}{k^2d^2(K,(SAx))}=\dfrac{1}{k^2AD^2}+\dfrac{1}{SH^2}\\
+		&\Rightarrow\dfrac{1}{d^2(SA,BC)}=\dfrac{1}{AD^2}+\dfrac{k^2}{SH^2}.
+	\end{aligned}$$}
+\begin{nxet}
+\begin{minipage}{9cm}
+	\vspace*{-.5cm}\textit{Công thức DKH} được chứng minh trong bài tập trên có thể xem là công thức xác định nhanh khoảng cách giữa hai đường thẳng chéo nhau trong không gian. Ta có thể minh hoạ bằng sơ đồ bên. 
+\end{minipage}
+\begin{minipage}{5cm}
+	\hve{\node[above] at(0,0) {$S$};\node[above] at(.4,0) {$A$};
+		\node[above] at(3,0) {$B$};\node[above] at(3.4,0) {$C$};
+		\draw[-latex] (0,0)--(0,-2);\draw[-latex] (0.6,0.25)--(2.8,0.25);
+		\draw[-latex] (.4,0)--(.2,-2)--(3,-2)--(3,0);
+		\node[below] at(0,-2) {$H$};\node[below right] at(3,-2) {$D$};
+		\node[above] at(1.7,.25) {$a$};\node[left] at(0,-1) {$h$};
+		\node[above] at(1.7,-2) {$k$};}
+\end{minipage}
+\end{nxet}
+\hetdoan
+\btap
+\luidong\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=2a,BC=a$. Cạnh bên của hình chóp bằng nhau và bằng $a\sqrt{2}$. Xác định chiều cao của hình chóp.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ cạnh $a$. Biết rằng cạnh bên $SA$ vuông góc với đáy và $SA=a\sqrt{2}$. Xác định:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Khoảng cách từ $O$ đến $(SAD)$.
+	\item Khoảng cách từ $A$ đến $(SCD)$.
+	\item Khoảng cách từ $O$ đến $(SCD)$.
+	\item Khoảng cách từ $A$ đến $(SBC)$.
+	\item Khoảng cách từ $O$ đến $(SBC)$.
+	\item Khoảng cách từ $D$ đến $(SBC)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi với $AC=2a,BD=2a\sqrt{2}$. Gọi $H$ là trọng tâm tam giác $ABD$. Biết rằng mặt phẳng $(SHC)$ và $(SHD)$ cùng vuông góc với mặt phẳng $(ABCD)$. Biết rằng góc giữa mặt phẳng $(SCD)$ và $(ABCD)$ bằng $60^o$. Xác định:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Khoảng cách từ $C$ đến $(SHD)$.
+	\item Khoảng cách từ $G$ đến $(SHC)$ với $G$ là trọng tâm tam giác $SCD$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $2a$. $M$ là trung điểm của cạnh $CD$, hình chiếu vuông góc của $S$ lên $(ABCD)$ là trung điểm $H$ của $AM$. Biết góc giữa $SD$và $(ABCD)$ bằng $60^o$. Xác định:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Khoảng cách từ $B$ đến $(SAM)$.
+	\item Khoảng cách từ $C$ đến $(SAH)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh $a\sqrt{2}$. Biết rằng $SA=2a$ và $SA\bot (ABCD)$. Xác định:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Khoảng cách từ $A$ đến $(SBC)$.
+	\item Khoảng cách từ $A$ đến $(SCD)$.
+	\item Khoảng cách từ $A$ đến $(SBD)$.
+	\item Gọi $M$ là trung điểm $BC$, tính khoảng cách từ $A$ đến $(SCM)$, từ $A$ đến $(SDM)$.
+	\item Gọi $I$ là trung điểm $SB$, tính khoảng cách từ $A$ đến $(DIM)$.
+\end{enumerate}}
+\cau{Cho hình chóp tam giác $S.ABC$ có đáy $ABC$ với $AB=a,AC=2a,\goc{BAC}=60^o$. Gọi $I$ là trung điểm $BC$, $H$ là trung điểm $AI$, tam giác $SAI$ cân tại $S$ và nằm trong mặt phẳng vuông góc với $(ABC)$. Biết góc giữa $(SAB)$ và $(ABC)$ bằng $\varphi $ thoả mãn $\cos \varphi =\sqrt{\dfrac{3}{19}}$. Xác định:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Khoảng cách từ $H$ đến $(SBC)$.
+	\item Khoảng cách từ $H$ đến $(SAJ)$ với $J$ là trung điểm $SC$.
+\end{enumerate}}
+\cau{Cho hình chóp tam giác đều $S.ABC$ có đáy là tam giác đều cạnh $2a$, cạnh bên $3a$. Gọi $O$ là tâm của đáy:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tính khoảng cách từ $O$ đến mặt phẳng $(SAB)$.
+	\item Gọi $M, N$ lần lượt là trung điểm của $AB$ và $BC$. Xác định khoảng cách từ $O$ đến mặt phẳng $(SMN)$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, mặt bên $(SAB)$ vuông góc với đáy và $SA=SB=b$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định khoảng cách từ $S$ đến $(ABCD)$.
+	\item Gọi $I, H$ là trung điểm $CD$ và $AB$. Tính khoảng cách từ $I$ đến mặt phẳng $(SHC)$.
+	\item Tính khoảng cách từ $D$ đến mặt phẳng $(SHC)$.
+	\item Tính khoảng cách từ $AD$ đến mặt phẳng $(SBC)$.
+\end{enumerate}}
+\cau{Cho tứ diện $S.ABC$ có tam giác $ABC$ vuông cân tại đỉnh $B$, $AB=a$, $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA=a$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $(SAB)\perp(SBC)$.
+	\item Tính khoảng cách từ $A$ đến $(SBC)$.
+	\item Gọi $I$ là trung điểm $AB$, tính khoảng cách từ $I$ đến mặt phẳng $(SBC)$.
+	\item Gọi $J$ là trung điểm $AC$. Tính khoảng cách từ $J$ đến $(SBC)$.
+	\item Gọi $G$ là trọng tâm tam giác $ABC$. Tính khoảng cách từ điểm $G$ đến $(SBC)$.
+\end{enumerate}}
+\cau{Cho hình chóp tứ giác $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA$ vuông góc với mặt phẳng đáy và $SA=a\sqrt{3}$. Gọi $O$ là tâm của hình vuông $ABCD$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Tính khoảng cách từ $A$ đến $(SBC)$.
+	\item Tính khoảng cách từ $O$ đến $(SBC)$.
+	\item Gọi $G_1$ là trọng tâm $\tg SAC$. Từ $G_1$ kẻ đường thẳng song song với $SB$ cắt $OB$ tại $I$. Tính khoảng cách từ điểm $G_1$ đến $(SBC)$, khoảng cách từ $I$ đến $(SBC)$.
+	\item Gọi $J$ là trung điểm $SD$, tính khoảng cách từ $J$ đến $(SBC)$.
+	\item Gọi $G_2$ là trọng tâm tam giác $SDC$. Tính khoảng cách từ $G_2$ đến $(SBC)$.
+\end{enumerate}}
+\cau{Cho tam giác $ABC$ đều cạnh $a$. Trên đường thẳng $Ax$ vuông góc với $(ABC)$, lấy điểm $S$ sao cho $SA=a\sqrt{3}$. Gọi $K$ là trung điểm $BC$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định khoảng cách từ $A$ đến $(SBC)$.
+	\item Gọi $M$ là điểm đối xứng với $A$ qua $C$. Xác định khoảng cách từ $M$ đến $(SBC)$.
+	\item Gọi $I$ là trung điểm $GK$. Xác định khoảng cách từ $I$ đến $(SBC)$.
+\end{enumerate}}
+\cau{Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$ cạnh bên bằng $a\sqrt{2}$. Xác định khoảng cách giữa hai đường thẳng $AC, SB$.}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M,N$ lần lượt là trung điểm $AB$ và $AD$, $H$ là giao điểm giữa $CN$ và $DM$. Hình chiếu của $S$ lên mặt phẳng $(ABCD)$ là điểm $H$ thoả mãn $SH=a\sqrt{3}$. Xác định khoảng cách giữa $DM$ và $SC$.}
+\cau{Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=1,BC=2,AA'=3$. Xác định khoảng cách giữa $AB'$ và $BC'$.}
+\cau{Cho hình chóp $S.ABCD$ có SA vuông góc với đáy, $SA=a\sqrt{3}$, tam giác $ABC$ đều cạnh $a$. Xác định khoảng cách:                
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Giữa $SA$ và $BC$.
+	\item Giữa $SB$ và $CI$ với $I$ là trung điểm $AB$.
+\end{enumerate}}
+\cau{Cho hình chóp tứ giác $S.ABCD$ , đáy $ABCD$ là hình chữ nhật với $AB=a,AD=a\sqrt{3}$, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Gọi $H$ là trung điểm $AB$. Tính khoảng cách:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Từ $A$ tới mặt phẳng $(SBD)$.
+	\item Giữa hai đường thẳng $SH$ và $CD$.
+	\item Giữa hai đường thẳng $SH$ và $AC$.
+	\item Giữa hai đường thẳng $SB$ và $CD$.
+	\item Giữa hai đường thẳng $BC$ và $SA$.
+	\item Giữa hai đường thẳng $SC$ và $BD$.
+\end{enumerate}}
+\cau{Cho hình chóp tam giác $S.ABC$ đáy $ABC$ là tam giác đều cạnh $2a$. Gọi $I$ là trung điểm của $BC$ hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$ là điểm $H$ thuộc đoạn $AI$ sao cho $AH=\dfrac{1}{2}HI$ Biết góc giữa $SC$ và mặt đáy bằng $60^o$. Tính khoảng cách:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Từ $M$ đến mặt phẳng $(SAI)$ với $M$ là trung điểm $SC$.
+	\item Giữa hai đường thẳng $SA$ và $BC$.
+	\item Giữa hai đường thẳng $SB$ và $AM$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a\sqrt{2},AD=2a$. Biết tam giác $SAB$ là tam giác cân tại $S$, nằm trong mặt phẳng vuông góc với đáy và có diện tích bằng $\dfrac{a^2\sqrt{6}}{6}$. Gọi $H$ là trung điểm $AB$. Xác định khoảng cách:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Giữa hai đường thẳng $SH$ và $BD$.
+	\item Giữa hai đường thẳng $BC$ và $SA$.
+\end{enumerate}}
+\cau{Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác $ABC$ đều cạnh $a$, $AA'=\dfrac{a\sqrt{2}}{2}$. Xác định khoảng cách giữa $AB$ và $CB'$.}
+\hetbt
+%======================================================
+%======================================================
+%======================================================
+\section{Thể tích khối đa diện}
+\bddoan
+\subsection{Hình đa diện và khối đa diện}
+\begin{dn}
+\textit{Hình đa diện} (gọi tắt là \textit{đa diện}) là hình được tạo bởi một số hữu hạn các đa giác thoả mãn hai điều kiện sau:
+\begin{enumerate}
+	\item Hai đa giác phân biệt chỉ có thể hoặc không có điểm chung; hoặc chỉ có một đỉnh chung, hoặc chỉ một cạnh chung.
+	\item Mỗi cạnh của một đa giác nào cũng là cạnh chung của đúng hai đa giác.
+\end{enumerate}
+Mỗi đa giác nói trên được gọi là một \textit{mặt} của hình đa diện. Các đỉnh, các cạnh của đa giác theo thứ tự được gọi là các \textit{đỉnh}, các \textit{cạnh} của đa diện.
+\end{dn}
+\begin{dn}
+	\tl \textit{Khối đa diện} là phần không gian được giới hạn bởi một hình đa diện, kể cả hình đa diện đó. Những điểm không thuộc khối đa diện được gọi là \textit{điểm ngoài} của khối đa diện. Tập hợp các điểm ngoài được gọi là \textit{miền ngoài} của khối đa diện. Những điểm thuộc khối đa diện nhưng không thuộc hình đa diện được gọi là \textit{điểm trong} của khối đa diện. Tập hợp các điểm trong được gọi là \textit{miền trong} của khối đa diện.
+\end{dn}
+\subsection{Thể tích khối lăng trụ, khối chóp}
+\begin{dn}
+	Phần không gian được giới hạn bởi hình chóp hình chóp cụt đều, hình lăng trụ, hình hộp tương ứng được gọi là khối hộp, khối chóp cụt đều, khối lăng trụ, khối hộp.
+\end{dn}
+\begin{dl}
+Thể tích của khối chóp có diện tích đáy $S$ và chiều cao $h$ là $$V=\dfrac{1}{3}Sh$$
+\end{dl}
+\begin{dl}
+	Thể tích của khối lăng trụ có diện tích đáy $S$ và chiều cao $h$ là $$V=Sh.$$
+\end{dl}
+\begin{dl}
+	Thể tích của khối chóp cụt đều diện tích đáy lớn $S$, đáy bé $S'$ và chiều cao $h$ là $$V=\dfrac{1}{3}h\left(S+S'+\sqrt{S.S'}\right).$$
+\end{dl} 
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho khối chóp $S.ABCD$ có $SA$ vuông góc với $(ABC)$, $SA=4,AB=6,BC=10$ và $CA=8$. Xác định thể tích khối chóp.
+\end{bt}
+\loigiai{Từ giả thiết thấy rằng $AB^2+AC^2=10^2=CB^2$,\\[.25cm]
+	\begin{minipage}{9cm}
+		do đó tam giác $CAB$ vuông tại $A$.\\
+		Diện tích tam giác $ABC$ là $$S_{ABC}=\dfrac{1}{2}AC.AB=24.$$
+		Vậy thể tich khối chóp $S.ABC$ là
+		$$V_{S.ABC}=\dfrac{1}{3}SA.S_{ABC}=32.$$
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 2.5/-1.3/C, 0/3.5/S}
+			\tkzDrawSegments(S,A S,B S,C B,C C,A)
+			\tkzDrawSegments[dashed](A,B)
+			\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+			\tkzLabelPoints[right](B)\tkzLabelPoints[below](C)
+			\tkzMarkRightAngles[size=.2](S,A,B C,A,B)}	
+	\end{minipage}\hspace*{5cm}}
+\begin{bt}
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, cạnh bên $SA$ vuông góc với đáy và tạo với $SB$ một góc $45^o$. Xác định thể tích khối chóp.
+\end{bt}
+\loigiai{Vì $SA\perp(ABC)$ nên $SA\perp AB$ hay tam giác $SAB$\\[.25cm]
+	\begin{minipage}{8.8cm}
+		vuông tại $A$. Theo giả thiết, $(SA,SB)=\goc{BSA}=45^o$ nên tam giác $SAB$ vuông cân tại $A$, do đó $$SA=AB=a.$$
+		Tam giác $ABC$ đều nên $$S_{ABC}=\dfrac{AB^2\sqrt{3}}{4}=\dfrac{a^2\sqrt{3}}{4}.$$
+		Thể tích khối chóp $S.ABC$ là
+		$$V_{S.ABC}=\dfrac{1}{3}SA.S_{ABC}=\dfrac{a^3\sqrt{3}}{12}.$$
+	\end{minipage}
+	\begin{minipage}{5cm}
+		\vspace*{-0.5cm}\hve{[scale=.95]\tkzDefPoints{0/0/A, 4/0/B, 1/-1.5/C, 0/3.5/S}
+			\tkzDrawSegments(S,A S,B S,C B,C C,A)
+			\tkzDrawSegments[dashed](A,B)
+			\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+			\tkzLabelPoints[right](B)\tkzLabelPoints[below](C)
+			\tkzMarkRightAngles[size=.2](S,A,B)
+			\tkzMarkAngle[size=.5](A,S,B)}
+	\end{minipage}\hspace*{5cm}}
+\hetdoan

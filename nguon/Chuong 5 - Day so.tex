@@ -1,0 +1,801 @@
+\chapter{Dãy số}
+\section{Phương pháp quy nạp toán học}
+\bddoan
+\tl Phương pháp \textit{quy nạp} toán học là một trong những phương pháp hiệu quả để chứng minh một mệnh đề toán học là đúng với mọi số nguyên dương hoặc với các số nguyên dương từ số nào đó trở đi. Ta có thể hiểu rằng phương pháp quy nạp được bắt đầu từ những trường hợp đơn giản, ít phức tạp. Từ những trường hợp đơn giản đó, ta có thể hiểu được quy trình để chứng minh cho các trường hợp tổng quát hơn.\vs
+\subsection{Phương pháp quy nạp toán học}
+Để chứng minh một mệnh đề $P(n)$ đúng với mọi $n\in\N$ bằng phương pháp quy nạp toán học, ta thực hiện theo các bước:
+\begin{description}
+	\item [\mau\itshape Bước 1:] Kiểm tra tính đúng đắn của mệnh đề ứng với $n=1$.
+	\item [\mau\itshape Bước 2:] Giả thiết rằng mệnh đề đúng với số tự nhên bất kì $n=k\geq1$, ta gọi là giả thiết quy nạp. Ta chứng minh rằng mệnh đề cũng đúng với $n=k+1$.
+\end{description}
+
+Để chứng minh một mệnh đề $P(n)$ đúng với mọi $n\geq p\in\N$ bằng phương pháp quy nạp toán học, ta thực hiện theo các bước:
+\begin{description}
+	\item [\mau\itshape Bước 1:] Kiểm tra tính đúng đắn của mệnh đề ứng với $n=p$.
+	\item [\mau\itshape Bước 2:] Giả thiết rằng mệnh đề đúng với số tự nhên bất kì $n=k\geq p$, ta gọi là giả thiết quy nạp. Ta chứng minh rằng mệnh đề cũng đúng với $n=k+1$.
+\end{description}
+Để hiểu rõ phương pháp chứng minh mệnh đề theo quy nạp, ta xét ví dụ sau.
+\begin{vidu}
+Chứng minh rằng $1+2+3+...+n=\dfrac{n(n+1)}{2}$ với mọi $n\in\N^*$.
+\end{vidu}
+\begin{proof}
+Ứng với $n=1$, ta có $1=\dfrac{1(1+1)}{2}=1$, vậy mệnh đề đúng với $n=1$. Giả sử mệnh đề đã cho đúng với $n=k\geq1$, tức
+$$1+2+3+...+k=\dfrac{k(k+1)}{2}$$
+Ta cần chứng minh mệnh đề đúng với $n=k+1$. Xét mệnh đề ứng với $n=k+1$ từ giả thiết quy nạp ta có:
+$$1+2+3+...+k+k+1=\dfrac{k(k+1)}{2}+k+1=\dfrac{(k+1)(k+2)}{2}$$
+Mệnh đề được chứng minh.
+\end{proof}
+\hetdoan
+\section{Dãy số}
+\bddoan
+\subsection{Dãy số}
+\begin{dn}
+Một hàm số $u$ xác định trên tập các số nguyên dương $\N^*$ được gọi là một \textit{dãy số vô hạn} (hoặc \textit{dãy số}), ký hiệu:
+$$\begin{aligned}
+	u:~&\N^*\to\R\\&n\mapsto u=u(n).
+\end{aligned}$$
+Người ta thường viết dãy số trong dạng khai triển $u_1,u_2,...,u_n,...$, trong đó $u_n=u(n)$ hoặc viết tắt là $(u_n)$, và gọi $u_1$ là \textit{số hạng đầu}, $u_n$ là \textit{số hạng thứ $n$} hoặc \textit{số hạng tổng quát} của dãy số.
+\end{dn}
+\begin{dn}
+Một hàm số $u$ xác định trên tập $M=\{1,2,3,...,m\}$ với $m\in \N^*$ được gọi là một \textit{dãy số hữu hạn}. Người ta viết dãy số trong dạng khai triển $u_1,u_2,...,u_m$, trong đó $u_1$ là số hạng đầu, $u_m$ là số hạng cuối dãy số.
+\end{dn}
+\subsection{Cách xác định dãy số}
+Để xác định một dãy số, ta có thể xác định bằng một trong các cách sau
+\begin{description}
+\item[\mau\textit{Cách 1:}] \textbf{\textit{\mau Dãy số được cho bằng công thức tổng quát.}}\\
+	Dãy số được cho bằng một công thức tổng quát, thường dạng $u=f(n)$ với $n\in\N^*$. Ta hoàn toàn xác định được bất kì một số hạng nào từ dãy số thông qua công thức tổng quát, tuy nhiên không phải mọi dãy số đều có công thức tổng quát.
+\begin{vidu}
+	Cho dãy số $(u_n)$ với $u_n=\dfrac{2n^2+1}{2n-1}$, dãy số trên là dãy số được cho dưới công thức tổng quát. Từ công thức trên, ta có thể xác định được $u_1=\dfrac{2.1^2+1}{2.1-1}=3$, $u_2=\dfrac{2.2^2+1}{2.2-1}=3,...$
+\end{vidu}
+\item[\mau\textit{Cách 2:}] \textbf{\textit{\mau Dãy số được cho bằng phương pháp mô tả}}\\
+	Để xác định dãy số bằng phương pháp mô tả, ta thường đưa ra một mệnh đề để xác định các số hạng liên tiếp của một dãy số.
+\item[\mau\textit{Cách 3:}] \textit{\mau\textbf{Dãy số được cho bằng công thức truy hồi}}\\
+Dãy số được cho bằng phương pháp truy hồi là dãy số mà mỗi số hạng được xác định dựa trên một hoặc nhiều số hạng đứng trước nó theo một quy tắc nhất định. Một dãy số dạng truy hồi thường được cho dạng
+\begin{enumerate}
+	\item Cho số hạng đầu (hay vài số hạng đầu).
+	\item Cho hệ thức truy hồi, tức là hệ thức biểu thị số hạng thứ $n$ qua số hạng (hay vài số hạng) đứng trước nó.
+\end{enumerate}
+\begin{vidu}[title=Ví dụ \thetcbcounter. (Dãy Fibonacci)]
+Xét dãy số $(u_n)$ xác định bởi
+$$(u_n):\he{u_1=u_2=1\\u_n=u_{n-2}+u_{n-1},~n\geq3.}$$
+Dãy số $(u_n)$ là dãy được cho bởi công thức truy hồi, trong đó số hạng $u_1=u_2=1$ và số hạng $u_n$ với $n\geq 3$ xác định bởi
+$$u_n=u_{n-2}+u_{n-1}.$$
+Từ hệ thức truy hồi, ta xác định được $u_3=u_1+u_2=2,u_4=u_2+u_3=3,...$
+\end{vidu}
+\end{description}
+\subsection{Biểu diễn hình học của dãy số}
+Vì dãy số là một hàm số trên $\N^*$ nên ta có thể biểu diễn dãy số bằng đồ thị. Khi đó trong mặt phẳng toạ độ, dãy số được biểu bằng các điểm toạ độ $\left(n,u(n)\right)$. 
+\hve{[xscale=.4, declare function={f(\x)=.18*\x;}]
+	\tkzDefPoints{0/0/O, -1/0/x', 22/0/x, 0/-.5/y', 0/4.2/y}
+	\htd
+	\foreach \x/\y in {4/1,8/2,12/3,16/4,20/5}{\draw[dashed] (\x,0)node[below]{\footnotesize$\y$}--(\x,{f(\x)})--(0,{f(\x)})node[left]{\footnotesize$u_\y$};
+		\draw[fill=\maudt,\maudt] (\x,{f(\x)})ellipse(3.75pt and 1.5pt);}}
+Tuy nhiên, người ta thường biểu diễn các số hạng của một dãy số trên trục số.
+\hve{\tkzDefPoints{-6/0/x',6/0/x, -5/0/u1, 4.5/0/u2, -3/0/u3, 2/0/u4, -0.2/0/u5, -0.3/0/u6}
+\tkzDrawSegments[->](x',x)\tkzLabelPoints[right](x)
+\tkzDrawPoints[fill=\maudt, size=2pt, color=\maudt](u1,u2,u3,u4,u6)
+\tkzLabelPoint[below=2pt,color=\maudt](u1){$u_1$}
+\tkzLabelPoint[below=2pt,color=\maudt](u2){$u_2$}
+\tkzLabelPoint[below=2pt,color=\maudt](u3){$u_3$}
+\tkzLabelPoint[below=2pt,color=\maudt](u4){$u_4$}
+\tkzLabelPoint[below=2pt,color=\maudt](u5){$\cdots~u_5~\cdots$}}
+\subsection{Tính tăng, giảm của dãy số}
+\begin{dn}
+Cho dãy số $u=u(n)$, khi đó:
+\begin{enumerate}
+	\item Dãy số $(u_n)$ được gọi là \textit{dãy số tăng} nếu $u_{n+1}>u_n$ với mọi $n\in\N^*$.
+	\item Dãy số $(u_n)$ được gọi là \textit{dãy số giảm} nếu $u_{n+1}<u_n$ với mọi $n\in\N^*$.
+\end{enumerate}
+\end{dn}
+\begin{chuy}
+Không phải lúc nào dãy số cũng tăng hoặc giảm, có những dãy số không tăng, không giảm. Thật vậy, xét dãy số $u_n=(-1)^n$, dễ thấy $u_1=-1,u_2=1,u_3=-1$ mà $u_1<u_2>u_3$.
+\end{chuy}
+\subsection{Tính bị chặn của dãy số}
+\begin{dn}
+Cho dãy số $u=u(n)$, khi đó:
+\begin{enumerate}
+	\item Dãy số $(u_n)$ được gọi là \textit{bị chặn trên} nếu tồn tại $M\in\R$ sao cho:
+	$$u_n\leq M~\text{với mọi}~n\in\N^*$$
+	\item Dãy số $(u_n)$ được gọi là\textit{ bị chặn dưới} nếu tồn tại $m\in\R$ sao cho:
+	$$u_n\geq m~\text{với mọi}~n\in\N^*$$
+	\item Dãy số $(u_n)$ được gọi là \textit{bị chặn} nếu nó vừa bị chặn trên, vừa bị chặn dưới, tức là tồn tại $M,m\in\R$ sao cho:
+	$$m\leq u_n\leq M~\text{với mọi}~n\in\N^*$$
+\end{enumerate}
+\end{dn}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Cho dãy số $(u_n)$ có số hạng tổng quát  $u_n=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^2-\left(\dfrac{1-\sqrt{5}}{2}\right)^2\right]$. Xác định $u_1,u_2,u_3,u_4$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item $u_1=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)-\left(\dfrac{1-\sqrt{5}}{2}\right)\right]=1$.
+	\item $u_2=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^2-\left(\dfrac{1-\sqrt{5}}{2}\right)^2\right]=1$.
+	\item $u_3=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^3-\left(\dfrac{1-\sqrt{5}}{2}\right)^3\right]=2$.
+	\item $u_4=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^4-\left(\dfrac{1-\sqrt{5}}{2}\right)^4\right]=3$.
+\end{itemize}}
+\begin{bt}
+Cho dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{2n+5}{n+1}$.
+\begin{enumerate}
+	\item Xác định tổng ba số hạng đầu của dãy số.
+	\item Số $\dfrac{137}{67}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+	\item Số $\dfrac{12}{5}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+	\item Dãy số trên có tất cả bao nhiêu số hạng là số nguyên?
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Ba số hạng đầu của dãy số lần lượt là:
+	$$u_1=\dfrac{2.1+5}{1+1}=\dfrac{7}{2},u_2=\dfrac{2.2+5}{2+1}=3,u_3=\dfrac{2.3+5}{3+1}=\dfrac{11}{4}$$
+	\sr Tổng ba số hạng đầu của dãy số là $S=\dfrac{7}{2}+3+\dfrac{11}{4}=\dfrac{37}{4}$.
+	\item Giả sử tồn tại $n_0\in\N^*$ thoả mãn $u_{n_0}=\dfrac{137}{67}$, tức là:
+	$$u_{n_0}=\dfrac{2n_0+5}{n_0+1}=\dfrac{137}{67}\Leftrightarrow67(2n_0+5)=137(n_0+1)\Leftrightarrow n=66~(\text{thoả mãn})$$
+	Vậy số hạng $\dfrac{137}{67}$ thuộc dãy số và là số hạng thứ 66.
+	\item Giả sử tồn tại $n_0\in\N^*$ thoả mãn $u_{n_0}=\dfrac{12}{5}$, tức là:
+	$$u_{n_0}=\dfrac{2n_0+5}{n_0+1}=\dfrac{12}{5}\Leftrightarrow5(2n_0+5)=12(n_0+1)\Leftrightarrow n=6.5\notin\N$$
+	Vậy số hạng $\dfrac{12}{5}$ không thuộc dãy số.
+	\item Ta có $u_n=\dfrac{2n+5}{n+1}=2+\dfrac{3}{n+1}$.\\[5pt]
+	Để $u_n\in\Z$ thì $\dfrac{3}{n+1}\in\Z$ hay $n+1\in\text{Ư}(3)=\{\pm1,\pm3\}$.\\[5pt]
+	Thấy rằng $n\in\N^*$ nên $n+1\geq2$, do đó $n+1=3\Leftrightarrow n=2$.\\
+	Vậy dãy số trên chỉ có duy nhất số hạng nguyên.
+\end{enumerate}}
+\begin{bt}
+Cho dãy số $(u_n)$ biết $\he{u_1=1\\u_{n+1}=\dfrac{u_n+2}{u_n+1}}$. Xác định $u_5$.
+\end{bt}
+\loigiai{Từ hệ thức truy hồi của dãy số, ta xác định được
+$u_1=1,u_2=\dfrac{u_1+2}{u_1+1}=\dfrac{3}{2},u_3=\dfrac{u_2+2}{u_2+1}=\dfrac{7}{5}$, $u_4=\dfrac{u_3+2}{u_3+1}=\dfrac{17}{12},u_5=\dfrac{u_4+2}{u_4+1}=\dfrac{41}{29}$.}
+\begin{bt}
+Cho dãy số $(u_n)$ biết $\he{u_1=1\\u_{n+1}=u_n+2}$. Xác định $u_{50}$.
+\end{bt}
+\loigiai{Từ hệ thức truy hồi, ta thấy: $
+	u_1=1,~u_2=u_1+2,~u_3=u_2+2=u_1+2+2=u_1+2.2,$ $u_4=u_3+2=u_1+2.2+2=u_1+2.3.$ Bằng phương pháp quy nạp, ta chứng minh được
+	$$u_n=u_1+2(n-1)=1+2(n-1)=2n-1.$$
+Do vậy $u_{50}=2.50-1=99$.}
+\begin{bt}
+	Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=3n+6$.
+\end{bt}
+\loigiai{Với mỗi số tự nhiên $n\geq1$, xét hiệu
+	$$u_{n+1}-u_n=\left[3(n+1)+6\right]-(3n+6)=3>0\Leftrightarrow u_{n+1}>u_n$$
+	Vậy dãy số trên là dãy tăng.}
+\begin{bt}
+	Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=2n^3-5n+1$.
+\end{bt}
+\loigiai{Với mỗi số tự nhiên $n\geq1$, xét hiệu:
+	$$\begin{aligned}
+		u_{n+1}-u_n&=2(n+1)^3-5(n+1)+1-(2n^3-5n+1)\\
+		&=6n^2+6n-3.
+	\end{aligned}$$
+	Vì $n\in\N^*$ nên $6n^2+6n-3\geq 6+6-3=9>0$, do đó $u_{n+1}-u_n>0\Leftrightarrow u_{n+1}>u_n$.\\
+	Vậy dãy số trên là dãy tăng.}
+\begin{bt}
+	Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{n}{n^2+1}$.
+\end{bt}
+\loigiai{Với mỗi số tự nhiên $n\geq1$, xét hiệu:
+	$$\begin{aligned}	
+		u_{n+1}-u_n&=\dfrac{n+1}{(n+1)^2+1}-\dfrac{n}{n^2+1}\\
+		&=\dfrac{(n+1)(n^2+1)-n\left[(n+1)^2+1\right]}{(n^2+1)\left[(n+1)^2+1\right]}=\dfrac{-n^2-n+1}{(n^2+1)\left[(n+1)^2+1\right]}.
+	\end{aligned}$$
+	Vì $n\in\N^*$ nên $-n^2-n+1\leq -1<0$, do đó $u_{n+1}-u_n<0\Leftrightarrow u_{n+1}<u_n$.\\
+	Vậy dãy số trên là dãy giảm.}
+\begin{bt}
+	Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{5^n}{n^2}$.
+\end{bt}
+\loigiai{Với mỗi số tự nhiên $n\geq1$, xét thương:
+	$$\dfrac{u_{n+1}}{u_n}=\dfrac{\dfrac{5^{n+1}}{(n+1)^2}}{\dfrac{5^n}{n^2}}=\dfrac{5n^2}{(n+1)^2}=\dfrac{5}{\left(1+\dfrac{1}{n}\right)^2}.$$
+	Ta thấy $$n\geq1\Leftrightarrow\dfrac{1}{n}\leq1\Leftrightarrow\left(1+\dfrac{1}{n}\right)^2\leq4\Leftrightarrow\dfrac{5}{\left(1+\dfrac{1}{n}\right)^2}\geq\dfrac{5}{4}>10.$$ Do đó $\dfrac{u_{n+1}}{u_n}>1\Leftrightarrow u_{n+1}>u_n$, hay dãy số trên là dãy tăng.}
+\begin{bt}
+	Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=3\\u_{n+1}=u_n+2}$
+\end{bt}
+\loigiai{Ta có $u_1=3,~u_2=u_1+2=3+2,~u_3=u_2+2=3+2.2,~u_4=u_3+2=3+2.3.$
+	Ta chứng minh công thức tổng quát của dãy số là $u_n=u_1+2(n-1)=3+2(n-1)$ bằng phương pháp quy nạp theo $n$.
+	\begin{itemize}
+		\item Với $n=1$, khi đó $u_1=3+2(1-1)=3$ (đúng).
+		\item Giả sử công thức đúng với $n=k$, tức là $u_k=3+2(k-1)$.\\
+		Ta chứng minh công thức đúng với $n=k+1$, tức $u_{k+1}=3+2(k+1-1)=3+2k.$
+		Thật vậy, từ công thức truy hồi của dãy số ta có:
+		$$u_{k+1}=u_k+2=3+2(k-1)+2=3+2k.$$
+		Điều này kéo theo đẳng thức đúng với $n=k+1$.
+	\end{itemize}
+	Vậy công thức tổng quát của dãy số là $u_n=u_1+2(n-1)=3+2(n-1)$.}
+\begin{bt}
+	Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=2\\u_{n+1}=5u_n}$
+\end{bt}
+\loigiai{Ta có $u_1=2,~u_2=5u_1=2.5,~u_3=5u_2=2.5^2,~u_4=5u_3=2.5^3$.
+	Ta chứng minh công thức tổng quát của dãy số là $u_n=2.5^{n-1}$ bằng phương pháp quy nạp theo $n$.
+	\begin{itemize}
+		\item Với $n=1$, khi đó $u_1=2.5^{1-1}=2$ (đúng).
+		\item Giả sử công thức đúng với $n=k$, tức là $u_k=2.5^{k-1}$.\\
+		Ta chứng minh công thức đúng với $n=k+1$, tức $u_{k+1}=2.5^{k+1-1}=2.5^k$.
+		Thật vậy, từ công thức truy hồi của dãy số ta có:
+		$$u_{k+1}=5u_k=5.2.5^{k-1}=2.5^k.$$
+		Điều này kéo theo đẳng thức đúng với $n=k+1$.
+	\end{itemize}
+	Vậy công thức tổng quát của dãy số là $u_n=2.5^{n-1}$.}
+\begin{bt}
+	Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=3\\u_{n+1}=\sqrt{1+u_n^2}}$
+\end{bt}
+\loigiai{Ta có $\begin{aligned}[t]
+		&u_1=3,\\&u_2=\sqrt{1+u_1^2}=\sqrt{1+3^2},\\
+		&u_3=\sqrt{1+u_2^2}=\sqrt{1+\left(\sqrt{1+3^2}\right)^2}=\sqrt{2+3^2},\\
+		&u_4=\sqrt{1+u_4^2}=\sqrt{1+\left(\sqrt{2+3^2}\right)^2}=\sqrt{3+3^2}.
+	\end{aligned}$\\[5pt]
+	Ta chứng minh công thức tổng quát của dãy số là $u_n=\sqrt{(n-1)+3^2}$ bằng phương pháp quy nạp theo $n$.
+	\begin{itemize}
+		\item Với $n=1$, khi đó $u_1=\sqrt{(1-1)+3^2}=3$ (đúng).
+		\item Giả sử công thức đúng với $n=k$, tức là $u_k=\sqrt{(k-1)+3^2}$.\\
+		Ta chứng minh công thức đúng với $n=k+1$, tức $$u_{k+1}=\sqrt{(k+1-1)+3^2}=\sqrt{k+3^2}.$$
+		Thật vậy, từ công thức truy hồi của dãy số ta có:
+		$$u_{k+1}=\sqrt{1+u_n^2}=\sqrt{1+\left(\sqrt{(k-1)+3^2}\right)^2}
+		=\sqrt{k+3^2}.$$
+		Điều này kéo theo đẳng thức đúng với $n=k+1$.
+	\end{itemize}
+	Vậy công thức tổng quát của dãy số là $u_n=\sqrt{(n-1)+3^2}$.}
+\begin{bt}
+Một quần thể thỏ bắt đầu với một cặp thỏ trưởng thành, và mỗi tháng cặp thỏ trưởng\\
+\begin{minipage}{.4\textwidth}
+thành sẽ sinh ra một cặp con (một đực, một cái). Giả sử mọi con thỏ con cần 2 tháng để trưởng thành và sau đó (tức từ tháng thứ 3 trở đi) mỗi tháng lại sinh thêm một cặp con. Nếu không có con thỏ nào chết, hỏi sau 7 tháng sẽ có bao nhiêu cặp thỏ trưởng thành?
+\end{minipage}
+\begin{minipage}{.45\textwidth}
+\hve{\foreach \x/\y in {0/1, .75/0, 1.5/-1,-1.5/-1, 2.25/-2,-2.25/-2,-1/-2}{\node at(\x-.25,\y) {\includegraphics[scale=.03, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tho}};
+			\node at(\x+.25,\y) {\includegraphics[scale=.03, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tho}};}
+	\foreach \x/\y in {-.75/0,0/-1,.2/-2,1.15/-2}{\node at(\x-.2,\y-.095) {\includegraphics[scale=.02]{Tho}};
+			\node at(\x+.2,\y-.095) {\includegraphics[scale=.02]{Tho}};}
+	\foreach \x/\y in {1/1,2/0,3/-1,4/-2}{\node[centered]at(3.65,\y){\footnotesize\it Tháng $\x$};}
+	\node[centered] at(.75,-2.65) {\textit{Mô hình số cặp thỏ tại tháng thứ $n$.}};}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $u_n$ là số lượng cặp thỏ trưởng thành ở tháng thứ $n$. Theo giả thiết, $u_1=1,u_2=1$, $u_3=2,u_4=3$, do đó ta có thể xác định hệ thức truy hồi của dãy số $(u_n)$ dạng
+	$$\he{u_1=u_2=1\\u_n=u_{n-2}+u_{n-1},~n\geq3.}$$
+Vậy ở tháng thứ 7, số cặp thỏ trưởng thành là $11$ cặp.}
+\hetdoan
+\btap
+\luidong\cau{Cho dãy số $(u_n)$ có số hạng tổng quát $$u_n=\dfrac{3n+8}{n+2}.$$
+	\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+		\item Xác định năm số hạng đầu của dãy số.
+		\item Số $\dfrac{97}{32}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+		\item Số $\dfrac{55}{17}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+		\item Dãy số trên có bao nhiêu số hạng có giá trị nguyên?
+\end{enumerate}}
+\cau{Cho dãy số $(u_n)$ có số hạng tổng quát $$u_n=\dfrac{n^2+3n+7}{n+1}.$$
+	\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+		\item Xác định năm số hạng đầu của dãy số, tính tổng năm số hạng đó.
+		\item Số $\dfrac{187}{6}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+		\item Số $\dfrac{139}{10}$ có thuộc dãy số không? Nếu có thì đó là số hạng thứ bao nhiêu trong dãy số.
+		\item Dãy số trên có bao nhiêu số hạng có giá trị nguyên?
+\end{enumerate}}
+\cau{Cho dãy số $(u_n)$ có số hạng tổng quát $$u_n=2n+\sqrt{n^2+4}.$$
+	\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+		\item Xác định sáu số hạng đầu của dãy số.
+		\item Tính $u_{20},u_{2010}$.
+\end{enumerate}}
+\cau{Cho dãy số $(u_n)$ biết $\he{u_1=1\\u_{n}=2u_{n-1}+3}~\forall n\geq 2$. Xác định sáu số hạng đầu của dãy số.}
+\cau{Cho dãy số $(u_n)$ biết $\he{u_1=1,u_2=2\\u_{n+2}=2u_{n+1}+3u_n+5}$. Xác định $u_8$.}
+\cau{Cho dãy số $(u_n)$ biết $\he{u_1=0\\u_{n}=\dfrac{n}{n+1}(u_n+1)}$. Xác định $u_1,u_2,u_3,u_4,u_{11},u_{50}$.}
+\cau{Cho dãy số $(u_n)$ biết $\he{u_1=\dfrac{1}{2}\\[8pt]u_{n+1}=u_n+2n}$. Xác định $u_1,u_2,u_3,u_4,u_{50}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=3n+6$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{n+5}{n+2}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{1}{n+1}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=3n^2-2n+1$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=-3n+6$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{3^n}{n^2}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{3n^2-2n+1}{n+1}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{n^2+n+1}{2n^2+1}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có số hạng tổng quát $u_n=n-\sqrt{n^2-1}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có công thức truy hồi $\he{u_1=3\\u_{n+1}=\dfrac{2u_n}{3+u_n}}$.}
+\cau{Xét tính tăng, giảm của dãy số $(u_n)$ có công thức truy hồi $\he{u_1=2\\u_n=\dfrac{3u_{n-1}+1}{4}}~\forall n\geq 2$.}
+\cau{Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=2\\u_{n+1}=2u_n}$.}
+\cau{Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=3\\u_{n+1}=5u_n}$.}
+\cau{Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=1\\u_{n+1}=u_n+7}$.}
+\cau{Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=2\\u_{n+1}=3u_n+10}$.}
+\cau{Tìm công thức tổng quát của dãy số có công thức truy hồi $\he{u_1=21\\u_{n+1}=\dfrac{u_n}{1+u_n}}$.}
+\cau{Anh Thanh vừa được tuyển dụng vào một công ty công nghệ, được cam kết lương năm đầu sẽ là $200$ triệu đồng và lương mỗi năm tiếp theo sẽ được tăng thêm $25$ triệu đồng. Gọi $S_n$ (triệu đồng) là lương vào năm thứ $n$ mà anh Thanh làm việc cho công ty đó. Tính lương (triệu đồng) của anh Thanh vào năm thứ $5$ làm việc cho công ty.}
+\cau{Năm 2020, một hãng xe máy niêm yết giá bán xe $X$ là $42$ triệu đồng và dự định trong $10$ năm tiếp theo mỗi năm giảm $2\%$ giá bán so với năm liền trước. Theo dự định đó, năm $2025$ hãng xe máy niêm yết giá bán xe $X$ là bao nhiêu triệu đồng (kết quả làm tròn đến đơn vị)?}
+\cau{Một người vay ngân hàng số tiền $500$ triệu đồng, mỗi tháng trả góp $10$ triệu đồng và chịu lãi suất cho số tiền chưa trả là $0.8\%$ một tháng. Kỳ trả đầu tiên là cuối tháng thứ nhất. Sau ít nhất bao nhiêu tháng người đó hết nợ?}
+\cau{John đang có số dư $3000$ đô trên thẻ Discover, với lãi suất $1\%$ mỗi tháng áp dụng trên số dư chưa thanh toán. Mỗi tháng John có thể trả $100$ đô cho số dư. Số dư sau mỗi tháng, ngay sau khi thanh toán $100$ đô, được cho bởi dãy truy hồi:
+$$\begin{cases} 
+	B_0 = 3000 \\
+	B_n = 1,01 B_{n-1} - 100.
+\end{cases}$$
+Hãy xác định số dư của John sau lần thanh toán đầu tiên, tức là tìm $B_1$.}
+\cau{Một ao hiện có $2000$ con cá hồi. Mỗi tháng, một trại giống thả thêm $20$ con cá hồi, và biết rằng quần thể cá hồi tăng trưởng $3\%$ mỗi tháng. Kích thước quần thể sau $n$ tháng được cho bởi dãy truy hồi:
+	$$\begin{cases} 
+		p_0 = 2000 \\
+		p_n = 1,03 p_{n-1} + 20.
+	\end{cases}$$
+Hỏi sau hai tháng, ao có bao nhiêu con cá hồi?}
+\hetbt
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\section{Cấp số cộng}
+\bddoan
+\subsection{Định nghĩa}
+\begin{dn}
+Một dãy số (vô hạn hoặc hữu hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$ được gọi là một \textit{cấp số cộng}. Số $d$  được gọi là \textit{công sai} của cấp số cộng.
+\end{dn}
+Nếu $(u_n)$ là một cấp số cộng với công sai $d$, khi đó ta luôn có công thức truy hồi:
+$$u_{n+1}=u_n+d~\forall n\geq1.$$
+\begin{vidu}
+\begin{enumerate}
+	\item Dãy số $1,2,3,4,5,6,...$ là một cấp số cộng với số hạng đầu $u_1=1$ và công sai $d=1$.
+	\item Dãy số $14,11,8,5,2,-1,...$ là một cấp số cộng với số hạng đầu $u_1=14$ và công sai $d=-3$.
+	\item Dãy số $2,2,2,2,2,2,2,...$ là một cấp số cộng với số hạng đầu $u_1=2$ và công sai $d=0$.
+	\item Dãy số $1,2,3,5,6,7,...$ không là cấp số cộng vì $u_3=u_2+1$ và $u_4=u_3+2$.
+\end{enumerate}
+\end{vidu}
+\subsection{Một số tính chất của cấp số cộng}\vs
+\begin{dl}
+Nếu cấp số cộng $(u_n)$ có số hạng đầu là $u_1$ và công sai $d$ thì số hạng tổng quát $u_n$ được xác định theo công thức
+$$u_n=u_1+(n-1)d~\text{với}~n\geq1.\vs$$  
+\end{dl}
+\begin{proof}
+Ta chứng minh định lý bằng phương pháp quy nạp theo $n$.
+\begin{itemize}
+	\item Với $n=1$, khi đó $u_1=u_1+(1-1)d=u_1$, hay định lý đúng với $n=1$.
+	\item Giả sử định lý đúng với $n=k>1$, tức $u_k=u_1+(k-1)d$, ta chứng minh định lý đúng với $n=k+1$. Thật vậy, vì $(u_n)$ là cấp số cộng nên $u_{k+1}=u_k+d$. Áp dụng giả thiết quy nạp cho $u_{k+1}$, ta được
+	$$u_{k+1}=u_k+d=u_1+(k-1)d+d=u_1+\left[(k+1)-1\right]d.$$
+	Vậy định lý đúng với $n=k+1$.
+\end{itemize}
+Định lý được chứng minh.
+\end{proof}\vs
+
+Định lý sau đây cho ta mối quan hệ giữa số hạng thứ $k$ và số hạng thứ $k-1,k+1$, với $n\geq 2$. Phép chứng minh được suy ra trực tiếp từ Định lý 5.3.1.
+\begin{dl}
+Nếu cấp số cộng $(u_n)$ có số hạng tổng quát $u_n=u_1+(n-1)d$ thì
+$$u_k=\dfrac{u_{k-1}+u_{k+1}}{2}~\text{với}~k\geq2.\vs$$  
+\end{dl}
+\begin{dl}
+Cho cấp số cộng $(u_n)$ có công sai $d$. Đặt $S_n=u_1+u_2+...+u_n$, số $S_n$ được gọi là tổng $n$ số hạng đầu tiên của cấp số cộng. Khi đó
+$$S_n=\dfrac{n(u_1+u_n)}{2}=nu_1+\dfrac{n(n-1)}{2}d.\vs$$
+\end{dl}
+\begin{proof}
+Ta chứng minh định lý bằng phương pháp quy nạp theo $n$.
+\begin{itemize}
+	\item Với $n=1$, khi đó $S_1=\dfrac{1.(u_1+u_1)}{2}=u_1$, hay định lý đúng với $n=1$.
+	\item Giả sử định lý đúng với $n=k>1$, tức $S_k=\dfrac{k(u_1+u_k)}{2}$, ta chứng minh định lý đúng với $n=k+1$. Thật vậy, áp dụng giả thiết quy nạp cho $S_{k+1}$, ta được
+	$$\begin{aligned}
+		S_{k+1}&=u_1+...+u_k+u_{k+1}\\
+		&=S_k+u_{k+1}=\dfrac{k(u_1+u_k)}{2}+u_{k+1}\\
+		&=\dfrac{k(u_1+u_{k+1}-d)+2u_{k+1}}{2}=\dfrac{(k+1)(u_1+u_{k+1})}{2}.
+	\end{aligned}$$
+	Vậy định lý đúng với $n=k+1$.
+\end{itemize}
+Định lý được chứng minh.
+\end{proof}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Chứng minh rằng dãy số $u_n=19n-5$ là một cấp số cộng. Xác định năm số hạng đầu của dãy số.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item Để chứng minh dãy số là cấp số cộng, ta cần chứng minh $u_{n+1}-u_n$ là một hằng số.
+	Thật vậy, xét hiệu $$u_{n+1}-u_n=19(n+1)-5-(19n-5)=19\in\R.$$
+	Vậy dãy số trên là cấp số cộng với công sai $d=19$.
+	\item Năm số hạng đầu của dãy số là $u_1=14,u_2=33,u_3=52,u_4=71,u_5=90$.
+\end{itemize}}
+\begin{bt}
+Xác định giá trị của $x$ để ba số $10-3x;2x^2+3;7-4x$ theo thứ tự lập thành một cấp số cộng.
+\end{bt}
+\loigiai{Ba số $10-3x;2x^2+3;7-4x$ lập thành một cấp số cộng khi và chỉ khi
+$$2x^2+3=\dfrac{10-3x+7-4x}{2}\Leftrightarrow4x^2+7x-11=0\Leftrightarrow \hoac{x=1\\x=-\dfrac{11}{4}}$$
+Vậy khi $x=1$ hoặc $x=-\dfrac{11}{4}$ thì ba số trên lập thành một cấp số cộng.}
+\begin{bt}
+Xác định ba góc của tam giác $ABC$ thoả mãn $\sin A+\sin B+\sin C=\dfrac{3+\sqrt{3}}{2}$ và ba góc lập thành một cấp số cộng.
+\end{bt}
+\loigiai{Vì $A,B,C$ là ba góc của tam giác nên 
+	\begin{equation*}
+		A+B+C=180^\circ\tag{1}
+	\end{equation*}
+	 Mặt khác, $A,B,C$ lập thành một cấp số cộng nên 
+	\begin{equation*}
+		B=\dfrac{A+C}{2}\Leftrightarrow A+C=2B\tag{2}
+	\end{equation*}
+Từ $(1)$ và $(2)$ ta được
+	$$3B=180^\circ\Leftrightarrow B=60^\circ\Rightarrow A+C=120^\circ\Leftrightarrow A=120^\circ-C.$$
+Theo giả thiết
+$$\begin{aligned}
+	&\sin A+\sin B+\sin C=\dfrac{3+\sqrt{3}}{2}\\
+	\Leftrightarrow~&\sin(120^\circ-C)+\sin60^\circ+\sin C=\dfrac{3+\sqrt{3}}{2}
+	\Leftrightarrow\hoac{C=90^\circ\\C=30^\circ}\Leftrightarrow\hoac{A=30^\circ\\A=90^\circ}
+\end{aligned}$$
+Vậy ba góc trong tam giác lần lượt là $30^\circ,60^\circ,90^\circ$.}\vspace*{.25cm}
+\begin{bt}
+Cho cấp số cộng thoả mãn $$\he{u_5=19\\u_9=35.}$$ Xác định công sai, số hạng đầu, số hạng thứ 20 và tổng 30 số hạng đầu của cấp số cộng.
+\end{bt}
+\loigiai{Giả sử cấp số cộng có số hạng đầu $u_1$ và công sai $d$. Theo giả thiết ta có:
+$$\he{u_5=19\\u_9=35}\Leftrightarrow\he{u_1+4d=19\\u_1+8d=35}\Leftrightarrow\he{u_1=3\\d=4.}$$
+Vậy cấp số cộng có số hạng đầu $u_1=3$ và công sai $d=4$.
+
+\noindent Xét cấp số cộng có số hạng đầu $u_1=3$, công sai $d=4$, ta có
+\begin{itemize}
+	\item Số hạng thứ 20 của dãy số là $u_{20}=u_1+19d=79$.
+	\item Tổng 30 số hạng đầu trong dãy số là:
+	$$S_{30}=\dfrac{30(u_1+u_{30})}{2}=\dfrac{30(2u_1+29d)}{2}=1830.$$
+\end{itemize}}
+\begin{bt}
+Cho cấp số cộng thoả mãn $$\he{u_2-u_3+u_5=10\\u_4+u_6=26.}$$ Xác định công sai, số hạng đầu của cấp số cộng.
+\end{bt}
+\loigiai{Giả sử cấp số cộng có số hạng đầu $u_1$ và công sai $d$. Theo giả thiết ta có:
+$$\begin{aligned}
+	\he{u_2-u_3+u_5=10\\u_4+u_6=26}&\Leftrightarrow
+	\he{u_1+d-(u_1+2d)+u_1+4d=10\\u_1+3d+u_1+5d=26}\\
+	&\Leftrightarrow\he{u_1+3d=10\\2u_1+8d=26}\Leftrightarrow\he{u_1=1\\d=3.}
+\end{aligned}$$
+Vậy cấp số cộng có số hạng đầu $u_1=-14$ và công sai $d=8$.}
+\begin{bt}
+	Xác định ba số hạng liên tiếp của một cấp số cộng biết tổng của chúng bằng 15 và tổng bình phương của chúng bằng 83.
+\end{bt}
+\loigiai{Gọi ba số hạng liên tiếp của cấp số cộng lần lượt là $a-d,a,a+d$ với $d$ là công sai.
+	Theo giả thiết, tổng của chúng bằng 15 và tổng bình phương của chúng bằng 83 nên ta có hệ
+	$$\he{a-d+a+a+d=15\\(a-d)^2+a^2+(a+d)^2=83}\Leftrightarrow\he{3a=15\\3a^2+2d^2=83}\Leftrightarrow\he{a=3\\d=\pm2.}$$
+	Vậy ba số hạng liên tiếp đó là $3;5;7$.}
+\begin{bt}
+	Xác định bốn số hạng liên tiếp của một cấp số cộng biết tổng của chúng bằng 10 và tổng bình phương của chúng bằng 70.
+\end{bt}
+\loigiai{Gọi bốn số hạng liên tiếp của cấp số cộng lần lượt là $a-3d,a-d,a+d,a+3d$ với công sai $2d$. Theo giả thiết, tổng của chúng bằng 10 và tổng bình phương của chúng bằng 70 nên ta có hệ
+	$$\begin{aligned}
+		&\he{a-3d+a-d+a+d+a+3d=10\\(a-3d)^2+(a-d)^2+(a+d)^2+(a+3d)^2=70}\\
+		\Leftrightarrow~&\he{4a=10\\4a^2+20d^2=70}\Leftrightarrow\he{a=\dfrac{5}{2}\\[8pt]d=\pm\dfrac{3}{2}.}
+	\end{aligned}$$
+	Vậy bốn số hạng liên tiếp đó là $-2;1;4;7$.}
+	
+\begin{bt}
+Một công viên hình tam giác được trồng cây xanh theo hàng có quy luật của một cấp số cộng như sau: hàng thứ nhất có 9 cây, hàng thứ 10 có 54 cây, hàng cuối cùng có 2014 cây. 
+\hve{\foreach \x in {-2,-1.5,...,1.5,2}{\node at(\x,1) {\includegraphics[scale=.05, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tree}};}
+	\foreach \x in {-3,-2.5,...,2.5,3}{\node at(\x,.3) {\includegraphics[scale=.05, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tree}};}
+	\foreach \x in {-4,-3.5,...,3.5,4}{\node at(\x,-.4) {\includegraphics[scale=.05, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tree}};}
+	\foreach \x in {-5,-4.5,...,4.5,5}{\node at(\x,-1.1) {\includegraphics[scale=.05, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Tree}};}}
+Hỏi công viên đó có tất cả bao nhiêu dãy cây được trồng?
+\end{bt}
+\loigiai{Giả sử các hàng cây của công viên lập thành cấp số cộng có công sai $d$ ($d\in\N^*$).\\
+	Theo giả thiết, hàng thứ nhất có 9 cây, hàng thứ 10 có 54 cây, hàng cuối cùng có 2014 cây, do đó:
+	$$\he{u_1=9\\u_{10}=54\\u_n=2014}\Leftrightarrow\he{u_1=9\\u_1+9d=54\\u_1+(n-1)d=2014}\Leftrightarrow n=402.$$
+	Vậy công viên có 402 dãy cây xanh.}
+\hetdoan
+\btap
+\luidong\cau{Chứng minh các dãy số sau là cấp số cộng. Xác định công sai và 4 số hạng đầu của dãy số đó:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	%\tableofcontents
+	\item $u_n=-2n+3$
+	\item $u_n=5+3n$
+	\item $u_n=4n$
+	\item $u_n=3n+1$
+\end{enumerate}}
+\cau{Biết bốn số $5;x;15;y$ lần lượt lập thành một cấp số cộng. Xác định $x+y$.}
+\cau{Xác định các giá trị của $k$ sao cho $$C^k_{14},C^{k+1}_{14},C^{k+2}_{14}$$ lập thành một cấp số cộng.}
+\cau{Xác định các giá trị của $x$ để ba số $$x^2-2,x,5-6x$$ lập thành một cấp số cộng.}
+\cau{Xác định các giá trị của $x$ để ba số $$x^2+1,x-2,1-3x$$ lập thành một cấp số cộng.}
+\cau{Xác định ba góc của một tam giác vuông biết ba góc đó lần lượt lập thành một cấp số cộng}
+\cau{Xác định ba góc của một tam giác biết ba góc đó lần lượt lập thành một cấp số cộng và có một góc bằng $25^\circ$.}
+\cau{Tìm số hạng đầu tiên, công sai, số hạng thứ 14 và tổng 50 số hạng đầu tiên của các cấp số cộng sau, biết rằng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\he{u_7=27\\u_{15}=59.}$
+	\item $\he{u_2-u_3+u_5=10\\u_4+u_6=26.}$
+	\item $\he{u_3+u_5=-2\\S_8=-40.}$
+	\item $\he{u_6=13\\u_2^2+u_4^2=106.}$
+	\item $\he{S_3=9\\S_{11}=66.}$
+	\item $\he{u_9=5u_2\\u_{13}=2u_6+5.}$
+	\item $\he{u_2+u_4-u_7=-9\\u_4u_7=7.}$
+	\item $\he{S_3=21\\u_1^2+u_2^2+u_3^2=155.}$
+\end{enumerate}}
+\cau{Cho cấp số cộng $u_1,u_2,u_3,...$ có công sai $d$.
+\begin{enumerate}
+\item Biết $u_{10}+u_{12}=40$. Xác định $S_{21}$.
+\item Biết $u_3+u_5+u_9+u_{11}=64$. Xác định $S_{13}$.
+\item Biết $u_{21}+u_{25}=12$. Xác định $$u_{11}+u_{21}+u_{24}+u_{34}+u_{69}+2u_1.$$
+\end{enumerate}}
+\cau{Tìm ba số hạng liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 15 và tích của chúng bằng 105.}
+\cau{Tìm ba số hạng liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 24 và tổng bình phương của chúng bằng 200.}
+\cau{Tìm ba số hạng liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 12 và tổng nghịch đảo của chúng bằng $-\dfrac{3}{20}$.}
+\cau{Tìm bốn số hạng liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 28 và tổng bình phương của chúng bằng 216.}
+\cau{Tìm bốn số hạng liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 0 và tổng bình phương của chúng bằng 80.}
+\cau{Tìm bốn nguyên liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 20 và tích của chúng bằng 384.}
+\vs\cau{Tìm bốn nguyên liên tiếp của một cấp số cộng, biết rằng tổng của chúng bằng 20 và tổng nghịch đảo của chúng bằng $\dfrac{25}{24}$.}
+\cau{Một cấp số cộng có 7 số hạng với công sai $d$ dương và số hạng thứ tư bằng 11. Hãy tìm các số hạng còn lại của cấp số cộng đó, biết hiệu của số hạng thứ ba và số hạng thứ năm bằng 6.}
+\cau{Một cấp số cộng có 7 số hạng mà tổng của số hạng thứ ba và số hạng thứ năm bằng 28, tổng số hạng thứ năm và số hạng cuối bằng 140. Tìm cấp số cộng đó.}
+\cau{Một người trồng 3003 cây theo một hình tam giác như sau: “Hàng thứ nhất có một cây, hàng thứ hai có 2 cây, hàng thứ ba có 3 cây,...”. Hỏi có bao nhiêu hàng cây được trồng như thế ?}
+\cau{Bạn $A$ muốn mua món quà tặng mẹ và chị nhân ngày Quốc tế phụ nữ $8/3$. Do đó $A$ quyết định tiết kiệm từ ngày $1/1$ của năm đó với ngày đầu là 5000 đồng/ngày, ngày sau cao hơn ngày trước 2000 đồng. Hỏi đúng đến ngày $8/3$ bạn $A$ có đủ tiền để mua quà cho mẹ và chị không? Giả sử rằng món quà $A$ dự định mua khoảng 4 triệu đồng đồng và từ ngày $1/1$ đến ngày 8/3 có số ngày ít nhất là 67 ngày.}
+\cau{Một toà nhà hình tháp có 30 tầng và tổng số phòng là 1890 phòng, càng lên cao thì số phòng lại càng giảm, biết cứ hai tầng liên tiếp thì hơn kém nhau 4 phòng. Quy ước tầng trệt của toà tháp là tầng 1, tiếp theo là tầng 2, 3,… Hỏi tầng 10 có bao nhiêu phòng ?}
+\cau{Khi ký hợp đồng dài hạn (10 năm) với các công nhân được tuyển dụng. Công ty liên doanh $X$ đề xuất hai phương án trả lương để người lao động chọn, cụ thể là:
+\begin{description}
+\item [\mau Phương án 1:] Người lao động sẽ nhận 360 triệu đồng cho năm làm việc đầu tiên và kể từ năm thứ hai, mức lương sẽ được tăng thêm 30 triệu đồng mỗi năm.
+\item [\mau Phương án 2:] Người lao động sẽ được nhận 70 triệu đồng cho quý đầu tiên và kể từ quý làm việc thứ hai mức lương sẽ tăng thêm 5 triệu mỗi quý.
+\end{description}
+Phương án nào sẽ có lợi hơn cho người lao động ?}\hfill
+\hetbt
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\section{Cấp số nhân}
+\bddoan
+\subsection{Định nghĩa}
+\begin{dn}
+	Một dãy số (vô hạn hoặc hữu hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó nhân với một số không đổi $q$ được gọi là một \textit{cấp số nhân}.
+	Số $q$ được gọi là \textit{công bội} của cấp số nhân.
+\end{dn}
+
+Nếu $(u_n)$ là một cấp số nhân với công bội $q$, khi đó ta luôn có công thức truy hồi:
+$$u_{n+1}=qu_n~\forall n\geq1.$$	
+\begin{vidu}
+	\begin{enumerate}
+		\item Dãy số $1,2,4,8,16,32,...$ là một cấp số nhân với số hạng đầu $u_1=1$ và công bội $q=2$.
+		\item Dãy số $1,-\dfrac{1}{2},\dfrac{1}{4},-\dfrac{1}{8},\dfrac{1}{16},-\dfrac{1}{32},...$ là một cấp số nhân với số hạng đầu $u_1=1$ và công bội $d=-\dfrac{1}{2}$.
+		\item Dãy số $2,2,2,2,2,2,2,...$ là một cấp số nhân với số hạng đầu $u_1=2$ và công bội $d=1$.
+		\item Dãy số $1,2,4,8,24,48,...$ không là cấp số cộng vì $u_4=2u_3$ và $u_5=3u_4$.
+	\end{enumerate}
+\end{vidu}
+\subsection{Một số tính chất của cấp số nhân}
+\begin{dl}
+	Nếu cấp số nhân $(u_n)$ có số hạng đầu là $u_1$ và công bội $q$ thì số hạng tổng quát $u_n$ được xác định theo công thức:
+	$$u_n=u_1.q^{n-1}~\text{với}~n\geq1.$$  
+\end{dl}
+\begin{proof}
+Ta chứng minh định lý bằng phương pháp quy nạp theo $n$.
+\begin{itemize}
+	\item Với $n=1$, khi đó $u_1=u_1q^{1-1}=u_1$, hay định lý đúng với $n=1$.
+	\item Giả sử định lý đúng với $n=k>1$, tức $u_k=u_1q^{k-1}$, ta chứng minh định lý đúng với $n=k+1$. Thật vậy, vì $(u_n)$ là cấp số cộng nên $u_{k+1}=u_kq$. Áp dụng giả thiết quy nạp cho $u_{k+1}$, ta được
+	$$u_{k+1}=u_kq=u_1q^{k-1}q=u_1q^{(k+1)-1}.$$
+	Vậy định lý đúng với $n=k+1$.
+\end{itemize}
+Định lý được chứng minh.
+\end{proof}\vs
+
+Định lý sau đây cho ta mối quan hệ giữa số hạng thứ $k$ và số hạng thứ $k-1,k+1$, với $n\geq 2$. Phép chứng minh được suy ra trực tiếp từ Định lý 5.4.1.
+\begin{dl}
+	Nếu cấp số nhân $(u_n)$ có số hạng tổng quát $u_n=u_1q^{n-1}$, khi đó:
+	$$u_k^2=u_{k-1}.u_{k+1}~\text{với}~k\geq2.$$  
+\end{dl}
+\begin{dl}
+	Nếu cấp số nhân $(u_n)$ có công bội $q$. Đặt $S_n=u_1+u_2+...+u_n$. Khi đó
+	$$S_n=\dfrac{u_1(1-q^n)}{1-q}$$
+	$S_n$ trong công thức trên được gọi là tổng $n$ số hạng đầu của cấp số nhân.
+\end{dl}
+\begin{proof}
+Ta chứng minh định lý bằng phương pháp quy nạp theo $n$.
+\begin{itemize}
+	\item Với $n=1$, khi đó $S_1=\dfrac{u_1(1-q^1)}{1-q}=u_1$, hay định lý đúng với $n=1$.
+	\item Giả sử định lý đúng với $n=k>1$, tức $S_k=\dfrac{u_1(1-q^k)}{1-q}$, ta chứng minh định lý đúng với $n=k+1$. Thật vậy, áp dụng giả thiết quy nạp cho $S_{k+1}$, ta được
+	$$\begin{aligned}
+		S_{k+1}&=u_1+...+u_k+u_{k+1}\\
+		&=S_k+u_{k+1}=\dfrac{u_1(1-q^k)}{1-q}+u_{k+1}\\
+		&=\dfrac{u_1(1-q^k)}{1-q}+u_1q=\dfrac{u_1(1-q^{k+1})}{1-q}.
+	\end{aligned}$$
+	Vậy định lý đúng với $n=k+1$.
+\end{itemize}
+Định lý được chứng minh.
+\end{proof}\vspace*{-.75cm}
+\subsection{Cấp số nhân lùi vô hạn}
+\begin{dn}
+	Một cấp số nhân với công bội $q\in(-1;1)$ được gọi là \textit{cấp số nhân lùi vô hạn}.
+\end{dn}
+\begin{vidu}
+	Dãy số $\dfrac{1}{2},\dfrac{1}{4},\dfrac{1}{8},\dfrac{1}{16},\dfrac{1}{32},...$ là một cấp số nhân lùi vô hạn với công bội $d=\dfrac{1}{2}\in(-1;1)$.
+\end{vidu}
+Định lý sau đây cho ta tổng của tất cả các số hạng trong một cấp số nhân lùi vô hạn.
+\begin{dl}
+Cho $(u_n)$ là một cấp số nhân lùi vô hạn với công bội $|q|<1$. Khi đó tổng tất cả các số hạng của cấp số nhân trên là 
+	$$S_n=u_1+u_2+u_3+\cdots=\dfrac{u_1}{1-q}.$$
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Chứng minh dãy số $(u_n)$ có số hạng tổng quát $u_n=(-3)^{2n+1}$ là một cấp số nhân. Xác định công bội, số hạng đầu, số hạng thứ 7 và tổng 15 số hạng đầu của dãy số.
+\end{bt}
+\loigiai{Xét thương:
+$$\dfrac{u_{n+1}}{u_n}=\dfrac{(-3)^{2(n+1)+1}}{(-3)^{2n+1}}=\dfrac{(-3)^{2n+1}.(-3)^2}{(-3)^{2n+1}}=9\in\R.$$
+Vậy dãy số trên là cấp số nhân với công bội $q=9$ và số hạng đầu $u_1=-27$.
+\begin{itemize}
+	\item Số hạng thứ 7 của dãy số là $u_7=(-3)^{15}$.
+	\item Tổng 15 số hạng đầu của dãy số là $$S_{15}=\dfrac{(-27)(1-(-3)^{15})}{1-(-3)}=-\dfrac{27(1+3^{15})}{4}.$$
+\end{itemize}}
+\begin{bt}
+Chứng minh dãy số $(u_n)$ có công thức truy hồi $\he{u_1=2\\u_{n+1}=u_n^2}$ không là cấp số nhân.
+\end{bt}
+\loigiai{Để chứng minh dãy số không phải là cấp số nhân, ta cần chỉ ra tồn tại 2 cặp số liên tiếp sao cho $$\dfrac{u_{k+1}}{u_k}\neq\dfrac{u_{p+1}}{u_p}~\text{với}~p,k\geq1,p\neq k.$$
+Thật vậy, ta có $u_1=2,u_2=4,u_3=16$. Mặt khác $\dfrac{u_2}{u_1}=2\neq\dfrac{u_3}{u_2}=4$. Vậy dãy số không phải là cấp số nhân.}\vspace*{.25cm}
+\begin{bt}
+Chứng minh dãy số $(u_n)$ có công thức truy hồi $\he{u_1=3\\u_{n+1}=\dfrac{9}{u_n}}$ là cấp số nhân.
+\end{bt}
+\loigiai{Xét thương
+$\dfrac{u_{n+1}}{u_n}=\dfrac{\dfrac{9}{u_n}}{\dfrac{9}{u_{n-1}}}=\dfrac{u_{n-1}}{u_n}\Leftrightarrow\dfrac{u_{n+1}}{u_n}=\dfrac{u_{n-1}}{u_n}\Leftrightarrow u_{n+1}=u_{n-1}.$\\
+Do đó $\he{u_1=u_3=u_5=...=u_{2n+1}=...\\u_2=u_4=u_6=...=u_{2n}=...}$\\[8pt] 
+Mặt khác, $u_2=\dfrac{9}{u_1}=3=u_1$ nên $u_1=u_2=u_3=...=u_{2n}=u_{2n+1}=...$.\\[8pt] 
+Do đó đây là cấp số nhân với công bội $q=1$, số hạng đầu $u_1=3$.}\vspace*{.25cm}
+\begin{bt}
+Xác định giá trị của $a$ để ba số liên tiếp $-\dfrac{1}{5};a;-\dfrac{1}{125}$ theo thứ tự lập thành cấp số nhân.
+\end{bt}
+\loigiai{Ba số $-\dfrac{1}{5};a;-\dfrac{1}{125}$ theo thứ tự lập thành cấp số nhân khi và chỉ khi
+$$a^2=\left(-\dfrac{1}{5}\right).\left(-\dfrac{1}{125}\right)\Leftrightarrow a=\pm-\dfrac{1}{25}.$$
+Vậy khi $a=\pm-\dfrac{1}{25}$ thì ba số trên lập thành cấp số nhân.}\vspace*{.25cm}
+\begin{bt}
+	Tìm số hạng đầu, công bội, số hạng thứ 15 và tổng của 30 số hạng đầu của cấp số nhân, biết rằng $\he{u_1+u_5=51\\u_2+u_6=102}$.
+\end{bt}
+\loigiai{Giả sử cấp số nhân có số hạng đầu $u_1$ và công bội $q$.\\
+	Theo giả thiết, ta có:
+	$$\begin{aligned}
+		\he{u_1+u_5=51\\u_2+u_6=102}\Leftrightarrow\he{u_1+u_1q^4=51\\u_1q+u_1q^5=102}
+		&\Leftrightarrow\he{u_1(1+q^4)=51\\q(u_1+u_1q^4)=102}\\
+		&\Leftrightarrow\he{u_1=3\\q=2.}
+	\end{aligned}$$
+	Vậy cấp số nhân có số hạng đầu $u_1=3$ và công bội $q=2$.
+	\begin{itemize}
+		\item Số hạng thứ 15 của dãy số là $u_{15}=u_1.q^{14}=3.2^{14}$.
+		\item Tổng 30 số hạng đầu của dãy số là $S_{30}=\dfrac{u_1(1-q^{30})}{1-q}=3(2^{20}-1).$
+\end{itemize}}
+\begin{bt}
+	Tìm số hạng đầu, công bội của cấp số nhân, biết rằng $\he{u_1+u_2+u_3=13\\u_4+u_5+u_6=351}$.
+\end{bt}
+\loigiai{Giả sử cấp số nhân có số hạng đầu $u_1$ và công bội $q$.\\
+	Theo giả thiết, ta có:
+	$$\begin{aligned}
+		\he{u_1+u_2+u_3=13\\u_4+u_5+u_6=351}&\Leftrightarrow\he{u_1+u_1q+u_1q^2=13\\u_1q^3+u_1q^4+u_1q^5=351}\\
+		&\Leftrightarrow\he{u_1+u_1q+u_1q^2=13\\q^3(u_1+u_1q+u_1q^2)=351}\\
+		&\Leftrightarrow\he{u_1(1+q+q^2)=13\\q^3=27}\Leftrightarrow\he{u_1=1\\q=3}.
+	\end{aligned}$$
+	Vậy cấp số nhân có số hạng đầu $u_1=1$ và công bội $q=3$.}\vspace*{.25cm}
+\begin{bt}
+	Tìm ba số hạng liên tiếp của một cấp số nhân biết tổng và tích của chúng lần lượt là $19$ và $216$.
+\end{bt}
+\loigiai{Gọi ba số hạng liên tiếp của cấp số nhân lần lượt là $\dfrac{a}{q},a,aq$ với $q$ là công bội.\\[5pt]
+	Theo giả thiết, tổng và tích của chúng lần lượt là $19$ và $216$, do đó:
+	$$\begin{aligned}
+		\he{\dfrac{a}{q}+a+aq=19\\[8pt]\dfrac{a}{q}.a.aq=216}&\Leftrightarrow\he{\dfrac{a}{q}+a+aq=19\\a^3=216}\\
+		&\Leftrightarrow\he{a=6\\\dfrac{6}{q}+6+6q=19}\Leftrightarrow\he{a=6\\6q^2-13q+6=0}\Leftrightarrow\hoac{\he{a=6\\q=\dfrac{2}{3}}\\\he{a=6\\q=\dfrac{3}{2}}}.
+	\end{aligned}$$
+	Vậy ba số hạng liên tiếp là $4;6;9$ hoặc $9;6;4$.}
+\begin{bt}
+	Một công ty xây dựng mua một chiếc máy ủi với giá 3 tỷ đồng. Cứ sau mỗi năm sử dụng, giá trị của chiếc máy ủi lại giảm $20\%$ sao với giá trị của nó trong năm liền trước đó. Xác định giá trị của chiếc máy ủi đó sau 5 năm sử dụng.
+\end{bt}
+\loigiai{Vì sau mỗi năm sử dụng giá trị của chiếc máy ủi lại giảm đi $20\%$, do đó giá trị của máy ửi sau mỗi năm là $80\%$.
+	\begin{itemize}
+		\item Giá trị của máy ủi sau năm đầu sử dụng là $u_1=0,8.3=2,4$ (tỷ đồng)
+		\item Giá trị của máy ủi sau 2 năm sử dụng là $u_2=0,8u_1=1,92$ (tỷ đồng)\\
+		$\cdots$
+	\end{itemize}
+	Thấy rằng giá trị của xe ủi sau $n$ năm sử dụng là số hạng thứ $n$ của cấp số nhân với công bội $0,8$ và số hạng đầu $u_1=2,4$.\\
+	\sr Giá trị của xe ủi sau 5 năm sử dụng là $u_5=u_1.0,8^4=0,98304$ (tỷ đồng).}
+\begin{bt}
+Cho tam giác đều cạnh $1$, gọi là tam giác $H_1$. Nối trung điểm các cạnh của $H_1$, ta được\\[.15cm]
+\begin{minipage}{.5\textwidth}
+một tam giác đều $H_2$. Tiếp theo, nối trung điểm các cạnh của $H_2$ để tạo thành tam giác $H_3$. Tiếp tục quy trình đó, ta nhận được dãy các tam giác $H_1,H_2,H_3,H_4,...$. Gọi $S_1,S_2,...$ lần lượt là diện tích tam giác $H_1,H_2,...$. Tính giá trị $$S=S_1+S_2+S_3+...$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.9]\tkzDefPoints{0/0/A1, 4/0/B1}
+	\tkzDefTriangle[equilateral](A1,B1)\tkzGetPoint{C1}
+	\tkzDrawPolygon(A1,B1,C1)
+	\tkzDefMidPoint(A1,B1)\tkzGetPoint{A2}
+	\tkzDefMidPoint(B1,C1)\tkzGetPoint{B2}
+	\tkzDefMidPoint(A1,C1)\tkzGetPoint{C2}
+	\tkzDrawPolygon(A2,B2,C2)
+	\tkzDefMidPoint(A2,B2)\tkzGetPoint{A3}
+	\tkzDefMidPoint(B2,C2)\tkzGetPoint{B3}
+	\tkzDefMidPoint(A2,C2)\tkzGetPoint{C3}
+	\tkzDrawPolygon(A3,B3,C3)
+	\tkzDefMidPoint(A3,B3)\tkzGetPoint{A4}
+	\tkzDefMidPoint(B3,C3)\tkzGetPoint{B4}
+	\tkzDefMidPoint(A3,C3)\tkzGetPoint{C4}
+	\tkzDrawPolygon(A4,B4,C4)}
+\end{minipage}
+\end{bt}
+\loigiai{Với $H_1$ là tam giác đều cạnh $1$, khi đó $$S_1=\dfrac{1^2\sqrt{3}}{4}=\dfrac{\sqrt{3}}{4}.$$
+Từ giả thiết, $H_2$ là tam giác thu được bằng cách nối trung điểm các cạnh của $H_1$, do đó $H_2$ là tam giác đều có cạnh bằng $\dfrac{1}{2}$. Do đó 
+$$S_2=\dfrac{\left(\dfrac{1}{2}\right)^2\sqrt{3}}{4}=\dfrac{\sqrt{3}}{16}.$$
+Tương tự, khi đó diện tích các tam giác $H_1,H_2,...$ lập thành một cấp số nhân lùi vô hạn với $S_1=\dfrac{\sqrt{3}}{4}$ và công bội $q=\dfrac{1}{4}$. Vậy
+$$S=S_1+S_2+...=\dfrac{S_1}{1-q}=\dfrac{\sqrt{3}}{3}.$$}
+\hetdoan
+\btap
+\luidong\cau{Chứng minh dãy số $u_n=(-4)^{2n+1}$ là cấp số nhân. Xác định công bội và số hạng đầu của dãy số.}
+\cau{Chứng minh dãy số $u_n=\dfrac{1}{3^{n-2}}$ là cấp số nhân. Xác định công bội, số hạng đầu và tổng 20 số hạng đầu của dãy số.}
+\cau{Chứng minh dãy số $u_n=7.3^n$ là cấp số nhân. Xác định công bội, số hạng đầu của dãy số.}
+\cau{Chứng minh dãy số $u_n=\he{u_1=2\\u_{n+1}=\dfrac{4}{u_n}}$ là cấp số nhân. Xác định công bội, số hạng đầu.}
+\cau{Xác định giá trị của $x$ để bốn số liên tiếp $2;8;x;128$ theo thứ tự lập thành cấp số nhân.}
+\cau{Xác định giá trị của $x$ để ba số liên tiếp $-4;x;-9$ theo thứ tự lập thành cấp số nhân.}
+\cau{Xác định giá trị của $x$ để ba số liên tiếp $2x-3;x;2x+3$ theo thứ tự lập thành cấp số nhân.}
+\cau{Xác định giá trị của $x$ để ba số liên tiếp $x+1;4+4x;12+18x$ theo thứ tự lập thành cấp số nhân.}
+\cau{Xác định giá trị của $x,y$ để bốn số liên tiếp $-2;x;-8;y$ theo thứ tự lập thành cấp số nhân.}
+\cau{Tìm số hạng đầu tiên, công bội, số hạng thứ 14 và tổng 50 số hạng đầu tiên của các cấp số nhân sau, biết rằng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\he{u_{20}=8u_{17}\\u_1+u_5=272}$.
+	\item $\he{u_2u_3=4\\u_1u_6=64}$.
+	\item $\he{u_1+u_2+u_3=9\\u_1u_2u_3=27}$.
+	\item $\he{u_2+u_3+u_4=\dfrac{35}{2}\\u_1u_5=25\\u_i>0~\forall i\in\N^*}$.
+	\item $\he{u_1-u_2+u_3=-26\\u_1+u_5=-164}~(q\in\Z)$.
+\end{enumerate}}
+\cau{Tìm số hạng đầu của một cấp số nhân, biết công bội của nó bằng 3, tổng các số hạng là 728 và số hạng cuối là 486.}
+\cau{Tìm ba số hạng liên tiếp của một cấp số nhân biết tổng của chúng là $42$ và tích là $1728$.}
+\cau{Giữa các số 160 và 5, hãy chèn 4 số nữa để tạo thành một cấp số nhân. Xác định 4 số đó.}
+\cau{Một du khách vào chuồng đua ngựa đặt cược, lần đầu đặt 1 đồng, mỗi lần sau tiền đặt gấp đôi lần tiền đặt cọc trước. Người đó thua 9 lần liên tiếp và thắng ở lần thứ 10.  Hỏi du khách trên thắng hay thua bao nhiêu ?}
+\cau{Tìm bốn số hạng liên tiếp của một cấp số nhân, trong đó số hạng thứ hai nhỏ hơn số hạng thứ nhất 35, còn số hạng thứ ba lớn hơn số hạng thứ tư 560.}
+\cau{Có hai cơ sở khoan giếng $A$ và $B$. 
+	
+Cơ sở $A$: giá mét khoan đầu tiên là 20000 (đồng) và kể từ mét khoan thứ hai, giá của mỗi mét sau tăng thêm 1500 (đồng) so với giá của mét khoan ngay trước đó. 
+
+Cơ sở $B$: Giá của mét khoan đầu tiên là 15000 (đồng) và kể từ mét khoan thứ hai, giá của mỗi mét khoan sau tăng thêm $7\%$ giá của mét khoan ngay trước đó. 
+
+Một công ty giống cây trồng muốn thuê khoan hai giếng với độ sâu lần lượt là $20$ (m) và $25$ (m) để phục vụ sản xuất. Giả thiết chất lượng và thời gian khoan giếng của hai cơ sở là như nhau. Công ty ấy nên chọn cơ sở nào để tiết kiệm chi phí nhất.}
+\cau{"Trong 1 bàn cờ gồm có 64 ô. Bắt đầu từ ô thứ nhất, Vua đặt vào 1 hạt gạo. Tiếp tục ở ô thứ hai, Vua đặt vào 2 hạt gạo. Cứ thế với những ô tiếp theo với số gạo gấp đôi số gạo ở ô liền trước nó. Cuối cùng cho đến hết 64 ô của bàn cờ. Tổng số hạt gạo thu được trong 64 ô đó là số gạo mà thần xin bệ hạ ban tặng". Nhà vua nghĩ "Như thế thì chắc chỉ có 1 bao gạo là cùng". Nhưng sau tính ra với một con số khủng lồ. Vậy số gạo mà Nhà thông thái cần là bao nhiêu?}
+\cau{Bạn $A$ thả quả bóng cao su từ độ cao $10$ m theo phương thẳng đứng. Mỗi khi chạm đất nó lại nảy $\dfrac{3}{4}$ độ cao trước đó. Tính tổng quãng đường bóng đi được đến khi bóng dừng hẳn.}
+\cau{Một công ty xây dựng mua một chiếc máy ủi với giá 3 tỉ đông. Cứ sau mỗi năm sử dụng, giá trị của chiếc máy ủi lại giảm đi $20\%$ so với giá trị của nó trong năm liền trước đó. Xác định giá trị của chiếc máy ủi sau 5 năm sử dụng.}
+\cau{Cho hình vuông $ABCD$ có cạnh bằng $a$ và diện tích $S_1$. Nối 4 trung điểm $A_1,B_1,C_1,D_1$ theo thứ tự 4 cạnh $AB,BC,CD,DA$ ta được hình vuông thứ hai có diện tích $S_2$. Tiếp tục làm như thế ta được hình vuông thứ ba là $A_2B_2C_2D_2$ có diện tích $S_3$...Cứ tiếp tục như thế, ta được diện tích các hình vuông là $S_4,S_5,...$.
+\hve{[scale=.8]\tkzDefPoints{0/0/D, 4/0/C, 0/4/A, 4/4/B}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x1) at($(\x)!1/2!(\y)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x2) at($(\x1)!1/2!(\y1)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x3) at($(\x2)!1/2!(\y2)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x4) at($(\x3)!1/2!(\y3)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x5) at($(\x4)!1/2!(\y4)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x6) at($(\x5)!1/2!(\y5)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x7) at($(\x6)!1/2!(\y6)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x8) at($(\x7)!1/2!(\y7)$);}
+	\tkzDrawPolygon(A,B,C,D)
+	\foreach \x in {1,2,3,4,5,6,7,8}{\tkzDrawPolygon(A\x,B\x,C\x,D\x)}
+	\tkzLabelPoints[left](A,D)\tkzLabelPoints[right](C,B)
+	\tkzLabelPoint[above](A1){\footnotesize$A_1$}\tkzLabelPoint[right](B1){\footnotesize$B_1$}
+	\tkzLabelPoint[below](C1){\footnotesize$C_1$}\tkzLabelPoint[left](D1){\footnotesize$D_1$}
+	\tkzLabelPoint[above right](A2){\footnotesize$A_2$}\tkzLabelPoint[below right](B2){\footnotesize$B_2$}
+	\tkzLabelPoint[below left](C2){\footnotesize$C_2$}\tkzLabelPoint[above left](D2){\footnotesize$D_2$}}\vs
+ Xác định tổng $S=S_1+S_2+....$}
+ \cau{Cho hình vuông $ABCD$ có cạnh bằng $a$ và diện tích $S_1$. Gọi $A_1,B_1,C_1,D_1$ là các điểm nằm trên cạnh $AB,BC,CD,DA$ thoả mãn tỉ lệ $\dfrac{1}{4}$, ta được hình vuông thứ hai có diện tích $S_2$. Tiếp tục làm như thế ta được hình vuông thứ ba là $A_2B_2C_2D_2$ có diện tích $S_3$...Cứ tiếp tục như thế, ta được diện tích các hình vuông là $S_4,S_5,...$.
+\hve{[scale=.8]\tkzDefPoints{0/0/D, 4/0/C, 0/4/A, 4/4/B}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x1) at($(\x)!1/4!(\y)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x2) at($(\x1)!1/4!(\y1)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x3) at($(\x2)!1/4!(\y2)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x4) at($(\x3)!1/4!(\y3)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x5) at($(\x4)!1/4!(\y4)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x6) at($(\x5)!1/4!(\y5)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x7) at($(\x6)!1/4!(\y6)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x8) at($(\x7)!1/4!(\y7)$);}
+	\foreach \x/\y in {A/B,B/C,C/D,D/A}{\coordinate(\x9) at($(\x8)!1/4!(\y8)$);}
+	\tkzDrawPolygon(A,B,C,D)
+	\foreach \x in {1,2,3,4,5,6,7,8,9}{\tkzDrawPolygon(A\x,B\x,C\x,D\x)}
+	\tkzLabelPoints[left](A,D)\tkzLabelPoints[right](C,B)
+	\tkzLabelPoint[above](A1){\footnotesize$A_1$}\tkzLabelPoint[right](B1){\footnotesize$B_1$}
+	\tkzLabelPoint[below](C1){\footnotesize$C_1$}\tkzLabelPoint[left](D1){\footnotesize$D_1$}}\vs
+ Xác định tổng $S=S_1+S_2+....$}
+\hetbt
+\section{Dãy số Fibonacci}
+\bddoan
+\tl Trong toán học, có những đối tượng ra đời vì mục đích đo đạc, đếm, tối ưu hay mô hình hóa một sự vật, sự kiện trong đời sống. Song, có những đối tượng xuất hiện một cách tự nhiên, như thể chúng vốn đã tồn tại cùng với sự tồn tại của vũ trụ, và chúng chỉ chờ ai đó phát hiện. \textit{Dãy số Fibonacci} thường được đặt vào nhóm thứ hai: bắt đầu từ những câu hỏi rất giản dị, nhưng dần dần kết nối với những lĩnh vực vượt xa dự đoán ban đầu. Dãy Fibonacci không được tìm ra bởi nhà Toán học Fibonacci mà ở Ấn Độ cổ đại, trong bối cảnh nghiên cứu thi ca Sanskrit — nơi nhịp điệu được xây dựng bằng các âm tiết dài và ngắn — các học giả như Pingala, Virahanka và Hemachandra, đã nghiên cứu cách sắp xếp các mô hình âm tiết. Khi mô tả số lượng chuỗi có thể tạo thành từ hai đơn vị cơ bản, họ đi đến đúng công thức hiện đại của dãy Fibonacci: một cấu trúc mà mỗi số được tạo từ tổng của hai số đứng trước. Dù không gọi tên dãy, họ đã đặt những viên gạch đầu tiên cho khái niệm truy hồi quen thuộc ngày nay.
+
+Đến năm 1202, khi Leonardo Pisano Fibonacci xuất bản \textit{Liber Abaci}, cái tên “Fibonacci” mới gắn liền với dãy số. Trong cuốn sách, ông giới thiệu bài toán thỏ — một mô hình tăng trưởng đơn giản như sau: Giả sử  đôi thỏ nếu đủ 2 tháng tuổi thì sau mỗi tháng sẽ đẻ được một đôi thỏ con (giả sử các đôi thỏ luôn gồm 2 con đực và cái và không chết). Từ một đôi thỏ sơ sinh ở tháng đầu tiên, Finonnaci muốn tính số thỏ có được ở 1 tháng bất kỳ (xem Bài tập 12, 1.1) và đưa ra công thức truy hồi có dạng
+$$\he{u_1=u_2=1\\u_n=u_{n-2}+u_{n-1},~n\geq3.}$$
+Fibonancci còn đưa ra bài toán tìm số tổ tiên của một loài ong đực: Trong sinh học, ong nếu được thụ tinh - tức có cả bố và mẹ, sẽ thành ong cái, ngược lại sẽ là ong đực. Khi đi tìm nguồn gốc của ong đực, Fibonacci nhận thấy: nếu bắt đầu với 1 con ong đực thì thế hệ trước của nó là 1 con ong cái. Thế hệ trước con ong cái này là 2 con ong gồm 1 đực, 1 cái. Thế hệ trước đó nữa sẽ bao gồm 3 con ong gồm 1 ong cái (sinh ra ong đực) và 2 ong đực và cái (sinh ra ong cái).
+\hve{[xscale=.35, yscale=.29]
+	\draw[line width=.3pt] (-15.75,15.75)--(0,0)--(15.75,15.75);
+	\draw[line width=.3pt] (-12.85,12.85)--(-10,15.75);
+	\draw[line width=.3pt] (-8,15.75)--(-6.45,14.25);
+	\draw[line width=.3pt] (-6.45,6.45)--(2.85,15.75);
+	\draw[line width=.3pt] (5,15.75)--(10.75,10.75);
+	\draw[line width=.3pt] (7.85,12.85)--(10.75,15.75);
+	\draw[line width=.3pt] (-8,15.75)--(-6.45,14.25);
+	\draw[line width=.3pt] (-2.85,15.75)--(0,12.85);
+	\draw[line width=.3pt] (-10.35,10.35)--(-5,15.75);
+	\draw[line width=.3pt] (-14.25,14.25)--(-12.85,15.75);
+	\draw[line width=.3pt] (6.35,14.25)--(7.85,15.75);
+	\draw[line width=.3pt] (0,0)--(0,-2);
+	\foreach \x/\y in {0/0,-6.45/6.45,-10.35/10.35, -12.85/12.85,-14.25/14.25,-15.75/15.75,10.35/10.35,0/12.85, -6.45/14.25,-10/15.75,-8/15.75,-1.35/14.25,-2.85/15.75, 2.85/15.75, 7.85/12.85, 6.35/14.25, 5/15.75, 10.75/15.75, 14.35/14.35}{\node[centered, fill=white, inner sep=.5pt] at(\x,\y) {\includegraphics[scale=.019, decodearray={0.5 0 0  0 0 0  0.5 0.5}]{female}};}
+	\foreach \x/\y in {-12.85/15.75,-11.55/14.25,-7.85/12.85,-5/15.75,-2.8/10.35, 1.35/14.25,0/15.75,7.85/15.75,12.85/12.85,15.75/15.75,9.35/14.35, 6.45/6.45}{\node[centered, fill=white, inner sep=.5pt]at(\x,\y){\includegraphics[scale=.01,decodearray={0 0 0.2   0 0 0.2   0 0 0.2}]{male}};}
+	\node[centered, fill=white, inner sep=.5pt]at(0,-2){\includegraphics[scale=.01,decodearray={0 0 0.2   0 0 0.2   0 0 0.2}]{male}};}
+Khi toán học châu Âu bước vào thời kỳ phân tích hóa các cấu trúc số học, dãy Fibonacci cũng được đặt lên bàn mổ của lý thuyết. Công thức Binet ra đời, cho phép biểu diễn số Fibonacci thứ $n$ dưới dạng:
+$$F_n=\dfrac{\varphi^n-(1-\varphi)^n}{\sqrt{5}},$$
+\begin{minipage}{.45\textwidth}trong đó $\varphi=\dfrac{1+\sqrt{5}}{2}$. Kết quả này cho thấy sự gắn bó giữa dãy Fibonacci và tỉ lệ vàng - một tỉ lệ quen thuộc trong hình học cổ điển. Ở đây, toán học không còn dừng lại ở truy hồi; nó mở ra một quan hệ giữa nghiệm của phương trình bậc hai, ma trận tuyến tính và tốc độ tăng trưởng theo cấp số mũ.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\newcommand\GoldenRatio{1.6180339887}
+	\newcommand\Side{10}
+	\newcommand\Sqrtwo{1.4142135624}
+	\centering\begin{tikzpicture}[line cap=round, rotate=90,scale=.345]
+		\coordinate (origin) at (0,0);
+		\foreach \angle in {0,90,...,1000} {
+			\coordinate (corner) at ($(origin)+(45+\angle:\Side*\Sqrtwo)$);
+			\begin{pgfonlayer}{background}
+				\draw[line width=.5pt, color=black!50] (origin) rectangle (corner);
+			\end{pgfonlayer}
+			\draw[very thick,\maudt] (origin) arc(\angle-90:\angle:\Side);
+			\coordinate (origin) at (corner);
+			\pgfmathsetmacro{\Side}{\Side/\GoldenRatio}
+			\xdef\Side{\Side}}
+	\end{tikzpicture}\\
+	\textit{\footnotesize Tỉ lệ vàng $\varphi$ liên hệ với dãy Fibonancci}
+\end{minipage}
+
+Song song với quá trình “đại số hóa” ấy, dãy Fibonacci lại tiếp tục đi vào tự nhiên - nơi nó được tìm thấy trong cấu trúc xoắn ốc của hoa hướng dương, cách lá mọc luân phiên trên thân, hay sự đóng gói tối ưu của hạt. Không phải mọi sự trùng hợp đều mang tính toán học nghiêm ngặt, nhưng sự xuất hiện lặp đi lặp lại của các tỉ lệ liên quan đến $\varphi$ khiến dãy Fibonacci trở thành một mô hình trung gian để mô tả các quá trình tăng trưởng.
+
+Khi bước sang thế kỷ XX và XXI, dãy Fibonacci còn đi vào khoa học máy tính. Cấu trúc Fibonacci heap hay thuật toán tìm kiếm theo chiều sâu đệ quy phần nào phản ánh bản chất truy hồi của dãy. Trong giải tích tổ hợp, các hàm sinh mũ và hàm sinh thông thường cung cấp một cách nhìn khác: dãy Fibonacci không chỉ là kết quả của một công thức truy hồi, mà còn là “điểm hội tụ tự nhiên” của nhiều bài toán đếm trong lý thuyết đồ thị và phân hoạch.
+
+Nhìn lại hành trình dài ấy, dãy Fibonacci hiện lên như một đối tượng toán học vừa thân quen vừa rộng mở. Nó bắt đầu từ một mô hình thực tế, phát triển qua các công trình lý thuyết, rồi quay trở lại giải thích những hiện tượng trong tự nhiên và kỹ thuật. Ít có dãy số nào vừa đơn giản vừa đa diện như vậy.
+\hetdoan

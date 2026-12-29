@@ -1,0 +1,805 @@
+\chapter{Vectơ trong không gian}
+\section{Vectơ và các phép toán \vc trong không gian}
+\bddoan
+\subsection{Định nghĩa \vc trong không gian}
+\begin{dn}
+\textit{Vectơ} trong không gian là một đoạn thẳng có hướng.
+\end{dn}
+\begin{chuy}
+\begin{enumerate}
+	\item Vectơ có điểm đầu $A$ và điểm cuối $B$ được ký hiệu là $\overrightarrow{AB}$.
+	\item Nếu không chỉ rõ điểm đầu, điểm cuối, ta còn có thể ký hiệu vectơ dạng $\vec{a},\vec{b},\vec{x},...$.
+	\item Độ dài vectơ $\overrightarrow{AB}$ được ký hiệu $|\overrightarrow{AB}|$.
+	\item Các khái niệm liên quan như giá của \vc, độ dài \vc, \vc cùng phương, cùng hướng, \vc không, hai \vc bằng nhau, hai \vc đối nhau,... được định nghĩa hoàn toàn tương tự như \vc trong mặt phẳng.
+\end{enumerate}
+\end{chuy}
+\subsection{Phép cộng và hiệu \vc trong không gian}
+\begin{dn}
+\chiac{\vspace*{-1cm}Trong không gian, cho hai \vc $\vec{a},\vec{b}$. Từ điểm $A$ bất kỳ, xác định hai điểm $B,C$ sao cho $\overrightarrow{AB}=\vec{a},\overrightarrow{BC}=\vec{b}$. Khi đó \vc $\vec{c}=\overrightarrow{AC}$ được gọi là \textit{tổng của hai \vc $\vec{a}$ và $\vec{b}$}, ký hiệu $\vec{a}+\vec{b}$. Vậy
+	$$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}
+	\Leftrightarrow\vec{c}=\vec{a}+\vec{b}$$}
+{\hve{[scale=.8]\tkzDefPoints{0/1/x', 3/2/x, -0.5/0/y', 0.5/-3/y, 1/0/A, 4/1/B, 5/-2/C}
+		\tkzDrawSegments[arrows={-latex}](x',x y',y A,B B,C A,C)
+		\tkzDrawSegments[arrows={-latex}, line width=.5pt,\maudt](B,C)
+		\tkzLabelPoints[left](A)\tkzLabelPoints[above](B)
+		\tkzLabelPoints[below](C)
+		\tkzLabelSegment[above](x',x){$\vec{a}$}
+		\tkzLabelSegment[left=2pt](y',y){$\vec{b}$}
+		\tkzLabelSegment[below=2pt](A,C){$\vec{c}$}}}
+\end{dn}
+Để xác định tổng của hai \vc trong không gian, ta thực hiện bởi các quy tắc sau
+\begin{description}
+\item[\itshape Quy tắc 1:] Quy tắc ba điểm\\[5pt]
+	Với ba điểm $A,B,C$ bất kỳ, ta luôn có $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.\\[5pt]
+	Quy tắc có thể mở rộng với $n$ điểm $A_1,A_2,...,A_n$, khi đó:
+	$$\overrightarrow{A_1A_2}+\overrightarrow{A_2A_3}+...+\overline{A_{n-1}A_n}=\overrightarrow{A_1A_n}\vs$$
+\item[\itshape Quy tắc 2:] Quy tắc hình bình hành\\[5pt]
+Cho hình bình hành $OABC$, khi đó ta luôn có
+$\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OB}$
+\item[\itshape Quy tắc 3:] Quy tắc hình hộp\\[5pt]
+\begin{minipage}{8cm}
+\vspace*{-.5cm}Cho hình hộp $ABCD.A'B'C'D'$ có ba \vc xuất phát từ đỉnh $A$ là $\vt{AB},\vt{AD},\vt{AA'}$. Khi đó
+$$\vt{AC'}=\vt{AB}+\vt{AD}+\vt{AA'}$$
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.85]\def\a{-0.3};\def\b{2}
+	\tkzDefPoints{0/0/B, 3/-0.3/C, 2/-1.5/D, -1/-1.2/A}
+	\coordinate (A') at ($(A)+(\a,\b)$);
+	\coordinate (B') at ($(B)+(\a,\b)$);
+	\coordinate (C') at ($(C)+(\a,\b)$);
+	\coordinate (D') at ($(D)+(\a,\b)$);
+	\tkzDrawSegments(C,C' D,D' A',B' B',C' C',D' D',A' D,C)
+	\tkzDrawSegments[dashed](B,B' B,C)
+	\tkzDrawSegments[dashed, arrows={-latex}, line width=.5pt,\maudt](A,B A,C A,C')
+	\tkzDrawSegments[arrows={-latex}, line width=.5pt,\maudt](A,A' A,D)
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints[below right](D)
+	\tkzLabelPoints[left](A')\tkzLabelPoints[above left](B')
+	\tkzLabelPoints[above right](C')\tkzLabelPoints[below right](D')}
+\end{minipage}
+\end{description}
+Tương tự với phép hiệu hai \vc trong mặt phẳng, ta định nghĩa hiệu hai \vc trong không gian như sau.
+\begin{dn}
+	Hiệu hai \vc $\vec{a}$ và $\vec{b}$, ký hiệu $\vec{a}-\vec{b}$ là tổng của \vc $\vec{a}$ và \vc đối của \vc $\vec{b}$, nghĩa là
+	$$\vec{a}-\vec{b}=\vec{a}+(-\vec{b})$$
+\end{dn}
+Định lý sau cho ta một số tính chất cơ bản của tổng các \vc. Phép chứng minh xem như bài tập.
+\begin{dl}
+	\begin{enumerate}
+		\item Gọi $M$ là trung điểm đoạn $AB$, khi đó $\overrightarrow{MA}+\overrightarrow{MB}=\vec{0}$.\\[-5pt]
+		\item Cho tam giác $ABC$ có trọng tâm $G$, khi đó $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec{0}$.
+	\end{enumerate}
+\end{dl}
+\subsection{Tích của một số với một \vc trong không gian}
+\begin{dn}
+Tích của \vc $\vec{a}$ với số thực $k\in\R$ là một vectơ, ký hiệu $k\vec{a}$, được định nghĩa như sau
+\begin{enumerate}
+	\item Nếu $k\geq0$ thì \vc $k\vec{a}$ cùng hướng với \vc $\vec{a}$.
+	Nếu $k>0$ thì \vc $k\vec{a}$ ngược hướng với \vc $\vec{a}$.
+	\item Độ dài \vc $k\vec{a}$ bằng $|k\vec{a}|=|k|.|\vec{a}|$.
+\end{enumerate}
+Phép lấy tích của một \vc với một số được gọi là \textit{phép phân \vc với một số} (hoặc \textit{phép nhân \vc với một vô hướng}). Ta quy ước $0\vec{a}=\vec{0},k\vec{0}=\vec{0}$.
+\end{dn}
+\subsection{Tích vô hướng giữa hai \vc}
+\begin{dn}
+\chiac{\begin{itemize}[leftmargin=0.5cm]
+	\item Cho hai \vc $\vec{a},\vec{b}\neq\vec{0}$. Từ điểm $O$ bất ký, xác định hai \vc $\vt{OA}=\vec{a},\vt{OB}=\vec{b}$. Khi đó số đo góc $AOB$ được gọi là \textit{góc giữa hai \vc $\vec{a}$ và $\vec{b}$}.
+	Ký hiệu $(\vec{a},\vec{b})$ và $0^o\leq(\vec{a},\vec{b})\leq180^o$.
+	\item Nếu $(\vec{a},\vec{b})=90^o$ ta nói rằng hai \vc $\vec{a},\vec{b}$ vuông góc nhau, ký hiệu $\vec{a}\bot\vec{b}$.
+\end{itemize}}
+{\vspace*{-1cm}\hve{[scale=.7]\tkzDefPoints{0/0/O, 4/2/A, 2/-1/B, -1/1/x', 3/3/x, -1/-1/y', 1/-2/y}
+	\tkzDrawSegments[arrows={-latex}](O,A O,B x',x y',y)
+	\tkzLabelPoints[left](O)\tkzLabelPoints[right](A,B)
+	\tkzLabelSegments(x',x){$\vec{a}$}
+	\tkzLabelSegment(y',y){$\vec{b}$}
+	\tkzMarkAngle[size=.7](B,O,A)}}
+\end{dn}
+\begin{dn}
+	Tích vô hướng giữa hai \vc $\vec{a}$ và $\vec{b}$ là một số thực, ký hiệu $\vec{a}.\vec{b}$ và được xác định bởi
+	$$\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b}).$$
+\end{dn}
+\subsection{Một số bài tập}
+\begin{bt}
+Cho hình hộp $ABCD.A'B'C'D'$ có $O,O'$ lần lượt là tâm\\[.25cm]
+\begin{minipage}{9.5cm}
+	của hai đáy (hình bên). Hãy xác định các \vc khác $\vec{0}$ có điểm đầu, điểm cuối là các đỉnh của hình hộp hoặc $O,O'$ và:\\[-10pt]
+	\begin{enumerate}
+		\item Cùng phương với $\vt{AB}$.\\[-10pt]
+		\item Cùng hướng với $\vt{AA'}$.\\[-10pt]
+		\item Bằng $\vt{OO'}$.\\[-10pt]
+		\item Bằng $\vt{AO}$.
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{4cm}
+\vspace*{-1cm}\hve{[scale=.9]\def\a{-0.3};\def\b{3}
+	\tkzDefPoints{0/0/B, 3/0/C, 2/-1.5/D, -1/-1.5/A}
+	\coordinate (A') at ($(A)+(\a,\b)$);
+	\coordinate (B') at ($(B)+(\a,\b)$);
+	\coordinate (C') at ($(C)+(\a,\b)$);
+	\coordinate (D') at ($(D)+(\a,\b)$);
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzInterLL(A',C')(B',D')\tkzGetPoint{O'}
+	\tkzDrawSegments(C,C' D,D' A',B' B',C' C',D' D',A' D,C A,A' A,D A',C' B',D')
+	\tkzDrawSegments[dashed](B,B' B,C A,B A,C B,D O,O')
+	\tkzLabelPoints[below left](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints[below right](D)
+	\tkzLabelPoints[left](A')\tkzLabelPoints[above left](B')
+	\tkzLabelPoints[above right](C')\tkzLabelPoints[below right](D')
+	\tkzLabelPoints[below](O)\tkzLabelPoints[above](O')
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,A',B',C',D',O,O')}
+\end{minipage}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Các \vc cùng phương với $\vt{AB}$ là
+	$$\vt{BA},\vt{A'B'},\vt{B'A'},\vt{DC},\vt{CD},\vt{D'C'},\vt{C'D'}.$$
+	\item Các \vc cùng hướng với $\vt{AA'}$ là
+	$\vt{BB'},\vt{CC'},\vt{DD'},\vt{OO'}.$
+	\item Các \vc bằng $\vt{OO'}$ là $\vt{AA'},\vt{BB'},\vt{CC'},\vt{DD'}.$
+	\item Các \vc bằng $\vt{AO}$ là $\vt{OC},\vt{A'O'},\vt{O'C'}.$
+\end{enumerate}}
+\begin{bt}
+Cho tứ diện $A,B,C,D$. Gọi $I,J$ lần lượt là trung điểm $AB,CD$.
+\begin{enumerate}
+	\item Chứng minh rằng $\vt{AB}+\vt{DC}=\vt{AC}+\vt{DB}$.
+	\item Chứng minh rằng $\vt{IJ}=\dfrac{1}{2}\left(\vt{AD}+\vt{BC}\right)
+	=\dfrac{1}{2}\left(\vt{AC}+\vt{BD}\right)$.
+	\item Gọi $G$ là trung điểm $IJ$. Chứng minh rằng
+	\begin{enumerate}
+		\item $\vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=\vec{0}$. Điểm $G$ được gọi là tâm của khối tứ diện.
+		\item $\vt{MA}+\vt{MB}+\vt{MC}+\vt{MD}=4\vt{MG}$ với $M$ là điểm bất kỳ trong không gian.
+	\end{enumerate}
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Ta có $$\vt{AB}+\vt{DC}-\vt{AC}-\vt{DB}=\vt{CB}+\vt{BC}=\vec{0}\Rightarrow\vt{AB}+\vt{DC}=\vt{AC}+\vt{DB}.$$
+\end{enumerate}
+\begin{minipage}{9cm}
+\begin{enumerate}[start=2]
+	\item Ta chứng minh $\vt{IJ}=\dfrac{1}{2}\left(\vt{AD}+\vt{BC}\right)$.\\[5pt]
+	Ta có $\he{\vt{IJ}=\vt{IA}+\vt{AD}+\vt{DJ};\\\vt{IJ}=\vt{IB}+\vt{BC}+\vt{CJ}}$\\[5pt]
+	\sr $2\vt{IJ}=\vt{AD}+\vt{BC}+\vt{IA}+\vt{IB}+\vt{DJ}+\vt{CJ}$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{[scale=.9]\tkzDefPoints{0/0/B, 4/0/C, 1.5/-1.5/D, 1/2.5/A}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{I}
+	\tkzDefMidPoint(C,D)\tkzGetPoint{J}
+	\tkzDefMidPoint(I,J)\tkzGetPoint{G}
+	\tkzDrawSegments(A,B A,C A,D B,D D,C)
+	\tkzDrawSegments[dashed](B,C I,J)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)
+	\tkzLabelPoints[right](C)\tkzLabelPoints(D)
+	\tkzLabelPoints[above left](I)\tkzLabelPoints[below right](J)
+	\tkzLabelPoints[above right](G)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,I,J,G)}
+\end{minipage}
+\begin{enumerate}[start=3]
+	\item []Mặt khác $I,J$ là trung điểm $AB,DC$ nên
+	$\he{\vt{IA}+\vt{IB}=\vec{0}\\\vt{DJ}+\vt{CJ}=\vec{0}}$, do đó
+	$$2\vt{IJ}=\vt{AD}+\vt{BC}\Leftrightarrow\vt{IJ}=\dfrac{1}{2}\left(\vt{AD}+\vt{BC}\right)\vs$$
+	Ta chứng minh $\dfrac{1}{2}\left(\vt{AD}+\vt{BC}\right)
+	=\dfrac{1}{2}\left(\vt{AC}+\vt{BD}\right)$.
+	Thật vậy, $$\vt{AD}+\vt{BC}-\vt{AC}-\vt{BD}=\vt{CD}+\vt{DC}=0 \Rightarrow\vt{AD}+\vt{BC}=\vt{AC}+\vt{BD}$$
+	\item Với $G$ là trung điểm $IJ$.
+	\begin{enumerate}
+		\item Ta có $\vt{GA}=\vt{GI}+\vt{IA},\vt{GB}=\vt{GI}+\vt{IB},\vt{GC}=\vt{GJ}+\vt{JC},\vt{GD}=\vt{GJ}+\vt{JD}$, do dó
+		 $$\vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=2\left(\vt{GI}+\vt{GJ}\right)+\vt{IA}+\vt{IB}+\vt{JC}+\vt{JD}=\vec{0}.$$
+		\item Ta có $$\vt{MA}+\vt{MB}+\vt{MC}+\vt{MD}= 4\vt{MG}+\vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=4\vt{MG}.$$
+	\end{enumerate}
+	\end{enumerate}}
+\begin{bt}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Hãy phân tích các \vc $\vt{SA},\vt{SB},\vt{SC}$, $\vt{SD}$ theo ba \vc $\vt{AB},\vt{AC},\vt{SO}$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=0.5cm]
+\item $\begin{aligned}[t]
+	\vt{SA}=\vt{SO}+\vt{OA}
+	=\vt{SO}-\vt{AO}=\vt{SO}-\dfrac{1}{2}\vt{AC}.
+\end{aligned}$
+\end{itemize}
+\begin{minipage}{9cm}
+\begin{itemize}[leftmargin=0.5cm]
+\item $\begin{aligned}[t]
+	\vt{SB}=\vt{SO}+\vt{OB}
+	&=\vt{SO}+\vt{OA}+\vt{AB}\\
+	&=\vt{SO}+\vt{AB}-\dfrac{1}{2}\vt{AC}.
+\end{aligned}$\\[-2pt]
+\item $\begin{aligned}[t]
+	\vt{SC}=\vt{SO}+\vt{OC}
+	=\vt{SO}+\dfrac{1}{2}\vt{AC}.
+\end{aligned}$\\[-10pt]
+\item $\begin{aligned}[t]
+	\vt{SD}=\vt{SO}+\vt{OD}&=\vt{SO}+\vt{BO}\\
+	&=\vt{SO}+\vt{AO}-\vt{AB}\\
+	&=\vt{SO}+\dfrac{1}{2}\vt{AC}-\vt{AB}.
+\end{aligned}$
+\end{itemize}
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C, -1/-1.5/D, 0/3.5/S}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDrawSegments(S,B S,C S,D B,C C,D)
+	\tkzDrawSegments[dashed](S,A A,B A,D S,O A,C B,D)
+	\tkzLabelPoints[above left](A)\tkzLabelPoints[above right](B)
+	\tkzLabelPoints[below right](C)\tkzLabelPoints[below left](D)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[below](O)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,O)}
+\end{minipage}\hspace*{5cm}}\vspace*{.25cm}
+\begin{bt}
+	Cho hình lăng trụ $ABC.A'B'C'$ có $M$ là trung điểm $BB'$, $G$ là trọng tâm tam giác $A'B'C'$. Hãy phân tích các \vc $\vt{AC'},\vt{BC'},\vt{AM}$, $\vt{CM},\vt{AG}$ theo ba \vc $\vt{CA},\vt{CB},\vt{AA'}$.
+\end{bt}
+\loigiai{
+\luidong\begin{itemize}[leftmargin=0.5cm]
+\item $\vt{AC'}=\vt{CC'}-\vt{CA}=\vt{AA'}-\vt{CA}.$
+\end{itemize}
+\begin{minipage}{9cm}\begin{itemize}[leftmargin=0.5cm]
+	\item $\vt{BC'}=\vt{CC'}-\vt{CB}=\vt{AA'}-\vt{CB}.$\\[-10pt]
+	\item $\begin{aligned}[t]
+		\vt{AM}=\vt{BM}-\vt{BA}
+		&=\dfrac{1}{2}\vt{BB'}-\left(\vt{CA}-\vt{CB}\right)\\
+		&=\dfrac{1}{2}\vt{AA'}+\vt{CB}-\vt{CA}
+	\end{aligned}.$\\
+	\item $\vt{CM}=\vt{CB}+\vt{BM}=\vt{CB}+\dfrac{1}{2}\vt{BB'}
+	=\vt{CB}+\dfrac{1}{2}\vt{AA'}.$\\[-5pt]
+	\item Gọi $I,J$ là trung điểm $C'B',CB$, khi đó $\vt{A'I}=\vt{AJ}$.
+\end{itemize}
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-.75cm}\hve{[scale=.9]\def\a{-0.3};\def\b{3.5}
+	\tkzDefPoints{0/0/A, 4/0/B, 1.5/-1.5/C}
+	\coordinate (A') at ($(A)+(\a,\b)$);
+	\coordinate (B') at ($(B)+(\a,\b)$);
+	\coordinate (C') at ($(C)+(\a,\b)$);
+	\tkzDefMidPoint(B,B')\tkzGetPoint{M}
+	\tkzDefMidPoint(B',C')\tkzGetPoint{I}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{J}
+	\tkzDefTriangleCenter[centroid](A',B',C')\tkzGetPoint{G}
+	\tkzDrawSegments(A,A' B,B' C,C' B,C C,A A',C' C',B' A',B' A,C' B,C' C,M A',I)
+	\tkzDrawSegments[dashed](A,B A,M A,J)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[right](B)
+	\tkzLabelPoints[below](C)\tkzLabelPoints[right](M)
+	\tkzLabelPoints[left](A')\tkzLabelPoints[right](B')
+	\tkzLabelPoints[left](C')\tkzLabelPoints[below right](I)
+	\tkzLabelPoints(G)\tkzLabelPoints[below right](J)
+	\tkzDrawPoints[size=2pt,black](A,B,C,A',B',C',I,J,G)}
+\end{minipage}
+\begin{itemize}[leftmargin=0.5cm]
+	\item[]
+	Ta có $$\begin{aligned}[t]
+		\vt{AG}=\vt{AA'}+\vt{A'G}=\vt{AA'}+\dfrac{2}{3}\vt{A'I}
+		=\vt{AA'}+\dfrac{2}{3}\vt{AJ}
+		&=\vt{AA'}+\dfrac{2}{3}\left(\vt{CJ}-\vt{CA}\right)\\
+		&=\vt{AA'}+\dfrac{1}{3}\vt{CB}-\dfrac{2}{3}\vt{CA}.
+	\end{aligned}\vs$$
+\end{itemize}}
+\begin{bt}
+Cho hình chóp $S.ABC$ có $SA=SB=SC=AB=AC=a$ và $BC=a\sqrt{2}$. Tính các tích vô hướng $\vt{SA}.\vt{AB}$, $\vt{SC}.\vt{AB}$. 
+\end{bt}
+\loigiai{Trong tam giác $ABC$ có $AC^2+AB^2=2a^2=BC^2$\\[.25cm]
+\begin{minipage}{9cm}
+nên tam giác $ABC$ vuông tại $A$.
+\begin{itemize}[leftmargin=0.5cm]
+	\item $\begin{aligned}[t]
+		\vt{SA}.\vt{AB}&=SA.AB.\cos\left(\vt{SA},\vt{AB}\right)\\
+		&=SA^2\cos120^o=-\dfrac{a^2}{2}.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		\vt{SC}.\vt{AB}&=\left(\vt{AC}-\vt{AS}\right).\vt{AB}\\
+		&=\vt{AC}.\vt{AB}-\vt{AS}.\vt{AB}=\vt{AC}.\vt{AB}+\vt{SA}.\vt{AB}
+	\end{aligned}$
+\end{itemize}
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1.5cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 1.5/-1.5/C, 1/2.5/S}
+	\tkzDrawSegments(S,A S,B S,C A,C C,B)
+	\tkzDrawSegments[dashed](A,B)
+	\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)
+	\tkzLabelPoints[right](B)\tkzLabelPoints(C)
+	\tkzMarkRightAngle[size=.2](C,A,B)
+	\tkzMarkSegments[mark=|](S,A S,B S,C A,C A,B)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C)}
+\end{minipage}
+\begin{itemize}[leftmargin=.5cm]
+	\item[]Vì tam giác $ABC$ vuông tại $A$ nên $\vt{AC}.\vt{AB}=0$. Do đó
+	$$\vt{SC}.\vt{AB}=\vt{AC}.\vt{AB}+\vt{SA}.\vt{AB}=-\dfrac{a^2}{2}.$$	
+\end{itemize}}
+\begin{bt}
+Có ba lực cùng tác động vào một vật. Hai trong ba lực\\[.25cm]
+\begin{minipage}{9.25cm}
+\vspace*{-1cm}này hợp với nhau một góc $100^\circ$ và có độ lớn lần lượt là 25 N và 12 N. Lực thứ ba vuông góc với mặt phẳng tạo bởi hai lực đã cho và có độ lớn 4 N. Tính độ lớn của hợp lực của ba lực trên.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{\tkzDefPoints{0/0/O, 3/0/x, -1/-1/y, 0/2/z,2/-1/t, 2/1/h}
+	\tkzDrawSegments[line width=.5pt,\maudt,-latex](O,x O,y O,z O,t O,h)
+	\node[right] at(x) {$\footnotesize\vt{F}_1$};
+	\node[above] at(z) {$\footnotesize\vt{F}_3$};
+	\node[below] at(y) {$\footnotesize\vt{F}_2$};
+	\node[below right] at(t) {$\footnotesize\vt{F}_{12}$};
+	\node[above right] at(h) {$\footnotesize\vt{F}$};
+	\tkzMarkAngle[size=.2](y,O,x)
+	\tkzDrawSegments[dashed](z,h t,h x,t y,t)}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $\vt{F}_1,\vt{F}_2,\vt{F}_3$ lần lượt là các lực tác động vào vật và có độ lớn lần lượt là 25 N, 12 N và 4 N. Ký hiệu $A,B,C,D$ lần lượt là các điểm thoả mãn\\[.25cm]
+\begin{minipage}{9.75cm}
+$\vt{OA}=\vt{F}_1$, $\vt{OB}=\vt{F}_2,\vt{OC}=\vt{F}_3$, trong đó $O$ là điểm đặt vật. Dựng điểm $D,F$ thoả mãn $OADB, DCFD$ là hình bình hành, khi đó
+$$\vt{F}=\vt{OA}+\vt{OB}+\vt{OC}=\vt{OF}.$$
+Áp dụng định lý cos trong tam giác $OBD$ ta có
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{\tkzDefPoints{0/0/O, 3/0/x, -1/-1/y, 0/2/z,2/-1/t, 2/1/h}
+	\tkzDrawSegments[line width=.5pt,\maudt,-latex](O,x O,y O,z O,t O,h)
+	\node[right] at(x) {$\footnotesize A$};
+	\node[above] at(z) {$\footnotesize C$};
+	\node[below] at(y) {$\footnotesize B$};
+	\node[below right] at(t) {$\footnotesize D$};
+	\node[above right] at(h) {$\footnotesize F$};
+	\node[left] at (O) {$\footnotesize O$};
+	\tkzMarkAngle[size=.2](y,O,x)
+	\tkzDrawSegments[dashed](z,h t,h x,t y,t)}
+\end{minipage}
+$$OD^2=OB^2+BD^2-2OB.BD.\cos80^\circ=769-600\cos80^\circ.\vs$$
+Vậy độ lớn hợp lực tác dụng lên vật là
+$$F=\sqrt{OD^2+OC^2}=\sqrt{785-600\cos80^\circ}\approx26,1~\text{N}.\vs$$}
+\begin{bt}
+Một chiếc đèn chùm có khối lượng 8 kg được thiết kế với đĩa đèn được giữa bởi bốn đoạn xích $SA,SB,SC,SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều với $\goc{ASC}=60^\circ$.\\
+\begin{minipage}{9cm}
+\vspace*{-1.5cm}Biết $\vt{P}=m\vt{g}$ trong đó $\vt{g}$ là \vc giả tốc trọng trường, có độ lớn $9,8$ m/s$^2$, $\vt{P}$ là trọng lực tác động lên vật và có đơn vị $N$, $m$ là khối lượng của vật có đơn vị $kg$. Xác định độ lớn lực căng cho mỗi dây xích.
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{\draw[fill=red!50!black] (-2,0) arc[start angle=-180, end angle=0, x radius=2cm, y radius=.75cm];
+	\draw[fill=white] (0,0) ellipse (2cm and .5cm);
+	\foreach \x/\y in {2/0,-2/0,.99/.43,-.5/-.48}{\draw (0,3)--(\x,\y);}
+	\node[above] at(0,3) {\footnotesize$S$};
+	\node[left] at(-2,0) {\footnotesize$A$};
+	\node[right] at(2,0) {\footnotesize$C$};
+	\node[above right] at(.99,.43) {\footnotesize$B$};
+	\node[above left] at(-.5,-.48) {\footnotesize$D$};}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $\vt{F}_1,\vt{F}_2,\vt{F}_3,\vt{F}_4$ là độ lớn lực căng các dây xích phải chịu, ta có $\left|\vt{F}_1\right|=\left|\vt{F}_2\right|=\left|\vt{F}_3\right|=\left|\vt{F}_4\right|$. Trên các cạnh $SA,SB,SC,SD$, lấy các điểm $E,F,G,H$ tương ứng sao cho $\vt{F}_1=\vt{SE}$, $\vt{F}_2=\vt{SF},\vt{F}_3=\vt{SG},\vt{F}_4=\vt{SH}$. 
+
+\noindent\begin{minipage}{8cm}
+Hợp lực tác dụng của các sợi xích lên điểm treo $SS$ là
+$$\begin{aligned}
+	\vt{F}&=\vt{F}_1+\vt{F}_2+\vt{F}_3+\vt{F}_4\\
+	&=\vt{SE}+\vt{SF}+\vt{SG}+\vt{SH}.
+\end{aligned}$$
+Dễ dàng chứng minh được $S.EFGH$ là hình chóp tứ giác đều. Gọi $O'$ là giao điểm giữa $EG$ và $FH$. Khi đó $\vt{F}=4\vt{SO'}$.
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{[scale=.8]\tkzDefPoints{0/0/A, 4/-.5/D, 2/-2/C, -2/-1.5/B}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\coordinate(S)at($(O)+(0,4)$);
+	\foreach \x/\y in {A/E,B/F,C/G,D/H}{\coordinate (\y) at ($(S)!1.3/2!(\x)$);}
+	\tkzInterLL(E,G)(F,H)\tkzGetPoint{O'}
+	\tkzDrawSegments(S,A S,B S,C S,D)
+	\tkzDrawSegments[dashed](A,B B,C C,D D,A A,C B,D S,O)
+	\tkzDrawSegments[line width=.5pt,\maudt,-latex](S,E S,F S,G S,H S,O')
+	\tkzLabelPoints[above](S)\tkzLabelPoints[above left](A)
+	\tkzLabelPoints[left](B)\tkzLabelPoints(C)
+	\tkzLabelPoints(O)\tkzLabelPoints[right](D)\tkzLabelPoints[left](O')
+	\tkzLabelPoints[above left=-3pt](E)\tkzLabelPoints[left](F)
+	\tkzLabelPoints[above right](G)\tkzLabelPoints[above right](H)
+	\tkzDrawPoints[size=2pt,black](S,A,B,C,D,E,F,G,H,O,O')}
+\end{minipage}
+
+Để đèn chùm đứng yên thì hợp lực của các dây xích phải cân bằng với trọng lực, hay 
+$$4\vt{SO'}=\vt{P}\Rightarrow4SO'=P\Leftrightarrow SO'=\dfrac{mg}{4}=19,6.$$
+Xét tam giác $SFH$ đều, với $SO'=19,6$ ta có
+$$SO'=\dfrac{SE\sqrt{3}}{2}=19,6\Rightarrow SE=\dfrac{196\sqrt{3}}{15}~(\text{N}).$$}
+\hetdoan
+\btap
+\luidong\cau{Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M,N$ lần lượt là trung điểm $AB,CB$. Hãy xác định các \vc khác $\vec{0}$ có điểm đầu, điểm cuối là các đỉnh của hình lăng trụ và:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Cùng hương với $\vt{AM}$.
+	\item Ngược hướng với $\vt{MN}$.
+\end{enumerate}}
+\cau{Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$. Mặt phẳng $(P)$ cắt các cạnh bên $AA',BB',CC',DD'$ lần lượt tại $I,K,L,M$. Hãy xác định các \vc khác $\vec{0}$ có điểm đầu là một trong các điểm $I,K,L,M$ và điểm cuối là đỉnh của hình lăng trụ và:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Cùng phương với $\vt{IA}$.
+	\item Cùng hướng với $\vt{IA}$.
+	\item Ngược hướng với $\vt{IA}$.
+\end{enumerate}}
+\cau{Cho hình chóp $S.ABCD$ có $O$ là giao điểm giữa $AC$ và $BD$. Chứng minh rằng nếu $ABCD$ là hình bình hành thì $\vt{SD}+\vt{SB}=\vt{SA}+\vt{SC}$. Điều ngược lại có còn đúng không ?}
+\cau{Cho tứ diện $ABCD$. Gọi $M,N$ lần lượt là trung điểm $AB,CD$, $P,Q$ là các điểm trên $AD,BC$ thoả mãn $\vt{AP}=\dfrac{1}{4}\vt{AD},\vt{BQ}=\dfrac{1}{4}\vt{BC}$. Chứng minh rằng
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vt{AD}+\vt{BC}=2\vt{MN}$.
+	\item $\vt{MN}=2\vt{MP}+2\vt{MQ}$.
+\end{enumerate}}
+\cau{Cho hình hộp $ABCD.A'B'C'D'$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh rằng $\vt{AC'}+\vt{A'C}=2\vt{AC}$.
+	\item Xác định vị trí điểm $O$ thoả mãn $\vt{OA}+\vt{OB}+\vt{OC}+\vt{DO}+\vt{OA'}+\vt{OB'}+\vt{OC'}+\vt{OD'}=\vec{0}$.
+	\item Với điểm $O$ ở trên, chứng minh rằng với mọi điểm $M$ bất kỳ luôn có 
+	$$\begin{aligned}
+		&\vt{MA}+\vt{MB}+\vt{MC}+\vt{MD}\\
+		+&\vt{MA'}+\vt{MB'}+\vt{MC'}+\vt{MD'}=8\vt{MO}.
+	\end{aligned}$$
+\end{enumerate}}
+\cau{Cho tứ diện $ABCD$ có $G$ là tâm. Gọi $O$ là trọng tâm tam giác $BCD$, $M$ là trung điểm $AB$ và $P$ là trung điểm $CD$. Đặt $\vt{AB}=\vec{a},\vt{AC}=\vec{b},\vt{AD}=\vec{c}$. Biểu diễn các \vc $\vt{BC},\vt{AG},\vt{AO},\vt{BP},\vt{MP}$ theo ba \vc $\vec{a},\vec{b},\vec{c}$.}
+\cau{Cho hai \vc $\vec{a},\vec{b}$. Chứng minh rằng $$\vec{a}.\vec{b}=\dfrac{1}{4}\left(\left|\vec{a}+\vec{b}\right|^2-\left|\vec{a}-\vec{b}\right|^2\right).$$}
+\cau{Cho hai \vc $\vec{a},\vec{b}$ thoả mãn $\left|\vec{a}\right|=2,\left|\vec{b}\right|=3$ và $\left(\vec{a},\vec{b}\right)=120^o$. Xác định giá trị $\left|\vec{a}+2\vec{b}\right|$ và $\left|2\vec{a}-3\vec{b}\right|$.}
+\cau{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Xác định giá trị $\vt{AB'}.\vt{AA'}$, $\vt{AC}.\vt{AB}$, $\vt{BD'}.\vt{AC}$, $\vt{CD}.\vt{B'D}$.}
+\cau{Cho tứ diện $ACBD$ có các cạnh bằng $a$. Gọi $G$ là trọng tâm tam giác $BCD$ và $M,N$ là trung điểm $BC,AB$. Xác định tích vô hướng $\vt{AG}.\vt{BC}$, $\vt{CN}.\vt{DN}$ và $\vt{AM}.\vt{AD}$.}
+\cau{Cho tứ diện $ABCD$ thoả mãn $AB=AC=AD$ và $\goc{BAC}=60^o, \goc{BAD}=60^o$ và $\goc{CAD}=90^o$. Gọi $I,J$ lần lượt là trung điểm $AB$ và $CD$. Chứng minh rằng $AB\perp CD$ và $IJ\perp AB$.}
+\cau{Có ba lực cùng tác động vào một vật. Hai trong ba lực này hợp với nhau một góc $120^\circ$ và có độ lớn lần lượt là 10 N và 8 N. Lực thứ ba vuông góc với mặt phẳng tạo bởi hai lực đã cho và có độ lớn 6 N. Tính độ lớn của hợp lực của ba lực trên.}
+\cau{Treo một vật nặng có trọng lượng 30 N bởi ba sợi dây giống hệt nhau, các sợi dây đôi một tạo với nhau một góc $90^\circ$. Gọi $\vt{F}_1,\vt{F}_2,\vt{F}_3$ lần lượt là các lực căng của ba sợi dây. Xác định độ lớn mỗi lực.}
+\cau{Một chiếc cân đòn tay đang cân một vật có khối lượng $m=3$ kg được thiết kế với đĩa cân được giữ bởi bốn đoạn xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có $ASC=90^\circ$ (xem hình vẽ). 
+\hve{\draw[fill=red!50!black] (-2,0) arc[start angle=-180, end angle=0, x radius=2cm, y radius=.75cm];
+	\draw[fill=white] (0,0) ellipse (2cm and .5cm);
+	\fill[orange] (-.5,0)rectangle(.5,.5);
+	\draw[fill=orange!80] (0,.5) ellipse (.5cm and .1cm);
+	\draw[fill=orange] (-.5,0) arc[start angle=-180, end angle=0, x radius=.5cm, y radius=.1cm];
+	\draw (-.5,0)--(-.5,.5);\draw (.5,0)--(.5,.5);
+	\foreach \x/\y in {2/0,-2/0,.99/.43,-.5/-.48}{\draw (0,3)--(\x,\y);}
+	\node[above] at(0,3) {\footnotesize$S$};
+	\node[left] at(-2,0) {\footnotesize$A$};
+	\node[right] at(2,0) {\footnotesize$C$};
+	\node[above right] at(.99,.43) {\footnotesize$B$};
+	\node[above left] at(-.5,-.48) {\footnotesize$D$};}	
+Biết độ lớn của lực căng mỗi sợi xích có dạng $\dfrac{a\sqrt{2}}{4} (N)$. Biết trọng lượng của vật nặng được tính theo công thức $P=mg$, lấy $g=10 \text{m/s}^2$. Khi đó giá trị của $a$ bằng bao nhiêu?}
+\cau{Biết trọng tâm của tứ diện $ABCD$ là một điểm $I$ thoả mãn $\overrightarrow{AI}=3\overrightarrow{IG}$, ở đó $G$ là trọng tâm của tam giác $BCD$. Áp dụng tính chất trên để tính khoảng cách từ trọng tâm của một khối rubik (đồng chất) hình tứ diện đều đến một mặt của nó (đơn vị cm), biết rằng chiều cao của khối rubik là $8 \text{ cm}$.}
+\cau{Một chiếc ô tô được đặt trên mặt đáy dưới của một khung sắt có dạng hình hộp chữ nhật với đáy trên là hình chữ nhật $ABCD$, mặt phẳng $(ABCD)$ song song với mặt phẳng nằm ngang.
+\hve{\tkzDefPoints{-.1/2/A, 2.5/3/D, 4/2.25/C, 1.3/1.25/B}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\coordinate(E) at ($(O)+(0,2)$);
+	\tkzDefPoints{-.1/2/a, 2.5/3/d, 3.85/2.25/c, 1.15/1.25/b}
+	\tkzInterLL(a,c)(b,d)\tkzGetPoint{o}
+	\coordinate(e) at ($(o)+(0,2)$);
+	\foreach \x in {a,b,c,d}{\coordinate(\x'')at($(e)!1.4/2!(\x)$);}
+	\foreach \x in {b,c}{\coordinate(\x') at ($(\x)+(0,-2.78)$);}
+	\foreach \x in {a}{\coordinate(\x') at ($(\x)+(0,-2.73)$);}
+	\foreach \x in {d}{\coordinate(\x') at ($(\x)+(0,-2.4)$);}
+	\tkzDrawSegments[line width=1pt,\maudt](d,d')
+	\node[centered,rotate=-5] at($(O)+(-.15,-2.1)$) {\includegraphics[scale=.11]{car}};
+	\tkzDrawSegments[line width=1pt,\maudt](e,a e,b e,c e,d a,b b,c c,d d,a a,a' b,b' c,c')
+	\tkzDrawSegments[line width=1pt,-latex](e,a'' e,b'' e,c'' e,d'')
+	\node[above] at(e) {\footnotesize$E$};
+	\node[left] at(a) {\footnotesize$A$};
+	\node[below left] at(b) {\footnotesize$B$};
+	\node[right] at(c) {\footnotesize$C$};
+	\node[below left] at(d) {\footnotesize$D$};
+	\node[above left] at(a'') {\footnotesize$\vt{F}_1$};
+	\node[left=] at(b'') {\footnotesize$\vt{F}_2$};
+	\node[above right] at(c'') {\footnotesize$\vt{F}_3$};
+	\node[left=-4pt] at(d'') {\footnotesize$\vt{F}_4$};}\vspace*{-.5cm}
+Khung sắt đó được buộc vào móc $E$ của chiếc cần cẩu sao cho các đoạn dây cáp $EA, EB, EC, ED$ có độ dài bằng nhau và cùng tạo với mặt phẳng $(ABCD)$ một góc bằng $60^{\circ}$. Chiếc cần cẩu kéo khung sắt lên theo phương thẳng đứng. Trọng lượng của chiếc xe ô tô bằng bao nhiêu Niutơn? (làm tròn đến hàng đơn vị), biết rằng các lực căng $\vec{F_1}, \vec{F_2}, \vec{F_3}, \vec{F_4}$ đều có cường độ là $3500 \text{ N}$ và trọng lượng của khung sắt là $2500 \text{ N}$.}
+\hetbt
+%==========================================================================
+%==========================================================================
+%==========================================================================
+\section{Hệ toạ độ trong không gian}
+\bddoan
+\subsection{Hệ trục toạ độ trong không gian}
+\noindent\begin{minipage}{8.5cm}
+\tl Trong không gian, cho ba trục $Ox,Oy,Oz$ có chung gốc $O$ và đôi một vuông góc với nhau. Vectơ đơn vị của trục $Ox$ và $\vec{i}$, \vc đơn vị của trục $Oy$ là $\vec{j}$, \vc đơn vị của trục $Oz$ là $\vec{k}$. Hệ gồm ba trục như vậy được gọi là hệ toạ độ $Oxyz$.\\
+\tl Điểm $O$ được gọi là gốc toạ độ, các trục $Ox,Oy,Oz$ lần lượt được gọi là trục hoành, trục tung và trục cao.\\
+\tl Không gian chứa hệ trục $Oxyz$ được gọi là không gian toạ độ $Oxyz$.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{\def\x{1.5}
+	\tkzDefPoints{0/0/O, -1.5/0/x', 3/0/x, 0/-1.5/z', 0/3.5/z, 0.9/0.6/y', -2/-1.34/y, 1/0/i, 0/1/k, -0.9/-0.6/j, \x/2.1/M, \x/-0.8/M1}
+	\tkzDefLine[parallel=through M](O,M1)\tkzGetPoint{a}
+	\tkzInterLL(M,a)(z',z)\tkzGetPoint{M2}
+	\tkzDefLine[parallel=through M1](x',x)\tkzGetPoint{b}
+	\tkzInterLL(M1,b)(y',y)\tkzGetPoint{M3}
+	\tkzDefLine[parallel=through M1](y',y)\tkzGetPoint{c}
+	\tkzInterLL(M1,c)(x',x)\tkzGetPoint{M4}
+	\tkzDrawSegments[->](O,x O,y O,z)
+	\tkzDrawSegments[arrows={-latex},line width=0.7pt,\maudt](O,i O,j O,k O,M)
+	\tkzDrawSegments[dashed](z',O x',O y',O M,M1 O,M1 M,M2 M1,M3 M1,M4)
+	%\tkzDrawPoint[size=3pt](M)\tkzLabelPoints[above right](M)
+	\tkzDrawPoints[size=3](O)\tkzLabelPoints[above left](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](z)
+	\tkzLabelPoints[below left](y)
+	\tkzLabelPoint[above](i){$\vec{i}$}
+	\node[above right] at (M){$\vec{u}$};
+	\tkzLabelPoint[above left=-5pt](j){$\vec{j}$}
+	\tkzLabelPoint[left](k){$\vec{k}$}
+	\tkzMarkRightAngles[size=.15](M1,M4,x' M1,M3,y M,M2,z)}
+\end{minipage}
+
+Ta thừa nhận định lý sau đây.
+\begin{dl}
+Trong không gian $Oxyz$, cho $\vec{u}$, khi đó tồn tại duy nhất bộ số $(x_0,y_0,z_0)$ sao cho
+$$\vec{u}=x_0\vec{i}+y_0\vec{j}+z_0\vec{k}.$$ 
+\end{dl}
+\begin{dn}
+	Bộ số $(x_0,y_0,z_0)$ trong Định lý 6.2.1 được gọi là \textit{toạ độ của \vc $\vec{u}$}. Ký hiệu\vc $\vec{u}$ là $\vec{u}=(x_0,y_0,z_0)$ hoặc $\vec{u}(x_0,y_0,z_0)$.
+\end{dn}
+\begin{vidu}
+Từ định nghĩa, toạ độ \vc $\vec{i}(1;0;0)$, $\vec{j}(0;1;0)$ và $\vec{k}(0;0;1)$.
+\end{vidu}
+Dễ dàng chứng minh được hai \vc bằng nhau khi và chỉ khi chúng có cùng toạ độ, nghĩa là
+$$\vec{a}(x;y;z)=\vec{b}(x';y';z')\Leftrightarrow\he{x=x'\\y=y'\\z=z'.}$$
+
+Định lý sau đây cho ta biểu thức toạ độ của phép tổng, hiệu các vectơ, tích một số với một vectơ.
+\begin{dl}
+	Cho hai \vc $\vec{a}(x;y;z)$ và $\vec{b}(x';y';z')$. Khi đó
+	\begin{enumerate}
+		\item $\vec{a}+\vec{b}=(x+x';y+y';z+z'),~\vec{a}-\vec{b}=(x-x';y-y';z-z')$.
+		\item $k\vec{a}=(kx;ky;kz)$ với mọi $k\in\R$.
+		\item Vectơ $\vec{b}$ cùng phương với \vc $\vec{a}$ khi và chỉ khi tồn tại số thực $k$ sao $x'=kx$, $y'=ky$ và $z'=kz$.
+	\end{enumerate}
+\end{dl}
+\begin{proof}
+	Vì toạ độ $\vec{a}(x;y;z),~\vec{b}(x';y';z')$ nên 
+	$$\vec{a}=x\vec{i}+y\vec{j}+z\vec{k}~\text{và}~\vec{b}=x'\vec{i}+y'\vec{j}+z'\vec{k}$$
+	\begin{enumerate}
+		\item Ta có\vs
+		$$\vec{a}+\vec{b}=x\vec{i}+y\vec{j}+z\vec{k}+x'\vec{i}+y'\vec{j}+z'\vec{k}
+		=(x+x')\vec{i}+(y+y')\vec{j}+(z+z')\vec{k}$$
+		Từ đó ta được toạ độ \vc $\vec{a}+\vec{b}$ là $\vec{a}+\vec{b}=(x+x';y+y';z+z')$.\\
+		Hoàn toàn tương tự ta được $\vec{a}-\vec{b}=(x-x';y-y';z-z')$.
+		\item Với mọi số thực $k$, ta có
+		$$k\vec{a}=k(x\vec{i}+y\vec{j}+z\vec{k})=kx\vec{i}+ky\vec{j}+kz\vec{k}$$
+		Do đó toạ độ \vc $k\vec{a}=(kx;ky;kz)$.
+		\item \begin{description}
+			\item[$(\Rightarrow)$] Vì \vc $\vec{b}$ cùng phương với $\vec{a}$, khi đó tồn tại số thực $k$ sao cho 
+			$$\vec{b}=k\vec{a}\Leftrightarrow(x';y';z')=(kx;ky;kz)\Leftrightarrow\he{x'=kx\\y'=ky\\z'=kz}\vs$$\vs
+			\item[$(\Leftarrow)$] Vì tồn tại số thực $k$ để $\he{x'=kx\\y'=ky\\z'=kz}$ nên 
+			$\vec{b}=(kx;ky;kz)=k\vec{a}$.\\
+			Do đó hai \vc $\vec{a},\vec{b}$ cùng phương nhau.
+		\end{description}
+	\end{enumerate}
+	Định lý được chứng minh.
+\end{proof}
+\subsection{Toạ độ của điểm trong mặt phẳng toạ độ}
+\begin{dn}
+	Trong không gian $Oxyz$, với mỗi điểm $M$, khi đó toạ độ \vc $\vt{OM}$ được gọi là \textit{toạ độ điểm $M$}, ký hiệu $M(x;y;z)$ hoặc $M=(x;y;z)$.
+\end{dn}
+Ta dễ dàng chứng minh được định lý sau đây.
+\begin{dl}
+	Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(x_M,y_M,z_M)$ và điểm $N(x_N,y_N,z_N)$, khi đó \vc $\vt{MN}$ có toạ độ
+	$$\vt{MN}=(x_N-x_M;y_N-y_M;z_N-z_M)$$
+\end{dl}
+Định lý sau cho ta toạ độ trung điểm của đoạn thẳng $AB$, toạ độ trọng tâm của tam giác $ABC$. Phép chứng minh xem như bài tập.
+\begin{dl}
+	\begin{enumerate}
+		\item Cho hai điểm $A(x_A;y_A;z_A),B(x_B;y_B;z_B)$, nếu $I$ là trung điểm $AB$ thì
+		$$x_I=\dfrac{x_A+x_B}{2};y_I=\dfrac{y_A+y_B}{2};z_I=\dfrac{z_A+z_B}{2}$$
+		\item Cho tam giác $ABC$ có toạ độ $A(x_A;y_A;z_A),B(x_B;y_B;z_B)$ và $C(x_C;y_C;z_C)$, nếu $G$ là trọng tâm tam giác $ABC$ thì
+		$$x_G=\dfrac{x_A+x_B+x_C}{3};y_G=\dfrac{y_A+y_B+y_C}{3};z_G=\dfrac{z_A+z_B+z_C}{3}$$
+	\end{enumerate}
+\end{dl}\vs
+\subsection{Biểu thức toạ độ đối với tích vô hướng giữa hai \vc}
+\begin{dn}
+	Trong không gian $Oxyz$, cho hai \vc $\vec{a}(x;y;z)$ và $\vec{b}(x';y';z')$. Tích vô hướng giữa hai \vc $\vec{a}$ và $\vec{b}$ xác định bởi công thức
+	$$\vec{a}.\vec{b}=xx'+yy'+zz'$$
+\end{dn}
+\begin{dl}
+	Cho \vc $\vec{a}(x;y;z)$, khi đó độ dài \vc $\vec{a}$ là $|\vec{a}|=\sqrt{x^2+y^2+z^2}$.
+\end{dl}
+\begin{proof}
+Thật vậy, với $\vec{a}(x;y;z)$, khi đó
+$$|\vec{a}|^2=\vec{a}^2=\vec{a}.\vec{a}=x^2+y^2+z^2.$$
+Vì $|\vec{a}|\geq0$ nên $|\vec{a}|=\sqrt{x^2+y^2+z^2}$.
+\end{proof}
+
+Xét hai \vc $\vec{a}(x;y;z)$ và $\vec{b}(x';y';z')$, từ định nghĩa tích vô hướng ta có\vs
+$$\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})\vs$$
+Khi áp dụng biểu thức toạ độ, ta có
+$$\begin{aligned}
+	&|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})=xx'+yy'+zz'\\
+	\Leftrightarrow&\cos(\vec{a},\vec{b})=\dfrac{xx'+yy'}{|\vec{a}|.|\vec{b}|}
+	=\dfrac{xx'+yy'+zz'}{\sqrt{x^2+y^2+z^2}\sqrt{x'^2+y'^2+z'^2}}.
+\end{aligned}$$
+\begin{hqua}
+	Trong mặt phẳng toạ độ, khoảng cách giữa hai điểm $M(x_M;y_M),N(x_N,y_N)$ là
+	$$MN=|\vt{MN}|=\sqrt{(x_N-x_M)^2+(y_N-y_M)^2+(z_N-z_M)^2}.$$
+\end{hqua}\vs
+\subsection{Tích có hướng giữa hai \vc}
+\begin{dn}
+	Trong không gian $Oxyz$, cho hai \vc $\vec{a}(x;y;z)$ và $\vec{b}(x';y';z')$. Tích có hướng giữa hai \vc $\vec{a},\vec{b}$ là một \vc $\vec{c}$, ký hiệu $\vec{c}=\left[\vec{a},\vec{b}\right]$ có toạ độ được xác định theo công thức
+	$$\vec{c}=\left(\begin{vmatrix}y&z\\y'&z'\end{vmatrix},~
+	-\begin{vmatrix}x&z\\x'&z'\end{vmatrix},~
+	\begin{vmatrix}x&y\\x'&y'\end{vmatrix}\right)
+	=\left(yz'-y'z,x'z-xz',xy'-x'y\right).$$
+	Nếu $\vec{c}=\left[\vec{a},\vec{b}\right]$, khi đó $\vec{c}\perp\vec{a},\vec{c}\perp\vec{b}$.
+\end{dn}
+Ta chấp nhận một số kết quả sau đây.
+\begin{dl}
+Các mệnh đề sau là đúng.
+\begin{enumerate}
+\item Cho hình bình hành $ABCD$, khi đó diện tích hình bình hành $ABCD$ xác định bởi
+$$S_{ABCD}=\left|\left[\vt{AB};\vt{AD}\right]\right|.$$
+\item Cho tam giác $ABC$, khi đó diện tích tam giác $ABC$ xác định bởi
+$$S_{ABC}=\dfrac{1}{2}\left|\left[\vt{AB};\vt{AC}\right]\right|.$$
+\item Cho khối hộp $ABCD.A'B'C'D'$, khi đó thể tích khối hộp $ABCD.A'B'C'D'$ xác định bởi
+$$V_{ABCD.A'B'C'D'}=\left|\left[\vt{AB};\vt{AD}\right].\vt{AA'}\right|.$$
+\item Cho khối tứ diện $ABCD$, khi đó thể tích khối tứ diện $ABCD$ xác định bởi
+$$V_{ABCD}=\dfrac{1}{6}\left|\left[\vt{AB};\vt{AC}\right].\vt{AD}\right|.$$
+\end{enumerate}
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Trong không gian, cho ba \vc $\vec{a}=(2;3;2),\vec{b}=(1;1;-1)$ và $\vec{c}=(0;2;1)$. 
+	\begin{enumerate}
+		\item Xác định toạ độ \vc $\vec{a}+\vec{b}$, $\vec{a}-\vec{b}$, $2\vec{a}+3\vec{b}$.
+		\item Xác định toạ độ \vc $3\vec{a}-\vec{b}+4\vec{c}$.
+		\item Xác định độ dài \vc $|\vec{a}|,|\vec{b}|,|\vec{c}|$.
+		\item Xác định góc hợp bởi hai \vc $\vec{a},\vec{b}$.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Toạ độ \vc $\vec{a}+\vec{b}=(2;3;2)+(1;1;-1)=\left(2+1;3+1;2+(-1)\right)=(3;4;1)$.\\[5pt]
+	Toạ độ \vc $\vec{a}-\vec{b}=(2;3;2)-(1;1;-1)=\left(2-1;3-1;2-(-1)\right)=(1;2;3)$.\\[5pt]
+	Ta có $2\vec{a}=(4;6;4),3\vec{b}=(3;3;-3)$, khi đó\vs
+	$$2\vec{a}+3\vec{b}=(4+6+4)+(3;3;-3)=(7;9;1)\vs$$
+	\item Ta có $3\vec{a}=(6;9;6),4\vec{c}=(0;8;4)$, khi đó\vs
+	$$3\vec{a}-\vec{b}+4\vec{c}=(6;9;6)-(1;1;-1)+(0;8;4)=(5;16;11)\vs$$
+	\item Độ dài \vc $\vec{a}$ là $|\vec{a}|=\sqrt{2^2+3^2+2^2}=\sqrt{17}$.\\[5pt]
+	Độ dài \vc $\vec{b}$ là $|\vec{b}|=\sqrt{1^2+1^2+(-1)^2}=\sqrt{3}$.\\[5pt]
+	Độ dài \vc $\vec{c}$ là $|\vec{c}|=\sqrt{0^2+2^2+1^2}=\sqrt{5}$.
+	\item Tích vô hướng giữa hai \vc $\vec{a},\vec{b}$ là 
+	$\vec{a}.\vec{b}=2.1+3.1+2.(-1)=3$.\\[5pt]
+	Mặt khác $\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|\cos(\vec{a},\vec{b})$, do đó $$\cos(\vec{a},\vec{b})=\dfrac{\vec{a}.\vec{b}}{|\vec{a}|.|\vec{b}|}
+	=\dfrac{3}{\sqrt{17}\sqrt{3}}=\dfrac{3\sqrt{51}}{51}\Rightarrow(\vec{a},\vec{b})\approx65^o.$$
+\end{enumerate}}
+\begin{bt}
+	Trong không gian, cho hai \vc $\vec{a}(2;m-1;3),\vec{b}(1;3;-2n)$. Xác định các giá trị của $m,n$ sao cho hai \vc $\vec{a},\vec{b}$ cùng phương nhau.
+\end{bt}
+\loigiai{Hai \vc $\vec{a},\vec{b}$ cùng phương khi và chỉ khi tồn tại $k\in\R$ sao cho
+	$$\vec{a}=k\vec{b}\Leftrightarrow(2;m-1;3)=(k;3k;-2kn)\Leftrightarrow\he{2=k\\m-1=3k\\3=-2kn}
+	\Leftrightarrow\he{k=2\\m=7\\n=-\dfrac{3}{4}.}$$
+	Vậy khi $m=7,n=-\dfrac{3}{4}$ thì hai \vc $\vec{a},\vec{b}$ cùng phương.}
+\begin{bt}
+	Trong không gian, cho hai $\vec{a},\vec{b}$ thoả mãn $|\vec{a}|=2,|\vec{b}|=4$ và $\left(\vec{a},\vec{b}\right)=60^o$. Xác định giá trị $\left|\vec{a}+\vec{b}\right|$, $\left|\vec{a}-\vec{b}\right|$ và $\left|2\vec{a}-\vec{b}\right|$.
+\end{bt}
+\loigiai{Ta có $\vec{a}.\vec{b}=|\vec{a}|.|\vec{b}|.\cos\left(\vec{a},\vec{b}\right)=2.4.\cos60^o=4$.
+\begin{itemize}
+	\item $\left|\vec{a}+\vec{b}\right|=\sqrt{\left(\vec{a}+\vec{b}\right)^2}
+	=\sqrt{\vec{a}^2+2\vec{a}.\vec{b}+\vec{b}^2}.
+	=\sqrt{|\vec{a}|^2+2\vec{a}.\vec{b}+|\vec{b}|^2}=2\sqrt{7}$.
+	\item $\left|\vec{a}-\vec{b}\right|=\sqrt{\left(\vec{a}-\vec{b}\right)^2}
+	=\sqrt{\vec{a}^2-2\vec{a}.\vec{b}+\vec{b}^2}.
+	=\sqrt{|\vec{a}|^2-2\vec{a}.\vec{b}+|\vec{b}|^2}=2\sqrt{3}$.
+	\item $\left|2\vec{a}-\vec{b}\right|=\sqrt{\left(2\vec{a}+\vec{b}\right)^2}
+	=\sqrt{4\vec{a}^2-4\vec{a}.\vec{b}+\vec{b}^2}
+	=\sqrt{4|\vec{a}|^2-4\vec{a}.\vec{b}+|\vec{b}|^2}=4$.
+\end{itemize}}
+\begin{bt}
+Trong không gian, cho ba điểm $A(1;-2;4),B(0;2;5)$ và $C(5;6;3)$.
+\begin{enumerate}
+	\item Chứng minh rằng ba điểm $A,B,C$ tạo thành một tam giác.
+	\item Xác định toạ độ trung điểm $M$ của $BC$.
+	\item Xác định toạ độ trọng tâm tam giác $ABC$.
+	\item Xác định tạo độ điểm $H$ sao cho $\vt{AB}=3\vt{AH}$.
+	\item Xác định toạ độ điểm $D$ sao cho $ABCD$ là hình bình hành.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Ta có $\vt{AB}=(-1;4;1),\vt{AC}=(4;8;-1)$.
+	Nhận thấy $\dfrac{-1}{4}\neq\dfrac{4}{8}\neq\dfrac{1}{-1}$, do đó hai \vc $\vt{AB},\vt{AC}$ không cùng phương, hay ba điểm $A,B,C$ tạo thành tam giác.
+	\item Toạ độ trung điểm $M$ của $BC$ là $\he{x_M=\dfrac{x_B+x_C}{2}=\dfrac{5}{2}\\[5pt]
+		y_M=\dfrac{y_B+y_C}{2}=4\\[5pt]
+		z_M=\dfrac{z_B+z_C}{2}=4}\Rightarrow M\left(\dfrac{5}{2};4;4\right)$.
+	\item Toạ độ trọng tâm $G$ của $\tg ABC$ là $\he{x_G=\dfrac{x_A+x_B+x_C}{3}=2\\[5pt]
+		y_G=\dfrac{y_A+y_B+y_C}{3}=2\\[5pt]
+		z_G=\dfrac{z_A+z_B+z_C}{3}=4}\Rightarrow G\left(2;2;4\right)$.
+	\item Gọi toạ độ điểm $H$ là $D(x_H;y_H;z_H)$.\\
+	Ta có $\vt{AB}=(-1;4;1),\vt{AH}=(x_H-1;y_H+2;z_H-4)$. Vì $\vt{AB}=3\vt{AH}$ nên
+	$$\begin{aligned}
+		\vt{AB}=3\vt{AH}&\Leftrightarrow (-1;4;1)=3(x_H-1;y_H+2;z_H-4)\\
+		&\Leftrightarrow\he{x_H=\dfrac{2}{3}\\[5pt]
+			y_H=-\dfrac{2}{3}\\[5pt]
+			z_H=\dfrac{13}{3}}
+		\Rightarrow H\left(\dfrac{2}{3};-\dfrac{2}{3};\dfrac{13}{3}\right).
+	\end{aligned}$$
+	\item Gọi toạ độ điểm $D$ là $D(x_0;y_0;z_0)$.
+	Ta có $\vt{AB}=(-1;4;1),\vt{DC}=(5-x_0;6-y_0;3-z_0)$. Vì $ABCD$ là hình bình hành nên\vs
+	$$\begin{aligned}
+		\vt{AB}=\vt{DC}&\Leftrightarrow(-1;4;1)=(5-x_0;6-y_0;3-z_0)\\
+		&\Leftrightarrow\he{x_0=6\\y_0=2\\x_0=2}\Rightarrow D(6;2;2).
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+Hệ thống định vị toàn cầu GPS là một hệ thống cho 
+
+\noindent\begin{minipage}{8.85cm}
+phép xác định vị trí của một vật thể trong không gian. Trong cùng một thời điểm, vị trí của một điểm M trong không gian sẽ được xác định bởi bốn vệ tinh cho trước nhờ các bộ thu phát tín hiệu đặt trên các vệ tinh. Giả sử trong không gian với hệ tọa độ $Oxyz$, có 4 vệ tinh đặt tại $A(3;1;0),B(3;6;6),C(4;6;2)$ và $D(6;2;14)$. Xác định vị trí điểm $M$ thoả mãn $MA=3,MB=6,MC=5,MD=13$.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-.5cm}\hve{\foreach \x/\y in {0/0, -3/2, -4.8/.5, -2.3/-2}{\draw (-2.2,-.2)node[below left]{\footnotesize$M$}--(\x,\y);}
+	\draw[\maudt,fill=red!50!black] (-2.2,-.2) circle(2pt);
+	\node[centered,rotate=-5] at(0,0) {\includegraphics[scale=.02,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Traidat}};
+	\node[centered,rotate=45] at(-3,2) {\includegraphics[scale=.02,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Traidat}};
+	\node[centered,rotate=85] at(-4.8,.5) {\includegraphics[scale=.02,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Traidat}};
+	\node[centered,rotate=-135] at(-2.3,-2) {\includegraphics[scale=.02,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{Traidat}};}
+\end{minipage}
+\end{bt}
+\loigiai{Giả sử điểm $M$ có toạ độ $M(x;y;z)$. Theo giả thiết, 
+$$MA=3\Leftrightarrow\sqrt{(x-3)^2+(y-1)^2+z^2}=3\Leftrightarrow x^2+y^2+z^2-6x-2y=-1.$$
+Hoàn toàn tương tự với $MB=6,MC=5,MD=13$, ta có hệ phương trình
+$$\he{x^2+y^2+z^2-6x-2y=-1\\x^2+y^2+z^2-6x-12y-12z=-45\\x^2+y^2+z^2-8x-12y-4z=-31\\ x^2+y^2+z^2-12x-4y-28z=-67}\Leftrightarrow\he{x=1\\y=2\\z=2.}$$
+Vậy điểm $M(1;2;2)$ thoả mãn bài toán.}
+\begin{bt}
+Trong không gian với hệ tọa độ $Oxyz$ (mỗi đơn vị ứng với 1 km), một Radar phát hiện một chiếc máy bay di chuyển với tốc độ và hướng không đổi từ điểm $A(812;600;5)$ đến điểm $B(950;530;6)$ trong 10 phút. Nếu máy bay tiếp tục giữ nguyên tốc độ và hướng bay thì tọa độ của máy bay sau 10 phút tiếp theo là bao nhiêu?
+\end{bt}
+\loigiai{Theo giả thiết, máy bay di chuyển với tốc độ và hướng không đổi từ $A$ đến $B$ trong 10 phút và từ $B$ đến $C$ trong 10 phút, do đó $AB=BC$ và $A, B, C$ thẳng hàng. Điều này kéo theo $B$ là trung điểm của $AC$. Gọi $C(x_C,y_C,z_C)$ là toạ độ điểm $C$, khi đó
+$$\he{x_B=\dfrac{x_A+x_C}{2}\\[5pt]y_B=\dfrac{y_A+y_C}{2}\\[5pt]z_B=\dfrac{z_A+z_C}{2}}
+	\Leftrightarrow\he{950=\dfrac{812+x_C}{2}\\[5pt]530=\dfrac{600+y_C}{2}\\[5pt]6=\dfrac{5+z_C}{2}}\Leftrightarrow\he{x=1088\\y=460\\z=7}$$
+Vậy điểm $C$ có toạ độ $C(1088;460;7)$.}
+\hetdoan
+\btap
+\luidong\cau{Trong không gian, cho \vc $\vec{a}=2\vec{i}-3\vec{j}-\vec{k}$, $\vec{b}=2\vec{j}-3\vec{k}$ và $\vec{c}~(3;-1;5)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ các \vc $\vec{a}+\vec{b}$, $\vec{a}-\vec{b}$, $\vec{a}-2\vec{b}$, $2\vec{c}+\vec{a}$.
+	\item Xác định toạ độ các \vc $\vec{a}-\vec{b}+2\vec{c},~2\vec{a}+3\vec{b}-2\vec{c},~2\vec{a}-\vec{b}-3\vec{c}$.
+	\item Xác định độ dài các \vc $|\vec{a}|,|\vec{b}|,|\vec{c}|$.
+	\item Biểu diễn \vc $\vec{d}=(-1;5;-25)$ theo ba \vc $\vec{a},\vec{b},\vec{c}$.
+\end{enumerate}}
+\cau{Trong không gian, cho hai \vc $\vec{a}=2\vec{i}-2\vec{j}+\vec{k}$, $\vec{b}=(m;-2;n+1)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định $m,n$ sao cho hai \vc $\vec{a},\vec{b}$ cùng phương nhau.
+	\item Xác định $m,n$ để hai \vc $\vec{a}=\vec{b}$.
+\end{enumerate}}
+\cau{Trong không gian, cho hai \vc $\vec{a}(-3;4;0),\vec{b}(5;0;12)$. Xác định góc giữa hai \vc $\vec{a}$ và $\vec{b}$.}
+\cau{Trong không gian, cho hai \vc $\vec{a}(1;1;2),\vec{b}(1;0;m)$. Xác định các giá trị tham số $m$ để:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\vec{a}.\vec{b}=1$.
+	\item $\vec{a}\perp\vec{b}$.
+	\item Góc giữa hai \vc $\vec{a},\vec{b}$ bằng $45^o$.
+	\item Góc giữa hai \vc $\vec{a},\vec{b}$ là góc tù
+\end{enumerate}}
+\cau{Trong không gian, cho hai $\vec{a},\vec{b}$ thoả mãn $|\vec{a}|=3,|\vec{b}|=5$ và $\left(\vec{a},\vec{b}\right)=120^o$. Xác định giá trị $\left|2\vec{a}+\vec{b}\right|$, $\left|3\vec{a}-2\vec{b}\right|$ và $\left|2\vec{a}-\vec{b}\right|$.}
+\cau{Trong không gian $Oxyz$, cho điểm $A(1;1;2)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ hình chiếu của $A$ lên trục $Ox,Oy,Oz$.
+	\item Xác định toạ độ điểm đối xứng với $A$ qua trục $Ox,Oy,Oz$.
+	\item Xác định toạ độ điểm đối xứng với $A$ qua gốc $O$.
+	\item Xác định toạ độ hình chiếu của $A$ lên mặt phẳng $(Oxy),(Oxz),(Oyz)$.
+	\item Xác định toạ độ điểm đối xứng với $A$ qua mặt phẳng $(Oxy),(Oxz),(Oyz)$.
+\end{enumerate}}
+\cau{Trong không gian $Oxyz$, cho ba điểm $A(1;3;5),B(2;0;1)$ và $C(0;9;0)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Chứng minh 3 điểm $A,B,C$ tạo thành một tam giác.
+	\item Xác định toạ độ trung điểm $M$ của $AB$, trọng tâm $G$ của tam giác $ABC$.
+	\item Xác định toạ độ điểm $M$ sao cho $\vt{MA}+2\vt{MB}-\vt{MC}=2\vt{AB}$.
+	\item Xác định toạ độ điểm $N$ nằm giữa $BC$ sao cho $BM=3MC$.
+	\item Xác định toạ độ điểm $D$ sao cho $ABCD$ là hình bình hành.
+	\item Xác định toạ độ hình chiếu của $A$ lên $BC$.
+	\item Xác định giá trị nhỏ nhất của biểu thức $P=\left|\vt{MA}+\vt{MB}+\vt{MC}\right|$ với $M\in Oy$.
+\end{enumerate}}
+\cau{Trong không gian $Oxyz$, cho tam giác $ABC$ có trung điểm của $AB,BC,AC$ lần lượt là $M(0;2;2),N(1;3;2)$ và $P(3;2;3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ ba đỉnh của tam giác $ABC$.
+	\item Xác định toạ độ trọng tâm tam giác $ABC$ và $MNP$. Chứng minh rằng hai trọng tâm của hai tam giác trùng nhau.
+\end{enumerate}}
+\cau{Cho hình hộp $ABCD.A'B'C'D'$ có $A(2;-1;3),B(0;1;-1),C(-2;2;0)$ và $D'(3;2;-1)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ các đỉnh của hình hộp.
+	\item Xác định góc giữa hai đường thẳng $AC'$ và $BD$.
+\end{enumerate}}
+\cau{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 1. Xét hệ toạ độ $Oxyz$ với $O\equiv B$, các trục toạ độ như hình vẽ.
+\hve{[scale=.7]\tkzDefPoints{0/0/B, 4/0/C, 2.5/-1/D, -1.5/-1/A}
+	\foreach \x in {A,B,C,D}{\coordinate(\x') at($(\x)+(0,4)$);}
+	\tkzLabelPoints[above left](A)\tkzLabelPoints[above left](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[below right](D)
+	\tkzLabelPoints[left](A')\tkzLabelPoints[above left](B')
+	\tkzLabelPoints[above right](C')\tkzLabelPoints[below right](D')
+	\tkzDrawSegments(A',B' B',C' C',D' D',A' A,A' C,C' D,D' A,D D,C)
+	\tkzDrawSegments[dashed](A,B B,C B',B)
+	\draw[-latex] (C)--(5,0)node[right]{\footnotesize$x$};
+	\draw[-latex] (B')--(0,5)node[above]{\footnotesize$z$};
+	\draw[-latex] (A)--($(B)!3/2!(A)$)node[below left]{\footnotesize$y$};}
+Gọi $M,N,P,Q$ lần lượt là trung điểm $A'B'$, $B'C', DC,DD'$. Xác định toạ độ các đỉnh của hình lập phương và toạ độ các điểm $M,N,P,Q$.}
+\cau{Với hệ trục tọa độ $Oxyz$ sao cho $O$ nằm trên mặt nước, mặt phẳng $(Oxy)$ là mặt nước, trục $Oz$ hướng lên trên (đơn vị đo: mét), một con chim bói cá đang ở vị trí cách mặt nước $2\text{m}$, cách mặt phẳng $(Oxz)$, $(Oyz)$ lần lượt là $3\text{m}$ và $1\text{m}$ phóng thẳng xuống vị trí con cá cách mặt nước $50\text{cm}$, cách mặt phẳng $(Oxz)$, $(Oyz)$ lần lượt là $1\text{m}$ và $1,5\text{m}$. 
+\hve{\node[centered] at(0,0) {\includegraphics[scale=.1]{chimboica}};
+	\tkzDefPoints{-1.5/.5/O, 3/.5/x, -2.5/-1/y, -0.37/-.14/B, 0.39/0.77/C, -1.08/-0.999/A}
+	\node[left] at(O) {\footnotesize$O$};
+	\tkzDrawPoints[size=2pt,\maudt](A,B,C)
+	\draw[-latex](O)--(-1.5,2)node[above]{\footnotesize$z$};
+	\draw[-latex](O)--(3,.5)node[right]{\footnotesize$x$};
+	\draw[-latex](O)--(-3,-1.5)node[below]{\footnotesize$y$};
+	\draw (-0.37,-.14)node[above left]{\footnotesize$B$}--(0.39,0.77)node[above left]{\footnotesize$C$};
+	\draw[dashed] (-1.08,-0.999)node[above left]{\footnotesize$A$}--(-0.37,-.14);}
+Xác định tọa độ điểm $B$ lúc chim bói cá vừa tiếp xúc với mặt nước.}
+\cau{Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục tọa độ là $1\text{m}$), một cabin cáp treo xuất phát từ điểm $A(10;3;0)$ và chuyển động đều theo đường cáp thẳng đến vị trí $D$ cách $A$ $4050\text{m}$. Biết đường đi của cabin cùng phương với vectơ $\vec{u}(2;-2;1)$ và sau 3 phút kể từ khi xuất phát thì cabin đến vị trí $B$ có hoành độ $x_B = 550$. Hỏi thời gian di chuyển của cabin trên quãng đường $AD$ là bao nhiêu phút?}
+\cau{Nhân dịp lễ 30/4/2025, tại Quảng trường trung tâm TP. Hồ Chí Minh diễn ra màn trình diễn máy bay trực thăng kéo cờ Tổ quốc và cờ Đảng. Hai máy bay cất cánh cùng lúc từ một địa điểm. Sau một thời gian chiếc thứ nhất cách điểm xuất phát $3\text{ km}$ về phía Nam và $1\text{ km}$ về phía Đông, đồng thời cách mặt đất $1\text{ km}$. Chiếc thứ hai nằm cách điểm xuất phát $2\text{ km}$ về phía Bắc và $1\text{ km}$ về phía Tây, đồng thời cách mặt đất $500\text{m}$. Cùng thời điểm đó, một chiến sĩ công an đứng trên mặt đất quan sát thấy hai chiếc máy bay nói trên. Biết rằng, so với các vị trí quan sát trên mặt đất, vị trí chiến sĩ công an đứng có tổng khoảng cách đến hai chiếc máy bay là nhỏ nhất. Khoảng cách từ vị trí chiến sĩ công an quan sát đến địa điểm xuất phát của hai chiếc máy bay là bao nhiêu km (kết quả làm tròn đến hàng phần trăm).}
+\cau{Hai chiếc flycam được điều khiển cùng bay lên tại một địa điểm. Sau một thời gian bay, chiếc flycam thứ nhất bay đến vị trí điểm $A$ cách mặt đất $5\text{m}$, cách điểm xuất phát $3\text{m}$ về phía nam và $2\text{m}$ về phía đông. Chiếc flycam thứ hai bay đến điểm $B$ cách mặt đất $5\text{m}$, cách điểm xuất phát $6\text{m}$ về phía bắc và $6\text{m}$ về phía tây. Chọn hệ trục tọa độ $Oxyz$ với gốc $O$ đặt tại điểm xuất phát của hai chiếc flycam, mặt phẳng $(Oxy)$ trùng với mặt đất (coi như phẳng) có trục $Ox$ hướng về phía nam, trục $Oy$ hướng về phía đông và trục $Oz$ hướng thẳng đứng lên trời (đơn vị đo mỗi trục là mét). Trên mặt đất, người ta xác định được một vị trí sao cho tổng khoảng cách từ vị trí đó đến hai chiếc flycam ngắn nhất.}
+\cau{Trong không gian chọn hệ trục tọa độ cho trước, đơn vị đo là kilômét, một rada phát hiện một máy bay chiến đấu bay thẳng với tốc độ và hướng không đổi từ điểm $M(1100;650;14)$ đến điểm $N$ trong $20$ phút. Nếu đến $N$ máy bay tiếp tục giữ nguyên vận tốc và hướng bay thì tọa độ của máy bay trong $10$ phút tiếp theo là $Q(1500;860;16)$. Biết một khẩu pháo ở tọa độ vị trí điểm $E\left(\dfrac{1700}{3};370;\dfrac{34}{3}\right)$ được bắn ra với tốc độ không đổi gấp $5$ lần vận tốc máy bay nhằm bắn trúng máy bay tại vị trí $N$. Sau bao nhiêu phút khi máy bay bay từ $M$ thì người điều khiển pháo phải bắn.}
+\cau{Trạm kiểm soát không lưu đang theo dõi hai máy bay. Giả sử trong không gian với hệ tọa độ $Oxyz$, đơn vị đo lấy theo kilômét, tại cùng một thời điểm theo dõi ban đầu: máy bay thứ nhất ở tọa độ $A(0;35;10)$, bay theo hướng vectơ $\vec{v_1}=(3;4;0)$ với tốc độ không đổi $900(\text{km/h})$ và máy bay thứ hai ở tọa độ $B(31;10;11)$, bay theo hướng vectơ $\vec{v_2}=(5;12;0)$ với tốc độ không đổi $910(\text{km/h})$. Biết rằng khoảng cách an toàn tối thiểu giữa hai máy bay là 5 hải lý (khoảng $9,3\text{ km}$). Nếu hai máy bay tiếp tục duy trì hướng và tốc độ bay như trên thì sau ít nhất bao nhiêu phút (kể từ thời điểm theo dõi ban đầu), hai máy bay vi phạm khoảng cách an toàn (kết quả làm tròn đến hàng phần trăm)?}
+\cau{Trong hệ trục tọa độ $Oxyz$ cho trước (đơn vị trên trục là mét), cho một trạm thu phát sóng 5G có bán kính vùng phủ sóng của trạm ở ngưỡng $600\text{m}$ được đặt ở vị trí $I(200;450;60)$. Tìm giá trị lớn nhất của $m$ (làm tròn đến hàng đơn vị) để một người dùng điện thoại ở vị trí $M(m+100; m+370; 0)$ có thể sử dụng dịch vụ của trạm nói trên.}
+\cau{Trong không gian $Oxyz$, một chiếc máy quay phim được đặt trên một giá đỡ ba chân với điểm đặt $S(0;0;5)$ và các điểm tiếp xúc với mặt đất của ba chân lần lượt là $A(0;1;0)$, $B\left(-\dfrac{\sqrt{3}}{2};-\dfrac{1}{2};0\right)$, $C\left(\dfrac{\sqrt{3}}{2};-\dfrac{1}{2};0\right)$. Biết lực tác dụng của máy quay phim lên các giá đỡ $SA, SB, SC$ lần lượt là $\vt{F_1}, \vt{F_2}, \vt{F_3}$ và trọng lượng của chiếc máy là $60\text{N}$, giá trị của $|\vt{F_1}|+|\vt{F_2}|+|\vt{F_3}|$ bằng bao nhiêu Newton (làm tròn kết quả đến hàng phần chục)?}
+\hetbt
