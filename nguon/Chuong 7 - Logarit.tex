@@ -1,0 +1,1339 @@
+\chapter{Hàm số mũ - Hàm số logarit}
+\section{Luỹ thừa và hàm số luỹ thừa}
+\bddoan
+\tl Trong mục này, chúng ta sẽ đi xây dựng luỹ thừa của một số dương với số mũ thực và hàm số luỹ thừa. Trước hết, ta nhắc lại khái niệm về luỹ thừa với số mũ nguyên.
+\subsection{Luỹ thừa với số mũ nguyên}
+\begin{dn}
+	Cho $n$ là một số nguyên dương. Với $a$ là số thực bất ký, \textit{luỹ thừa bậc $n$} của $a$ là tích của $n$ thừa số $a$, tức 
+		$$a^n=\underbrace{a.a.a.....a.a}_{n~\text{thừa số}}.$$
+	Trong biểu thức, số dương $a$ được gọi là \textit{cơ số}, số nguyên dương $n$ được gọi là \textit{số mũ}. Với $a$ là số thực khác $0$, ta quy ước $a^0=1,a^{-n}=\dfrac{1}{a^n}$. 
+\end{dn}
+Khi so sánh hai luỹ thừa $a^n$ với $a^m$ ta cần chú ý giá trị $a$ như sau:
+\begin{enumerate}
+	\item Khi $a>1$ thì $a^n>a^m$ khi và chỉ khi $n>m$.
+	\item Khi $0<a<1$ thì $a^n>a^m$ khi và chỉ khi $n<m$.
+\end{enumerate}
+\subsection{Luỹ thừa với số mũ hữu tỉ}
+\begin{dn}
+	Cho số thực $a$ và số nguyên dương $n$. Số thực $b$ được gọi là \textit{căn bậc $n$} của $a$ nếu $$b^n=a.$$
+	Nếu $b$ là căn bậc $n$ của $a$, ta ký hiệu $b=\sqrt[n]{a}$.
+\end{dn}
+	Số lượng căn bậc $n$ của một số thực phụ thuộc vào giá trị của $n$, cụ thể
+	\begin{enumerate}
+		\item Nếu $n$ lẻ, mỗi số thực $a$ chỉ có duy nhất một căn bậc $n$ là $\sqrt[n]{a}$.
+		\item Nếu $n$ chẵn, mỗi số thực dương $a$ có hai căn bậc $n$ là $\sqrt[n]{a}$ và $-\sqrt[n]{a}$.
+	\end{enumerate}
+	
+Định lý sau cho ta một số tính chất cơ bản của căn bậc $n$ của một số thực. Phép chứng minh được suy ra trực tiếp từ định nghĩa 7.1.2.
+\begin{dl}
+	Với $a,b$ là các số thực sao cho $\sqrt[n]{a},\sqrt[n]{b}$ tồn tại. Khi đó:
+	\begin{enumerate}
+		\item $\sqrt[n]{a}.\sqrt[n]{b}=\sqrt[n]{ab}$,\vspace*{.15cm}
+		\item $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$,\vspace*{.15cm}
+		\item $\left(\sqrt[n]{a}\right)^m=\sqrt[n]{a^m}$ với $m$ là số nguyên bất kỳ,\vspace*{.15cm}
+		\item $\sqrt[n]{a^n}=\he{a~\text{khi}~n~\text{lẻ}\\|a|~\text{khi}~n~\text{chẵn},}$\vspace*{.15cm}
+		\item $\sqrt[m]{\sqrt[n]{a}}=\sqrt[mn]{a}$.
+	\end{enumerate}
+\end{dl}
+\begin{dn}
+	Cho số thực dương $a$ và số hữu tỉ $r=\dfrac{m}{n},m\in\Z,n\in\N^*$. Luỹ từa của $a$ với số mũ $r$ xác định bởi $$a^r=a^{\frac{m}{n}}=\sqrt[n]{a^m}.$$
+\end{dn}
+\subsection{Tính chất luỹ thừa với số mũ thực}
+\begin{dl}
+	Cho $a,b$ là các số thực dương và $m,n$ là số thực tuỳ ý. Khi đó
+	\begin{enumerate}
+		\item $a^n.a^m=a^{n+m}$,\\[-10pt]
+		\item $\dfrac{a^n}{a^m}=a^{n-m}$,\\[-10pt]
+		\item $\left(a^n\right)^m=a^{n.m}$,\\[-10pt]
+		\item $(ab)^n=a^n.b^n$,\\[-10pt]
+		\item $\left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n}$ với $b\neq0$.
+	\end{enumerate}
+\end{dl}\vs
+\subsection{Hàm số luỹ thừa}
+\begin{dn}
+	Cho số thực $\alpha$, hàm số có dạng $y=x^{\alpha}$ được gọi là \textit{hàm số luỹ thừa}.
+\end{dn}
+Tập xác định $D$ của hàm số luỹ thừa phụ thuộc vào giá trị $\alpha$ như sau:
+\begin{itemize}
+	\item Nếu $\alpha$ nguyên dương, khi đó tập xác định của hàm số $D=\R$.
+	\item Nếu $\alpha$ nguyên âm, khi đó tập xác định của hàm số $D=\R\setminus\{0\}$.
+	\item Nếu $\alpha$ không nguyên, khi đó tập xác định của hàm số $D=(0;+\infty)$.
+\end{itemize}
+\begin{chuy}
+	Cần phân biệt giữa hai hàm số $x^{\frac{1}{n}}$ với $\sqrt[n]{x}$. Chẳng hạn, hàm số $y=x^{\frac{1}{2}}$ có tập xác định là $(0;+\infty)$, tuy nhiên hàm số $y=\sqrt{x}$ có tập xác định $D=[0;+\infty)$.
+\end{chuy}
+\subsection{Một số bài tập}
+\begin{bt}
+Xác định các giá trị biểu thức sau:
+\begin{enumerate}
+	\item $A=2^3.2^7$.
+	\item $B=3^{\sqrt{2}-1}.9^{\sqrt{2}}.27^{1-\sqrt{2}}$.
+	\item $C=(2-\sqrt{3})^n.(2+\sqrt{3})^{n+1}$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $A=2^3.2^7=2^{3+7}=2^{10}$.
+	\item $\begin{aligned}[t]
+		B=3^{\sqrt{2}-1}.9^{\sqrt{2}}.27^{1-\sqrt{2}}
+		&=3^{\sqrt{2}-1}.(3^2)^{\sqrt{2}}.(3^3)^{1-\sqrt{2}}\\
+		&=3^{\sqrt{2}-1+2\sqrt{2}+3-3\sqrt{2}}=3^2=9
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		C=(2-\sqrt{3})^n.(2+\sqrt{3})^{n+1}
+		&=(2-\sqrt{3})^n.(2+\sqrt{3})^n.(2+\sqrt{3})\\
+		&=\left[(2-\sqrt{3})(2+\sqrt{3})\right]^n.(2+\sqrt{3})\\
+		&=1^n.(2+\sqrt{3})=2+\sqrt{3}
+	\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Tính giá trị biểu thức $T=\sqrt[6]{\sqrt[5]{\sqrt[4]{\sqrt[3]{\sqrt{2}}}}}$.
+\end{bt}
+\loigiai{Từ giả thiết, ta có $$\begin{aligned}[t]
+	T=\sqrt[6]{\sqrt[5]{\sqrt[4]{\sqrt[3]{\sqrt{2}}}}}
+	=\sqrt[6]{\sqrt[5]{\sqrt[4]{\sqrt[3.2]{2}}}}
+	&=\sqrt[6]{\sqrt[5]{\sqrt[4.3.2]{2}}}\\
+	&=\sqrt[6]{\sqrt[5.4.3.2]{2}}
+	=\sqrt[6.5.4.3.2]{2}=\sqrt[720]{2}=2^{\frac{1}{720}}
+\end{aligned}$$}
+\begin{bt}
+Rút gọn biểu thức $P=\dfrac{\left(\sqrt[4]{a^3b^2}\right)^4}{\sqrt[3]{\sqrt{a^{12}b^6}}}$ với $a,b>0$.
+\end{bt}
+\loigiai{Từ giả thiết, ta có $$\begin{aligned}[t]
+	P=\dfrac{\left(\sqrt[4]{a^3b^2}\right)^4}{\sqrt[3]{\sqrt{a^{12}b^6}}}
+	=\dfrac{\left[\left(a^3b^2\right)^{\frac{1}{4}}\right]^4}{\left[\left(a^{12}b^6\right)^{\frac{1}{2}}\right]^{\frac{1}{3}}}
+	=\dfrac{a^3b^2}{a^2b}=ab.
+\end{aligned}$$}
+\begin{bt}
+Giả sử một lọ nuôi cấy có $100$ con vi khuẩn lúc ban đầu và số lượng vi khuẩn tăng gấp đôi sau mỗi 2 giờ. Khi đó số vi khuẩn $N$ sau $t$ giờ sẽ là $$N(t)=100.2^{\frac{t}{2}}~\text{(con)}.$$ Hỏi sau $3,5$ giờ sẽ có số lượng vi khuẩn trong bình nuôi cấy là bao nhiêu?
+\end{bt}
+\loigiai{Số lượng vi khuẩn trong lọ nuôi cấy sau $3,5$ giờ là $$N(3,5)=100.2^{1,75}\approx336,36~\text{con}.$$}
+\hetdoan
+\newpage\btap
+\luidong\cau{Xác định các giá trị biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\left(\dfrac{1}{5}\right)^{-2}$.
+	\item $\left(\dfrac{1}{16}\right)^{-0,75}+\left(\dfrac{1}{8}\right)^{-\frac{4}{3}}$.
+	\item $\sqrt[3]{4^5}$.
+	\item $8^{\frac{4}{3}}+4^2+16^{0,5}$.
+	\item $\sqrt[5]{2.\sqrt[3]{2}.\sqrt{2}}$.
+	\item $\dfrac{\sqrt{2\sqrt[3]{4}}}{16^{0,75}}$.
+	\item $\sqrt{\dfrac{2\sqrt{2}}{\sqrt[4]{8}}}$.
+	\item $9^{2-\sqrt{3}}.27^{1-\sqrt{27}}$.
+	\item $\dfrac{2^3.2^{-1}+5^{-3}.5^{-4}}{10^{-3}:10^{-2}-0.1^0}$
+	\item $\left(1+\sqrt{2}\right)^{2024}\left(1-\sqrt{2}\right)^{2023}$.
+\end{enumerate}}
+\cau{Rút gọn các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\dfrac{x^5y^{-2}}{x^3y}$.
+	\item $B=\dfrac{x^2y^{-3}}{(x^{-1}y^4)^{-3}}$.
+	\item $C=\dfrac{x^{\frac{1}{3}}\sqrt{y}+y^{\frac{1}{3}}\sqrt{x}}{\sqrt[6]{x}+\sqrt[6]{y}}$.
+	\item $D=\left(\dfrac{x^{\sqrt{3}}}{y^{\sqrt{3}-1}}\right)^{\sqrt{3}+1}.\dfrac{x^{-\sqrt{3}-1}}{y^{-2}}$.
+	\item $E=\sqrt{x\sqrt{x\sqrt{x\sqrt{x\sqrt{x\sqrt{x\sqrt{x\sqrt{x}}}}}}}}$.
+	\item $G=(a^2+b^2)(a^{-2}+b^{-2})^{-1}$.
+	\item $F=\dfrac{a^{\sqrt{5}}-b^{\sqrt{7}}}{a^{\frac{2\sqrt{5}}{3}}+a^{\frac{\sqrt{5}}{3}}b^{\frac{\sqrt{7}}{3}}+b^{\frac{2\sqrt{7}}{3}}}$.
+	\item $G=\sqrt{\left(a^\pi+b^\pi\right)^2-\left(4^{\frac{1}{\pi}}ab\right)^\pi}$.
+	\item $H=\left(2x+\dfrac{y}{2}\right)^{-1}\left[(2x)^{-1}+\left(\dfrac{y}{2}\right)^{-1}\right]$.
+\end{enumerate}}
+\cau{Cho $a=1+2^{-x}$ và $b=1+2^x$. Hãy biểu diễn mối liên hệ giữa $b$ theo $a$.}
+\cau{Cho $4^x+4^{-x}=23$, xác định giá trị biểu thức $$P=2^x+2^{-x}.$$}
+\cau{Cho $9^x+9^{-x}=14$, xác định giá trị biểu thức $$P=\dfrac{6+3(3^x+3^{-x})}{2-3^{x+1}-3^{1-x}}.$$}
+\cau{Số lượng của loại vi khuẩn $A$ trong một phòng thí nghiệm được tính theo công thức
+$$s(t)=s(0)\cdot 2^t,$$
+trong đó $s(0)$ là số lượng vi khuẩn $A$ lúc ban đầu, $s(t)$ là số lượng vi khuẩn $A$ có sau $t$ phút. Biết sau $3$ phút thì số lượng vi khuẩn $A$ là $625$ nghìn con. Hỏi sau $10$ phút thì số lượng vi khuẩn $A$ là $a\cdot 10^6$. Tìm $a$.}
+\cau{Độ sáng nhìn thấy (độ sáng biểu kiến) của một ngôi sao bằng mắt thường gọi là độ sáng biểu kiến; độ sáng của ngôi sao đó khi giả sử nó ở cách Trái Đất $10$ parsec ($1$ parsec $\approx 3,0857\cdot 10^{13}~\text{km}$) gọi là độ sáng tuyệt đối. Khi một ngôi sao cách Trái Đất $r$ (đơn vị pc) thì độ sáng biểu kiến $m$ và độ sáng tuyệt đối $M$ thỏa mãn
+	$$\left(\frac{r}{10}\right)^2 = 100^{\frac{1}{5}(m-M)}.$$
+Ngôi sao Deneb cách Trái Đất $10^{2.7}\,\text{pc}$ và có độ sáng biểu kiến là $1,3$. Hỏi độ sáng tuyệt đối của ngôi sao đó là bao nhiêu?}
+\cau{Xét một chiếc đàn piano gồm ba quãng tám (octave).\vs
+\hve{[scale=.19]\foreach \x/\y in {0/0,2/2,4/4,6/5,8/7,10/9,12/11,14/0,16/2,18/4,20/5, 22/7, 24/9, 26/11, 28/0, 30/2, 32/4, 34/5, 36/7, 38/9, 40/11}{\draw (\x,0)rectangle(\x+2,-7); \node[above] at(\x+1,-7) {\tiny$\y$};}
+	\foreach \x/\y in {1.5/1,3.5/3,7.5/6,9.5/8,11.5/10,15.5/1,17.5/3,21.5/6,23.5/8,25.5/10,29.5/1,31.5/3,35.5/6,37.5/8,39.5/10 }{\draw[fill=black](\x,0)rectangle(\x+1,-4);\node[above, white] at(\x+.5,-4.2) {\fontsize{4pt}{5pt}\selectfont$\y$};}
+	\draw[-latex] (11,-10)--(11,-7);
+	\node[below] at(8,-10) {\fontsize{6pt}{5pt}\selectfont Nốt La của quãng 8 thứ nhất};
+	\draw[-latex] (38,-10)--(38,-7);
+	\node[below] at(35,-10){\fontsize{6pt}{5pt}\selectfont Nốt La của quãng 8 thứ ba};}\vs
+Trong mỗi quãng tám, nốt "Đô" được đánh số là âm số $0$, các nốt còn lại được đánh số lần lượt. Khi đó, nốt "Sol" là âm số $7$, còn nốt "La" là âm số $9$. Tần số dao động $N$ (đơn vị Hz) của âm số $p$ trong quãng tám thứ $m$ trên cây đàn piano này được cho bởi công thức
+	$N = k \cdot 2^{m} \cdot \left(\sqrt[12]{2}\right)^{p},$
+với $k$ là một hằng số. Tần số của nốt "Sol" trong quãng tám thứ ba (âm số $7$) gấp bao nhiêu lần tần số của nốt "La" trong quãng tám thứ nhất (âm số $9$)?}\hfill
+\hetbt
+%==================================================================
+%==================================================================
+%==================================================================
+\section{Logarit}
+\bddoan
+\subsection{Định nghĩa}
+\begin{dn}
+	Cho hai số thực dương $a$ và $b$ với $a\neq1$. Số thực $\alpha$ thoả mãn $a^\alpha=b$ được gọi là \textit{logarit cơ số $a$ của $b$}, ký hiệu $\alpha=\log_ab$. Vậy
+	$$\alpha=\log_ab\Leftrightarrow a^\alpha=b.$$
+\end{dn}
+Từ định nghĩa, chú ý rằng không có logarit của số âm và $0$, cơ số của biểu thức logarit phải dương và khác 1.
+
+Định lý sau đây cho ta các tính chất cơ bản của logarit. Phép chứng minh được suy ra trực tiếp từ định nghĩa.
+\begin{dl}
+\begin{enumerate}
+	\item Với mọi số thực $a>0,a\neq1$, khi đó $$\log_a1=0, \log_aa=1.$$
+	\item Với mọi $a,b>0,a\neq1$, khi đó $$a^{\log_ab}=b,\log_a(a^\alpha)=\alpha.$$
+\end{enumerate}
+\end{dl}
+\subsection{Quy tắc xác định logarit}
+\begin{dl}
+	Cho ba số dương $a,b,b_1,b_2$ với $a\neq1$, khi đó
+	\begin{enumerate}
+		\item $\log_ab_1b_2=\log_ab_1+\log_ab_2$\\[-8pt]
+		\item $\log_a\dfrac{b_1}{b_2}=\log_ab_1-\log_ab_2$\\[-8pt]
+		\item $\log_ab^{\alpha}=\alpha\log_ab$
+	\end{enumerate}
+\end{dl}
+\begin{proof}
+	Ta chứng minh mệnh đề 1, các mệnh đề còn lại hoàn toàn tương tự.\\
+	Đặt $\log_ab_1=\alpha,\log_ab_2=\beta$, theo định nghĩa 7.2.1, ta có:
+	$$b_1=a^\alpha,b_2=a^\beta\Rightarrow b_1b_2=a^{\alpha+\beta}\Rightarrow \alpha+\beta=\log_ab_1b_2.$$
+	Vậy $\log_ab_1b_2=\log_ab_1+\log_ab_2$.
+\end{proof}
+\begin{hqua}
+\begin{enumerate}
+	\item $\log_ab_1b_2...b_n=\log_ab_1+\log_ab_2+...+\log_ab_n=\sum\limits_{i=1}^n\log_ab_i$ với $a,b_i>0,a\neq1$.
+	\item $\log_a\dfrac{1}{b}=\log_ab^{-1}=-\log_ab$.
+	\item $\log_a\sqrt[n]{b}=\dfrac{1}{n}\log_ab$.
+\end{enumerate}
+\end{hqua}
+\subsection{Biểu thức đổi cơ số}
+\begin{dl}
+	Cho ba số dương $a,b,c$ với $a,c\neq1$, ta có
+	$$\log_ab=\dfrac{\log_cb}{\log_ca}$$
+\end{dl}
+\begin{proof}
+	Đặt $\log_ab=\alpha$, từ định nghĩa logarit ta được $a^\alpha=b$.\\
+	Với $c>0\neq1$, logarit hoá hai vế của $a^\alpha=b$ theo cơ số $c$ ta được:
+	$$\log_ca^\alpha=\log_cb\Leftrightarrow\alpha\log_ca=\log_cb\Leftrightarrow\log_ab=\dfrac{\log_cb}{\log_ca}$$
+	Định lý được chứng minh.
+\end{proof}
+\begin{hqua}
+	Với $a,b>0\neq1$, khi đó $\log_ab=\dfrac{1}{\log_ba},~\log_{a^\alpha} b=\dfrac{1}{\alpha}\log_ab,~\log_ab\log_bc=\log_ac$.
+\end{hqua}
+\subsection{Logarit thập phân - Logarit tự nhiên}
+\begin{dn}
+	Logarit cơ số 10 của một số dương $a$ được gọi là \textit{logarit thập phân} của $a$, ký hiệu $\lg a~(\log a)$.
+\end{dn}
+
+Ta xét bài toán: giả sử rằng khi đem gửi ngân hàng với số tiền ban đầu $P$ theo hình thức lãi kép với lãi suất hàng năm không đổi là $r$ mà mỗi năm chia ra thành $m$ kỳ tính lãi suất. Khi đó sau $t$ năm ($tm$ kỳ) thì số tiền cả gốc và lãi sẽ là:
+$$A_m=P\left(1+\dfrac{r}{m}\right)^{tm}.$$
+Một người muốn chia số kỳ $m$ để nhận số tiền nhiều nhất, khi đó họ tính theo từng ngày, từng giờ, từng phút,.... Khi đó số tiền nhận được chính là giới hạn:
+$$A=\lim\limits_{m\to+\infty}A_m=\lim\limits_{m\to+\infty}P\left(1+\dfrac{r}{m}\right)^{tm}=P\lim\limits_{m\to+\infty}\left(1+\dfrac{r}{m}\right)^{tm}.$$
+Ta xét giới hạn:
+$$\lim\limits_{m\to+\infty}\left(1+\dfrac{r}{m}\right)^{tm}= \lim\limits_{m\to+\infty}\left[\left(1+\dfrac{1}{\dfrac{m}{r}}\right)^{\dfrac{m}{r}}\right]^{tr}
+=\left[\lim\limits_{m\to+\infty}\left(1+\dfrac{1}{\dfrac{m}{r}}\right)^{\dfrac{m}{r}}\right]^{tr}$$
+Đặt $x=\dfrac{m}{r}$, khi $m\to+\infty$ thì $x=\dfrac{m}{r}\to+\infty$, giới hạn trở thành $\lim\limits_{x\to+\infty}\left(1+\dfrac{1}{x}\right)^x$.\\[8pt]
+Người ta chứng minh được rằng $$e=\lim\limits_{x\to+\infty}\left(1+\dfrac{1}{x}\right)^x\approx2,7183...$$ là một số vô tỉ.
+Vậy khi $m\to+\infty$ thì $A=Pe^{tr}$, bài toán trên còn được gọi là thể thức lãi kép liên tục.
+\begin{dn}
+	Logarit cơ số $e$ của một số dương $a$ được gọi là \textit{logarit tự nhiên} của $a$, ký hiệu $\ln a$.
+\end{dn}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Tính các giá trị biểu thức sau:\vs
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $A=\log_{\frac{1}{2}}4$.
+		\item $B=\log_3\dfrac{1}{27}$.
+		\item $C=4^{\log_25}$.
+		\item $D=\left(\dfrac{1}{4}\right)^{\log_2\frac{1}{4}}$.
+		\item $E=\log_{\frac{1}{2}}2+2\log
+		_{\frac{1}{2}}\dfrac{1}{3}+\log_{\frac{1}{2}}\dfrac{3}{8}$.
+		\item $F=\dfrac{\log_716}{\log_715-\log_730}$.
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $A=\log_{\frac{1}{2}}4=\log_{\frac{1}{2}}2^2
+	=\log_{\frac{1}{2}}\left(\dfrac{1}{2}\right)^{-2}=-2\log_{\frac{1}{2}}\dfrac{1}{2}=-2$.
+	\item $B=\log_3\dfrac{1}{27}=B
+	=\log_3\left(\dfrac{1}{3}\right)^3
+	=\log_33^{-3}=-3\log_33=-3$.
+	\item $C=4^{\log_25}=(2^2)^{\log_25}=\left(2^{\log_25}\right)^2=5^2=25$.
+	\item $D=\left(\dfrac{1}{4}\right)^{\log_2\frac{1}{4}}
+	=(2^{-2})^{\log_2\frac{1}{4}}
+	=\left(2^{\log_2\frac{1}{4}}\right)^{-2}
+	=\left(\dfrac{1}{4}\right)^{-2}=16$.
+	\item $\begin{aligned}[t]
+		E=\log_{\frac{1}{2}}2+2\log
+		_{\frac{1}{2}}\dfrac{1}{3}+\log_{\frac{1}{2}}\dfrac{3}{8}
+		&=\log_{2^{-1}}2+2\log_{2^{-1}}3^{-1}+\log_{2^{-1}}3-\log_{2^{-1}}2^3\\
+		&=-\log_22+2\log_23-\log_23+3\log_22\\
+		&=\log_23+2\log_22=2+\log_23=\log_212.
+	\end{aligned}$
+	\item $\begin{aligned}[t]
+		F=\dfrac{\log_716}{\log_715-\log_730}
+		=\dfrac{\log_72^4}{\log_7\dfrac{15}{30}}=\dfrac{4\log_72}{\log_7\dfrac{1}{2}}=-4\dfrac{\log_72}{\log_72}=-4.
+	\end{aligned}$
+\end{enumerate}}
+\begin{bt}
+Rút gọn các biểu thức sau:\vs
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $A=\log_39a$.
+		\item $B=\log(ab^2)$.
+		\item $C=a^{3-2\log_ab}$.
+		\item $D=a^{4\log_{a^2}5}$.
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item $A=\log_39a=\log_39+\log_3a=2+\log_3a$.
+	\item $B=\log(ab^2)=\log a+\log b^2=\log a+2\log b$.
+	\item $C=a^{3-2\log_ab}=a^{\log_aa^3-\log_ab^2}
+	=a^{\log_a\frac{a^3}{b^2}}=\dfrac{a^3}{b^2}$.
+	\item $D=a^{4\log_{a^2}5}=a^{2\log_a5}=a^{\log_a25}=25$.
+\end{enumerate}}
+\begin{bt}
+Tính giá trị biểu thức $P=\log_2\log_2\sqrt{\sqrt{\sqrt{\sqrt{4}}}}$
+\end{bt}
+\loigiai{Ta có $\sqrt{\sqrt{\sqrt{\sqrt{4}}}}=\sqrt[16]{4}=\sqrt[8]{2}=2^{\frac{1}{8}}$, do đó biểu thức $P$ trở thành
+$$P=\log_2\log_22^{\frac{1}{8}}=\log_2\dfrac{1}{8}=-3$$}
+\begin{bt}
+Cho $\log_32=a$, biểu diễn $\log_{16}27$ theo $a$.
+\end{bt}
+\loigiai{Ta có $$\log_{16}27=\log_{2^4}3^3=\dfrac{3}{4}\log_23=\dfrac{3}{4\log_32}\Rightarrow\log_{16}27=\dfrac{3}{4a}.$$}
+\begin{bt}
+Cho $\log_25=a$, biểu diễn $\log_41250$ theo $a$.
+\end{bt}
+\loigiai{Ta có $$\log_41250=\log_{2^2}1250=\dfrac{1}{2}\log_2(2.5^4)=\dfrac{1}{2}(1+4\log_25).$$
+Với $\log_25=a$, khi đó $\log_41250=\dfrac{1+4a}{2}$.}\vspace*{.25cm}
+\begin{bt}
+Cho $\log_23=a,\log_53=b$, biểu diễn $\log_645$ theo $a,b$.
+\end{bt}
+\loigiai{Theo công thức đổi cơ số ta được:
+$$\log_645=\dfrac{\log_245}{\log_26}
+=\dfrac{\log_2(3^2.5)}{\log_2(3.2)}=\dfrac{2\log_23+\log_25}{\log_23+1}.$$
+Mặt khác, $\log_25=\log_23.\log_35=\dfrac{\log_23}{\log_53}=\dfrac{a}{b}$, từ đó ta được:
+$$\log_645=\dfrac{2\log_23+\log_25}{\log_23+1}=\dfrac{2a+\dfrac{a}{b}}{a+1}=\dfrac{2ab+a}{b(a+1)}.$$}
+\begin{bt}
+Cho $\log_315=a,\log_310=b$, biểu diễn $\log_{\sqrt{3}}50$ theo $a$ và $b$.
+\end{bt}
+\loigiai{Ta có $$\log_{\sqrt{3}}50=\log_{3^{\frac{1}{2}}}(5^2.2)
+=2(2\log_35+\log_32).$$
+Từ giả thiết,
+\begin{itemize}
+	\item $\log_315=a\Leftrightarrow\log_35.3=a\Leftrightarrow\log_35+1=a\Leftrightarrow\log_35=a-1$.
+	\item $\begin{aligned}[t]
+		\log_310=b\Leftrightarrow\log_35.2=b&\Leftrightarrow\log_35+\log_32=b\\
+		&\Leftrightarrow\log_32=b-\log_35=b-a+1.
+	\end{aligned}$
+\end{itemize}
+Vậy $\log_{\sqrt{3}}50=2(2\log_35+\log_32)=2\left[2(a-1)+b-a+1\right]=2a+2b-1.$}\vspace*{.25cm}
+\begin{bt}
+	Cho $\log_35=a,\log_36=b,\log_322=c$, biểu diễn $\log_3\dfrac{90}{11}$ theo $a,b,c$.
+\end{bt}
+\loigiai{Ta có $$\begin{aligned}[t]
+		\log_3\dfrac{90}{11}=\log_3\dfrac{180}{22}=\log_3180-\log_322
+		&=\log_3(5.6^2)-\log_322\\
+		&=\log_35+2\log_36-\log_322=a+2b-c.
+	\end{aligned}$$}
+\begin{bt}
+	Cho $\log_{27}5=a,\log_87=b,\log_23=c$, biểu diễn $\log_{12}35$ theo $a,b,c$.
+\end{bt}
+\loigiai{Từ giả thiết, ta có:
+	\begin{itemize}
+		\item $\log_{27}5=\log_{3^3}5=\dfrac{1}{3}\log_35=a\Rightarrow\log_35=3a$.
+		\item $\log_87=\log_{2^3}7=\dfrac{1}{3}\log_27=b\Rightarrow\log_27=3b$.
+	\end{itemize}
+	Ta có $$\log_{12}35=\dfrac{\log_3(7.5)}{\log_3(3.4)}=\dfrac{\log_37+\log_35}{1+\log_32^2}
+	=\dfrac{\dfrac{\log_27}{\log_23}+\log_35}{1+\dfrac{2}{\log_23}}
+	=\dfrac{\dfrac{3b}{c}+3a}{1+\dfrac{2}{c}}
+	=\dfrac{3ac+3b}{2+c}.$$}
+\begin{bt}
+Cho $x,y$ là các số thức lớn hơn 1 thoả mãn $x^2+9y^2=6xy$. Tính giá trị biểu thức:
+$$M=\dfrac{1+\log_{12}x+\log_{12}y}{2\log_{12}(x+3y)}.$$
+\end{bt}
+\loigiai{Ta có
+$$\begin{aligned}
+	M=\dfrac{1+\log_{12}x+\log_{12}y}{2\log_{12}(x+3y)}
+	=\dfrac{\log_{12}12+\log_{12}xy}{\log_{12}(x+3y)^2}
+	=\dfrac{\log_{12}12xy}{\log_{12}(x^2+6xy+9y^2)}
+\end{aligned}$$
+Từ giả thiết $x^2+9y^2=6xy$ ta được
+$$M=\dfrac{\log_{12}12xy}{\log_{12}(x^2+6xy+9y^2)}
+=\dfrac{\log_{12}12xy}{\log_{12}12xy}=1.$$}
+\begin{bt}
+Cho các số thực $a>b>1$ và số tự nhiên $n$ thoả mãn $$\dfrac{1}{\log_ba}+\dfrac{1}{\log_ab}=\sqrt{n+4}.$$ Xác định giá trị biểu thức
+$$P=\dfrac{1}{\log_{ab}a}-\dfrac{1}{\log_{ab}b}.$$
+\end{bt}
+\loigiai{Từ công thức đổi cơ số ta được $\dfrac{1}{\log_ba}+\dfrac{1}{\log_ab}
+=\log_ba+\log_ab=\sqrt{n+4}$.\\[5pt]
+Bình phương hai vế của đẳng thức ta có
+$$\left(\log_ba+\log_ab\right)^2=n+4\Leftrightarrow(\log_ab)^2+(\log_ba)^2+2\log_ba\log_ab=n+4.$$
+Chú ý rằng $\log_ba\log_ab=\log_bb=1$, khi đó $(\log_ab)^2+(\log_ba)^2=n+2$. Xét biểu thức $P$, ta có
+$$\begin{aligned}
+	P=\dfrac{1}{\log_{ab}a}-\dfrac{1}{\log_{ab}b}
+	=\log_aab-\log_bab&=1+\log_ab-(1+\log_ba)\\
+	&=\log_ab-\log_ba.
+\end{aligned}$$
+\sr $\begin{aligned}[t]
+	P^2=(\log_ab-\log_ba)^2
+	&=(\log_ab)^2+(\log_ba)^2-2\log_ba\log_ab\\
+	&=(\log_ab)^2+(\log_ba)^2-2=n\Rightarrow P=\pm\sqrt{n}.
+\end{aligned}$\\
+Vì $a>b>1$ nên $\log_ab<0<\log_ba$, điều này kéo theo $$P=\log_ab-\log_ba=-\sqrt{n}.$$}
+\begin{bt}
+Trong vậy lý, để đo mức to nhỏ của một âm thanh, người ta sử dụng đại lượng mức cường độ âm $L$ đo bằng deciben (dB) xác định bởi công thức
+$$L=10\log\dfrac{I}{I_0}~(dB),$$
+trong đó $I_0=10^{-12}~(W/m^2)$ được gọi là cường độ âm chuẩn và $I$ là cường độ âm $(W/m^2)$ đo được tại điểm cần xét.
+\begin{enumerate}
+	\item Xác định mức cường độ âm tại nơi có cường độ $I=10^{-7}~(W/m^2)$.
+	\item Người ta xác định rằng tai người bình thường chỉ nghe được âm thanh có cường độ âm từ $I_{\min}=3.10^{-10}~(W/m^2)$ đến $I_{\max}=10^{-2}~(W/m^2)$. Hãy xác định khoảng mức cường độ âm nghe được của người đó.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Mức cường độ âm tại điểm có $I=10^{-7}~(W/m^2)$ là
+	$$L=10\log\dfrac{I}{I_0}=10\log\dfrac{10^{-7}}{10^{-12}}=10\log10^5=50~(dB).$$
+	\item Mức cường độ âm tại điểm có $I_{\min}=3.10^{-10}~(W/m^2)$ là
+	$$L_{\min}=10\log\dfrac{I_{\min}}{I_0}=10\log\dfrac{3.10^{-10}}{10^{-12}}\approx25~(dB).$$
+	Mức cường độ âm tại điểm có $I_{\max}=10^{-2}~(W/m^2)$ là
+	$$L_{\max}=10\log\dfrac{I_{\max}}{I_0}=10\log\dfrac{10^{-2}}{10^{-12}}=100~(dB).$$
+	Vậy khoảng mức cường độ âm của người đó là $L_{\min}-L_{\max}=25-100$ dB.
+\end{enumerate}}
+\hetdoan
+\btap
+\luidong\cau{Tính giá trị các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\log_327$.
+	\item $B=\log_2\dfrac{1}{16}$.
+	\item $C=\log(2+\sqrt{3})^{20}+\log(2-\sqrt{3})^{20}$.
+	\item $D=\ln\sqrt{e}+\ln e^2$.
+	\item $E=9^{2\log_34}$.
+	\item $F=\log_{\frac{1}{2}}3+\log_216+\log_{\sqrt{2}}4$.
+	\item $G=\log_{\frac{1}{5}}15+\log_5200+\log_{\sqrt{5}}\sqrt{45}$.
+	\item $H=5\ln e^{-1}+4\ln(e^2\sqrt{e})$.
+	\item $K=\log\dfrac{1}{8}-\log0,375+3\log\sqrt{0,5625}$.
+	\item $M=72\left(49^{\frac{1}{2}\log_79-\log_76}+5^{-\log_{\sqrt{5}}4}\right)$
+\end{enumerate}}
+\newcolumn\luidong\cau{Rút gọn các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\log_a\sqrt[4]{a}$.
+	\item $B=\log_{a^5}b$.
+	\item $C=\log(ab^2)$.
+	\item $D=\ln7a-\ln3a$.
+	\item $E=\log_2\dfrac{2a^3}{b}$.
+	\item $F=\log_2\dfrac{\sqrt[6]{64a^3b^2}}{ab}$.
+	\item $G=\ln\dfrac{a}{b}+\ln\dfrac{b}{c}+\ln\dfrac{c}{d}+\ln\dfrac{d}{a}$.
+	\item $H=\log_ab^3+\log_{a^2}b^6$.
+	\item
+	$K=3\log_{\sqrt{3}}\sqrt{x}-6\log_9(3x)+\log_{\frac{1}{3}}\dfrac{x}{9}$.
+	\item $M=\log_{a^2}(a^{10}b^{2})+\log_{\sqrt{a}}\dfrac{a}{\sqrt{b}}+\log_{\sqrt[3]{b}}b^{-2}$.
+\end{enumerate}}
+\newcolumn\luidong\cau{Tính giá trị các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+\item $\log_23.\log_34.\log_45.\log_56.\log_67...\log_{67}68$.
+\item $\log\dfrac{1}{2}+\log\dfrac{2}{3}+\log\dfrac{3}{4}+...+\log\dfrac{98}{99}+\log\dfrac{99}{100}$.
+\item $\log_22.\log_24.\log_28...\log_22^n$.
+\item $\log_3\sqrt[30]{3\sqrt[7]{27\sqrt[4]{243}}}$.
+\end{enumerate}}
+\cau{Cho $a,b$ là hai số thực dương thoả mãn $a^3b^2=32$, tính giá trị biểu thức $T=3\log_2a+2\log_2b$.}
+\cau{Cho $\log_3a=2$ và $\log_2b=\dfrac{1}{2}$, tính giá trị biểu thức $T=2\log_3\left[\log_3(3a)\right]+\log_{\frac{1}{4}}b^2$.}
+\cau{Biểu diễn các logarit sau theo các logarit đã biết:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\log_648$ biết $\log_32=a$.
+	\item $\log_96$ biết $\log_26=a$.
+	\item $\log_{20}5$ biết $\log_220=a$.
+	\item $\log_m16m$ biết $\log_2m=a~(m\neq1)$.
+	\item $\log_{15}75$ biết $\log_35=a$.
+	\item $\log_{24}18$ biết $\log_{12}3=a$.
+\end{enumerate}}
+\cau{Biểu diễn các logarit sau theo các logarit đã biết:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\log_22016$ biết $\log_23=a,\log_27=b$.
+	\item $\log_{30}1350$ biết $\log_{30}3=a,\log_{30}5=b$.
+	\item $\log_3(3a^4b^5)$ biết $\log_3a=x,\log_3b=y$.
+	\item $\log_35$ biết $\log_63=a,\log_65=b$.
+	\item $\log_{20}12$ biết $\log_23=a,\log_35=b$.
+	\item $\log_{54}168$ biết $\log_712=a,\log_{12}24=b$.
+	\item $\log_56,125$ biết $\log_{25}7=a,\log_25=b$.
+	\item $\log_{12}80$ biết $\log_34=a,\log_54=b$.
+	\item $\log_645$ biết $\log_23=a,\log_53=b$.
+\end{enumerate}}
+\cau{Biểu diễn các logarit sau theo các logarit đã biết:
+\begin{enumerate}[label*=\textit{\alph*})\hspace*{.2cm},labelindent=0pt]
+	\item \hspace*{-.35cm}$\log_{60}1050$ biết $\log_23=a,\log_25=b,\log_27=c$.
+	\item \hspace*{-.3cm}$\log_635$ biết $\log_{27}5=a,\log_37=b,\log_23=c$.
+	\item \hspace*{-.3cm}$\log_{140}63$ biết $\log_23=a,\log_35=b,\log_72=c$.
+	\item \hspace*{-.3cm}$\log_{24}175$ biết $\log_95=a,\log_47=b,\log_23=c$.
+\end{enumerate}}
+\cau{Cho $\ln2=a,\ln5=b$, biểu diễn $$I=\ln\dfrac{1}{2}+\ln\dfrac{2}{3}+\ln\dfrac{3}{4}+...+\ln\dfrac{98}{99}+\ln\dfrac{99}{100}$$ theo $a,b$.}
+\cau{Biết rằng khi độ cao tăng lên, áp suất không khí sẽ giảm và công thức xác định dựa vào độ cao là
+	$$a=15500(5-\log p),$$
+	trong đó $a$ là độ cao so với mực nước biển (tính bằng m) và $p$ là áp suất không khí (tính bằng Pa). Biết rằng đỉnh Everest có độ cao 8850 m so với mực nước biển. Xác định áp suất không khí tại đó?}
+\cau{Người ta xác định rằng chu kỳ bán rã của chất phóng xạ Radium $Ra^{226}$ là 1062 năm (tức là một lượng $Ra^{226}$ sau 1062 năm phân rã chỉ còn một nửa). Sự phân rã của $Ra^{226}$ được xác định theo công thức
+	$$S=A.e^{rt},$$
+	trong đó $A$ là lượng chất $Ra^{226}$ lúc ban đầu, $r$ là tỉ lệ phân rã hàng năm $(r<0)$, $t$ là thời gian phân rã và $S$ là lượng chất còn lại sau $t$. Giả sử phòng thí nghiệm có $5$ gam $Ra^{226}$. Hỏi sau 4000 năm thì lượng $Ra^{226}$ còn lại là bao nhiêu ?}
+\cau{Các loài cây xanh trong quá trình quang hợp sẽ nhận được một lượng nhỏ Cacbon 14 ($C^{14}$). Khi cây chết thì hiện tượng quang hợp bị ngưng và không nhận thêm $C^{14}$. Kể từ khi đó, lượng $C^{14}$ bắt đầu phân rã thành $N^{14}$. Gọi $P(t)$ là lượng $C^{14}$ còn lại trong cây sau $t$ năm kể từ khi cây ngưng quang hợp (tính theo $\%$) xác định thông qua công thức
+	$$P(t)=100.0,5^{\frac{t}{570}}~\%.$$
+	Trong một di tích khảo cổ, người ta đo được lượng $C^{14}$ còn lại trong gỗ là $65,21\%$, hãy xác định niên đại của di tích ?}
+\cau{Số lượng vi khuẩn $X$ trong một phòng thí nghiệm nhân đôi sau thời gian $t$ (phút) xác định theo công thức
+	$$S(t)=s(0)2^t.$$}
+\hetbt
+\noindent\begin{minipage}{.5\textwidth}
+trong đó $s(0)$ là số lượng vi khuẩn tại thời điểm ban đầu. Người ta xác định rằng sau 3 phút thì số lượng vi khuẩn đo được là 625 nghìn con. Hỏi sau bao lâu kể từ thời điểm ban đầu thì lượng vi khuẩn $X$ là 10 triệu con.
+\end{minipage}
+%==================================================================
+%==================================================================
+%==================================================================
+\section{Hàm số mũ và hàm số logarit}
+\bddoan
+\subsection{Hàm số mũ}
+\begin{dn}
+	Cho số thực dương $a$ khác 1, hàm số $y=a^x$ được gọi là \textit{hàm số mũ theo cơ số $a$}.
+	Hàm số mũ có tập xác định $D=\R$ và tập giá trị $(0;+\infty)$.
+\end{dn}
+Định lý sau cho ta tính đơn điệu của hàm số mũ phụ thuộc vào giá trị của cơ số $a$.
+\begin{dl}
+	Cho hàm số mũ $y=a^x$, khi đó:
+	\begin{enumerate}
+		\item Khi $a>1$ thì hàm số đồng biến trên $\R$.
+		\item Khi $0<a<1$ thì hàm số nghịch biến trên $\R$.
+	\end{enumerate}
+\end{dl}
+\begin{proof}
+	Với mọi $x_1,x_2\in\R$ sao cho $x_1<x_2$, ta có
+	$$\dfrac{f(x_1)}{f(x_2)}=\dfrac{a^{x_1}}{a^{x_2}}=a^{x_1-x_2}$$
+	\begin{enumerate}
+		\item Với $a>1$, vì $x_1<x_2$ nên $x_1-x_2<0$, do đó
+		$$\dfrac{f(x_1)}{f(x_2)}=a^{x_1-x_2}<a^0=1\Leftrightarrow f(x_1)<f(x_2)$$
+		Vậy hàm số đồng biến trên $\R$ khi $a>1$.
+		\item Với $0<a<1$, vì $x_1<x_2$ nên $x_1-x_2<0$, do đó
+		$$\dfrac{f(x_1)}{f(x_2)}=a^{x_1-x_2}>a^0=1\Leftrightarrow f(x_1)>f(x_2)$$
+		Vậy hàm số nghịch biến trên $\R$ khi $0<a<1$.
+	\end{enumerate}
+\end{proof}
+
+\luidong Tính đồng biến, nghịch biến của hàm số mũ $y=a^x$ có thể biểu thị bằng bảng biến thiên như sau:\\[.25cm]
+\begin{minipage}{.4\textwidth}
+	\hve{\tkzTabInit[nocadre=true,lgt=.8,espcl=4.5]{$x$/.8, $y$/2}{$-\infty$,$+\infty$}
+		\tkzTabVar{-/$0$,+/$+\infty$}}
+	\vspace*{0.3cm}\centering\itshape Trường hợp $a>1$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\hve{\tkzTabInit[nocadre=true,lgt=.8,espcl=4.5]{$x$/.8, $y$/2}{$-\infty$,$+\infty$}
+		\tkzTabVar{+/$+\infty$,-/$0$}}
+	\vspace*{0.3cm}\centering\itshape Trường hợp $0<a<1$
+\end{minipage}
+\begin{dl}
+	Hàm số mũ $y=a^x$ liên tục trên $\R$.
+\end{dl}\vs
+\noindent Từ Định lý 7.3.2, hàm số $y=a^x$ có các đặc điểm sau:
+\begin{enumerate}
+	\item Xác định trên $\R$ và nhận giá trị trong khoảng $(0;+\infty)$.
+	\item Liên tục trên $\R$.
+	\item Có đồ thị luôn đi qua các điểm $A(0;1)$, $B(1;a)$ và luôn nằm bên trên trục hoành.
+\end{enumerate}
+\begin{minipage}{.45\textwidth}
+\hve{[scale=.75]\tkzDefPoints{0/0/O, -4/0/x', 3/0/x, 0/-1/y', 0/4.2/y}
+	\draw[smooth,samples=500,domain=-4:3,\maudt] plot (\x,{1.6^\x}) node[above] {$y=a^x$};
+	\htd
+	\node[below right] at (0,1) {$1$};
+	\draw[dashed] (1,0)--(1,1.6)--(0,1.6);
+	\node[left] at (0,1.6) {$a$};
+	\node[below] at (1,0) {$1$};}
+\centering\itshape Đồ thị hàm mũ với $a>1$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.75]\tkzDefPoints{0/0/O, -2.7/0/x', 4/0/x, 0/-1/y', 0/4.2/y}
+	\draw[smooth,samples=500,domain=-2.7:4,\maudt] plot (\x,{0.6^\x});
+	\htd
+	\node[above,\maudt] at (-2.7,4){$y=a^x$};
+	\node[above right] at (0,1) {$1$};
+	\draw[dashed] (1,0)--(1,0.6)--(0,0.6);
+	\node[left] at (0,0.6) {$a$};
+	\node[below] at (1,0) {$1$};}
+	\centering\itshape Đồ thị hàm mũ với $0<a<1$
+\end{minipage}
+\subsection{Hàm số logarit}
+\begin{dn}
+	Cho số thực dương $a$ khác 1, hàm số $y=\log_ax$ được gọi là \textit{hàm số logarit cơ số $a$}.
+	Hàm số logarit có tập xác định $D=(0;+\infty)$ và tập giá trị $\R$.
+\end{dn}
+
+ Định lý sau cho ta tính đơn điệu của hàm số logarit phụ thuộc vào giá trị cơ số $a$.
+\begin{dl}
+	Cho hàm số logarit $y=\log_ax$, khi đó:
+	\begin{enumerate}
+		\item Khi $a>1$ thì hàm số đồng biến trên $(0;+\infty)$.
+		\item Khi $0<a<1$ thì hàm số nghịch biến trên $(0;+\infty)$.
+	\end{enumerate}
+\end{dl}
+\begin{proof}
+	Với mọi $x_1,x_2\in\R$ sao cho $x_1<x_2$, ta có
+	$$f(x_1)-f(x_2)=\log_ax_1-\log_ax_2=\log_a\dfrac{x_1}{x_2}$$
+	\begin{enumerate}
+		\item Với $a>1$, vì $x_1<x_2$ nên $\dfrac{x_1}{x_2}<1$, do đó
+		$$f(x_1)-f(x_2)=\log_a\dfrac{x_1}{x_2}<0\Leftrightarrow f(x_1)<f(x_2)$$
+		Vậy hàm số đồng biến trên $(0;+\infty)$ khi $a>1$.
+		\item Với $0<a<1$, vì $x_1<x_2$ nên $\dfrac{x_1}{x_2}<1$, do đó
+		$$f(x_1)-f(x_2)=\log_a\dfrac{x_1}{x_2}>0\Leftrightarrow f(x_1)>f(x_2)$$
+		Vậy hàm số nghịch biến trên $(0;+\infty)$ khi $a>1$.
+	\end{enumerate}
+\end{proof}\vspace*{-.5cm}
+
+Tính đồng biến, nghịch biến của hàm số logarit $y=\log_ax$ có thể biểu thị bằng bảng biến thiên như sau:\\[.25cm]
+\begin{minipage}{.45\textwidth}
+	\hve{\tkzTabInit[nocadre=true,lgt=.8,espcl=4.5]{$x$/.8, $y$/2}{$0$,$+\infty$}
+		\tkzTabVar{-/$-\infty$,+/$+\infty$}}
+	\vspace*{0.3cm}\centering\itshape Trường hợp $a>1$
+\end{minipage}
+\begin{minipage}{.45\textwidth}\hve{\tkzTabInit[nocadre=true,lgt=.8,espcl=4.5]{$x$/.8, $y$/2}{$0$,$+\infty$}
+		\tkzTabVar{+/$+\infty$,-/$-\infty$}}
+	\vspace*{0.3cm}\centering\itshape Trường hợp $0<a<1$
+\end{minipage}
+\begin{dl}
+	Hàm số logarit $y=\log_ax$ liên tục trên $(0;+\infty)$.
+\end{dl}
+\noindent Từ Định lý 7.3.4, hàm số $y=\log_ax$ có các đặc điểm sau:
+\begin{enumerate}
+	\item Xác định trên $(0;+\infty)$ và nhận giá trị trên $\R$.
+	\item Liên tục trên $(0;+\infty)$.
+	\item Có đồ thị luôn đi qua các điểm $A(1;0)$, $B(a;1)$ và luôn nằm bên phải trục tung.
+\end{enumerate}
+\begin{minipage}{.45\textwidth}
+\hve{[scale=.75]\tkzDefPoints{0/0/O, -1/0/x', 5/0/x, 0/-3/y', 0/4/y}
+	\htd
+	\draw[smooth,samples=500,domain=0.36:3.84,\maudt] plot (\x,{ln(\x)/ln(1.4)}) node[above] {$y=\log_ax$};
+	\node[above left] at (1,0) {$1$};
+	\node[below] at (1.4,0) {$a$};
+	\node[left] at (0,1) {$1$};
+	\draw[dashed] (0,1)--(1.4,1)--(1.4,0);}
+\centering\itshape Đồ thị hàm số logarit với $a>1$
+\end{minipage}
+\begin{minipage}{.45\textwidth}
+\hve{[scale=.75]\tkzDefPoints{0/0/O, -1/0/x', 5/0/x, 0/-3/y', 0/4/y}
+	\htd
+	\draw[smooth,samples=500,domain=0.2:3.6,\maudt] plot (\x,{ln(\x)/ln(0.65)}) node[below right] {$y=\log_ax$};
+	\node[above right] at (1,0) {$1$};
+	\node[below] at (0.65,0) {$a$};
+	\node[left] at (0,1) {$1$};
+	\draw[dashed] (0,1)--(0.65,1)--(0.65,0);}
+\centering\itshape Đồ thị hàm số logarit với $0<a<1$
+\end{minipage}
+\vspace*{.5cm}\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Tìm tập xác định của các hàm số sau:
+\begin{enumerate}
+	\item $f(x)=\log_2\sqrt{x+1}-\log_{\frac{1}{2}}(3-x)+\log_5(x-1)^2$.
+	\item $f(x)=\ln|x+1|+\sqrt{x^2+2x}$.
+	\item $f(x)=\dfrac{1}{3^x-27}+\sqrt{4x-5}$.
+	\item $f(x)=x^2+\ln\dfrac{e^{2x}+4e^x+5}{1-x}$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Hàm số xác định khi và chỉ khi $$\he{x+1\geq0\\\sqrt{x+1}>0\\3-x>0\\(x-1)^2>0}
+	\Leftrightarrow\he{x>-1\\x<3\\x\neq1}\Leftrightarrow\he{-1<x<3\\x\neq1.}$$
+	Tập xác định của hàm số là $D=(-1;3)\setminus\{1\}$.
+\item Hàm số xác định khi và chỉ khi 
+	$$\he{|x+1|>0\\x^2+2x\geq0}\Leftrightarrow\he{x+1\neq0\\\hoac{x\geq0\\x\leq-2}}\Leftrightarrow\hoac{x\geq0\\x\leq-2.}$$
+	Tập xác định của hàm số là $D=(-\infty;-2]\cup[0;+\infty)$.
+\item Hàm số xác định khi và chỉ khi $$\he{3^x-27\neq0\\4x-5\geq0}\Leftrightarrow
+	\he{3^x\neq3^3\\x\geq\dfrac{5}{4}}
+	\Leftrightarrow\he{x\neq3\\x\geq\dfrac{5}{4}.}$$
+	Tập xác định của hàm số là $D=\left[\dfrac{5}{4};+\infty\right)\setminus\{3\}$.
+\item Nhận thấy $e^x>0~\forall x\in\R$, do đó $e^{2x}+4e^x+5>0~\forall x\in\R$.
+	Hàm số xác định khi và chỉ khi $$\dfrac{e^{2x}+4e^x+5}{1-x}>0\Leftrightarrow 1-x>0\Leftrightarrow x<1.$$
+	Tập xác định của hàm số là $D=(-\infty;1)$.
+\end{enumerate}}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số $y=3^x$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item Điều kiện xác định của hàm số $D=\R$.
+	\item Vì $3>1$ nên hàm số đã cho đồng biến trên $\R$. Bảng biến thiên của hàm số:
+	\hve{\tkzTabInit[nocadre=true,espcl=6,lgt=1]{$x$/1, $y$/2.5}{$-\infty$,$+\infty$}
+		\tkzTabVar{-/$0$,+/$+\infty$}}
+	\item Ta có bảng giá trị hàm số tại các điểm $x$
+	\begin{center}
+		{\renewcommand\arraystretch{1.6}\setlength\arrayrulewidth{1pt}\begin{tabular}{>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}}
+				\hline\hline
+				$x$ & $-3$ & $-2$ & $-1$ & 0 & 1 & 2 & 3 \\
+				\hline
+				$y=3^x$ & $\dfrac{1}{27}$ & $\dfrac{1}{9}$ & $\dfrac{1}{3}$ & 1  & 3 & 9 & 27 \\[5pt]
+				\hline
+		\end{tabular}}
+	\end{center}
+	Đồ thị hàm số $y=3^x$ có dạng:
+	\hve{[yscale=.18,xscale=1.4]
+		\tkzDefPoints{-4/0/x', 4/0/x, 0/0/O, 0/-1/y', 0/28/y}
+		\htd
+		\foreach \x in {-3,-2,-1,1,2,3}{\draw[shift={(\x,0)}] (0pt,6pt)--(0pt,-6pt) node[below]{\footnotesize $\x$};}
+		\foreach \y in {1,3,9,27}{\tdy;}
+		\draw[domain=-4:3.02, smooth, samples=500,\maudt] plot (\x,{3^\x}) node[above right]{$y=3^x$};
+		\foreach \z[count=\i from 1] in {3,9,27}{\draw[dashed] (0,\z)--(\i,\z)--(\i,0);}}
+\end{itemize}}
+\begin{bt}
+	Khảo sát và vẽ đồ thị hàm số $y=\ln x$. Từ đó suy ra đồ thị hàm số $y=\ln|x|,y=|\ln x|$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+		\item Hàm số $y=\ln x$ xác định trên $D=(0;+\infty)$.
+		\item Vì $e>1$ nên làm số $y=\ln x$ đồng biến trên $(0;+\infty)$. Bảng biến thiên hàm số:
+		\hve{\tkzTabInit[nocadre=true,espcl=6,lgt=1]{$x$/1, $y$/2.5}{$0$, $+\infty$}
+			\tkzTabVar{-/$-\infty$,+/$+\infty$}}
+		\item Bảng giá trị hàm số tại các điểm và đồ thị hàm số
+		\begin{center}
+			{\setlength\arrayrulewidth{1pt}\begin{tabular}{>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}>{\centering\arraybackslash}m{1cm}}
+					\hline\hline
+					$x$ & $e^{-2}$ & $e^{-1}$ & 1 & $e$ & $e^2$ \\
+					\hline
+					$y=\ln x$ & $-2$ & $-1$ & 0 & 1 & 2 \\
+					\hline
+			\end{tabular}}
+		\end{center}
+		\hve{[yscale=.8]\tkzDefPoints{-1/0/x', 8/0/x, 0/0/O, 0/-2/y', 0/2.3/y}
+			\htd
+			\foreach \y in {-2,-1,1,2}{\tdy;}
+			\foreach \x in {e,e^2}{\tdx;}
+			\draw[domain=e^(-2):e^2+0.2,smooth,samples=500,\maudt] plot (\x,{ln(\x)});
+			\foreach \t[count=\i from 1] in {e,e^2}{\draw[dashed] (0,\i)--(\t,\i)--(\t,0);}}
+		Từ đồ thị hàm số $y=\ln x$, ta có đồ thị hàm số $y=\ln|x|$ có dạng\vs
+		\hve{[xscale=.8, yscale=.7]\tkzDefPoints{-8/0/x', 8/0/x, 0/0/O, 0/-2/y', 0/2.3/y}
+			\htd
+			\foreach \y in {1,2}{\draw[shift={(0,\y)}] (2pt,0pt)--(-2 pt,0pt) node[below left]{\footnotesize $\y$};}
+			\foreach \x in {-e,-e^2,e,e^2}{\tdx;}
+			\draw[domain=e^(-2):e^2+0.2,smooth,samples=500,\maudt] plot (\x,{ln(\x)}) node[above]{$y=\ln|x|$};
+			\draw[domain=-e^(-2):-e^2-0.2,smooth,samples=500,\maudt] plot (\x,{ln(-\x)});
+			\foreach \t[count=\i from 1] in {e,e^2}{\draw[dashed] (0,\i)--(\t,\i)--(\t,0);}
+			\foreach \u[count=\j from 1] in {-e,-e^2}{\draw[dashed] (0,\j)--(\u,\j)--(\u,0);}}
+		Từ đồ thị hàm số $y=\ln x$, ta có đồ thị hàm số $y=|\ln x|$ có dạng\vs
+		\hve{\tkzDefPoints{-1/0/x', 8/0/x, 0/0/O, 0/-0.5/y', 0/2.6/y}
+			\htd
+			\foreach \y in {1,2}{\tdy;}
+			\foreach \x in {e,e^2,1}{\tdx;}
+			\draw[domain=e^(-2)-0.05:e^2+0.2,smooth,samples=500,\maudt] plot (\x,{abs(ln(\x))}) node[above]{$y=|\ln x|$};
+			\foreach \t[count=\i from 1] in {e,e^2}{\draw[dashed] (0,\i)--(\t,\i)--(\t,0);}}
+\end{itemize}}
+\begin{bt}
+	Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=2^x$ trên đoạn $[-3;2]$.
+\end{bt}
+\loigiai{Xét hàm số $y=2^x$ trên đoạn $[-3;2]$.\\[5pt]
+	Vì $2>1$ nên hàm số đồng biến trên $\R$, ta có bảng biến thiên của hàm số dạng:
+	\hve{\tkzTabInit[nocadre=true,lgt=1,espcl=8]{$x$/1, $y$/3}{$-\infty$,$+\infty$}
+		\tkzTabVar{-/$0$, +/$+\infty$}
+		\tkzTabVal[draw]{1}{2}{0.2}{-3}{$\dfrac{1}{8}$}
+		\tkzTabVal[draw]{1}{2}{0.8}{2}{$4$}}
+	Từ bảng biến thiên, thấy rằng $\underset{[-3;2]}{\max}f(x)=2,\underset{[-3;2]}{\min}f(x)=\dfrac{1}{8}$.}\vspace*{.25cm}
+\begin{bt}
+	Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=\left(\dfrac{1}{3}\right)^{2x-1}$ trên đoạn $[-1;2]$.
+\end{bt}
+\loigiai{Đặt $2x-1=t$, vì $t$ là hàm số bậc nhất, do đó với $x\in[-1;2]$ thì $t\in[-3;3]$.\\[5pt]
+	Hàm số $y=\left(\dfrac{1}{3}\right)^{2x-1}$ trở thành $y=\left(\dfrac{1}{3}\right)^t$ với $t\in[-3;3]$.\\[5pt]
+	Bảng biến thiên của hàm số $y=\left(\dfrac{1}{3}\right)^t$ trên đoạn $t\in[-3;3]$ có dạng:
+	\hve{\tkzTabInit[nocadre=true,lgt=1,espcl=8]{$t$/1,$y$/3}{$-\infty$,$+\infty$}
+		\tkzTabVar{+/$+\infty$, -/$0$}
+		\tkzTabVal[draw]{1}{2}{0.2}{$-3$}{$27$}
+		\tkzTabVal[draw]{1}{2}{0.8}{3}{$\dfrac{1}{27}$}}
+	Từ bảng biến thiên ta có:
+	\begin{itemize}
+		\item $\underset{[-3;3]}{\max}f(x)=27$ tại $t=-3\Leftrightarrow 2x-1=-3\Leftrightarrow x=-1$.
+		\item $\underset{[-3;3]}{\min}f(x)=\dfrac{1}{27}$ tại $t=3\Leftrightarrow 2x-1=3\Leftrightarrow x=2$.
+\end{itemize}}
+\begin{bt}
+Sự tăng trưởng của một loại vi khuẩn tuân theo công thức
+$$S(t)=Ae^{rt},$$
+trong đó $A$ là số vi khuẩn ban đầu, $r$ là tỉ lệ tăng trưởng và $t$ là thời gian tăng trưởng (giờ), Ban đầu số vi khuẩn là 100 con, và sau đó 5 giờ có 300 con. Xác định thời điểm và số vi khuẩn gấp đôi so với ban đầu.
+\end{bt}
+\loigiai{Theo giả thiết, vì ban đầu có 100 con vi khuẩn, nên
+$$S(0)=100\Leftrightarrow A=100\Rightarrow S(t)=100e^{rt}.$$
+Lại có, sau 5 giờ có 300 con vi khuẩn, do đó
+$$S(t)=300\Leftrightarrow 100e^{3r}=300\Leftrightarrow r=\dfrac{\ln3}{3}\Rightarrow S(t)=100e^{\frac{\ln3}{3}t}.$$
+Thời điểm mà lượng vi khuẩn gấp đôi so với ban đầu tương đương với
+$$100e^{\frac{\ln3}{3}t}=200\Leftrightarrow t=\dfrac{3\ln2}{\ln3}\approx1,89~(\text{giờ}).$$}
+\begin{bt}[$*$]
+Cho hàm số $y=\ln(x^2-2x-m+1)$ với $m$ là tham số thực. Xác định các giá trị của $m$ để hàm số xác định trên $\R$.
+\end{bt}
+\loigiai{Hàm số $y=\ln(x^2-2x-m+1)$ xác định trên $\R$ khi và chỉ khi
+$$x^2-2x-m+1>0~\forall x\in\R\Leftrightarrow\he{a>0\\\tg'<0}
+\Leftrightarrow 1-(1-m)<0\Leftrightarrow m<0.$$
+Vậy khi $m<0$ thì hàm số xác định trên $\R$.}\vspace*{.25cm}
+\begin{bt}[$*$]
+Cho hàm số $$y=\dfrac{3x+5}{\log_2(x^2-2x+m^2-4m+5)}$$ với $m$ là tham số thực. Xác định các giá trị của $m$ để hàm số xác định trên $\R$.
+\end{bt}
+\loigiai{Hàm số $y=\dfrac{3x+5}{\log_2(x^2-2x+m^2-4m+5)}$ xác định trên $\R$ khi và chỉ khi
+$$\he{x^2-2x+m^2-4m+5>0&(1)\\\log_2(x^2-2x+m^2-4m+5)\neq0&(2)}\quad\forall x\in\R$$
+Giải điều kiện (1) ta có
+$$\begin{aligned}
+	x^2-2x+m^2-4m+5>0~\forall x\in\R
+	&\Leftrightarrow\tg'<0\\
+	&\Leftrightarrow1-(m^2-4m+5)<0\\
+	&\Leftrightarrow-m^2+4m-4<0\\
+	&\Leftrightarrow-(m-2)^2<0\Leftrightarrow m\neq2.
+\end{aligned}$$
+Giải điều kiện (2) ta có
+$$\begin{aligned}
+	\log_2(x^2-2x+m^2-4m+5)\neq0~\forall x\in\R
+	&\Leftrightarrow x^2-2x+m^2-4m+5\neq1~\forall x\in\R\\
+	&\Leftrightarrow x^2-2x+m^2-4m+4\neq0~\forall x\in\R\\
+	&\Leftrightarrow\tg'<0\\
+	&\Leftrightarrow-m^2+4m-3<0\Leftrightarrow\hoac{m>3\\m<1.}
+\end{aligned}$$
+Kết hợp điều kiện ta được với $m\in(-\infty;1)\cup(3;+\infty)$ thì hàm số xác định trên $\R$.}\vspace*{.25cm}
+\begin{bt}[$*$]
+Cho hàm số $y=\ln(-x^2+mx+2m+1)$ với $m$ là tham số thực. Xác định các giá trị của $m$ để hàm số xác định trên $(1;2)$.
+\end{bt}
+\loigiai{Hàm số $y=\ln(-x^2+mx+2m+1)$ xác định trên $(1;2)$ khi và chỉ khi
+$$-x^2+mx+2m+1>0~\forall x\in(1;2)$$
+Nhận thấy để bất phương trình trên đúng với mọi $x\in(1;2)$ khi và chỉ khi phương trình $-x^2+mx+2m+1=0$ có hai nghiệm phân biệt $x_1,x_2$ thoả mãn $x_1\leq1<2\leq x_2$.
+\begin{itemize}
+	\item Phương trình $-x^2+mx+2m+1=0$ có hai nghiệm phân biệt khi và chỉ khi
+	$$m^2+4(2m+1)>0\Leftrightarrow m^2+8m+4>0
+	\Leftrightarrow\hoac{m>-4+2\sqrt{3}\\m<-4-2\sqrt{3}}$$
+	\item Phương trình có hai nghiệm $x_1,x_2$ thoả mãn $x_1<1<2<x_2$ khi và chỉ khi
+	$$\he{-1.f(1)\leq0\\-1.f(2)\leq0}\Leftrightarrow\he{f(1)\geq0\\f(2)\geq0}\Leftrightarrow\he{3m\geq0\\4m-3\geq0}\Leftrightarrow m\geq\dfrac{3}{4}$$
+\end{itemize}
+Kết hợp điều kiện ta được khi $m\in\left[\dfrac{3}{4};+\infty\right)$ thì hàm số xác định trên $(1;2)$.}
+\hetdoan
+\btap
+\luidong\cau{Tìm tập xác định của các hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\log_2x$.
+	\item $y=5^x$.
+	\item $y=\log_5\dfrac{x-3}{x+2}$.
+	\item $y=\log_2(x^2-2x-3)$.
+	\item $y=\log_2(3x-x^2)$.
+	\item $y=\ln(-x^2+5x-6)$.
+	\item $y=\log_{\sqrt{5}}\dfrac{1}{6-x}$.
+	\item $y=\log_2(1-\sqrt{x+3})$.
+	\item $y=\dfrac{1}{\sqrt{e^x-e^5}}$.
+	\item $y=2^{\sqrt{x}}+\log(3-x)$.
+	\item $y=\log(x+2)+3\log x^2$.
+	\item $y=\log_3(4-x^2)+(2x-3)^{-2}$.
+	\item $y=\sqrt{(x-2)^0}+\log_2(9-x^2)$.
+	\item $y=\dfrac{1}{\log_3(5-x)}$.
+	\item $y=\log_x(x+2)$.
+	\item $y=\sqrt{\log_2\dfrac{2x}{1-x^2}}$.
+	\item $y=\log_{2020}\log_{2019}\log_{2018}\log_{2017}x$.
+	\item $y=\log\ln(x-1-\sqrt{x^2-3x-10})$.
+\end{enumerate}}
+\cau{Khảo sát và vẽ các đồ thị hàm số sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=2^x$.
+	\item $y=\left(\dfrac{1}{2}\right)^x$.
+	\item $y=\log_2x$.
+	\item $y=\log_{\frac{1}{3}}x+1$
+\end{enumerate}}
+\cau{Vẽ đồ thị hàm số $y=e^x$ và $y=\ln x$ trên cùng một hệ trục toạ độ. Nhận xét tính đối xứng của hai hàm số qua đường thẳng $y=x$.}
+\cau{Vẽ đồ thị hàm số $y=\log_3 x$. Từ đồ thị hàm số, xác định đồ thị hàm số $y=\log_3|x|$, $y=|\log_3 x|, y=\log_3(x+1)$.}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của các hàm số:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+\item $f(x)=3^x$ trên đoạn $[-3;5]$.
+\item $f(x)=5^{-x}$ trên đoạn $[-2;2]$.
+\item $f(x)=\log_3x$ trên đoạn $[2;5]$.
+\item $f(x)=\ln x$ trên đoạn $[e^{-2};12]$.
+\end{enumerate}}
+\cau{Để quảng bá cho sản phẩm mới ra mắt, một công ty dự định quảng cáo trên truyền hình. Sau khi nghiên cứu thị trường, công ty thấy rằng nếu sau $n$ lần phát quảng cáo trên tivi thì tỉ lệ người xem quảng cáo $P(n)$ xác định bởi hàm số
+$$P(n)=\dfrac{1}{1+49e^{-0,015n}}.$$
+Nếu sản phẩm được quảng cáo 300 lần thì tỉ lệ người xem là bao nhiêu?}
+\cau{Khi nghiên cứu đến số lượng tài khoản Facebook sau mỗi năm, người ta xác định được lượng người tài khoản bởi hàm số
+$$f(x)=Ce^{kx},$$
+trong đó $C$ là số lượng tài khoản tại năm được chọn làm mốc, và $x$ là số năm kể từ năm chọn làm mốc. Theo thống kê, năm 2004 có 4080 tài khoản Facebook và đến năm 2010 thì số tài khoản là 22440. Nếu xác định theo hàm số đó thì số tài khoản vào năm 2025 là bao nhiêu?}
+\cau{Số hạt nhân $N(t)$ của một chất phóng xạ tại thời điểm $t$ được cho bởi công thức
+$$N(t)=N_0.2^{-\frac{t}{T}},$$
+trong đó $N_0$ là số hạt nhân tại thời điểm ban đầu $(t = 0)$, $T$ là chu kì của chất phóng xạ (đơn vị giây). Tại thời điểm $t_1$ (s), chất phóng xạ $X$ còn lại $20\%$ hạt nhân chưa bị phân rã so với thời điểm ban đầu. Đến thời điểm $t_2=t_1+244$ (s), số hạt nhân chưa bị phân rã chỉ còn $5\%$ so với số hạt nhân ban đầu. Xác định chu kì bán rã của chất phóng xạ $X$.}
+\cau{Mức cường độ âm $L$ (đơn vị: dB) được tính bởi công thức	
+$$L=10\log\dfrac{I}{10^{-12}},$$
+trong đó $I$ (đơn vị: W/m$^2$) là cường độ âm. Một người đứng giữa hai loa $A$ và $B$. Khi loa $A$ bật thì người đó nghe được âm có mức cường độ $76\,\text{dB}$. Khi loa $B$ bật thì người đó nghe được âm có mức cường độ $80\,\text{dB}$. Nếu bật cả hai loa thì người đó nghe được âm có mức cường độ là bao nhiêu decibel, biết cường độ âm tác động vào tai người khi bật cả hai loa $A$ và $B$ bằng tổng cường độ âm của hai loa đó.}
+\cau{Các nhà tâm lí học sử dụng mô hình hàm số mũ để mô phỏng quá trình học tập của một học sinh như sau:
+	$$f(t) = C\left(1 - e^{-kt}\right),$$
+trong đó $C$ là tổng số đơn vị kiến thức học sinh phải học, $k$ (đơn vị: kiến thức/ngày) là tốc độ tiếp thu của học sinh, $t$ (đơn vị: ngày) là thời gian học và $f(t)$ là số đơn vị kiến thức học sinh đã học được. Giả sử một em học sinh phải tiếp thu $25$ đơn vị kiến thức mới. Biết rằng tốc độ tiếp thu của em học sinh là $k=0,2$. Hỏi em học sinh sẽ nhớ được (khoảng) bao nhiêu đơn vị kiến thức mới sau $2$ ngày? Sau $8$ ngày? Và sau bao lâu học sinh sẽ tiếp thu hết 25 đơn vị kiến thức.}
+\cau{Một người gửi tiết kiệm $100$ triệu đồng vào ngân hàng theo thể thức lãi kép kì hạn $6$ tháng với lãi suất $8\%$ một năm. Giả sử lãi suất không thay đổi. Hỏi sau bao lâu người đó nhận được ít nhất $120$ triệu đồng?}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=2^{3x-1}$ trên đoạn $[-2;2]$.}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=3^{x^2+1}$ trên đoạn $[-3;2]$.}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=e^{-2x^2+4x+3}$ trên đoạn $[3;6]$.}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=\log_2(x+1)$ trên đoạn $\left[-\dfrac{1}{2};3\right]$.}
+\cau{Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=\log_5(30-x^2)$ trên đoạn $\left[-\sqrt{5};2\right]$.}
+\cau{Cho hàm số mũ $f(x)=a^x~(a>0)$. Chứng minh rằng $\dfrac{f(x+1)}{f(x)}=a$.}
+\cau{Hàm số $\sinh x=\dfrac{e^x-e^{-x}}{2},\cosh x=\dfrac{e^x+e^{-x}}{2}$ được gọi là hàm số \textit{sin hyperbolic} và \textit{cos hyperbolic}. Chứng minh rằng
+$$\cosh^2x-\sinh^2x=1~\forall x\in\R.$$}
+\hetbt
+%==================================================================
+%==================================================================
+%==================================================================
+\section{Phương trình mũ và phương trình logarit}
+\bddoan
+\subsection{Phương trình mũ}
+\begin{dn}
+\textit{Phương trình mũ}  là phương trình có dạng
+\begin{align}\label{1}
+	a^x=b~\text{với}~a>0,a\neq1.\vs
+\end{align}
+\end{dn}
+\noindent Nghiệm của phương trình $\eqref{1}$ phụ thuộc vào $b$ như sau:
+\begin{enumerate}
+	\item Nếu $b>0$ thì phương trình có nghiệm duy nhất dạng $x=\log_ab$.
+	\item Nếu $b\leq0$ thì phương trình vô nghiệm.
+\end{enumerate}
+\subsection{Phương trình logarit}
+\begin{dn}
+	\textit{Phương trình logarit} là phương trình có dạng
+	\begin{align}\label{2}
+		\log_ax=b~\text{với}~a>0,a\neq1.\vs
+	\end{align}
+\end{dn}
+\noindent Phương trình $\eqref{2}$ luôn có duy nhất nghiệm với mọi $b$, dạng $x=a^b$.
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Giải các phương trình mũ sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $5^{2x-4}=2$.
+	\item $5^{2x^2-x}=5$.
+	\item $4^{\cos^2x}-1=0$.
+	\item $2^{2x-2}=2^x$.
+\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Phương trình đã cho tương đương với
+	$$5^{2x-4}=2\Leftrightarrow2x-4=\log_52\Leftrightarrow x=\dfrac{\log_52+4}{2}.$$
+	Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\log_52+4}{2}\right\}$.
+\item Phương trình đã cho tương đương với
+	$$5^{2x^2-x}=5\Leftrightarrow2x^2-x=1\Leftrightarrow2x^2-x-1=0\Leftrightarrow\hoac{x=1\\x=-\dfrac{1}{2}.}$$
+	Vậy tập nghiệm của phương trình là $S=\left\{-\dfrac{1}{2};1\right\}$.
+\item Phương trình đã cho tương đương với
+	$$4^{\cos^2x}-1=0\Leftrightarrow4^{\cos^2x}=4^0\Leftrightarrow\cos^2x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi~(k\in\Z).$$
+	Vậy tập nghiệm của phương trình là $S=\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$.
+\item Phương trình đã cho tương đương với
+	$$2^{2x-2}=2^x\Leftrightarrow2x-2=x\Leftrightarrow x=2.$$
+	Vậy tập nghiệm của phương trình là $S=\left\{2\right\}$.
+\end{enumerate}}\vs
+\begin{bt}
+Giải các phương trình logarit sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\log_2(x-5)=4$.
+	\item $\log_3(x^2+2x+3)=1$.
+\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Phương trình đã cho tương đương với
+	$$\log_2(x-5)=4\Leftrightarrow x-5=2^4=16\Leftrightarrow x=21.$$
+	Vậy tập nghiệm của phương trình là $S=\left\{21\right\}$.
+\item Phương trình đã cho tương đương với
+	$$\log_3(x^2+2x+3)=1\Leftrightarrow x^2+2x+3=3^1=3\Leftrightarrow x^2+2x=0\Leftrightarrow\hoac{x=0\\x=-2.}$$
+	Vậy tập nghiệm của phương trình là $S=\left\{-2;0\right\}$.
+\end{enumerate}}
+\begin{bt}
+Giải các phương trình sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $5^{x+1}=\left(\dfrac{1}{5}\right)^{x^2-2x-3}$.
+	\item $2^{x^2+2x}=8^{2-x}$.
+	\item $\left(\dfrac{4}{7}\right)^x\left(\dfrac{7}{4}\right)^{3x-1}-\dfrac{16}{49}=0$.
+	\item $2^{\left|\frac{28}{3}x+4\right|}=16^{x^2-1}$.
+\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Phương trình đã cho tương đương với
+	$$\begin{aligned}
+		5^{x+1}=\left(\dfrac{1}{5}\right)^{x^2-2x-3}
+		\Leftrightarrow5^{x+1}=5^{-(x^2-2x-3)}
+		&\Leftrightarrow x+1=-x^2+2x+3\\
+		&\Leftrightarrow x^2-x-2=0\Leftrightarrow\hoac{x=2\\x=-1.}
+	\end{aligned}$$
+	Vậy tập nghiệm của phương trình là $S=\{-1;2\}$.
+	\item Phương trình đã cho tương đương với
+	$$\begin{aligned}
+		2^{x^2+2x}=8^{2-x}
+		\Leftrightarrow2^{x^2+2x}=\left(2^3\right)^{2-x}
+		&\Leftrightarrow 2^{x^2+2x}=2^{6-3x}\\
+		&\Leftrightarrow x^2+2x=6-3x\\
+		&\Leftrightarrow x^2+5x-6=0\Leftrightarrow\hoac{x=1\\x=-6.}
+	\end{aligned}$$
+	Vậy tập nghiệm của phương trình là $S=\{-6;1\}$.
+	\item Phương trình đã cho tương đương với
+	$$\begin{aligned}
+		\left(\dfrac{4}{7}\right)^x\left(\dfrac{7}{4}\right)^{3x-1}-\dfrac{16}{49}=0
+		&\Leftrightarrow\left(\dfrac{7}{4}\right)^{-x}\left(\dfrac{7}{4}\right)^{3x-1}=\dfrac{16}{49}\\
+		&\Leftrightarrow \left(\dfrac{7}{4}\right)^{2x-1}=\left(\dfrac{7}{4}\right)^{-2}\\
+		&\Leftrightarrow 2x-1=-2\Leftrightarrow x=-\dfrac{1}{2}.
+	\end{aligned}$$
+	Vậy tập nghiệm của phương trình là $S=\left\{-\dfrac{1}{2}\right\}$.
+	\item Phương trình đã cho tương đương với
+	$$\begin{aligned}
+		2^{\left|\frac{28}{3}x+4\right|}=16^{x^2-1}
+		\Leftrightarrow2^{\left|\frac{28}{3}x+4\right|}=\left(2^4\right)^{x^2-1}
+		&\Leftrightarrow 2^{\left|\frac{28}{3}x+4\right|}=2^{4x^2-4}\\
+		&\Leftrightarrow\left|\dfrac{28}{3}x+4\right|=4x^2-4~(*)
+	\end{aligned}$$
+	Giải phương trình $(*)$ ta được
+	$$\begin{aligned}
+		\left|\dfrac{28}{3}x+4\right|=4x^2-4&\Leftrightarrow
+		\hoac{\dfrac{28}{3}x+4=4x^2-4&\text{với}~x\geq-\dfrac{3}{7}\\[8pt]
+			-\left(\dfrac{28}{3}x+4\right)=4x^2-4&\text{với}~x<-\dfrac{3}{7}}\\&\Leftrightarrow
+		\hoac{12x^2-28x-24=0&\text{với}~x\geq-\dfrac{3}{7}\\[8pt]
+			12x^2+28x=0&\text{với}~x<-\dfrac{3}{7}}&\Leftrightarrow
+		\hoac{x=3\\[8pt]x=-\dfrac{7}{3}.}
+	\end{aligned}$$\vs
+	Vậy tập nghiệm của phương trình là $S=\left\{-\dfrac{7}{3};3\right\}$.
+\end{enumerate}}
+\begin{bt}
+Giải các phương trình sau:
+\begin{enumerate}
+	\item $\log_2(x-1)+\log_2(x+1)=3$.
+	\item $\log_{\sqrt{2}}(x-1)+\log_{\frac{1}{2}}(x+1)=1$.
+	\item $\log_3\sqrt{x^2-5x+6}+\log_{\frac{1}{3}}\sqrt{x-2}=\dfrac{1}{2}\log_{\frac{1}{81}}(x+3)^4$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Điều kiện xác định: $x>1$.
+	Phương trình đã cho tương đương với 
+	$$\begin{aligned}
+		\log_2(x-1)+\log_2(x+1)=3&\Leftrightarrow\log_2(x-1)(x+1)=3\\
+		&\Leftrightarrow x^2-1=2^3=8\Leftrightarrow x=\pm3.
+	\end{aligned}$$
+	Kết hợp điều kiện ta được tập nghiệm của phương trình là $S=\{3\}$.
+\item Điều kiện xác định: $x>1$.
+	Phương trình đã cho tương đương với 
+	$$\begin{aligned}
+		\log_{\sqrt{2}}(x-1)+\log_{\frac{1}{2}}(x+1)=1&\Leftrightarrow
+		2\log_2(x-1)-\log_2(x+1)=1\\
+		&\Leftrightarrow\log_2\dfrac{(x-1)^2}{x+1}=1\\
+		&\Leftrightarrow\dfrac{(x-1)^2}{x+1}=2
+		\Leftrightarrow x^2-4x-1=0\Leftrightarrow\hoac{x=2+\sqrt{5}\\x=2-\sqrt{5}.}
+	\end{aligned}$$
+	Kết hợp điều kiện ta được tập nghiệm của phương trình là $S=\{2+\sqrt{5}\}$.
+\item Điều kiện xác định: $x>3$.
+	Phương trình đã cho tương đương với 
+	$$\begin{aligned}
+		&\log_3\sqrt{x^2-5x+6}+\log_{\frac{1}{3}}\sqrt{x-2}
+		=\dfrac{1}{2}\log_{\frac{1}{81}}(x+3)^4\\
+		\Leftrightarrow&\log_3\sqrt{(x-3)(x-2)}-\log_3\sqrt{x-2}=-\dfrac{1}{2}\log_3|x+3|\\
+		\Leftrightarrow&\log_3\sqrt{x-3}=\log_3\dfrac{1}{\sqrt{x+3}}\\
+		\Leftrightarrow&\sqrt{x-3}=\dfrac{1}{\sqrt{x+3}}\\
+		\Rightarrow&(x-3)(x+3)=1
+		\Leftrightarrow x^2-9=1\Leftrightarrow x=\pm\sqrt{10}.
+	\end{aligned}$$
+	Kết hợp điều kiện ta được tập nghiệm của phương trình là $S=\{\sqrt{10}\}$.
+\end{enumerate}}\vs
+\newpage\begin{bt}
+Giải các phương trình sau:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $\log_2^2x-2\log_2x-7=0$.
+		\item $\log_x2+\log_2x=\dfrac{5}{2}$.
+	\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Điều kiện xác định: $x>0$.
+	Đặt $\log_2x=t$, phương trình đã cho trở thành
+	$$t^2-2t-7=0\Leftrightarrow\hoac{t=1+2\sqrt{2}\\t=1-2\sqrt{2}.}$$
+	\begin{itemize}
+		\item Với $t=1+2\sqrt{2}$, khi đó $\log_2x=1+2\sqrt{2}\Leftrightarrow x=2^{1+2\sqrt{2}}$.
+		\item Với $t=1-2\sqrt{2}$, khi đó $\log_2x=1-2\sqrt{2}\Leftrightarrow x=2^{1-2\sqrt{2}}$.
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\left\{2^{1-2\sqrt{2}},2^{1+2\sqrt{2}}\right\}$.
+	\item Điều kiện xác định $x>0,x\neq1$.\\
+	Phương trình đã cho tương đương với
+	$$\log_x2+\log_2x=\dfrac{5}{2}\Leftrightarrow\dfrac{1}{\log_2x}+\log_2x=\dfrac{5}{2}.$$
+	Đặt $\log_2x=t$, phương trình đã cho trở thành
+	$$\dfrac{1}{t}+t=\dfrac{5}{2}\Leftrightarrow2t^2-5t+2=0\Leftrightarrow\hoac{t=2\\t=\dfrac{1}{2}.}$$
+	\begin{itemize}
+		\item Với $t=2$, khi đó $\log_2x=2\Leftrightarrow x=4$.
+		\item Với $t=\dfrac{1}{2}$, khi đó $\log_2x=\dfrac{1}{2}\Leftrightarrow x=\sqrt{2}$.
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\left\{\sqrt{2};4\right\}$.
+\end{enumerate}}
+\begin{bt}
+Giải các phương trình sau:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $64^x-8^x-56=0$.
+		\item $4^{\sqrt{x^2+5}-x}-2^{\sqrt{x^2+5}-x+2}=-4$.
+		\item $3.4^x-2.6^x=9^x$.
+		\item $15.25^x-34.15^x+15.9^x=0$.
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Phương trình đã cho tương đương với $$\left(8^x\right)^2-8^x-56=0.$$
+	Đặt $8^x=t~(t>0)$, phương trình đã cho trở thành
+	$$t^2-t-56=0\Leftrightarrow\hoac{t=8~\text{(thoả mãn)}\\t=-7~\text{(loại)}.}$$
+	\begin{itemize}
+		\item Với $t=8$ khi đó $8^x=8\Leftrightarrow x=1$.
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\{1\}$.
+	\item Phương trình đã cho tương đương với 
+	$$\left(2^{\sqrt{x^2+5}-x}\right)^2-4.2^{\sqrt{x^2+5}-x}=-4.$$
+	Đặt $2^{\sqrt{x^2+5}-x}=t~(t>0)$ phương trình đã cho trở thành
+	$$t^2-4t+4=0\Leftrightarrow t=2~\text{(thoả mãn)}.$$
+	\begin{itemize}
+		\item Với $t=2$ khi đó
+		$$\begin{aligned}[t]
+			2^{\sqrt{x^2+5}-x}=2&\Leftrightarrow\sqrt{x^2+5}-x=1
+			\Leftrightarrow\he{1+x\geq0\\x^2+5=(x+1)^2}\Leftrightarrow x=2.
+		\end{aligned}$$
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\{2\}$.
+	\item Chia cả hai vế của phương trình cho $6^x$ ta được 
+	$$3.\left(\dfrac{4}{6}\right)^x-2=\left(\dfrac{9}{6}\right)^x
+	\Leftrightarrow
+	3.\left(\dfrac{2}{3}\right)^x-2=\left(\dfrac{3}{2}\right)^x.$$
+	Đặt $\left(\dfrac{3}{2}\right)^x=t~(t>0)$ phương trình đã cho trở thành
+	$$\dfrac{3}{t}-2=t\Leftrightarrow t^2+2t-3=0\Leftrightarrow \hoac{t=1\\t=-3}\Leftrightarrow t=1.$$
+	\begin{itemize}
+		\item Với $t=1$ khi đó $\left(\dfrac{3}{2}\right)^x=1\Leftrightarrow x=0$.
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\{0\}$.
+	\item Chia cả hai vế của phương trình cho $15^x$ ta được 
+	$$15\left(\dfrac{25}{15}\right)^x-34+15\left(\dfrac{9}{15}\right)^x=0
+	\Leftrightarrow15\left(\dfrac{5}{3}\right)^x+15\left(\dfrac{3}{5}\right)^x-34=0.$$
+	Đặt $\left(\dfrac{5}{3}\right)^x=t~(t>0)$, phương trình đã cho trở thành
+	$$15t+\dfrac{15}{t}-34=0\Leftrightarrow15t^2-34t+15=0\Leftrightarrow \hoac{t=\dfrac{5}{3}\\[7pt]t=\dfrac{3}{5}.}$$
+	\begin{itemize}
+		\item Với $t=\dfrac{5}{3}$, khi đó $\left(\dfrac{5}{3}\right)^x=\dfrac{5}{3}\Leftrightarrow x=1$.
+		\item Với $t=\dfrac{3}{5}$, khi đó $\left(\dfrac{5}{3}\right)^x=\dfrac{3}{5}\Leftrightarrow x=-1$.
+	\end{itemize}
+	Vậy tập nghiệm của phương trình là $S=\{-1;1\}$.
+\end{enumerate}}
+\begin{bt}\textbf{(\mau Bài toán lãi đơn)}
+	\textit{Lãi đơn} là số tiền lãi chỉ tính trên số tiền gốc mà không tính trên số tiền lãi do số tiền gốc sinh ra, tức là tiền lãi của kì hạn trước không được tính vào vốn để tính lãi cho kì hạn tiếp theo, cho dù đến kì hạn người gửi không lấy tiền ra. Một người gửi vào ngân hàng một số tiền $A$ với lãi đơn $r \%/\text{kì hạn}$. Xác định số tiền khách hàng nhận được cả vốn lẫn lãi sau $n\in\N^*$ kì hạn.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+		\item Số tiền cả vốn và lãi sau kì hạn thứ nhất là $$P_1=A+A.r=A(1+r).\vs$$
+		\item Số tiền cả vốn và lãi sau kì hạn thứ hai là $$P_2=P_1+A.r=A(1+r)+Ar=A(1+2r).\vs$$
+		\item Bằng phương pháp quy nạp, ta chứng minh được số tiền cả vốn và lãi sau kì hạn thứ $n$ là $$P_n=P_{n-1}+A.r=A\left[1+(n-1)r\right]+Ar=A(1+nr).\vs$$
+	\end{itemize}
+	Vậy số tiền khách hàng nhận được cả vốn lẫn lãi sau $n$ kì hạn là $P_n=A(1+nr)$.}
+\begin{bt}\textbf{(\mau Bài toán lãi kép)}
+	\textit{Lãi kép} là số tiền lãi hàng kì hạn nếu không rút ra sẽ được cộng vào trong tiền gốc cho kì hạn tiếp theo. Một người gửi vào ngân hàng một số tiền $A$ với lãi kép $r \%/\text{kì hạn}$. Xác định số tiền khách hàng nhận được cả vốn lẫn lãi sau $n\in\N^*$ kì hạn.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item Số tiền cả vốn và lãi sau kì hạn thứ nhất là $$P_1=A+A.r=A(1+r).\vs$$
+	\item Số tiền cả vốn và lãi sau kì hạn thứ hai là $$\begin{aligned}[t]
+		P_2=P_1+P_1.r&=A(1+r)+A(1+r)r\\&=A(1+r)(1+r)=A(1+r)^2.
+	\end{aligned}\vs$$
+	\item Số tiền cả vốn và lãi sau kì hạn thứ $n-1$ là $$P_{n-1}=P_{n-2}+P_{n-2}r=A(1+r)^{n-1}.\vs$$
+	\item Bằng phương pháp quy nạp, số tiền cả vốn và lãi sau kì hạn thứ $n$ là $$P_n=P_{n-1}+P_{n-1}r=A(1+r)^n.\vs$$
+\end{itemize}
+Vậy số tiền khách hàng nhận được cả vốn lẫn lãi sau $n$ kì hạn là $P_n=A(1+r)^n$.}
+\hetdoan
+\btap
+\luidong\cau{Giải các phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $3^{x-1}=27$.
+	\item $2^{2x-5}=2^x$.
+	\item $5^{2x+1}=125$.
+	\item $2^{2x-1}=8$.
+	\item $(\sqrt{5})^{x^2+4x+6}=\log_232$. 
+	\item $2^{2x^2+5x+4}=4$.
+	\item $5^{2x^2+5x+4}=25$.
+	\item $\log_5(3x)=2$.
+	\item $\log_3(2x-1)=2$. 
+	\item $\log_2(x^2-x+2)=1$. 
+	\item $\log_4(x-1)=3$.
+	\item $\log_2(1-x)=2$.
+	\item $\log_2(x^2-1)=3$.
+	\item $\log_3(3x-2)=3$.
+	\item $\log(x^2-2x+2)=1$.
+	\item $\log_2(2x-1)^2=2\log_2(x-2)$.
+	\item $\log_3(x^2+2x)=1$.
+	\item $\log_{\frac{1}{2}}(x^2-5x+7)=0$. 
+	\item $\log_4x^2-\log_23=1$. 
+	\item $(x+3)\log_2(5-x)=0$.
+\end{enumerate}}
+\cau{Giải các phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $4^{x+1}+4^{x-1}=272$.
+	\item $27^{2x-3}=\left(\frac{1}{3}\right)^{x^2+2}$.
+	\item $\left(\dfrac{1}{7}\right)^{x^2-2x-3}=7^{x+1}$.
+	\item $3^{x^2-4}=\left(\dfrac{1}{9}\right)^{3x-1}$.
+	\item $(2,5)^{5x-7}=\left(\dfrac{2}{5}\right)^{x+1}$.
+	\item $4^{x-x^2}=\left(\dfrac{1}{2}\right)^x$.
+	\item $(7+4\sqrt{3})^{2x+1}=2-\sqrt{3}$.
+	\item $\left(\sqrt{5}+2 \right)^{x-1}=\left(\sqrt{5}-2\right)^{\frac{x-1}{x+1}}$.
+\end{enumerate}}
+\cau{Giải các phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $4^x+2^{x+1}-3=0$.
+	\item $9^x-6^x=2^{2x+1}$.
+	\item $2.4^x-9.2^x+4=0$.
+	\item $6^{2x-1}-5.6^{x-1}+1=0$.
+	\item $3^{2x}-2.3^{x+2}+27=0$.
+	\item $4^{x^2+x}+2^{x^2+x+1}-3=0$.
+	\item $9^x-3.3^x+2=0$.
+	\item $\left(2+\sqrt{3}\right)^x+\left(2-\sqrt{3}\right)^x=14$.	
+	\item $\left(\sqrt{2}-1\right)^x+\left(\sqrt{2}+1\right)^x-2\sqrt{2}=0$.
+	\item $3^x+3^{4-x}=30$.
+\end{enumerate}}
+\cau{Giải các phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\log_2(x+1)+1=\log_2(3x-1)$.
+	\item $\log_3(2x+1)=1+\log_3(x-1)$. 
+	\item $\ln(x+1)+\ln(x+3)=\ln (x+7)$.
+	\item $\log_{\sqrt{2}}(x-1)+\log_{\frac{1}{2}}(x+1)=1$.
+	\item $\log_3x\log_9x\log_{27}x\log_{81}x=\dfrac{2}{3}$.
+	\item $\log_2x+\log_4x=\log_{\frac{1}{2}}\sqrt{3}$.
+	\item $\log_{\sqrt{3}}(x-2)+\log_3(x-4)^2=0$. 
+	\item $\log_2(x+1)+\log_2x=1$.
+	\item $\log_2(x^2-5x+1)=\log_49$.
+	\item $2\log_4x+\log_2(x-3)=2$.
+\end{enumerate}}
+\cau{Giải các phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\log_2^2x^2+8\log_2x+4=0$.
+	\item $\log_2^2x-6\log_2x+9=0$.
+	\item $\log_2^2(4x)-\log_{\sqrt{2}}(2x)=5$.
+	\item $\log _{\frac{1}{3}}^2x-5\log_3x+4=0$.
+	\item $\log_2^2x-5\log_2x+4=0$.
+	\item $\log_3^2x=\log_3\dfrac{x^4}{3}$.
+	\item $\log _{\frac{1}{3}}^2x-5\log_3x+4=0$.
+	\item $\log_3^2x-2\log_3x-7=0$.
+	\item $\log_x(125x).\log _{25}^2x=1$.
+	\item $\log_2^2x+\sqrt{\log_2x+1}=1$.
+\end{enumerate}}
+\cau{Tính theo phương thức lãi đơn, để sau 2 năm ông Bình rút được cả vốn lẫn lãi số tiền là 91.220.800 đồng với lãi suất 1,7$\%$ một quý thì ông Bình phải gửi tiết kiệm số tiền là bao nhiêu?}
+\cau{Một người có 20.000.000 đồng dùng làm tiền tiết kiệm. Sau khi được ngân hàng tư vấn, người đó có ba phương án để lựa chọn gửi:
+\begin{description}
+	\item[\mau \textit{Phương án 1:}] Người đó sẽ gửi vào ngân hàng với lãi đơn, lãi suất 1,4$\%$ trên mỗi tháng. Biết rằng đối với phương án này, người đó chỉ được phép gửi trong vòng 20 tháng.
+	\item[\mau \textit{Phương án 2:}] Cũng với lãi đơn với lãi suất 0,65$\%$ mỗi tháng, song được gửi trong vòng 45 tháng.
+	\item[\mau \textit{Phương án 3:}] Gửi với lãi suất đơn 1$\%$ trên mỗi tháng và được phép gửi trong vòng 3 năm.
+\end{description}
+Người đó nên chọn phương án nào trong ba phương án trên?}
+\cau{Chú Việt gửi vào ngân hàng 10 triệu đồng với lãi kép 5$\%$/năm. Tính số tiền cả gốc lẫn lãi chú Việt nhận được sau khi gửi ngân hàng 10 năm?}
+\cau{Một khách hàng gửi ngân hàng 20 triệu đồng với kì hạn 3 tháng, lãi suất 0,65$\%$ một tháng theo phương thức lãi kép. Hỏi sau bao lâu vị khách này mới có số tiền lãi nhiều hơn số tiền gốc ban đầu gửi ngân hàng? Giả sử người đó không rút lãi ở tất cả các định kỳ.}
+\cau{Một người gửi tiết kiệm ngân hàng với số tiền 100 triệu đồng, lãi suất là 4$\%$ một năm. Hỏi sau bao lâu thì người đó nhận được số tiền 160 triệu đồng. Biết rằng số tiền lãi hàng năm đều cộng vào số tiền gốc?}
+\cau{Một người gửi tiết kiệm vào một ngân hàng với lãi suất 6,1$\%$/năm. Biết rằng nếu không rút tiền ra khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi sẽ được nhập vào vốn để tính lãi cho năm tiếp theo. Hỏi sau ít nhất bao nhiêu năm người đó thu được (cả số tiền gửi ban đầu và lãi) gấp đôi số tiền gửi ban đầu, giả định trong khoảng thời gian này lãi suất không thay đổi và người đó không rút tiền ra?}
+\cau{Cho 2 số thực dương $a$ và $b$ thoả mãn $$\log_9a^4+\log_3b=8~\text{và}~\log_3a+\log_{\sqrt{3}}b=9.$$ Tính giá trị biểu thức $P=ab+1$.}
+\cau{Cho $x,y$ là các số thực dương thoả mãn $$\log_9x=\log_6y=\log_4(x+y).$$ Tính giá trị $\dfrac{x}{y}$.}
+\cau{Một người mỗi kì hạn đều gửi vào ngân hàng một số tiền $A$ với lãi kép $r \%/\text{kì}$. Chứng minh rằng số tiền khách hàng nhận được cả vốn lẫn lãi sau $n\in\N^*$ kì hạn là 
+$$P_n=\dfrac{A}{r}\left[(1+r)^n-1\right](1+r).$$}
+\cau{Một người gửi vào ngân hàng một số tiền $A$ với lãi kép $r \%/\text{kì}$. Kỳ đầu mỗi kỳ, người đó rút ra một khoản $X$. Chứng minh rằng số tiền còn lại sau $n\in\N^*$ kì hạn là
+$$P_n=A(1+r)^n-X\dfrac{(1+r)^n-1}{r}.$$}\hfill
+\hetbt
+%==================================================================
+%==================================================================
+%==================================================================
+\section{Bất phương trình mũ và logarit}
+\bddoan
+\subsection{Bất phương trình mũ}
+\begin{dn}
+\textit{Bất phương trình mũ} là bất phương trình có dạng
+\begin{align}\label{3}
+	a^x>b~\text{hoặc}~a^x\geq b,a^x<b,a^x\leq b~\text{với}~a>0,a\neq1.\vs
+\end{align}
+\end{dn}
+\noindent Tập nghiệm của bất phương trình $\eqref{3}$ phụ thuộc vào giá trị của $b$, xác định bởi
+\begin{enumerate}
+\item Nếu $b\leq0$ thì tập nghiệm của bất phương trình là $\R$.
+\item Nếu $b>0$ thì bất phương trình tương đương với $a^x>a^{\log_ab}$.
+	\begin{itemize}
+		\item Nếu $a>1$, tập nghiệm của bất phương trình là $x>\log_ab$.
+		\item Nếu $0<a<1$, tập nghiệm của bất phương trình là $x<\log_ab$.
+	\end{itemize}
+\end{enumerate}\vs
+\subsection{Bất phương trình logarit}
+\begin{dn}
+\textit{Bất phương trình logarit} là bất phương trình có dạng
+\begin{align}\label{4}
+	\log_ax>b~\text{hoặc}~\log_ax\geq b,\log_ax<b,\log_ax\leq b~\text{với}~a>0,a\neq1.\vs
+\end{align}
+\end{dn}
+\noindent Tập của bất phương trình $\eqref{4}$ phụ thuộc vào giá trị của $b$, xác định bởi
+\begin{enumerate}
+\item Nếu $a>1$, tập nghiệm của bất phương trình là $x>a^b$.
+\item Nếu $0<a<1$, tập nghiệm của bất phương trình là $x<a^b$.
+\end{enumerate}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Giải các bất phương trình sau:\vs
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $5^{2x-4}<25$.
+		\item $\left(\dfrac{1}{3}\right)^x>9$.
+		\item $2^{x^2+3x}\leq16$.
+		\item $\log x\geq1$.
+		\item $\log_3(36-x^2)\leq3$.
+		\item $\log_2(x^2-1)\geq3$.
+	\end{enumerate}
+\end{multicols}\vs
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Điều kiện xác định $D=\R$.
+	Bất phương trình đã cho tương đương với 
+	$$5^{2x-4}<25=5^2\Leftrightarrow2x-4<2\Leftrightarrow x<3.$$
+	Vậy tập nghiệm của bất phương trình là $S=(-\infty;2)$.
+\item Điều kiện xác định $D=\R$.
+	Bất phương trình đã cho tương đương với 
+	$$\left(\dfrac{1}{3}\right)^x>9=\left(\dfrac{1}{3}\right)^{-2}\Leftrightarrow x<-2$$
+	Vậy tập nghiệm của bất phương trình là $S=(-\infty;-2)$.
+\item Điều kiện xác định $D=\R$.
+	Bất phương trình đã cho tương đương với 
+	$$2^{x^2+3x}\leq16=2^4\Leftrightarrow x^2+3x\leq4\Leftrightarrow x^2+3x-4\leq0\Leftrightarrow-4\leq x\leq1.$$
+	Vậy tập nghiệm của bất phương trình là $S=[-4;1]$.
+\item Điều kiện xác định $D=(0;+\infty)$.
+	Bất phương trình tương đương với
+	$$\log x\geq1\Leftrightarrow x\geq10^1=10.$$
+	Vậy tập nghiệm của bất phương trình là $S=[10;+\infty)$.
+\item Điều kiện xác định $D=(-6;6)$.
+	Bất phương trình đã cho tương đương với 
+	$$\log_3(36-x^2)\leq3\Leftrightarrow36-x^2\leq3^3=27\Leftrightarrow x^2\geq9\Leftrightarrow\hoac{x\geq3\\x\leq-3.}$$
+	Kết hợp điều kiện xác định ta được tập nghiệm của bất phương trình là
+	$$S=\left(-6;-3\right]\cup\left[3;6\right).$$
+\item Điều kiện xác định $D=(-\infty;-1)\cup(1;+\infty)$.
+	Bất phương trình đã cho tương đương với 
+	$$\log_2(x^2-1)\geq3\Leftrightarrow x^2-1\geq2^3=8\Leftrightarrow x^2\geq9\Leftrightarrow\hoac{x\geq3\\x\leq-3.}$$
+	Kết hợp điều kiện xác định ta được tập nghiệm của bất phương trình là
+	$$S=\left(-\infty;-3\right]\cup\left[3;+\infty\right).$$
+\end{enumerate}}
+\hetdoan
+\newpage\btap
+\luidong\cau{Giải các bất phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $2^x<5$.
+	\item $3^x<2$. 
+	\item $2^x>8$.
+	\item $3^{x+2}\geq9^{-1}$.
+	\item $\left(\dfrac{1}{2}\right)^{x-1}\geq\dfrac{1}{4}$.
+	\item $2^{x+1} \leq 4$. 
+	\item $3^{4-x^2}\geq27$.
+	\item $3^{x^2-13}<27$.
+	\item $3^{x^2-2 x}<27$.
+	\item $5^{x+1}-\dfrac{1}{5}>0$.
+\end{enumerate}}
+\newcolumn\luidong\cau{Giải các bất phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\log_3(13-x^2)\geq2$. 
+	\item $\log_3(18-x^2)\geq2$. 
+	\item $\log_3(31-x^2)\geq3$.
+	\item $\log_2(3x-1)>3$.
+	\item $\ln {x^2}<0$.
+	\item $\log_2(2x+3)\ge 0$.
+	\item $\log_{0,3}(5-2x)>{{\log }_{\frac{3}{10}}}9$.
+	\item $\log_{0,5}(x-1)>1$.
+	\item $\log_3(\log_{\frac{1}{2}}x)<1$.
+	\item $\log_2(3x+1)<2$.
+\end{enumerate}}\hfill
+\hetbt
+\section{Lược sử về phép tính logarit}
+\bddoan
+\tl Nhìn lại lịch sử, phép tính logarit không xuất hiện như một phát minh đột ngột, mà là kết tinh tự nhiên của một ý tưởng đã manh nha từ rất sớm, biến phép nhân thành phép cộng. Từ trực giác ấy, trải qua hơn hai thiên niên kỷ, phép tính logarit dần hình thành, phát triển, và trở thành một trong những phép tính cơ bản nhất của toán học hiện đại.
+
+Ngay từ thế kỷ III trước Công nguyên, \textit{Archimedes} — trong tác phẩm \textit{Người đếm cát} — đã đưa ra một cách nhìn đặc biệt về các số rất lớn. Ông quan sát rằng "bậc" của một số có thể được hiểu như số mũ của một lũy thừa với cơ số cố định, cụ thể là $10^8$. Quan trọng hơn, Archimedes nhận ra rằng khi nhân hai số, ta chỉ cần cộng các "bậc" tương ứng của chúng. Dù chưa hề tồn tại khái niệm logarit, nguyên lý cốt lõi của nó đã xuất hiện ở đây, phép nhân được chuyển thành phép cộng thông qua một đại lượng trung gian.
+
+Gần một nghìn năm sau, tại Ấn Độ, nhà toán học Kỳ Na \textit{Virasena} tiếp tục đào sâu ý tưởng này theo một hướng khác. Ông nghiên cứu số lần một số có thể chia hết cho $2$, gọi là \textit{ardhacheda}. Đối với các lũy thừa của $2$, khái niệm này trùng với phần nguyên của logarit cơ số $2$. Virasena cũng mở rộng ý tưởng ấy cho cơ số $3$ và $4$, với các tên gọi \textit{trakacheda} và \textit{caturthacheda}. Những khái niệm này cho thấy con người đã sớm tìm cách đo lường "mức độ lũy thừa" của một số, dù chưa có ngôn ngữ toán học thống nhất cho nó.
+
+Đến thế kỷ XVI, \textit{Michael Stifel} xuất bản cuốn \textit{Arithmetica Integra}, trong đó ông liệt kê một bảng các số nguyên đi kèm với các lũy thừa của $2$. Nếu đảo ngược bảng này, ta thu được một dạng sơ khai của bảng logarit. Cùng thời kỳ đó, kỹ thuật \textit{prosthaphaeresis} ra đời, sử dụng các đẳng thức lượng giác để biến phép nhân thành phép cộng. Đây là một giải pháp khéo léo, nhưng phức tạp và thiếu tính hệ thống — một dấu hiệu cho thấy toán học đang chờ đợi một công cụ đơn giản và phổ quát hơn.
+
+\noindent\begin{minipage}{.5\textwidth}
+	\tl Bước ngoặt thực sự đến vào năm 1614, khi \textit{John Napier} công bố tác phẩm \textit{Mirifici logarithmorum canonis descriptio}. Phép tính logarit, lần đầu tiên, được giới thiệu như một khái niệm độc lập và có tên gọi. Napier không định nghĩa logarit bằng công thức, mà bằng một mô hình động học: ông tưởng tượng hai điểm chuyển động, một điểm di chuyển chậm dần trên một đoạn thẳng hữu hạn, và một điểm khác chuyển động đều trên một nửa đường thẳng vô hạn. Mối liên hệ giữa vị trí của hai điểm này chính là logarit.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+	\hve{\node[centered] at(0,0) {\includegraphics[scale=.18]{Napier}};} \vspace*{-.5cm}
+	\centering\textit{John Napier (1550 - 1617)}
+\end{minipage}
+
+Khám phá của Napier nhanh chóng lan rộng khắp châu Âu. Gần như cùng thời, \textit{Jost Bürgi} cũng tìm ra logarit một cách độc lập, dù công trình của ông được công bố muộn hơn. Thuật ngữ \textit{logarithmus} mà Napier sử dụng có nguồn gốc từ tiếng Hy Lạp \textit{logos} (tỉ số) và \textit{arithmos} (số), phản ánh bản chất của logarit như một con số biểu thị mối quan hệ tỷ lệ.
+
+Giữa thế kỷ XVII, \textit{Grégoire de Saint-Vincent} phát hiện một tính chất sâu sắc của hyperbol, diện tích dưới đồ thị $y=\dfrac{1}{x}$ từ $1$ đến $t$ thỏa mãn
+$$f(tu) = f(t) + f(u).$$
+Học trò của ông, \textit{Alphonse Antonio de Sarasa}, nhận ra rằng tính chất này chính là bản chất của logarit, từ đó dẫn đến khái niệm logarit hyperbol — hay logarit tự nhiên.
+
+Năm 1668, \textit{Nicholas Mercator} mô tả logarit tự nhiên một cách hệ thống, và đến khoảng năm 1730, \textit{Leonhard Euler} đưa logarit bước hẳn vào giải tích. Ông định nghĩa hàm mũ và logarit tự nhiên thông qua giới hạn, chứng minh chúng là hai hàm ngược nhau, và ký hiệu cơ số đặc biệt ấy bằng chữ $e$. Từ đây, logarit không còn chỉ là một công cụ tính toán, mà trở thành một đối tượng toán học chính thức, gắn liền với khái niệm hàm số, tính liên tục và siêu việt.
+
+Nhìn lại, lịch sử logarit phản ánh một con đường quen thuộc của toán học: từ nhu cầu thực tiễn, qua trực giác và thử nghiệm, đến sự khái quát và trừu tượng hóa. Từ những ``bậc'' của Archimedes đến hàm $\ln x$ của Euler, logarit là minh chứng cho sức mạnh của một ý tưởng đơn giản — khi được nuôi dưỡng đủ lâu, nó có thể trở thành nền móng cho cả một chương của toán học.
+
+\hetdoan

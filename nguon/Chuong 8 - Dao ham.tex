@@ -1,0 +1,808 @@
+\chapter{Đạo hàm và ý nghĩa}
+\section{Khái niệm đạo hàm và ý nghĩa của đạo hàm}
+\bddoan
+\subsection{Bài toán xác định độ dốc}
+\noindent\begin{minipage}{.5\textwidth}
+	\tl Hệ số góc của đường thẳng $y=ax+b$ cho chúng ta biết được độ dốc của đường thẳng đó. Trong thực tế không phải mọi con dốc đều có dạng của một đường thẳng. Công cụ của đại số không giải quyết được bài toán đo độ dốc tại điểm bất kì của một con dốc là đường cong. Để đo độ dốc tại điểm $A$ nằm trên dốc, người ta xác định theo cách sau:
+	\begin{description}
+		\item[\itshape\mau Bước 1:] Xác định điểm $B$ bất kì trên con dốc, dựng đường thẳng $\tg$ qua $A$ và $B$.
+		\item[\itshape\mau Bước 2:] Tịnh tiến điểm $B$ dọc theo phương của con dốc đến khi điểm $B$ rất gần với điểm $A$, khi đó độ dốc của đường thẳng qua $A$ và $B$ chính là độ dốc của con dốc tại điểm $A$ cần xét.
+	\end{description}
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-0.5cm}\hve{[scale=.7]
+		\tkzDefPoints{0/0/O, 7/0/x, 1.3333/2/A, 6/3.71/B, 0/1.518/z}
+		\tkzLabelPoint[left](z){$\tg$}
+		\tkzDrawSegments(O,x)
+		\tkzDrawPoints[size=3pt, black](A,B)
+		\tkzLabelPoints[above](B)\tkzLabelPoints[above left](A)
+		\draw[domain=0:7,smooth] plot (\x,{-0.19*(\x)^2+1.76*\x});
+		\foreach \x in {0.2,0.4,0.6,...,7.2}
+		\draw (\x,0)--(\x-0.25,-0.4);
+		\draw[domain=0:6.8,smooth] plot (\x,{0.366*\x+1.518});}\vspace*{0.3cm}
+	\hve{[scale=.7]
+		\tkzDefPoints{0/0/O, 7/0/x, 1.3333/2/A, 2.95/4/z}
+		\tkzLabelPoint[above](z){$\tg$}
+		\tkzDrawSegments(O,x)
+		\tkzDrawPoints[size=3pt, black](A)
+		\tkzLabelPoints[above left](A)
+		\draw[domain=0:7,smooth] plot (\x,{-0.19*(\x)^2+1.76*\x});
+		\foreach \x in {0.2,0.4,0.6,...,7.2}
+		\draw (\x,0)--(\x-0.25,-0.4);
+		\draw[domain=0:3,smooth] plot (\x,{1.26*\x+0.34});}
+\end{minipage}
+\subsection{Định nghĩa đạo hàm tại một điểm}
+\begin{dn}
+	Cho hàm số $y=f(x)$ xác định trên $D$ và điểm $x_0\in D$. Nếu giới hạn hữu hạn (nếu có)
+	$$\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$$
+	thì giới hạn đó được gọi là \textit{đạo hàm của hàm số $y=f(x)$ tại điểm $x_0$}. Ký hiệu $f'(x_0)$ hoặc $y'(x_0)$. Vậy
+	$$f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}.$$
+\end{dn}
+Đặt $\tg x=x-x_0$, đại lượng $\tg x$ được gọi là \textit{số gia đối số tại $x_0$}. Khi đó đại lượng
+$$\tg y=f(x)-f(x_0)=f(x_0+\tg x)-f(x_0)$$
+được gọi là \textit{số gia hàm số} tại $x_0$ ứng với số gia đối số $\tg x$. Định nghĩa 8.1.1 có thể biểu diễn dạng
+$$f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}=\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}.$$
+\begin{chuy}
+Để xác định đạo hàm của hàm số $y=f(x)$ tại điểm $x_0$, ta thực hiện theo các bước:
+\begin{description}
+	\item[\itshape\mau Bước 1:] Giả sử $\tg x$ là số gia đối số tại $x_0$, tính số gia hàm số:
+	$$\tg y=f(x_0+\tg x)-f(x_0)$$
+	\item[\itshape\mau Bước 2:] Lập tỉ số $\dfrac{\tg y}{\tg x}$, xác định giới hạn $\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}$ và kết luận.
+\end{description}
+\end{chuy}
+\subsection{Mối liên hệ giữa đạo hàm của hàm số tại điểm và tính liên tục}
+Định lý sau cho ta mối quan hệ giữa sự tồn tại đạo hàm của hàm số $y=f(x)$ tại điểm $x_0$ và tính liên tục tại điểm $x_0$.
+\begin{dl}
+	Nếu hàm số $y=f(x)$ có đạo hàm tại $x_0$ thì liên tục tại $x_0$.
+\end{dl}
+\begin{proof}
+	Để chứng minh hàm số liên tục tại $x_0$, ta cần chứng minh rằng
+	$$\lim\limits_{x\to x_0}f(x)=f(x_0)\Leftrightarrow\lim\limits_{x\to x_0}(f(x)-f(x_0))=0.$$
+	Thật vậy, xét giới hạn
+	$$\lim\limits_{x\to x_0}(f(x)-f(x_0))=\lim\limits_{x\to x_0}(x-x_0)\dfrac{f(x)-f(x_0)}{x-x_0}.$$
+	Từ giả thiết, vì hàm số tồn tại đạo hàm tại $x_0$ nên $\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}\in\R$, do đó:
+	$$\begin{aligned}
+		\lim\limits_{x\to x_0}(f(x)-f(x_0))
+		&=\lim\limits_{x\to x_0}(x-x_0)\dfrac{f(x)-f(x_0)}{x-x_0}\\
+		&=\lim\limits_{x\to x_0}(x-x_0)\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}=0.
+	\end{aligned}$$
+\end{proof}
+\tl Điều ngược lại của định lý cơ bản là không đúng. Xét hàm số $y=|x|$, dễ thấy hàm số liên tục tại $x_0=0$, tuy nhiên không tồn tại đạo hàm tại $x_0=0$ vì $$\lim\limits_{x\to 0}\dfrac{f(x)-f(0)}{x}=\dfrac{|x|}{x}$$ không tồn tại do $\lim\limits_{x\to 0^+}\dfrac{|x|}{x}=1$ và $\lim\limits_{x\to 0^-}\dfrac{|x|}{x}=-1$ .
+\subsection{Đạo hàm của hàm số trên khoảng}
+\begin{dn}
+	Cho hàm số $y=f(x)$ xác định trên khoảng $D$. Hàm số $y=f(x)$ được gọi là \textit{có đạo hàm trên $D$} nếu nó có đạo hàm $f'(x)$ tại mọi điểm $x\in D$.
+\end{dn}
+
+Nếu hàm số $y=f(x)$ có đạo hàm trên $D$ thì hàm số $y=f'(x)$ xác định bởi
+$$\begin{aligned}
+	f':&D\to\R\\&x\mapsto y=f'(x)
+\end{aligned}$$
+được gọi là \textit{đạo hàm của hàm số $f(x)$} và kí hiệu $y'$. 
+\subsection{Ý nghĩa hình học của đạo hàm}
+\noindent\begin{minipage}{.45\textwidth}
+	\tl Cho hàm số $y=f(x)$ liên tục trên $(a,b)$ có đồ thị là đường cong $(C)$ như hình vẽ. Giả sử $A(x_0,y_0)$ và $B(x,y)$ là hai điểm thuộc đồ thị $(C)$. Khi đó đường thẳng $AB$ có hệ số góc:
+	$$k=\dfrac{y-y_0}{x-x_0}=\dfrac{f(x)-f(x_0)}{x-x_0}.$$
+	Nếu $x\to x_0$, khi đó $B\to A$, hay đường thẳng $AB$ dần đến đường thẳng $\Delta $ (nếu có) qua $A$ và tiếp xúc với $(C)$, ta gọi đường thẳng đó là 
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-1cm}
+	\hve{[scale=.7]\tkzDefPoints{0/0/O, -1/0/x', 7/0/x, 0/-1/y', 0/6/y, 2/1.3/A, 	6/3.7/B, 2/0/A1, 0/1.3/A2, 6/0/B1, 0/3.7/B2}
+		\htd
+		\tkzDrawPoints[size=3pt, black](A,B)
+		\tkzLabelPoints[above](A)\tkzLabelPoints[above left](B)
+		\tkzLabelPoint[below](A1){$x_0$}\tkzLabelPoint[below](B1){$x$}
+		\tkzLabelPoint[left](A2){$y_0$}\tkzLabelPoint[left](B2){$y$}
+		\tkzDrawSegments[dashed](A,A1 A,A2 B,B1 B,B2)
+		\draw[domain=0.5:6.9, smooth, \maudt] plot (\x,{0.3*(\x-3)^2+1});
+		\draw[domain=0.5:6.9, smooth, \maudt] plot (\x,{0.6*\x+0.09975});
+		\draw[domain=-1:5, smooth, \maudt] plot (\x,{-0.6*\x+2.5});
+		\node[left] at (-1,3.1) {$\tg$};}
+\end{minipage}\\[5pt]
+tiếp tuyến của $(C)$ tại $A$, điểm $A$ nêu trên được gọi là tiếp điểm. Do đó, tiếp tuyến của đồ thị hàm số $f(x)$ nếu có thì nó có hệ số góc là:
+$$k=\lim\limits{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}.$$
+Như vậy, đạo hàm của hàm số $f(x)$ tại điểm $x_0$ chính là hệ số góc của tiếp tuyến của $(C)$ tại tiếp điểm $A(x_0,f(x_0))$.
+\begin{dl}
+	Cho hàm số $y=f(x)$ có đồ thị $(C)$ và có đạo hàm tại $x_0$. Phương trình tiếp tuyến của $(C)$ tại điểm $M(x_0,f(x_0))$ có dạng:
+	$$y=f(x_0)(x-x_0)+f(x_0).$$
+\end{dl}
+\subsection{Ý nghĩa cơ học của đạo hàm}
+Giả sử chất điểm chuyển động với quãng đường $S(t)$ phụ thuộc theo thời gian $t$. Xét quãng đường mà chất điểm đi được trong khoảng thời gian từ $t_0$ đến $t_0+\tg t$ là:
+$$\tg S=S(t_0+\tg t)-S(t_0).$$
+Nếu chất điểm chuyển động thẳng thì vận tốc trung bình của nó sau thời gian $\tg t$ là $$v_{tb}=\dfrac{\tg S}{\tg t}=\dfrac{S(t_0+\tg t)-S(t_0)}{\tg t}.$$
+Nhận thấy, khi $\tg t$ càng nhỏ thì vận tốc trung bình sẽ gần với vận tốc tức thời tại thời điểm $t_0$. Như vậy
+$$\lim\limits_{\tg t\to0}\dfrac{\tg S}{\tg t}=\lim\limits_{\tg t\to0}\dfrac{S(t_0+\tg t)-S(t_0)}{\tg t}=S'(t_0).$$
+Như vậy, vận tốc tức thời tại thời điểm $t_0$ của một chuyến động có phương trình $S=S(t)$ chính là đạo hàm của hàm số $S=S(t)$ tại thời điểm $t_0$.\\[5pt]
+\tl Tương tự, cường độ tức thời của điện lượng $Q = Q(t)$ tại thời điểm $t_0$ là  $$I(t_0)=Q’(t_0).$$
+\subsection{Một số bài tập}
+\begin{bt}
+Tính đạo hàm của hàm số $y=x^3$ tại $x_0=1$.
+\end{bt}
+\loigiai{Gọi $\tg x$ là số gia đối số tại $x_0=1$, số gia hàm số là:
+$$\tg y=f(x_0+\tg x)-f(x_0)=(\tg x+1)^3-1=\tg x\left[(\tg x)^2+3\tg x+3\right].$$
+Ta có tỉ số $\dfrac{\tg y}{\tg x}=(\tg x)^2+3\tg x+3$.
+Xét giới hạn $$\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}=
+\lim\limits_{\tg x\to0}(\tg x)^2+3\tg x+3=3.$$
+Vậy $f'(1)=3$.}\vspace*{.25cm}
+\begin{bt}	
+Tính đạo hàm của hàm số $y=\dfrac{1}{x^2+x+1}$ tại $x_0=-1$.
+\end{bt}
+\loigiai{Gọi $\tg x$ là số gia đối số tại $x_0=-1$, số gia hàm số là:
+$$\tg y=f(x_0+\tg x)-f(x_0)=\dfrac{1}{(\tg x-1)^2+(\tg x-1)+1}-1=\dfrac{\tg x(1-\tg x)}{(\tg x)^2-\tg x+1}.$$
+Ta có tỉ số $\dfrac{\tg y}{\tg x}=\dfrac{1-\tg x}{(\tg x)^2-\tg x+1}.$ Xét giới hạn $$\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}=
+\lim\limits_{\tg x\to0}\dfrac{1-\tg x}{(\tg x)^2-\tg x+1}=1.$$
+Vậy $f'(-1)=1$.}\vspace*{.25cm}
+\begin{bt}
+Tính đạo hàm của hàm số $f(x)=\he{\dfrac{3-\sqrt{4-x}}{4}&\text{khi}~x\neq0\\\dfrac{1}{4}&\text{khi}~x=0}\quad$tại $x_0=0$.
+\end{bt}
+\loigiai{Theo định nghĩa 8.1.1, xét giới hạn
+$$\begin{aligned}
+	\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x}
+	&=\lim\limits_{x\to0}\dfrac{\dfrac{3-\sqrt{4-x}}{4}-\dfrac{1}{4}}{x}\\
+	&=\lim\limits_{x\to0}\dfrac{2-\sqrt{4-x}}{4x}
+	=\lim\limits_{x\to0}\dfrac{1}{4(2+\sqrt{4-x})}=\dfrac{1}{4}.
+\end{aligned}$$
+Vậy $f'(0)=\dfrac{1}{4}$.}\vspace*{.25cm}
+\begin{bt}
+Tính đạo hàm của hàm số $f(x)=\dfrac{3x}{1+|x|}$ tại $x_0=0$.
+\end{bt}
+\loigiai{Theo định nghĩa 8.1.1, xét giới hạn
+$$\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x}
+=\lim\limits_{x\to0}\dfrac{\dfrac{3x}{1+|x|}}{x}
+=\lim\limits_{x\to0}\dfrac{3}{1+|x|}=3.$$
+Vậy $f'(0)=3$.}\vspace*{.25cm}
+\begin{bt}
+	Xác định đạo hàm của hàm số $f(x)=x^2+x+1$ trên tập xác định.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=\R$.\\
+	Gọi $\tg x$ là số gia đối số ứng với $x$, khi đó số gia hàm số có dạng
+	$$\begin{aligned}
+		\tg y=f(x+\tg x)-f(x)&=(x+\tg x)^2+(x+\tg x)+1-(x^2+x+1)\\
+		&=(\tg x)^2+2x\tg x +\tg x.
+	\end{aligned}$$
+	Theo định nghĩa 8.1.1, xét giới hạn
+	$$\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{(\tg x)^2+2x\tg x +\tg x}{\tg x}
+	=\lim\limits_{\tg x\to0}(\tg x+2x+1)=2x+1.$$
+	Vậy $f'(x)=(x^2+x+1)'=2x+1$.}\vspace*{.25cm}
+\begin{bt}
+	Xác định đạo hàm của hàm số $f(x)=\sqrt{x^2-1}$ trên tập xác định.
+\end{bt}
+\loigiai{Tập xác định của hàm số $D=(-\infty;-1]\cup[1;+\infty)$.\\
+	Gọi $\tg x$ là số gia đối số ứng với $x$, khi đó số gia hàm số có dạng
+	$$\begin{aligned}
+		\tg y&=f(x+\tg x)-f(x)\\
+		&=\sqrt{(x+\tg x)^2-1}-\sqrt{x^2-1}\\
+		&=\dfrac{(\sqrt{(x+\tg x)^2-1}-\sqrt{x^2-1})(\sqrt{(x+\tg x)^2-1}+\sqrt{x^2-1})}{\sqrt{(x+\tg x)^2-1}+\sqrt{x^2-1}}\\
+		&=\dfrac{2x\tg x+(\tg x)^2}{\sqrt{(x+\tg x)^2-1}+\sqrt{x^2-1}}.
+	\end{aligned}$$
+	Theo định nghĩa 8.1.1, xét giới hạn
+	$$\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{2x\tg x+(\tg x)^2}{\tg x\left[\sqrt{(x+\tg x)^2-1}+\sqrt{x^2-1}\right]}
+	=\dfrac{x}{\sqrt{x^2-1}}.$$
+	Vậy $f'(x)=(\sqrt{x^2-1})'=\dfrac{x}{\sqrt{x^2-1}}$.}
+\hetdoan
+\btap
+\luidong\cau{Cho hàm số $f(x)=x^4+3x^2+x+1$. Tính đạo hàm của hàm số tại $x_0=-1$.}
+\cau{Cho hàm số $f(x)=(x+2)(x-1)+3$. Tính đạo hàm của hàm số tại $x_0=2$.}
+\cau{Cho hàm số $f(x)=\dfrac{3-x}{x+1}$. Tính đạo hàm của hàm số tại $x_0=0$.}
+\cau{Cho hàm số $f(x)=\dfrac{x^2-x+2}{2x-1}$. Tính đạo hàm của hàm số tại $x_0=0$.}
+\cau{Cho hàm số $f(x)=\sqrt{x}$. Tính đạo hàm của hàm số tại $x_0=1$.}
+\cau{Cho hàm số $f(x)=\sqrt{x^2+2x-1}$. Tính đạo hàm của hàm số tại $x_0=3$.}
+\cau{Cho hàm số $f(x)=\sqrt[3]{x-1}$. Tính đạo hàm của hàm số tại $x_0=1$.}
+\cau{Cho hàm số $$f(x)=\he{\dfrac{\sqrt{x^2+1}-1}{x}&\text{khi}~x\neq0\\0&\text{khi}~x=0.}$$ Tính đạo hàm của hàm số tại $x_0=0$.}
+\newcolumn\luidong\cau{Cho hàm số $$f(x)=\he{\dfrac{x^3-4x^2+3x}{x^2-3x+2}&\text{khi}~x\neq1\\0&\text{khi}~x=1.}$$ Tính đạo hàm của hàm số tại $x_0=1$.}
+\cau{Cho hàm số $$f(x)=\he{x^2-1&\text{khi}~x\geq0\\-x^2&\text{khi}~x<0.}$$ Tính đạo hàm của hàm số tại $x_0=0$.}
+\cau{Xác định đạo hàm của hàm số $$f(x)=4x^3+2x^2+x+1$$ trên tập xác định.}
+\cau{Xác định đạo hàm của hàm số $$f(x)=\sqrt{x^2+4x+1}$$ trên tập xác định.}
+\newcolumn\luidong\cau{Xác định đạo hàm của hàm số $$f(x)=\dfrac{x+1}{x+2}$$ trên tập xác định.}
+\cau{Xác định đạo hàm của hàm số $$f(x)=\dfrac{x^2+x+2}{x+1}$$ trên tập xác định.}
+\newcolumn\luidong\cau{Chứng minh rằng hàm số $f(x)=x^n$ có đạo hàm trên tập xác định là $y'=nx^{n-1}$ với mọi $n\in\N^*$.}
+\cau{Chứng minh rằng hàm số $f(x)=\sqrt{x}$ có đạo hàm trên tập xác định là $y'=\dfrac{1}{2\sqrt{x}}$.}\hfill
+\hetbt
+%================================================
+%================================================
+%================================================
+\section{Các quy tắc đạo hàm - bảng đạo hàm cơ bản}
+\bddoan
+\subsection{Đạo hàm của một số hàm số sơ cấp}
+Định lý sau cho ta đạo hàm của một số hàm sơ cấp trên tập xác định của chúng. Phép chứng minh được suy ra trực tiếp từ Định nghĩa 8.1.1.
+\begin{dl}
+\begin{enumerate}
+	\item Hàm số hằng $y=c$ có đạo hàm trên $\R$ và $$y'=(c)'=0.$$
+	\item Hàm số $y=x^n~(n\in\N^*)$ có đạo hàm trên $\R$ và $$y'=(x^n)'=nx^{n-1}.$$ Đặc biệt $(x)'=1$.
+	\item Hàm số $y=\sqrt{x}$ có đạo hàm trên $(0;+\infty)$ và $$y'=(\sqrt{x})'=\dfrac{1}{2\sqrt{x}}.$$
+\end{enumerate}
+\end{dl}
+\subsection{Quy tắc xác định đạo hàm của tổng, hiệu, tích, thương hai hàm số}
+Định lý sau cho ta quy tắc đạo hàm của tổng, hiệu, tích, thương của các hàm số.
+\begin{dl}
+Nếu hai hàm số $u=u(x)$ và $v=v(x)$ có đạo hàm trên $D$ thì:
+\begin{enumerate}
+	\item Hàm số $y=u(x)+v(x)$ cũng có đạo hàm và:
+	$$y'=\left[u(x)+v(x)\right]'=u'(x)+v'(x)$$
+	\item Hàm số $y=u(x)-v(x)$ cũng có đạo hàm và:
+	$$y'=\left[u(x)-v(x)\right]'=u'(x)-v'(x)$$
+	\item Hàm số $y=u(x)v(x)$ cũng có đạo hàm và:
+	$$y'=\left[u(x)v(x)\right]'=u'(x)v(x)+v'(x)u(x)$$
+	\item Nếu $v'(x)\neq0~\forall x\in D$ thì hàm số $y=\dfrac{u(x)}{v(x)}$ cũng có đạo hàm và:
+	$$y'=\left[\dfrac{u(x)}{v(x)}\right]'=\dfrac{u'(x)v(x)-v'(x)u(x)}{v^2(x)}$$
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{enumerate}
+	\item Gọi $\tg x$ là số gia đối số của mỗi $x\in D$, ta có:
+	$$\begin{aligned}
+		\tg y&=\left[u(x+\tg x)+v(x+\tg x)\right]-\left[u(x)+v(x)\right]\\
+		&=\left[u(x+\tg x)-u(x)\right]+\left[v(x+\tg x)-v(x)\right]=\tg u+\tg v
+	\end{aligned}$$
+	Xét giới hạn $\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{\tg u+\tg v}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{\tg u}{\tg x}+\lim\limits_{\tg x\to0}\dfrac{\tg v}{\tg x}=u'(x)+v'(x)$.\\[5pt]
+	Vậy $\left[u(x)+v(x)\right]'=u'(x)+v'(x)$.
+	\item Trường hợp $\left[u(x)-v(x)\right]'=u'(x)-v'(x)$ hoàn toàn tương tự.
+	\item Gọi $\tg x$ là số gia đối số của mỗi $x\in D$, ta có:
+	$$\tg y=u(x+\tg x)v(x+\tg x)-u(x)v(x)$$
+	Mặt khác, ta có $\he{\tg u=u(x+\tg x)-u(x)\\\tg v=v(x+\tg x)-v(x)}\Leftrightarrow\he{u(x+\tg x)=\tg u+u(x)\\v(x+\tg x)=\tg v+v(x)}$.\\
+	Từ đó $$\tg y=\left[\tg u+u(x)\right]\left[\tg v+v(x)\right]-u(x)v(x)
+	=\tg u.v(x)+\tg v.u(x)+\tg u.\tg v$$
+	Xét giới hạn $\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{\tg u.v(x)+\tg v.u(x)+\tg u.\tg v}{\tg x}$.\\[5pt]
+	Ta có $\begin{aligned}[t]
+		&\lim\limits_{\tg x\to0}\dfrac{\tg u.v(x)}{\tg x}=\lim\limits_{\tg x\to0}\dfrac{\tg u}{\tg x}.v(x)=u'(x).v(x)\\[8pt]
+		&\lim\limits_{\tg x\to0}\dfrac{\tg v.u(x)}{\tg x}=\lim\limits_{\tg x\to0}\dfrac{\tg v}{\tg x}.u(x)=v'(x).u(x)\\[8pt]
+		&\lim\limits_{\tg x\to0}\dfrac{\tg u.\tg v}{\tg x}=\lim\limits_{\tg x\to0}\dfrac{\tg u}{\tg x}.\tg v=0
+	\end{aligned}$\\[8pt]
+	Vậy $\lim\limits_{\tg x\to0}\dfrac{\tg y}{\tg x}
+	=\lim\limits_{\tg x\to0}\dfrac{\tg u.v(x)+\tg v.u(x)+\tg u.\tg v}{\tg x}=u'(x)v(x)+v'(x)u(x)$.
+	\item Trường hợp $\left[\dfrac{u(x)}{v(x)}\right]'=\dfrac{u'(x)v(x)-v'(x)u(x)}{v^2(x)}$ hoàn toàn tương tự.
+\end{enumerate}
+\end{proof}
+\begin{chuy}
+\begin{enumerate}
+	\item Công thức trên có thể viết gọn lại dạng:
+	$$(u+v)'=u'+v',~(u-v)'=u'-v',~(uv)'=u'v+v'u,~\left(\dfrac{u}{v}\right)'=\dfrac{u'v-v'u}{v^2}$$
+	\item Ta có thể mở rộng công thức tổng trở thành:
+	$$(u_1\pm u_2\pm u_3\pm...\pm u_n)'=u'_1\pm u'_2\pm u'_3\pm...\pm\pm u'_n$$
+	\item Với $k$ là hằng số bất kỳ, khi đó $(ku)'=ku'$.\\[-5pt]
+	\item Với $u(x)\neq0$, khi đó $\left(\dfrac{1}{u(x)}\right)'=-\dfrac{u'(x)}{u^2(x)}$, đặc biệt $\left(\dfrac{1}{x}\right)'=-\dfrac{1}{x^2}$.
+\end{enumerate}
+\end{chuy}
+\subsection{Đạo hàm của hàm số hợp}
+\begin{dn}
+Giả sử $u=g(x)$ là hàm số xác định trên $(a;b)$ nhận giá trị trong $(c;d)$ và hàm số $y=f(u)$ là hàm số xác định trên $(c;d)$. Hàm số $y=f(g(x))$ được gọi là hàm số hợp của hàm số $y=f(x)$ với $u=g(x)$.
+\end{dn}
+\hve{\tkzDefPoints{-4/0/x1, -1/0/x2, 1/0/x3, 4/0/x4, 6/0/x5, 9/0/x6, -3.5/0/a, -2.5/0/x, -1.5/0/b, 1.5/0/c, 2.5/0/u, 3.5/0/d, 7.5/0/e}
+	\tkzLabelPoints[below=2pt](a,b,c,d)
+	\tkzDrawPoints[size=3pt,black](x,u,e)
+	\tkzDrawPoints[shape=cross,size=5pt](a,b,c,d)
+	\tkzDrawSegments[->, line width=0.5pt](x1,x2 x3,x4 x5,x6)
+	\draw[->,\maudt] (-2.5,0) .. controls (0,1.2) .. (2.45,0.1);
+	\draw[->,\maudt] (2.55,0.1) .. controls (5,1.2) .. (7.45,0.1);
+	\draw[domain=-2.5:7.5, dashed, smooth,->,\maudt] plot (\x,{0.07*(\x)^2-0.35*\x-1.55});
+	\node[above,\maudt] at (0,1) {$g$};\node[above,\maudt] at (5,1) {$f$};
+	\node[below,\maudt] at (2.5,-1.9) {$y=f(g(x))$};
+	\node[above left] at (x) {$x$};
+	\node[below] at (u) {$u=g(x)$};
+	\node[below right] at (e) {$y=f(u)$};}
+\begin{vidu}
+	Cho hàm số $f(x)=x^2+x+1$ và $g(x)=x^2$. Khi đó:
+	\begin{itemize}
+		\item $f(g(x))=f(x^2)=(x^2)^2+(x^2)+1=x^4+x^2+1$
+		\item $g(f(x))=g(x^2+x+1)=(x^2+x+1)^2$
+	\end{itemize}
+\end{vidu}
+Định lý sau cho ta quy tắc đạo hàm của hàm số hợp.
+\begin{dl}
+Nếu hàm số $u=g(x)$ có đạo hàm $u_x'$ tại $x$ và hàm số $y=f(u)$ có đạo hàm $y_u'$ tại $u$ thì hàm số hợp $y=f(g(x))$ có đạo hàm $y_x'$ tại $x$ là:
+$$y'=\left[f(g(x))\right]'=g'(x)f'\left[g(x)\right]=u'_xf'_u$$
+\end{dl}
+%\begin{hqua}
+%Cho hàm số $u=u(x)$ có đạo hàm $u'=u'(x)$, khi đó:
+%\begin{enumerate}
+%	\item $(u^n)'=nu'.u^{n-1}$.
+%	\item $(\sqrt{u})'=\dfrac{u'}{2\sqrt{u}}$.
+%\end{enumerate}
+%\end{hqua}
+\subsection{Đạo hàm của hàm số lượng giác}
+\begin{dl}
+\begin{enumerate}
+	\item Hàm số $y=\sin x$ có đạo hàm trên $\R$ và $$y'=(\sin x)'=\cos x.$$
+	\item Hàm số $y=\cos x$ có đạo hàm trên $\R$ và $$y'=(\cos x)'=-\sin x.$$
+	\item Hàm số $y=\tan x$ có đạo hàm trên $\R\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\Z\right\}$ và $$y'=(\tan x)'=\dfrac{1}{\cos^2x}.$$
+	\item Hàm số $y=\cot x$ có đạo hàm trên $\R\setminus\left\{k\pi|k\in\Z\right\}$ và $$y'=(\cot x)'=-\dfrac{1}{\sin^2x}.$$
+\end{enumerate}
+\end{dl}
+\subsection{Đạo hàm của hàm số mũ, hàm số logarit}
+\begin{dl}
+\begin{enumerate}
+	\item Hàm số $y=e^x$ có đạo hàm trên $\R$ và $$(e^x)'=e^x.$$
+	\item Hàm số $y=a^x~(a>0,a\neq1)$ có đạo hàm trên $\R$ và $$(a^x)'=a^x\ln a.$$
+\end{enumerate}
+\end{dl}
+\begin{dl}
+\begin{enumerate}
+	\item Hàm số $y=\ln x$ có đạo hàm trên $(0;+\infty)$ và $$(\ln x)'=\dfrac{1}{x}.$$
+	\item Hàm số $y=\log_ax$ có đạo hàm trên $(0;+\infty)$ và $$(\log_ax)'=\dfrac{1}{x\ln a}.$$
+\end{enumerate}
+\end{dl}
+{\renewcommand\arraystretch{1.9}\setlength\arrayrulewidth{1pt}
+\begin{center}
+	\begin{tabular}{>{\centering\arraybackslash}m{6.5cm}>{\centering\arraybackslash}m{6.5cm}}
+		\hline\hline
+		\textbf{Đạo hàm hàm cơ bản} & \textbf{Đạo hàm hàm hợp} \\
+		\hline
+		$(kx)'=k$ & $(ku)'=ku'$ \\
+		
+		$(x^n)'=nx^{n-1}$ & $(u^n)'=nu'u^{n-1}$ \\
+		
+		$\left(\dfrac{1}{x}\right)'=-\dfrac{1}{x^2}$ & $\left(\dfrac{1}{u}\right)'=-\dfrac{u'}{u^2}$ \\[5pt]
+		
+		$(\sqrt{x})'=\dfrac{1}{2\sqrt{x}}$ & $(\sqrt{u})'=\dfrac{u'}{2\sqrt{u}}$ \\[5pt]
+		
+		$(\sin x)'=\cos x$ & $(\sin u)'=u'\cos u$ \\
+		
+		$(\cos x)'=-\sin x$ & $(\cos u)'=-u'\sin x$ \\
+		
+		$(\tan x)'=\dfrac{1}{\cos^2x}$ & $(\tan u)'=\dfrac{u'}{\cos^2u}$ \\
+	\end{tabular}
+\end{center}}
+{\renewcommand\arraystretch{1.9}\setlength\arrayrulewidth{1pt}
+\begin{center}
+	\begin{tabular}{>{\centering\arraybackslash}m{6.5cm}>{\centering\arraybackslash}m{6.5cm}}
+		
+	
+		
+		$(\cot x)'=-\dfrac{1}{\sin^2x}$ & $(\cot x)'=-\dfrac{u'}{\sin^2u}$ \\[5pt]
+		
+		$(e^x)'=e^x$ & $(e^u)'=u'e^u$ \\
+		
+		$(a^x)'=a^x\ln a$ & $(a^u)'=u'a^u\ln a$ \\
+		
+		$(\ln x)'=\dfrac{1}{x}$ & $(\ln u)'=\dfrac{u'}{u}$ \\[5pt]
+		
+		$(\log_ax)'=\dfrac{1}{x\ln a}$ & $(\log_au)'=\dfrac{u'}{u\ln a}$ \\[5pt]
+		\hline\hline
+	\end{tabular}
+	
+	\textit{Bảng đạo hàm các hàm số cơ bản và hàm số hợp}
+\end{center}}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Tính đạo hàm của hàm số $f(x)=x^4+3x^2+\sqrt{x}+1$ tại điểm $x=1$.
+\end{bt}
+\loigiai{Ta có $$f'(x)=(x^4+3x^2+\sqrt{x}+1)'=4x^3+6x+\dfrac{1}{2\sqrt{x}}.$$
+	Vậy $f'(1)=\dfrac{21}{2}$.}\vspace*{.25cm}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=(x^2+2x)(3x+1)$.
+\end{bt}
+\loigiai{\luidong\begin{description}
+	\item[\itshape\mau Cách 1:] Áp dụng quy tắc đạo hàm, ta có
+	$$\begin{aligned}[t]
+		y'=\left[(x^2+2x)(3x+1)\right]'&=(x^2+2x)'(3x+1)+(3x+1)'(x^2+2x)\\
+		&=(2x+2)(3x+1)+3(x^2+2x)\\
+		&=9x^2+14x+2.
+	\end{aligned}$$
+	\item[\itshape\mau Cách 2:] Ta có
+	$$\begin{aligned}[t]
+		y'=\left[(x^2+2x)(3x+1)\right]'&=(3x^3+7x^2+2x)'=9x^2+14x+2.
+	\end{aligned}$$
+\end{description}}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=x+2\sqrt{x}+3\sqrt[3]{x}+4\sqrt[4]{x}$ trên $(0;+\infty)$.
+\end{bt}
+\loigiai{Ta có
+	$$\begin{aligned}[t]
+		y'=(x+2\sqrt{x}+3\sqrt[3]{x}+4\sqrt[4]{x})'
+		&=\left(x+2\sqrt{x}+3x^\frac{1}{3}+4x^\frac{1}{4}\right)'\\
+		&=1+\dfrac{1}{\sqrt{x}}+x^{-\frac{2}{3}}+x^{-\frac{3}{4}}\\
+		&=1+\dfrac{1}{\sqrt{x}}+1+\dfrac{1}{\sqrt[3]{x^2}}+1+\dfrac{1}{\sqrt[4]{x^3}}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\left(x+\dfrac{1}{\sqrt{x}}\right)^2+\left(x+\dfrac{1}{x}\right)^2$ trên $(0;+\infty)$.
+\end{bt}
+\loigiai{Ta có 
+	$$\begin{aligned}[t]
+		y=\left(x+\dfrac{1}{\sqrt{x}}\right)^2+\left(x+\dfrac{1}{x}\right)^2
+		&=x^2+2\sqrt{x}+\dfrac{1}{x}+x^2+2+\dfrac{1}{x^2}\\
+		&=2x^2+2\sqrt{x}+\dfrac{1}{x}+x^{-2}+2.
+	\end{aligned}$$
+	Điều này kéo theo
+	$$\begin{aligned}[t]
+		y'=\left[\left(x+\dfrac{1}{\sqrt{x}}\right)^2+\left(x+\dfrac{1}{x}\right)^2\right]'
+		&=\left(2x^2+2\sqrt{x}+\dfrac{1}{x}+x^{-2}+2\right)'\\
+		&=4x+\dfrac{1}{\sqrt{x}}-\dfrac{1}{x^2}-2x^{-3}\\
+		&=4x+\dfrac{1}{\sqrt{x}}-\dfrac{1}{x^2}-\dfrac{2}{x^3}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\dfrac{2x+1}{x-2}$ trên $\R\setminus\{2\}$.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm, ta có
+	$$\begin{aligned}[t]
+		y'=\left(\dfrac{2x+1}{x-2}\right)'
+		&=\dfrac{(2x+1)'(x-2)-(x-2)'(2x+1)}{(x-2)^2}\\
+		&=\dfrac{2(x-2)-(2x+1)}{(x-2)^2}=\dfrac{-5}{(x-2)^2}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\dfrac{x^2+2x+3}{x^2+x+1}$ trên $\R$.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm, ta có
+	$$\begin{aligned}[t]
+		y'=\left(\dfrac{x^2+2x+3}{x^2+x+1}\right)'
+		&=\dfrac{(x^2+2x+3)'(x^2+x+1)-(x^2+x+1)'(x^2+2x+3)}{(x^2+x+1)^2}\\
+		&=\dfrac{(2x+2)(x^2+x+1)-(2x+1)(x^2+2x+3)}{(x^2+x+1)^2}\\
+		&=-\dfrac{x^2+4x+1}{(x^2+x+1)^2}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=(x+1)(x+2)(x+3)$.
+\end{bt}
+\loigiai{\luidong\begin{description}
+	\item[\itshape\mau Cách 1:] Ta có 
+	$$\begin{aligned}[t]
+		y'=\left[(x+1)(x+2)(x+3)\right]'&=(x^3+6x^2+11x+6)'=3x^2+12x+11.
+	\end{aligned}$$
+	\item[\itshape\mau Cách 2:] Áp dụng quy tắc đạo hàm, ta có
+	$$\begin{aligned}[t]
+		y'&=\left[(x+1)(x+2)(x+3)\right]'\\
+		&=(x+1)'(x+2)(x+3)+\left[(x+2)(x+3)\right]'(x+1)\\
+		&=(x+1)'(x+2)(x+3)+(x+2)'(x+1)(x+3)+(x+3)'(x+1)(x+2)\\
+		&=(x+1)(x+2)+(x+2)(x+3)+(x+1)(x+3)=3x^2+12x+11.
+	\end{aligned}$$
+\end{description}}
+\begin{bt}
+Xác định đạo hàm của hàm số $y=(\sin x+\cos x)\tan x$ trên tập xác định.
+\end{bt}
+\loigiai{Ta có
+$$\begin{aligned}[t]
+	y'=\left[(\sin x+\cos x)\tan x\right]'&=(\sin x+\cos x)'\tan x+(\tan x)'(\sin x+\cos x)\\
+	&=(\cos x-\sin x)\tan x+\dfrac{1}{\sin^2x}(\sin x+\cos x).
+\end{aligned}$$}
+\begin{bt}
+Xác định đạo hàm của hàm số $y=\dfrac{x\sin x+\cos x}{\tan x}$ trên tập xác định.
+\end{bt}
+\loigiai{Ta có
+$$\begin{aligned}[t]
+	y'=\left(\dfrac{x\sin x+\cos x}{\tan x}\right)'
+	&=\dfrac{(x\sin x+\cos x)'\tan x-(\tan x)'(x\sin x+\cos x)}{\tan^2x}\\
+	&=\dfrac{(\sin x+x\cos x-\sin x)\tan x-\dfrac{1}{\sin^2x}(x\sin x+\cos x)}{\tan^2x}\\
+	&=\dfrac{x\sin x-\dfrac{x}{\sin x}+\dfrac{\cos x}{\sin^2x}}{\tan^2x}.
+\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=(x^2+2x+1)^{10}$ trên $\R$.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$\begin{aligned}[t]
+		y'=\left[(x^2+2x+1)^{10}\right]'&=10(x^2+2x+1)'(x^2+2x+1)^9\\
+		&=20(x+1)(x^2+2x+1)^9.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\sqrt{2x^3+3x^2+2x+1}$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$\begin{aligned}[t]
+		y'=\left(\sqrt{2x^3+3x^2+2x+1}\right)'&=\dfrac{(2x^3+3x^2+2x+1)'}{2\sqrt{2x^3+3x^2+2x+1}}=\dfrac{3x^2+3x+1}{\sqrt{2x^3+3x^2+2x+1}}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\dfrac{1}{x^2+2x+3}$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$\begin{aligned}[t]
+		y'=\left(\dfrac{1}{x^2+2x+3}\right)'=-\dfrac{(x^2+2x+3)'}{(x^2+2x+3)^2}
+		=-\dfrac{2x+2}{(x^2+2x+3)^2}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=(2x+1)\sqrt{x^2+x}$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$\begin{aligned}[t]
+		y'=\left[(2x+1)\sqrt{x^2+x}\right]'
+		&=(2x+1)'\sqrt{x^2+x}+\left(\sqrt{x^2+x}\right)'(2x+1)\\
+		&=2\sqrt{x^2+x}+\dfrac{(x^2+x)'}{2\sqrt{x^2+x}}(2x+1)\\
+		&=\dfrac{4(x^2+x)+(2x+1)^2}{2\sqrt{x^2+x}}=\dfrac{8x^2+8x+1}{2\sqrt{x^2+x}}.
+	\end{aligned}$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=\log(x^2+1)$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$y'=\left[\log(x^2+1)\right]'=\dfrac{(x^2+1)'}{(x^2+1)\ln10}=\dfrac{2x}{(x^2+1)\ln10}.$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=2^{x^2+3x+1}$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+	$$y'=\left(2^{x^2+3x+1}\right)'=(x^2+3x+1)'.2^{x^2+3x+1}\ln2=(2x+3).2^{x^2+3x+1}\ln2.$$}
+\begin{bt}
+	Xác định đạo hàm của hàm số $y=e^{2x}\left(\sin x-\cos x\right)$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+$$\begin{aligned}[t]
+	y'=\left[e^{2x}\left(\sin x-\cos x\right)\right]'
+	&=(e^{2x})'\left(\sin x-\cos x\right)+\left(\sin x-\cos x\right)'e^{2x}\\
+	&=2e^{2x}\left(\sin x-\cos x\right)+e^{2x}\left(\cos x+\sin x\right)\\
+	&=e^x\left(3\sin x-\cos x\right).
+\end{aligned}$$}
+\begin{bt}
+Xác định đạo hàm của hàm số $y=\sqrt{\ln(\ln x)}$ trên tập xác định.
+\end{bt}
+\loigiai{Áp dụng quy tắc đạo hàm hàm số hợp, ta có
+$$\begin{aligned}[t]
+	y'=\left[\sqrt{\ln(\ln x)}\right]'&=\dfrac{\left[\ln(\ln x)\right]'}{2\sqrt{\ln(\ln x)}}\\
+	&=\dfrac{\dfrac{(\ln x)'}{\ln x}}{2\sqrt{\ln(\ln x)}}=\dfrac{\dfrac{1}{x\ln x}}{2\sqrt{\ln(\ln x)}}
+	=\dfrac{1}{2x\ln x2\sqrt{\ln(\ln x)}}.
+\end{aligned}$$}
+\hetdoan
+\btap
+\luidong\cau{Xác định đạo hàm của các hàm số trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=x^3+2x^2-6x+4$.
+	\item $y=x^2+2x+1$.
+	\item $y=-x^{32}+x^{20}$.	
+	\item $y=-3x^5+\dfrac{2}{5}x^4-\dfrac{6}{\sqrt2}x^3+4x^2-10$.
+	\item $y=x\left(x^2-x\right)$.	
+	\item $y=x^4-x^2+\sqrt{x}$.
+	\item $y=\left(x^7+2x\right)^3$.
+	\item $y=x+\sqrt{x}+\sqrt[3]{x}+\sqrt[4]{x}+\sqrt[5]{x}$.	
+	\item $y=\left(\sqrt{x}+1\right)^2+\left(\sqrt{x}-1\right)^2$.
+	\item $y=\dfrac{3}{x^2}-\sqrt{x}+\dfrac{2}{3}x\sqrt{x}$.
+\end{enumerate}}
+\cau{Xác định đạo hàm của các hàm số trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=(2x+1)(x^2+3x+1)$.
+	\item $y=(\sqrt{x}+2)(x\sqrt{x}+2x)$.
+	\item $y=(2x-1)^2(2x+2)^2$.
+	\item $y=x(x+2)(x+3)$.
+	\item $y=(x^2+2x+1)(\sqrt{x}+1)^2$.
+	\item $y=x^2(x+1)^2(2x+3)$.
+	\item $y=x(x+1)(x+2)(x+3)$.
+	\item $y=(x^2+1)(x+2)(x-3)(x+4)$.
+\end{enumerate}}
+\cau{Xác định đạo hàm của các hàm số trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=\dfrac{x-1}{2x+3}$.
+	\item $y=\dfrac{3-x}{x+2}$.
+	\item $y=\dfrac{x}{x+1}$.
+	\item $y=\dfrac{2x+1}{x}$.
+	\item $y=\dfrac{\sqrt{x}+1}{x}$.
+	\item $y=\dfrac{x+1}{\sqrt{x}+2}$.
+	\item $y=\dfrac{x^2+2}{x+\sqrt{x}}$.
+	\item $y=\dfrac{x^2+2x+3}{x^2-3x+1}$.
+	\item $y=\dfrac{x^2-2x+2}{x+1}$.
+	\item $y=\dfrac{2x^2-3x+7}{x^2+2x+3}$.
+\end{enumerate}}
+\cau{Xác định đạo hàm các hàm số sau trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $f(x)=\left(x^4-5x^3+2x+1\right)^9$.
+	\item $f(x)=\dfrac{1}{\left(x^2+\sqrt{x}\right)^2}$.
+	\item $f(x)=\left(\dfrac{x^2+x+1}{3x-2}\right)^4$.	
+	\item $f(x)=\dfrac{\left(x^2+4x+5\right)^4}{\left(x+1\right)^3}$.
+	\item $f(x)=\left(4+\dfrac{1}{x}\right)^6$.
+	\item $f(x)=\left(6x^2+\sqrt{x}+2x\sqrt{x}\right)^7$.
+	\item $f(x)=\left(x^7+x+1\right)^7$.
+	\item $f(x)=\left(x^2+1\right)\left(x^3+1\right)^2\left(x^4+1\right)^3$.
+	\item $f(x)=\dfrac{4}{\left(x^2-2x+5\right)^2}-\dfrac{1}{x}$.	
+	\item $f(x)=\dfrac{1}{x}-\dfrac{1}{x^2}+\dfrac{1}{\left(2x+5\right)^2}$.
+	\item $f(x)=\sqrt{x^2-2x+8}$.
+	\item $f(x)=\sqrt{4x-x^2}$.
+	\item $f(x)=\sqrt{x+4}-\sqrt{4-x}$.	
+	\item $f(x)=x-2\sqrt{x^2+3x+3}$.
+	\item $f(x)=2x-\sqrt{\dfrac{1}{x^2+2x+1}}$.
+	\item $f(x)=\dfrac{1}{2}x-\dfrac{1}{2}\sqrt{12-3x^2}$.
+	\item $f(x)=\left(3x^2-x\right)\sqrt{2x+1}$.
+	\item $f(x)=\left(1-x\right)\sqrt{x^2-2x+5}$.
+	\item $f(x)=x\sqrt{14-2x^2}+(x-1)\sqrt{x^2+4x+2}$.
+	\item $f(x)=\sqrt{(x-2)^3}$.
+	\item $f(x)=\dfrac{1+x}{\sqrt{x-1}}$.		
+	\item $f(x)=\dfrac{x^3}{\sqrt{x^2-6}}$.
+	\item $f(x)=\dfrac{\sqrt{2x^2-x+3}}{3x+2}$.
+	\item $f(x)=\left(5x-\sqrt{x^2+2x}\right)^3$.
+	\item $f(x)=\dfrac{x+3}{\sqrt{x^2+1}}$.
+	\item $f(x)=\sqrt{1-4x}+\dfrac{1-x}{x-3}$.
+\end{enumerate}}
+\cau{Xác định đạo hàm các hàm số sau trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=3\sin x-2\cos x+\tan x-4$.	
+	\item $y=x-\dfrac{1}{2}\cos x+\dfrac{\sqrt{3}}{4}\sin x-\sqrt{x}$.
+	\item $y=3\tan x+\dfrac{1}{4}\cot x-\dfrac{\sqrt{2}}{2}\cos x-2$.
+	\item $y=\cot x(4\cos x-\sqrt[3]{x})$.
+	\item $y=(\sin x+\cos x)\left(3\cos x-\dfrac{1}{3}\sin x\right)$.
+	\item $y=\left(2\tan x+\dfrac{1}{2}\cot x\right)\left(6\sin x-\dfrac{2}{3}\right)$.
+	\item $y=\dfrac{x}{1-2\cos x}$.
+	\item $y=\dfrac{1+\sin x}{1+\cos x}$.
+	\item $y=\dfrac{2x-1}{\sin x+\cos x}$.	
+	\item $y=\dfrac{1}{3}\sin3x$.
+	\item $y=\dfrac{\sin x}{x}+\dfrac{x}{\sin x}$.
+	\item $y=\tan2x-\dfrac{1}{3}\cot4x+\sqrt{\sin x}$.
+	\item $y=\sqrt{\cos3x}-\dfrac{1}{\sin2x}$.
+	\item $y=\left(\dfrac{\sin x}{1+\cos2x}\right)^2$.
+	\item $y=\sqrt{3+\sin^2\left(3x-\dfrac{\pi}{4}\right)}+\cos\sqrt{2x^2+1}$.
+	\item $y=\sqrt{\tan x+\cot x}$.
+	\item $y=\tan(x^2+2\sqrt{x}+1)$.
+	\item $y=\tan x-\dfrac{1}{3}\tan^3x+\dfrac{1}{5}\tan^5x$.
+	\item $y=\tan(2x+1)-x\cos^2x$.	
+	\item $y=2\tan^2x+5\cot x^2$.
+\end{enumerate}}
+\cau{Xác định đạo hàm của các hàm số sau trên tập xác định của chúng:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y=2^x$.
+	\item $y=\log x$.
+	\item $y=2^{x^2-x}$.
+	\item $y=3^{x^2-x}$. 
+	\item $y=13^x$.
+	\item $y=\log_2(2x+1)$.
+	\item $y=\dfrac{x+1}{4^x}$.
+	\item $y=\ln(1+\sqrt{x+1})$. 
+	\item $y=e^{1-2x}$.
+	\item $y=\log_3(x^2+x+1)$. 
+	\item $y=e^{x^2+x}$.
+	\item $y=\log_2(x^2+1)$.
+	\item $y=\ln(1+e^{2x})$.
+	\item $y=\dfrac{1-x}{2^x}$.
+	\item $y=\log_9(x^2+1)$.
+	\item $y=\dfrac{1}{x+1+\ln x}$. 
+	\item $y=2^x\ln x-\dfrac{1}{e^x}$. 
+	\item $y=\dfrac{\ln x}{x}$.
+	\item $y=\ln\dfrac{2018x}{x+1}$.
+	\item $y=x\left[\cos(\ln x)+\sin(\ln x)\right]$.
+\end{enumerate}}
+\hetbt
+%================================================
+%================================================
+%================================================
+\section{Đạo hàm cấp hai}
+\bddoan
+\subsection{Đạo hàm cấp hai}
+\begin{dn}
+	Cho hàm số $y=f(x)$ có đạo hàm $f'(x)$. Nếu hàm số $y'=f'(x)$ cũng có đạo hàm thì đạo hàm đó được gọi là \textit{đạo hàm cấp hai} của hàm số $y=f(x)$, và ký hiệu
+	$$y''=(f'(x))'=f''(x).$$
+\end{dn}
+\begin{vidu}
+	Xét hàm số $y=x^2+2x+1$, khi đó:
+	\begin{itemize}
+		\item Đạo hàm cấp một của hàm số $y'=2x+2$.
+		\item Đạo hàm cấp hai của hàm số $y''=(y')'=(2x+2)'=2$.
+	\end{itemize}
+\end{vidu}
+\subsection{Ý nghĩa cơ học của đạo hàm cấp hai}
+Giả sử chất điểm chuyển động với quãng đường $S(t)$ phụ thuộc theo thời gian $t$. Ta đã biết rằng vận tốc của chất điểm là đạo hàm của quãng đường, hay $v(t)=s'(t)$.\\[5pt]
+Gia tốc tại của chất tiểm được xác định theo công thức 
+$$a=\dfrac{\tg v}{\tg t}=\dfrac{v(t_0+\tg t)-v(t_0)}{\tg t}.$$
+Nhận thấy, khi $\tg t$ càng nhỏ thì gia tốc sẽ gần với gia tốc thời tại thời điểm $t_0$. Như vậy
+$$\lim\limits_{\tg t\to0}\dfrac{\tg v}{\tg t}=\lim\limits_{\tg t\to0}\dfrac{v(t_0+\tg t)-v(t_0)}{\tg t}=v'(t_0)=[s'(t)]'.$$
+Như vậy, gia tốc tức thời tại thời điểm $t_0$ của một chuyến động có phương trình $S=S(t)$ chính là đạo hàm cấp hai của hàm số $S=S(t)$ tại thời điểm $t_0$.
+\subsection{Đạo hàm cấp cao của hàm số}
+Xét hàm số $y=f(x)$ có đạo hàm cấp một $y'=f'(x)$ và đạo hàm cấp hai $y''=f''(x)$. Nếu $f''(x)$ có đạo hàm thì đạo hàm đó được gọi là đạo hàm cấp ba của hàm số, ký hiệu $f'''(x)$. Người ta còn dùng ký hiệu $f^{(1)}(x),f^{(2)}(x),f^{(3)}(x)$ để chỉ đạo hàm cấp một, hai và ba của hàm số.
+\begin{dn}
+	Cho hàm số $y=f(x)$ có đạo hàm cấp $n-1$ ($n\in\N,n\geq2$) là $f^{(n-1)}(x)$. Nếu $f^{(n-1)}(x)$ có đạo hàm thì đạo hàm đó được gọi là \textit{đạo hàm cấp $n$} của hàm số, và ký hiệu
+	$$y^{(n)}=f^{(n)}(x)=\left[f^{(n-1)}(x)\right]',n\in\N, n\geq2.$$
+\end{dn}
+\hetdoan
+\section{Ứng dụng của đạo hàm}
+\bddoan
+Trong mục này, ta sẽ tìm hiểu một số ứng dụng cơ bản của đạo hàm thông qua các bài tập ví dụ.
+\subsection{Ứng dụng đạo hàm trong cơ học}
+\setcounter{bt}{0}
+\begin{bt}
+Một cano chạy với phương trình chuyển động $s(t)=3t^3+4t^2+2t$. Hỏi vận tốc tại thời điểm $t=3$ là bao nhiêu ? Gia tốc tại thời điểm $t=6$ là bao nhiêu ?
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+\item Ta có phương trình vận tốc $$v(t)=s'(t)=(3t^3+4t^2+2t)'=9t^2+8t+2.$$
+	Vậy, tại thời điểm $t=3$ thì vận tốc của vật là $$v(3)=9.3^2+8.3+2=107~(m/s).$$ 
+\item Phương trình gia tốc của vật $$a(t)=v'(t)=18t+8.$$
+	Tại thời điểm $t=6$ thì gia tốc của vật là $a(6)=18.6+8=116~(m/s^2).$
+\end{itemize}}
+\begin{bt}
+Một vật chuyển động theo quy luật $s(t)=-\dfrac{1}{2}t^3+9t^2$ với $t$ tính theo giây là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $s$ tính theo mét là quãng đường vật đi được trong khoảng thời gian đó. Hỏi trong khoảng thời gian 10 giây, kể từ khi bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được là bao nhiêu 
+\end{bt}
+\loigiai{Phương trình vận tốc của vật là $$v(t)=s'(t)=\left(-\dfrac{1}{2}t^3+9t^2\right)'=-\dfrac{3}{2}t^2+18t.$$
+Nhận thấy phương trình vận tốc là hàm bậc hai, xét thời gian $0<t\leq10$, khi đó vận tốc đạt cực đại $v_{\max}=54~(m/s)$ tại $t_0=6$ giây.}
+\subsection{Phương trình tiếp tuyến của đồ thị hàm số tại điểm M}
+Cho hàm số $y=f(x)$ có đồ thị là đường cong $(C)$ và điểm $M(x_0,f(x_0))$ thuộc đồ thị hàm số. Phương trình tiếp tuyến của $(C)$ tại $M$ có dạng
+	$$y=f'(x_0)(x-x_0)+f(x_0).$$
+\begin{bt}
+	Cho hàm số $y=x^2+2x-4$ có đồ thị là đường cong $(C)$. Viết phương trình tiếp tuyến của đồ thị hàm số tại điểm $M$ có hoành độ $x_0=0$.
+\end{bt}
+\loigiai{Ta có $y'=(x^2+2x-4)'=2x+2$.\\
+\begin{minipage}{.5\textwidth}
+	\vspace*{-1cm}Xét điểm $M(0;-4)$ thuộc đồ thị hàm số, khi đó toạ độ điểm $M(0;2)$.
+	Phương trình tiếp tuyến của đồ thị hàm số tại điểm $M$ có dạng
+	$$y=f'(0)(x-0)+f(0)=2x-4.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+	\vspace*{-1cm}\hve{[scale=.6]\tkzDefPoints{0/0/O,-4/0/x', 2/0/x, 0/-5.5/y', 0/1.2/y, 0/-4/M}
+		\node[above] at (-3.45,1) {$(C)$};
+		\node[below left] at (-0.75,-5.5) {$\tg$};
+		\tkzDrawPoint[size=3pt, black](M)\tkzLabelPoints[right](M)
+		\htd
+		\draw[domain=-3.4:1.4, smooth,\maudt] plot (\x,{(\x)^2+2*\x-4});
+		\draw[domain=-0.8:1.8, smooth,\maudt] plot (\x,{2*\x-4});}
+\end{minipage}\\
+\hspace*{\textwidth-3cm}}
+\begin{bt}
+	Cho hàm số $y=x^2+2x-4$ có đồ thị là đường cong $(C)$. Viết phương trình tiếp tuyến của đồ thị hàm số tại điểm $M$ có tung độ $y_0=-1$.
+\end{bt}
+\loigiai{Gọi $M(x_0,y_0)$ là điểm thuộc đồ thị hàm số có tung độ $y_0=-1$, khi đó:
+	$$x_0^2+2x_0-4=-1\Leftrightarrow x_0^2+2x_0-3=0\Leftrightarrow\hoac{x_0=1\\x_0=-3}$$
+	\begin{minipage}{.5\textwidth}
+		Ta có $y'=2x+2$.
+		\begin{itemize}
+			\item Với $x_0=1$, khi đó điểm $M_1(1;-1)$.
+			Hệ số góc tiếp tuyến tại $M_1$ là $$k=f'(1)=4.$$
+			Phương trình tiếp tuyến tại $M_1$ là
+			$$y=f'(1)(x-1)+f(1)=4x-5.$$
+			\item Với $x_0=-3$, khi đó điểm $M_2(-3;-1)$.
+			Hệ số góc tiếp tuyến tại $M_2$ là $$k=f'(-3)=-4.$$
+			Phương trình tiếp tuyến tại $M_1$ là
+			$$y=f'(-3)(x+3)+f(-3)=-4x-13.$$
+		\end{itemize}
+		Vậy tiếp tuyến tại điểm có tung độ $y_0=-1$ là
+		$$\hoac{\tg_1:y=4x-5\\\tg_2:y=-4x-13}$$
+	\end{minipage}
+	\begin{minipage}{.4\textwidth}
+		\hve{[scale=.85]\tkzDefPoints{0/0/O,-4/0/x', 2/0/x, 0/-5.5/y', 0/1.2/y, 1/-1/M1, -3/-1/M2}
+			\node[above] at (-3.45,1) {$(C)$};
+			\node[right] at (1,-1) {$M_1$};
+			\node[left] at (-3,-1) {$M_2$};
+			\node[below] at (-0.12,-5.5) {$\tg_1$};
+			\node[below] at (-1.9,-5.5) {$\tg_2$};
+			\tkzDrawPoints
+			[size=3pt](M1,M2)
+			\htd
+			\draw[domain=-3.4:1.4, smooth,\maudt] plot (\x,{(\x)^2+2*\x-4});
+			\draw[domain=-0.1:1.5, smooth,\maudt] plot (\x,{4*\x-5});
+			\draw[domain=-3.5:-1.88, smooth,\maudt] plot (\x,{-4*\x-13});}
+\end{minipage}\\
+\hspace*{\textwidth-3cm}}
+\hetdoan
+\btap
+\luidong\cau{ Một chuyển động thẳng được xác định bằng phương trình $s=t^3-3t^2+5t+2$, trong đó $t$ tính bằng giây và $s$ tính bằng mét. Gia tốc chuyển động khi $t=3$ là bao nhiêu?}
+\cau{ Một chuyển động thẳng được xác định bằng phương trình $s=2t^2+3t$, trong đó $t$ tính bằng giây và $s$ tính bằng mét. Vận tốc của vật tại thời điểm $t=2$ là bao nhiêu?}
+\cau{ Một chất điểm chuyển động có phương trình $s=2t^4+6t^2-3t+1$ với $t$ tính bằng giây, $s$ tính bằng mét. Hỏi gia tốc của chuyển động tại thời điểm $t=3$ là bao nhiêu?}
+\cau{ Một chất điểm chuyển động có quãng đường $s(t)$ phụ thuộc vào thời gian theo hàm số $s(t)=-t^4+8t^2+500$. Trong khoảng thời gian từ $t=0$ đến $t=5$ chất điểm đạt gia tốc lớn nhất vào thời điểm bao nhiêu?}
+\cau{ Một chất điểm chuyển động thẳng được xác định theo phương trình $s=t^3-3t^2+5t+2$, trong đó $t$ tính bằng giây và $s$ tính bằng mét. Gia tốc của chuyển động khi $t=3$ là bao nhiêu?}
+\cau{ Một vật chuyển động theo quy luật $s(t)=-\dfrac{1}{2}t^3+12t^2$, $t$ tính bằng giây là khoảng thời gian kể từ lúc vật bắt đầu chuyển động, $s$ tính bằng mét là quãng đường vật chuyển động trong $t$ giây. Vận tốc tức thời tại thời điểm $t=10$ giây là bao nhiêu?}
+\cau{ Một vật chuyển động theo quy luật $s=-\dfrac{1}{2}t^3+9t^2$, $t$ tính bằng giây là khoảng thời gian kể từ lúc vật bắt đầu chuyển động, $s$ tính bằng mét là quãng đường vật chuyển động trong $t$ giây.  Hỏi trong khoảng thời gian 10 giây, kể từ lúc vật bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được là bao nhiêu?}
+\cau{ Điện lượng truyền trong dây dẫn có phương trình $Q=5t+9$. ( $t$  tính bằng giây, Q tính bằng culong) thì cường độ dòng điện tức thời tại thời điểm $t=3$ bằng bao nhiêu?}
+\cau{ Xét một chuyển động có phương trình $S=4t^2+t^3$ trong đó $t>0$ và được tính bằng giây. $S(t)$ được xác định bằng m. Xác định gia tốc của vật tại thời điểm vận tốc của vật bằng 11 bao nhiêu?}
+\cau{ Cho chuyển động thẳng xác định bởi phương trình $s=3t^3-3t^2+2t$, trong đó  $t$  được xác định bằng giây và  $s$   được xác định bằng mét. Vận tốc tại thời điểm gia tốc bị triệt tiêu là bao nhiêu?}
+\cau{Viết phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại các điểm thuộc đồ thị hàm số có hoành độ $x_0$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Hàm số $f(x)=x^2+3x-5$ với $x_0=1$.
+	\item Hàm số $f(x)=x^3+x^2+2x-1$ với $x_0=-3$.
+	\item Hàm số $f(x)=\dfrac{x^2+1}{2x+2}$ với $x_0=1$.
+	\item Hàm số $f(x)=\sqrt{x+1}$ với $x_0=3$.
+	\item Hàm số $f(x)=\dfrac{1}{x^2+x+1}$ với $x_0=1$.
+	\item Hàm số $f(x)=\sqrt{x^2+x+1}$ với $x_0=0$.
+	\item Hàm số $f(x)=\dfrac{2\sqrt{x}}{x+1}$ với $x_0=1$.
+\end{enumerate}}
+\cau{Cho hàm số $y=\dfrac{x+1}{3+x}$ có đồ thị là đường cong $(C)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Viết phương trình tiếp tuyến tại điểm $M$ thuộc $(C)$ có hoành độ $x_0=0$.
+	\item Viết phương trình tiếp tuyến tại điểm $M$ thuộc $(C)$ có hoành độ $y_0=\dfrac{1}{2}$.
+	\item Viết phương trình tiếp tuyến tại giao điểm của $(C)$ với trục hoành.
+	\item Viết phương trình tiếp tuyến tại giao điểm của $(C)$ với trục tung.
+	\item Viết phương trình tiếp tuyến tại giao điểm của $(C)$ với đường thẳng $y=x+1$.
+\end{enumerate}}
+\hetbt
+%================================================
+%================================================
+%================================================
+\section{Lược sử về phép đạo hàm}
+\bddoan
+Trong toán học, nếu hình học giúp con người hình dung về hình dạng và không gian, thì đạo hàm lại mở ra một cách nhìn hoàn toàn khác: hiểu về sự thay đổi. Thực tế, thế giới xung quanh chúng ta không đứng yên; mọi thứ luôn vận động, biến đổi theo thời gian. Đạo hàm chính là công cụ giúp con người mô tả và phân tích những biến đổi đó một cách chính xác.
+
+Ý tưởng về đạo hàm không xuất hiện một cách đột ngột, mà là kết quả của một quá trình tích lũy tư duy kéo dài hàng nghìn năm. Ngay từ thời cổ đại, các nhà toán học đã quan tâm đến những vấn đề rất cụ thể, chẳng hạn như làm thế nào để vẽ tiếp tuyến của một đường cong hay tính diện tích của những hình không đều. Nhà toán học Hy Lạp Archimedes đã sử dụng phương pháp “vét cạn” để tiến gần đến lời giải cho những bài toán này. Tuy nhiên, do thiếu một khái niệm rõ ràng về các đại lượng “vô cùng nhỏ”, những ý tưởng khi đó vẫn chỉ dừng lại ở mức trực quan hình học.
+
+Đến thế kỷ XVII, toán học bắt đầu có những bước chuyển mình quan trọng. Pierre de Fermat đã đưa ra phương pháp tìm cực đại và cực tiểu của hàm số bằng cách xét sự thay đổi của giá trị hàm tại những điểm rất gần nhau. Dù chưa có khái niệm đạo hàm theo nghĩa hiện đại, cách tiếp cận này đã đặt nền móng cho tư duy về “tốc độ thay đổi” – một ý tưởng cốt lõi của giải tích sau này.
+
+\noindent\begin{minipage}{9cm}
+	\tl Bước ngoặt thực sự diễn ra khi hai nhà khoa học vĩ đại là \textit{Isaac Newton} và \textit{Gottfried Wilhelm Leibniz} độc lập xây dựng nên phép tính vi phân. Đối với Newton, đạo hàm gắn liền với khái niệm vận tốc tức thời; ông xem các đại lượng như đang “chảy” theo thời gian. Trong khi đó, Leibniz tiếp cận vấn đề theo hướng hình thức và ký hiệu, đưa ra các ký hiệu $dx,dy$ để biểu diễn những biến thiên rất nhỏ. Chính hệ thống ký hiệu của Leibniz đã chứng tỏ tính ưu việt và được sử dụng rộng rãi cho đến ngày nay.
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{\node[centered] at(0,0) {\includegraphics[scale=.2]{Leibniz}};} \vspace*{-.5cm}
+\centering\textit{G.W. Leibniz (1646 - 1716)}
+\end{minipage}
+
+Mặc dù đạo hàm nhanh chóng trở thành công cụ mạnh mẽ trong khoa học, đặc biệt là trong vật lý và thiên văn học, nhưng về mặt lý thuyết, nó vẫn tồn tại một điểm yếu: khái niệm “vô cùng nhỏ” chưa được định nghĩa một cách chặt chẽ. Vấn đề này chỉ được giải quyết vào thế kỷ XIX, khi các nhà toán học như Augustin-Louis Cauchy và Karl Weierstrass xây dựng lại nền tảng của giải tích dựa trên khái niệm giới hạn. Nhờ đó, đạo hàm được định nghĩa một cách chính xác và logic, loại bỏ hoàn toàn những mơ hồ trước đó.
+
+Từ một ý tưởng xuất phát từ những bài toán hình học đơn giản, đạo hàm ngày nay đã trở thành một trong những công cụ quan trọng nhất của khoa học và công nghệ. Trong vật lý, nó giúp mô tả chuyển động và các định luật tự nhiên; trong kinh tế, nó hỗ trợ việc tối ưu hóa chi phí và lợi nhuận; trong công nghệ hiện đại, đặc biệt là trí tuệ nhân tạo, đạo hàm đóng vai trò cốt lõi trong việc huấn luyện mô hình thông qua quá trình tối ưu hóa.
+
+Có thể nói, lịch sử của đạo hàm phản ánh một bước tiến lớn trong tư duy của con người: từ việc quan sát những đại lượng tĩnh sang việc hiểu và làm chủ sự biến đổi. Đạo hàm không chỉ là một khái niệm toán học, mà còn là ngôn ngữ giúp con người mô tả thế giới luôn vận động xung quanh mình.
+\hetdoan

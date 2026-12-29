@@ -1,0 +1,1249 @@
+\chapter{Phương pháp toạ độ trong không gian}
+\section{Phương trình mặt phẳng}
+\bddoan
+\subsection{Vectơ chỉ phương, \vc pháp tuyến của mặt phẳng}
+\begin{dn}
+\begin{minipage}{9cm}
+Trong không gian, cho mặt phẳng $(P)$.
+\begin{enumerate}
+	\item Một \vc $\vec{n}\neq\vec{0}$ có giá vuông góc với $(P)$ được gọi là \textit{\vc pháp tuyến của $(P)$}.
+	\item Một \vc $\vec{u}\neq\vec{0}$ có giá song song hoặc nằm trong $(P)$ được gọi là \textit{\vc chỉ phương của $(P)$}.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}{6cm}
+\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C, -1/-1.5/D, 1/-0.5/x, 1/1.5/n, 2.5/-0.8/u}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](x,n x,u)
+	\tkzMarkAngle[size=.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$P$}
+	\node[right]at(n){$\vec{n}$};\node[right]at(u){$\vec{u}$};
+	\tkzDrawPoints[size=2pt,black](x)}
+\end{minipage}
+\end{dn}
+Từ Định nghĩa 7.1.1, một mặt phẳng $(P)$ hoàn toàn được xác định nếu biết một điểm đi qua và một \vc pháp tuyến $\vec{n}$ hoặc một cặp \vc chỉ phương $\vec{u}_1,\vec{u}_2$.
+\begin{dl}
+Nếu $\vec{n}$ là \vc pháp tuyến của mặt phẳng $(P)$ thì $k\vec{n}~(k\neq0)$ cũng là một \vc pháp tuyến của $(P)$.
+\end{dl}
+Định lý 7.1.1 cho ta thấy rằng một mặt phẳng có vô số \vc pháp tuyến, hơn nữa các \vc pháp tuyến luôn cùng phương nhau.
+\begin{chuy}
+Nếu mặt phẳng $(P)$ nhận cặp \vc $\vec{u}_1(a_1;b_1;c_1),\vec{u}_2(a_2;b_2;c_2)$ làm \vc chỉ phương thì \vc pháp tuyến $\vec{n}$ là \vc tích có hướng của $\vec{u}_1$ và $\vec{u}_2$, hay $\vec{n}$ được xác định bởi công thức
+	$$\begin{aligned}
+		\vec{n}=\left[\vec{u}_1,\vec{u}_2\right]
+		&=\left(\begin{vmatrix}b_1&c_1\\b_2'&c_2\end{vmatrix},~
+		-\begin{vmatrix}a_1&c_1\\a_2&c_2\end{vmatrix},~
+		\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}\right)\\
+		&=\left(b_1c_2-b_2c_1;~a_2c_1-a_1c_2;~a_1b_2-a_2b_1\right).
+	\end{aligned}$$
+\end{chuy}
+\subsection{Phương trình tổng quát của mặt phẳng}
+Định lý sau đây cho ta điều kiện cần và đủ để một điểm $M(x;y;z)$ nằm trên mặt phẳng $(P)$.
+\begin{dl}
+\begin{enumerate}
+	\item Trong không gian $Oxyz$, cho mặt phẳng $(P)$ đi qua điểm $M(x_0;y_0;z_0)$ và nhận $\vec{n}(A;B;C)$ làm \vc pháp tuyến. Khi đó tập hợp các điểm thuộc mặt phẳng $(P)$ thoả mãn:
+		$$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$$
+	\item Trong không gian $Oxyz$, tập hợp các điểm thoả mãn $$Ax+By+Cz+D=0,$$ với $A,B,C$ không đồng thời bằng $0$ là mặt phẳng nhận \vc $\vec{n}(A;B;C)$ làm \vc pháp tuyến.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{enumerate}
+	\item Giả sử điểm $A(x;y;z)\in(P)$, khi đó $\vt{MA}=(x-x_0;y-y_0;z-z_0)$.
+	Vì mặt phẳng $(P)$ nhận $\vec{n}$ làm \vc pháp tuyến, từ định nghĩa ta được
+	$$\vec{n}.\vt{MA}=0\Leftrightarrow A(x-x_0)+B(y-y_0)+C(z-z_0)=0.$$
+	\item Gọi $M(x_0;y_0;z_0)$ là điểm thoả mãn đẳng thức trên, khi đó
+	$$Ax_0+By_0+Cz_0+D=0\Leftrightarrow D=-Ax_0-By_0-Cz_0$$
+	Ta chứng minh rằng mặt phẳng $(P)$ qua $M$ nhận $\vec{n}$ làm \vc pháp tuyến có phương trình $$Ax+By+Cz+D=0$$
+	Thật vậy, từ (1), mặt phẳng $(P)$ qua $M$ nhận $\vec{n}$ làm \vc pháp tuyến thoả mãn
+	$$\begin{aligned}
+		&A(x-x_0)+B(y-y_0)+C(z-z_0)=0\\
+		\Leftrightarrow&Ax+By+Cz-Ax_0-By_0-Cz_0=0
+	\end{aligned}$$
+	Đặt $D=-Ax_0-By_0-Cz_0$, ta có điều cần chứng minh.
+\end{enumerate}
+Định lý được chứng minh.
+\end{proof}
+\begin{dn}
+Phương trình có dạng $Ax+By+Cz+D=0$ với $A,B,C$ không đồng thời bằng $0$ được gọi là \textit{phương trình tổng quát} của mặt phẳng.
+\end{dn}
+Từ Định lý 7.1.2, nếu mặt phẳng $(P)$ đi qua $M(x_0;y_0;z_0)$ và nhận $\vec{n}(A;B;C)$ làm \vc pháp tuyến thì phương trình tổng quát của $(P)$ có dạng
+$$A(x-x_0)+B(y-y_0)+C(z-z_0)=0.$$
+Ngược lại, nếu  mặt phẳng $(P)$ có phương trình tổng quát $Ax+By+Cz+D=0$ thì mặt phẳng $(P)$ nhận \vc $\vec{n}(A;B;C)$ làm một \vc pháp tuyến.
+
+Định lý sau xác định phương trình mặt phẳng đi qua ba điểm phân biệt lần lượt trên các trục toạ độ và khác gốc $O$. Phép chứng minh xem như bài tập.
+\begin{dl}
+\begin{minipage}{9cm}
+\vspace*{-1cm}Phương trình mặt phẳng đi qua ba điểm $A(a;0;0)$, $B(0;b;0)$, $C(0;0;c)$ với $abc\neq0$ có dạng
+$$\dfrac{x}{a}+\dfrac{y}{b}+\dfrac{z}{c}=1.$$
+\end{minipage}
+\begin{minipage}{5.5cm}
+\vspace*{-1cm}\hve{[scale=.7]\tkzDefPoints{0/0/O, 4/0/x, 0/3.5/z, -2/-1.5/y}
+	\coordinate (A) at($(O)!3/4!(x)$);
+	\coordinate (B) at($(O)!3/4!(y)$);
+	\coordinate (C) at($(O)!2.8/4!(z)$);
+	\fill[red!5](A)--(B)--(C)--(A);
+	\tkzDrawPolygon(A,B,C)
+	\tkzDrawSegments[dashed](O,A O,B O,C)
+	\tkzDrawSegments[arrows={-latex}](A,x B,y C,z)
+	\tkzLabelPoints[above right](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[below left](y)
+	\tkzLabelPoints[above](z)\tkzLabelPoints[above right=-2pt](A)
+	\tkzLabelPoints[above left](B)\tkzLabelPoints[left](C)}
+\end{minipage}
+\end{dl}
+\begin{dn}
+Phương trình trong Định lý 7.1.3 được gọi là \textit{phương trình đoạn chắn}.
+\end{dn}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Trong không gian $Oxyz$, cho ba điểm $A(1;3;-2),B(-1;-1;0)$ và $C(2;2;3)$. Viết phương trình mặt phẳng $(P)$ thoả mãn
+\begin{enumerate}
+	\item Qua $A$ và nhận $\vec{n}$ làm \vc pháp tuyến.
+	\item Qua $A$ và vuông góc với đường thẳng $AB$.
+	\item Qua $A$ và nhận cặp \vc $\vec{u}_1(-1;-1;0),\vec{u}_2(-2;0;-3)$ làm \vc chỉ phương.
+	\item Đi qua ba điểm $A,B,C$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Phương trình mặt phẳng $(P)$ qua $A(1;3;-2)$ và nhận $\vec{n}(1;2;3)$ làm \vc pháp tuyến có dạng:
+	$$(x-1)+2(y-3)+3(z+2)=0\Leftrightarrow x+2y+3z-1=0$$
+\item Ta có $\vt{AB}(-2;-4;2)$. Theo giả thiết, vì mặt phẳng $(P)$ qua $A$ và vuông góc với đường thẳng $AB$ nên $(P)$ nhận $\vt{AB}$ làm \vc pháp tuyến. Vậy phương trình mặt phẳng $(P)$ qua $A$ và nhận $\vt{AB}$ làm \vc pháp tuyến có dạng:
+	$$\begin{aligned}
+		-2(x-1)-4(y-3)+2(z+2)=0\Leftrightarrow x+2y-z-9=0.
+	\end{aligned}$$
+\item Vì $(P)$ nhận $\vec{u}_1,\vec{u}_2$ làm \vc chỉ phương nên \vc pháp tuyến có dạng
+	$$\vec{n}=\left[\vec{u}_1,\vec{u}_2\right]
+	=\left(\begin{vmatrix}-1&0\\0&-3\end{vmatrix},~
+	-\begin{vmatrix}-1&0\\-2&-3\end{vmatrix},~
+	\begin{vmatrix}-1&-1\\-2&0\end{vmatrix}\right)
+	=(3;-3;-2).$$
+	Phương trình mặt phẳng $(P)$ qua $A$ và nhận $\vec{n}$ làm \vc pháp tuyến có dạng
+	$$\begin{aligned}
+		3(x-1)-3(y-3)-2(z+2)=0\Leftrightarrow3x-3y-2z+2=0.
+	\end{aligned}$$
+\item Ta có $\vt{AB}(-2;-4;2),\vt{AC}(1;-1;5)$. Vì mặt phẳng $(P)$ qua $A,B,C$ nên $(P)$ nhận $\vt{AB},\vt{AC}$ làm \vc chỉ phương, do đó
+	$$\vec{n}=\left[\vt{AB},\vt{AC}\right]
+	=\left(\begin{vmatrix}-4&2\\-1&5\end{vmatrix},~
+	-\begin{vmatrix}-2&2\\1&5\end{vmatrix},~
+	\begin{vmatrix}-2&-4\\1&-1\end{vmatrix}\right)
+	=(-18;12;6).$$
+	Phương trình mặt phẳng $(P)$ qua $A$ và nhận $\vec{n}$ làm \vc pháp tuyến có dạng
+	$$\begin{aligned}
+		3(x-1)-2(y-3)-(z+2)=0\Leftrightarrow3x-2y-z+1=0.\vspace*{-.5cm}
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+	Trong không gian, cho điểm $G(1;4;3)$. Viết phương
+	
+\noindent\begin{minipage}{8.65cm}
+\vspace*{-2cm}trình mặt phẳng $(P)$ cắt các trục toạ độ lần lượt tại $A,B,C$ sao cho tứ diện $OABC$ nhận $G$ làm trọng tâm.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.7]\tkzDefPoints{0/0/O, 4/0/x, 0/3.5/z, -2/-1.5/y, 0.2/1/G}
+	\coordinate (A) at($(O)!3/4!(x)$);
+	\coordinate (B) at($(O)!3/4!(y)$);
+	\coordinate (C) at($(O)!2.8/4!(z)$);
+	\fill[red!5](A)--(B)--(C)--(A);
+	\tkzDrawPolygon(A,B,C)
+	\tkzDrawSegments[dashed](O,A O,B O,C G,A G,B G,C G,O)
+	\tkzDrawSegments[arrows={-latex}](A,x B,y C,z)
+	\tkzLabelPoints[left](O)\tkzLabelPoints[above right](G)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[below left](y)
+	\tkzLabelPoints[above](z)\tkzLabelPoints[above right=-2pt](A)
+	\tkzLabelPoints[above left](B)\tkzLabelPoints[left](C)
+	\tkzDrawPoints[size=2pt,black](A,B,C,G)}
+\end{minipage}
+\end{bt}
+\loigiai{Gọi $A(a;0;0),B(0;b;0),C(0;0;c)$ là ba điểm mà mặt phẳng $(P)$ cắt các trục toạ độ.
+	Theo giả thiết, vì tứ diện $OABC$ nhận $G(1;4;3)$ làm trọng tâm nên
+	$$\he{x_G=\dfrac{x_A+x_B+x_C+x_O}{4}\\[5pt]y_G=\dfrac{y_A+y_B+y_C+y_O}{4}\\[5pt]z_G=\dfrac{z_A+z_B+z_C+z_O}{4}}
+	\Leftrightarrow\he{a=4\\b=16\\c=12.}$$
+	Vậy phương trình mặt phẳng $(P)$ đi qua $A,B,C$ có dạng $$\dfrac{x}{4}+\dfrac{y}{16}+\dfrac{z}{12}=1\Leftrightarrow12x+3y+4z-48=0.\vs$$}
+\begin{bt}
+	Trong không gian, cho hai điểm $A(1;2;-4)$ và $B(-1;2;2)$. Viết phương trình mặt phẳng trung trực của đoạn $AB$.
+\end{bt}
+\loigiai{Toạ độ trung điểm $I$ của $AB$ có dạng $I(0;2;-1)$.
+	Mặt phẳng trung trực của $AB$ đi qua điểm $I$ và nhận \vc $\vt{AB}=(-2;0;6)$ làm \vc pháp tuyến có dạng
+	$$-2x+6(z+1)=0\Leftrightarrow x-3z-3=0.$$}
+\begin{bt}
+	Trong không gian, cho ba điểm $A(1;2;-1),B(-1;6;5),C(2;0;-1)$. Viết phương trình mặt phẳng $(P)$ đi qua $AB$ và song song với đường thẳng $OC$.
+\end{bt}
+\loigiai{Ta có $\vt{OC}=(2;0;-1),\vt{AB}=(-2;4;6)$. Theo giả thiết, mặt phẳng $(P)$ đi qua $AB$ và song song với đường thẳng $OC$ nên $(P)$ nhận cặp \vc $\vt{OC},\vt{AB}$ làm \vc chỉ phương. Vậy vectơ pháp tuyến của mặt phẳng $(P)$ xác định bởi
+	$$\vec{n}
+	=\left(\begin{vmatrix}0&-1\\4&6\end{vmatrix},~
+	-\begin{vmatrix}2&-1\\-2&6\end{vmatrix},~
+	\begin{vmatrix}2&0\\-2&4\end{vmatrix}\right)
+	=\left[\vt{OC},\vt{AB}\right]=(4;-10;8)=(2;-5;4).$$
+Phương trình mặt phẳng $(P)$ qua $A$ và nhận $\vec{n}$ làm \vc pháp tuyến có dạng
+$$2(x-1)-5(y-2)+4(z+1)=0\Leftrightarrow2x-5y+4z+12=0.$$}
+\begin{bt}
+Khối rubik được gắn với hệ toạ độ $Oxyz$ có đơn vị  
+
+\noindent\begin{minipage}{8.6cm}
+\vspace*{-1.5cm}bằng độ dài cạnh của hình lập phương nhỏ (hình vẽ). Xét 4 điểm $A(3;0;0),B(0;3;0),C(0;0;2)$ và $D(3k;3k;2k)$ với $k>0$ đồng phẳng. Xác định toạ độ điểm $D$
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.8, yscale=.9]\tkzDefPoints{0/0/A, 2.25/1/B, 4/0/C, 1.75/-1/D}
+	\foreach \x in {A,B,C,D}{\coordinate(\x') at($(\x)+(0,3)$);}
+	\coordinate(D1) at($(D)+(0,2)$);
+	\fill[red!10] (A)--(A')--(D')--(D)--cycle;
+	\fill[red!5] (C)--(C')--(D')--(D)--cycle;
+	\fill[red!20] (A')--(B')--(C')--(D')--cycle;
+	\foreach \x/\y/\z in {A/D/1, A/D/2}{\draw ($(\x)!\z/3!(\y)$)--($($(\x)!\z/3!(\y)$)+(0,3)$)--($($(\x)!\z/3!(\y)$)+(0,3)+(2.25,1)$);}
+	\foreach \x/\y/\z in {C/D/1, C/D/2}{\draw ($(\x)!\z/3!(\y)$)--($($(\x)!\z/3!(\y)$)+(0,3)$)--($($(\x)!\z/3!(\y)$)+(0,3)+(-1.75,1)$);}
+	\foreach \x/\y/\z in {A/A'/1, A/A'/2}{\draw ($(\x)!\z/3!(\y)$)--($($(\x)!\z/3!(\y)$)+(1.75,-1)$)--($($(\x)!\z/3!(\y)$)+(1.75,1)+(2.25,-1)$);}
+	\tkzDrawSegments(C,D D,A A,A' D,D' C,C' A',B' B',C' C',D' D',A')
+	\draw[-latex] (A)--($(D)!1.5/1!(A)$)node[above left]{\footnotesize$y$};
+	\draw[-latex] (C)--($(D)!1.4/1!(C)$)node[above right]{\footnotesize$x$};
+	\draw[-latex] (D')--($(D)!1.7/1!(D')$)node[above]{\footnotesize$z$};
+	\tkzDrawPoints[size=2pt,black](A,C,D1)
+	\node[below] at(A) {\footnotesize$B$};\node[below] at(C) {\footnotesize$A$};
+	\node[below] at(D) {\footnotesize$O$};\node[above right] at(D1) {\footnotesize$C$};}
+\end{minipage}
+\end{bt}
+\loigiai{Phương trình mặt phẳng đi qua ba điểm $A(3;0;0),B(0;3;0),C(0;0;2)$ có dạng
+$$\dfrac{x}{3}+\dfrac{y}{3}+\dfrac{z}{2}=1\Leftrightarrow2x+2y+3z-6=0.$$
+Theo giả thiết, vì 4 điểm $A,B,C,D$ đồng phẳng nên điểm $D$ nằm trên mặt phẳng $(ABC)$, hay
+$$2.3k+2.3k+3.2k-6=0\Leftrightarrow k=\dfrac{1}{3}\Rightarrow D\left(1;1;\dfrac{2}{3}\right).$$}\vspace*{.25cm}
+\begin{bt}
+Một sân vận động được xây dựng theo mô hình là 
+
+\noindent\begin{minipage}{8.5cm}
+hình chóp cụt $OAGD.BCFE$ có hai đáy song song với nhau. Mặt sân $OAGD$ là hình chữ nhật và được gắn hệ trục $Oxyz$ như hình bên, với mỗi đơn vị ứng với một mét. mặt sân $OAGD$ có chiều dài $OA=100$ m, chiều rộng $OD=60$ m và toạ độ điểm $B(10;10;8)$. Hãy xác định phương trình tổng quát mặt phẳng $(OACB)$.
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.85]\tkzDefPoints{0/0/D, 1.5/-1/O, 4/1/G, 5.5/0/A}
+	\tkzInterLL(D,A)(O,G)\tkzGetPoint{x}
+	\coordinate(S) at($(x)+(0,4)$);
+	\coordinate(E) at($(S)!2/3!(D)$);
+	\coordinate(F) at($(S)!2/3!(G)$);
+	\coordinate(C) at($(S)!2/3!(A)$);
+	\coordinate(B) at($(S)!2/3!(O)$);
+	\fill[red!20] (D)--(E)--(F)--(C)--(A)--(G)--cycle;
+	\fill[red!10] (D)--(G)--(A)--(O)--cycle;
+	\tkzDrawSegments[line width=.4pt](E,D B,O C,A O,D O,A E,B B,C C,F F,E)
+	\tkzDrawSegments[dashed,line width=.4pt](F,G G,A D,G)
+	\draw[-latex,line width=.4pt] (A)--($(O)!3.5/3!(A)$)node[above right]{\footnotesize$x$};
+	\draw[-latex,line width=.4pt] (D)--($(O)!4/3!(D)$)node[above left]{\footnotesize$y$};
+	\draw[-latex,line width=.4pt] (O)--($(O)+(0,3)$)node[above]{\footnotesize$z$};
+	\tkzLabelPoints(O)\tkzLabelPoints(A)
+	\tkzLabelPoints(G)\tkzLabelPoints[below left](D)
+	\tkzLabelPoints[above left](E)\tkzLabelPoints[above](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[above](F)
+	\tkzDrawPoints[size=2pt,black](O,A,C,B,F,E,D,G)}
+\end{minipage}
+\end{bt}
+\loigiai{Từ giả thiết, ta xác định được toạ độ $O(0;0;0),A(100;0;0);D(0;60;0)$. Mặt phẳng $(OBCA)$ nhận \vc $\vt{OB}=(10;10;8),\vt{OA}=(100;0;0)$ làm \vc chỉ phương, do đó \vc pháp tuyến của mặt phẳng $(OBCA)$ xác định bởi
+$$\vec{n}=\left[\vt{OA};\vt{OB}\right]
+	=\left(\begin{vmatrix}10&8\\0&0\end{vmatrix},~
+	-\begin{vmatrix}10&8\\100&0\end{vmatrix},~
+	\begin{vmatrix}10&10\\100&0\end{vmatrix}\right)=(0;800;-1000)=(0;4;-5).$$
+Phương trình tổng quát của mặt phẳng $(OACB)$ đi qua $O(0;0;0)$ và nhận \vc $\vec{n}$ làm \vc pháp tuyến có dạng
+$$4x-5y=0.$$}
+\hetdoan
+\btap
+\luidong\cau{Viết phương trình mặt phẳng $(Oxy),(Oyz),(Oxz)$.}
+\cau{Trong không gian $Oxy$, cho điểm $M(1;-2;3)$. Viết phương trình mặt phẳng $(P)$ qua $M$ và
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Nhận \vc $\vec{n}(1;-2;3)$ làm \vc pháp tuyến.
+	\item Vuông góc với đường thẳng $AB$ trong đó $A(-1;2;1)$ và $B(1;3;2)$.
+	\item Nhận cặp \vc $\vec{u}_1(1;-1;-1),\vec{u}_2(1;-1;-2)$ làm \vc chỉ phương.
+\end{enumerate}}
+\cau{Trong không gian, cho ba điểm $A(0;1;2),B(2;-2;1)$ và $C(-2;-1;0)$. Viết phương trình mặt phẳng $(P)$ đi qua ba điểm $A,B,C$.}
+\newcolumn\luidong\cau{Trong không gian, cho điểm $M(1;2;3)$ có hình chiếu xuống các trục toạ độ lần lượt là $M_1,M_2,M_3$. Viết phương trình mặt phẳng $(P)$ đi qua ba điểm $M_1,M_2,M_3$.}
+\cau{Trong không gian, cho điểm $M(2;1;-3)$. Viết phương trình mặt phẳng $(P)$ qua $M$ và cắt các trục toạ độ tại $A,B,C$ sao cho $M$ là trọng tâm tam giác $ABC$.}
+\cau{Trong không gian, cho điểm $M(1;2;3)$. Viết phương trình mặt phẳng $(P)$ qua $M$ và cắt các trục toạ độ tại $A,B,C$ sao cho $M$ là trực tâm tam giác $ABC$.}
+\cau{Trong không gian, cho ba điểm $A(2;3;5),B(3;2;4)$ và $C(4;1;2)$. Lập phương trình mặt phẳng $(P)$ đi qua $AB$ và song song với đường thẳng $OC$.}
+\cau{Trong một trò chơi mô phỏng bắn súng, một người chơi đặt điểm ngắm tại điểm $O$ là giao điểm của $AC$ và $BD$ trong căn phòng hình hộp chữ nhật $ABCD.A'B'C'D'$ có kích thước $AB=15$ m, $AD=20$ m, $AA'=25$ m. Xét hệ toạ độ $Oxyz$ với tâm trùng với $A$, trục $Ox$ nằm trên $AB$, trục $Oy$ nằm trên $AD$ và trục $Oz$ nằm trên $AA'$. Xác định phương trình mặt phẳng $(CB'D')$.}
+\cau{Trong một khung lưới ô vuông gồm các hình lập phương, người ta đưa ra một cách kiểm tra bốn nút lưới (đỉnh hình lập phương) bất kì có đồng phẳng hay không bằng cách gắn hệ trục toạ độ $Oxyz$ vào khung lưới ô vuông và lập phương trình mặt phẳng đi qua ba nút lưới trong bốn nút lưới đã cho. Giả sử ba nút lưới với toạ độ lần lượt $(1;1;10),(4;3;1)$ và $(3;2;5)$. Lập phương trình mặt phẳng đi qua ba nút đó.}
+\cau{Do có ánh kim loại và màu vàng óng, pyrit FeS$_2$ còn được gọi là vàng găm. Thường gặp dưới dạng lập phương hoặc bát diện hoàn hảo, đôi khi nhiều tinh thể dính liền nhau. Thỉnh thoảng cũng thấy các khối lập phương pyrit bị mất một góc, tạo thành một hình chóp tam giác đều. Xét một khối lập phương pyrit cạnh 3 cm, bị mất một góc dưới dạng hình chóp tam giác đều có các cạnh bên dài 1 cm.
+\hve{[scale=.8]\tkzDefPoints{0/0/A, 3/0/B, -1/-1/D, 2/-1/C}
+	\foreach \x in {A,B,C,D}{\coordinate(\x') at ($(\x)+(0,3)$);}
+	\coordinate (M) at ($(D')!2/3!(C')$);
+	\coordinate (N) at ($(B')!2/3!(C')$);
+	\coordinate (P) at ($(C)!2/3!(C')$);
+	\fill[red!10] (A')--(B')--(B)--(C)--(D)--(D')--cycle;
+	\fill[red!20] (M)--(N)--(P)--cycle;
+	\tkzDrawSegments[dashed](A,A' A,D A,B)
+	\tkzDrawSegments(A',B' B',N N,M M,D' D',A' D',D C,P B',B B,C C,D M,P P,N)
+	\node[below left] at(P) {\footnotesize$C$};
+	\node[above left] at(M) {\footnotesize$A$};
+	\node[below right] at(N) {\footnotesize$B$};
+	\draw[-latex] (B)--(4,0)node[right]{\footnotesize$x$};
+	\draw[-latex] (A')--(0,4)node[above]{\footnotesize$z$};
+	\draw[-latex] (D)--($(A)!5/3!(D)$)node[below left]{\footnotesize$y$};}}
+\cau{ Hình ảnh bên minh hoạ một cánh cửa hình chữ nhật có chiều rộng 1 m và chiều cao 2 m khi đang mở. Chọn hệ toạ độ như hình vẽ, biết cánh cửa tạo với bức tường một góc $30^\circ$, bờ tường vuông góc với mặt sàn.\vspace*{-.25cm}
+\hve{[scale=.45]\tkzDefPoints{3/2/A,-5/-2/B,-5/-1.5/C,0.6/0.8/D,1/10.5/E,-3/8.5/F,0.6/9.8/G,-3/-0.5/H,1/1.5/I,3/2.5/J,-2.6/8.2/K, -2.6/-.8/L, -1.5/-2/b, -1.7/-1.9/c, -1.7/7.1/d, -1.5/7/e, .16/9.58/f}
+	\fill[brown!60!white] (B)--(C)--(H)--(F)--(E)--(I)--(J)--(A)--(D)--(G)--(K)--(L)--cycle;
+	\fill[brown!60!white] (D)--(b)--(e)--(G)--cycle;
+	\fill[brown!30!white] (G)--(f)--(d)--(c)--(b)--(e)--cycle;
+	\draw (D)--(b)--(e)--(G)--cycle;
+	\draw (f)--(d)--(c)--(b);
+	%	\tkzDrawPoints[size=2pt](A,B,C,D,E,F,G,H,I,J,K,L,b,c,d,e,f)
+	%	\tkzLabelPoints(A,B,C,D,E,F,G,H,I,J,K,L,b,c,d,e,f)
+	\tkzDrawSegments(C,B C,H H,L L,B H,F F,K K,L F,E E,G G,D D,A A,J J,I I,D I,E K,G)
+	\draw[fill=white, rotate around={-5:(-1,4)}] (-1,4) ellipse (.12cm and .4cm);
+	\draw[fill=white, rotate around={-5:(-.8,3.9)}] (-.8,3.95) ellipse (.2cm and .2cm);
+	\tkzDrawArc(D,L)(c)
+	\tkzLabelAngle[pos=4](L,D,c){\footnotesize$30^\circ$}
+	\draw[-latex] (A)--($(D)!1.5/1!(A)$)node[above right]{\footnotesize$y$};
+	\draw[-latex] (G)--($(D)!1.2/1!(G)$)node[above]{\footnotesize$z$};
+	\draw[-latex] (D)--(1.5,-.29)node[below right]{\footnotesize$x$};}
+Bỏ qua bề dày cánh cửa, xác định phương trình mặt phẳng cánh cửa.}\hfill
+\hetbt
+%===============================================================
+%===============================================================
+%===============================================================
+\section{Vị trí tương đối giữa hai mặt phẳng}
+\bddoan
+\subsection{Vị trí tương đối giữa hai mặt phẳng}
+Trong không gian $Oxyz$, cho hai mặt phẳng có phương trình lần lượt $(P):A_1x+B_1y+C_1z+D_1=0$ và $(Q):A_2x+B_2y+C_2z+D_2=0$. Gọi $\vec{n}_1(A_1,B_1,C_1),\vec{n}_2(A_2,B_2,C_2)$ lần lượt là \vc pháp tuyến của $(P)$ và $(Q)$, khi đó
+\begin{enumerate}	
+	\item Mặt phẳng $(P)$ song song $(Q)$ khi $\he{\vec{n}_1=k\vec{n}_2\\D_1\neq kD_2}$ với $k\in\R$.\\
+	Nếu $A_2B_2C_2D_2\neq0$ thì $(P)$ song song $(Q)$ khi và chỉ khi $$\dfrac{A_1}{A_2}=\dfrac{B_1}{B_2}=\dfrac{C_1}{C_2}\neq\dfrac{D_1}{D_2}.$$
+	\item Mặt phẳng $(P)$ trùng $(Q)$ khi $\he{\vec{n}_1=k\vec{n}_2\\D_1=kD_2}$ với $k\in\R$.\\
+	Nếu $A_2B_2C_2D_2\neq0$ thì $(P)$ song song $(Q)$ khi và chỉ khi $$\dfrac{A_1}{A_2}=\dfrac{B_1}{B_2}=\dfrac{C_1}{C_2}=\dfrac{D_1}{D_2}.$$
+	\item Mặt phẳng $(P)$ cắt $(Q)$ khi và chỉ khi $\vec{n}_1\neq k\vec{n}_2$ với $k\in\R.$
+	Đặc biệt $(P)\perp(Q)$ khi và chỉ khi $$\vec{n}_1.\vec{n}_2=0\Leftrightarrow A_1A_2+B_1B_2+C_1C_2=0.$$
+\end{enumerate}
+\subsection{Khoảng cách từ một điểm đến một mặt phẳng}
+Định lý sau cho ta công thức xác định khoảng cách từ một điểm đến một mặt phẳng.
+\begin{dl}
+	Tong không gian $Oxyz$, cho mặt phẳng $(P):Ax+By+Cz+D=0$ và điểm $M(x_0;y_0;z_0)$. Khi đó khoảng cách $d\left(M,(P)\right)$ từ điểm $M$ đến mặt phẳng $(P)$ xác định theo
+	$$d\left(M,(P)\right)=\dfrac{\left|Ax_0+By_0+Cz_0+D\right|}{\sqrt{A^2+B^2+C^2}}.$$
+\end{dl}
+\begin{proof}
+Gọi $M'(x;y;z)$ là hình chiếu của $M$ lên $(P)$,\\[5pt]
+\begin{minipage}{10cm}
+khi đó $d\left(M,(P)\right)=MM'$. Mặt khác, vì $MM'\perp(P)$ nên tồn tại $k\in\R$ sao cho
+$$\begin{aligned}
+	\vt{MM'}=k\vec{n}\Rightarrow d\left(M,(P)\right)=MM'
+	&=\left|\vt{MM'}\right|\\&=|k|\sqrt{A^2+B^2+C^2}.
+\end{aligned}$$
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0/A, 4/0/B, 3/-1.5/C, -1/-1.5/D, 2.5/-0.8/x, 2.5/1/n, 1/2/M, 1/-0.8/M'}
+	\tkzDrawPolygon(A,B,C,D)
+	\tkzDrawSegments[arrows={-latex}](x,n)
+	\tkzDrawSegments[dashed,\maudt](M,M')
+	\tkzMarkAngle[size=.8](C,D,A)
+	\tkzLabelAngle[pos=.5](C,D,A){$P$}
+	\tkzDrawPoints[size=3pt, black](M)
+	\node[right]at(n){$\vec{n}$};
+	\tkzLabelPoints[above](M)\tkzLabelPoints(M')
+	\tkzMarkRightAngle[size=.25](M,M',A)}
+\end{minipage}
+
+\noindent Lại có $$\begin{aligned}[t]
+	\vt{MM'}=k\vec{n}&\Leftrightarrow
+	\he{x-x_0=kA\\y-y_0=kB\\z-z_0=kC}\Leftrightarrow
+	\he{x=x_0+kA\\y=y_0+kB\\z=z_0+kC.}
+\end{aligned}$$
+Vậy $M'(x_0+kA;y_0+kB;z_0+kC)$. Vì điểm $M'$ là hình chiếu của $M$ lên $(P)$ nên $M'\in(P)$, do đó
+$$\begin{aligned}
+	&A(x_0+kA)+B(y_0+kB)+C(z_0+kC)+D=0\\
+	\Leftrightarrow~&k(A^2+B^2+C^2)+Ax_0+By_0+C_0+D=0\\
+	\Leftrightarrow~&k=-\dfrac{Ax_0+By_0+C_0+D}{A^2+B^2+C^2}.
+\end{aligned}$$
+Vậy $$d\left(M,(P)\right)=|k|\sqrt{A^2+B^2+C^2}=\dfrac{\left|Ax_0+By_0+Cz_0+D\right|}{\sqrt{A^2+B^2+C^2}}.$$
+\end{proof}
+\begin{hqua}
+	Trong không gian $Oxyz$, cho hai mặt phẳng song song $(P),(Q)$. Khi đó khoảng cách giữa hai mặt phẳng $(P),(Q)$, ký hiệu $d\left((P),(Q)\right)$, xác định bởi
+	$$d\left((P),(Q)\right)=d\left(M,(P)\right)=d\left(N,(Q)\right),$$
+	trong đó $M\in (Q)$ và $N\in (P)$. Nếu mặt phẳng $(P)$ cắt hoặc trùng $(Q)$, ta quy ước $d\left((P),(Q)\right)=0$.
+\end{hqua}
+\subsection{Góc giữa hai mặt phẳng}
+Định lý sau đây cho ta công thức xác định góc giữa hai mặt phẳng trong không gian. Phép chứng minh xem như bài tập.
+\begin{dl}
+	Cho hai mặt phẳng $(P):A_1x+B_1y+C_1z+D_1=0$ và $(Q):A_2x+B_2y+C_2z+D_2=0$. Khi đó góc giữa hai mặt phẳng $(P),(Q)$, ký hiệu $\left((P),(Q)\right)$ xác định bởi 
+	$$\cos\left((P),(Q)\right)=\left|\cos(\vec{n}_1,\vec{n}_2)\right|
+	=\dfrac{|\vec{n}_1.\vec{n}_2|}{|\vec{n}_1|.|\vec{n}_2|}
+	=\dfrac{|A_1A_2+B_1B_2+C_1C_2|}{\sqrt{A_1^2+B_1^2+C_1^2}\sqrt{A_2^2+B_2^2+C_2^2}}.$$
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định vị trí tương đối giữa hai mặt phẳng $(P)$ và $(Q)$ dưới đây:
+\begin{enumerate}
+	\item $(P):2x+y-z+1=0$ và $(Q):4x+2y-2z+1=0$.
+	\item $(P):x+y-3z=0$ và $(Q):-3x-3y+9z=0$.
+	\item $(P):x-y+z+1=0$ và $(Q):x-y-2z+3=0$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Nhận thấy $$\dfrac{2}{4}=\dfrac{1}{2}=\dfrac{-1}{-2}\neq\dfrac{1}{1},$$ do đó hai mặt phẳng $(P)$ và $(Q)$ song song nhau.
+	\item  Mặt phẳng $(P)$ và $(Q)$ có \vc pháp tuyến lần lượt là $\vec{n}_1(1;1;-3)$ và $\vec{n}_2(-3;-3;9)$. Thấy rằng $$\he{\vec{n_2}=-3\vec{n}_1\\D_1=D_2=0,}$$ do đó hai mặt phẳng $(P)$ và $(Q)$ trùng nhau.
+	\item Mặt phẳng $(P)$ và $(Q)$ có \vc pháp tuyến lần lượt là $\vec{n}_1(1;-1;1)$ và $\vec{n}_2(1;-1;-2)$. Nhận thấy hai \vc $\vec{n}_1,\vec{n}_2$ không cùng phương, do đó hai mặt phẳng $(P)$ và $(Q)$ cắt nhau. Hơn nữa $$\vec{n}_1.\vec{n}_2=1.1+(-1).(-1)+1.-2=0,$$ do đó hai mặt phẳng $(P)$ và $(Q)$ vuông góc nhau.
+\end{enumerate}}
+\begin{bt}
+Trong không gian, cho hai mặt phẳng $(P):x+y-z+1=0$ và $(Q):x+y-z-5=0$.\\[-12pt]
+\begin{enumerate}
+	\item Xác định khoảng cách từ điểm $M(1;2;2)$ đến mặt phẳng $(P)$.\\[-12pt]
+	\item Xác định khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$.\\[-12pt]
+	\item Xác định toạ độ điểm $N$ thuộc trục $Oz$ và cách đều hai mặt phẳng $(P)$ và $(Q)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Khoảng cách từ $M(1;2;2)$ đến mặt phẳng $(P)$ là
+	$$d\left(M,(P)\right)=\dfrac{|1+2-2+1|}{\sqrt{1^2+1^2+(-1)^2}}=\dfrac{2\sqrt{3}}{3}.$$
+\item Xét điểm $A(0;0;1)$ thuộc mặt phẳng $(P)$, khi đó
+	$$d\left((P),(Q)\right)=d\left(A,(Q)\right)=\dfrac{|0+0-1-5|}{\sqrt{1^2+1^2+(-1)^2}}=2\sqrt{3}.$$
+\item Gọi toạ độ điểm $N\in Oy$ có dạng $N(0;y;0)$. Theo giả thiết, $N$ cách đều $(P)$ và $(Q)$ khi và chỉ khi
+	$$\begin{aligned}
+		d\left(N,(P)\right)=d\left(N,(Q)\right)
+		&\Leftrightarrow\dfrac{|y+1|}{\sqrt{3}}=\dfrac{|y-5|}{\sqrt{3}}\\
+		&\Leftrightarrow|y+1|=|y-5|\Leftrightarrow y=2\Rightarrow N(0;2;0).
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+	Cho mặt phẳng $(P):x-2y+2z-5=0$ và mặt phẳng $(Q):x+(2m-1)z+7=0$ với $m$  là tham số thực.
+	\begin{enumerate}
+		\item Với $m=1$, hãy các định góc giữa hai mặt phẳng $(P)$ và $(Q)$. 
+		\item Với giá trị nào của tham số $m$ thì góc giữa $(P)$ và $(Q)$ bằng $45^o$.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Với $m=1$, khi đó $(Q):x+z+7=0$. Mặt phẳng $(P)$ và $(Q)$ có \vc pháp tuyến lần lượt là $\vec{n}_{(P)}=(1;-2;2),\vec{n}_{(Q)}=(1;0;1)$. Góc giữa $(P)$ và $(Q)$ xác định bởi
+	$$\cos\left((P),(Q)\right)=\left|\cos(\vec{n}_{(P)},\vec{n}_{(Q)})\right|
+	=\dfrac{\left|\vec{n}_{(P)}.\vec{n}_{(Q)}\right|}{\left|\vec{n}_{(P)}\right|\left|\vec{n}_{(Q)}\right|}
+	=\dfrac{\sqrt{2}}{2}\Rightarrow\left((P),(Q)\right)=45^o.$$
+	\item Mặt phẳng $(P)$ và $(Q)$ có \vc pháp tuyến lần lượt là $\vec{n}_{(P)}=(1;-2;2),\vec{n}_{(Q)}=(1;0;2m-1)$. Theo giả thiết, để góc giữa hai mặt phẳng là $45^o$ khi và chỉ khi
+	$$\begin{aligned}
+		\cos\left((P),(Q)\right)=\cos45^o
+		&\Leftrightarrow\left|\cos(\vec{n}_{(P)},\vec{n}_{(Q)})\right|=\dfrac{\sqrt{2}}{2}\\
+		&\Leftrightarrow\dfrac{|4m-1|}{3\sqrt{4m^2-4m+2}}=\dfrac{\sqrt{2}}{2}\\
+		&\Leftrightarrow2|4m-1|=3\sqrt{8m^2-8m+4}\\
+		&\Leftrightarrow4(16m^2-8m+1)=9(8m^2-8m+4)\Leftrightarrow\hoac{m=1\\m=4.}
+	\end{aligned}$$
+\end{enumerate}}
+\begin{bt}
+	Trong không gian, cho điểm $A(2;-1;2)$ và mặt phẳng $(P):2x-y+3z+2=0$. Viết phương trình mặt phẳng $(Q)$ qua $A$ và song song với mặt phẳng $(P)$.
+\end{bt}
+\loigiai{Mặt phẳng $(P)$ có \vc pháp tuyến $\vec{n}_{(P)}=(2;-1;3)$.
+	Theo giả thiết, vì mặt phẳng $(Q)$ song song mặt phẳng $(P)$ nên $\vec{n}_{(Q)}=\vec{n}_{(P)}=(2;-1;3)$.
+	Phương trình mặt phẳng $(Q)$ qua $A$ và nhận $\vec{n}_{(Q)}$ làm \vc pháp tuyến có dạng
+	$$\begin{aligned}
+		&2(x-2)-(y+1)+2(z-3)=0\Leftrightarrow2x-y+2z-11=0.
+	\end{aligned}$$}
+\begin{bt}
+	Trong không gian, cho điểm $A(1;2;-1), B(-1;0;1)$ và mặt phẳng $(P):x+2y-z+1=0$. Viết phương trình mặt phẳng $(Q)$ qua $A,B$ và vuông góc với mặt phẳng $(P)$.
+\end{bt}
+\loigiai{Ta có $\vt{AB}=(-2;-2;2)$ và $\vec{n}_{(P)}=(1;2;-1)$.\\[5pt]
+\begin{minipage}{9cm}
+	Theo giả thiết mặt phẳng $(Q)$ đi qua $A,B$ và vuông góc với $(P)$, do đó mặt phẳng $(Q)$ nhận $\vt{AB}$ và $\vec{n}_{(P)}$ làm \vc chỉ phương, hay	vectơ pháp tuyến của mặt phẳng $(Q)$ xác định bởi
+	$$\vec{n}=\left[\vt{AB},\vec{n}_{(P)}\right]=(-2;0;-2).$$
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.9]\tkzDefPoints{0/0.3/a, 4/0.3/b, 3/-1/c, -1/-1/d, 2/-1.8/e, 2/2/f, 0.5/1.4/g, 0.5/-2.4/h, 3/-0.3/B, 1.8/-0.6/A}
+	\tkzInterLL(e,f)(a,b)\tkzGetPoint{b1}
+	\tkzInterLL(g,h)(a,b)\tkzGetPoint{a1}
+	\tkzInterLL(e,f)(c,d)\tkzGetPoint{c1}
+	\tkzInterLL(g,h)(c,d)\tkzGetPoint{d1}
+	\tkzDrawSegments(a,d d,c c,b b,b1 a1,a g,h h,e e,c1 b1,f f,g)
+	\tkzDrawSegments[dashed](a1,b1 c1,b1)
+	\draw[arrows={-latex},\maudt,line width=.5pt] (1.4,0.8)--(2.4,0.8) node[right]{$\vec{n}_{(P)}$};
+	\tkzDrawPoints[size=1pt](A,B)
+	\tkzDrawSegments[arrows={-latex},\maudt,line width=.5pt](A,B)
+	\tkzLabelPoints[left](A)\tkzLabelPoints[right](B)
+	\tkzMarkAngles[size=.8](c,d,a)	
+	\tkzMarkAngles[size=.7](e,h,g)
+	\tkzLabelAngle[pos=.55](c,d,a){$Q$}
+	\tkzLabelAngle[pos=.45](e,h,g){$P$}}
+\end{minipage}
+
+\noindent Phương trình mặt phẳng $(Q)$ qua $A$ và nhận \vc $\vec{n}$ làm \vc pháp tuyến có dạng
+$$-2(x-1)-2(z+1)=0\Leftrightarrow x+z=0$$}
+\begin{bt}
+	Trong không gian, cho điểm $M(1;0;3)$ và mặt phẳng $(P):x+2y+z-10=0$. Lập phương trình mặt phẳng $(Q)$ song song với $(P)$ và cách $M$ một khoảng bằng $\sqrt{6}$.
+\end{bt}
+\loigiai{Theo giả thiết, vì $(Q)$ song song với $(P)$ nên phương trình mặt phẳng $(Q)$ có dạng
+	$$x+2y+z+d=0~\text{với}~d\neq-10.$$
+Mặt khác, vì điểm $M$ cách $(Q)$ một khoảng $\sqrt{6}$ nên 
+	$$d\left(M,(Q)\right)=\sqrt{6}\Leftrightarrow\dfrac{|4+d|}{\sqrt{6}}=\sqrt{6}\Leftrightarrow|4+d|=6\Leftrightarrow\hoac{d=2\\d=10.}$$
+Kết hợp điều kiện $d\neq 10$ ta được $d=2$, hay mặt phẳng $(Q):x+2y+z+2=0$.}
+\begin{bt}
+Trong không gian $Oxyz$ (đơn vị trên mỗi trục tọa độ
+
+\noindent\begin{minipage}{9cm}
+là mét), một ngôi nhà như hình vẽ bên có sàn nhà nằm ngang trên mặt phẳng $(\alpha):2x+y-3z+18=0$. Hai mái nhà lần lượt nằm trên các mặt phẳng $(P): x-y=0$, $(Q): x+y-2z=0$. Hỏi chiều cao của ngôi nhà tính từ sàn nhà đến nóc nhà (điểm cao nhất của mái nhà) là bao nhiêu?
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{\node[centered] at(-3,2) {\includegraphics[scale=.11]{house}};}
+\end{minipage}
+\end{bt}
+\loigiai{Điểm cao nhất của ngôi nhà là điểm nằm trên giao tuyến giữa $(P)$ và $(Q)$, tức toạ độ thoả mãn hệ phương trình
+$$\he{x-y=0\\x+y-2z=0}.$$
+Chọn $x=0$, ta được điểm $O(0;0;0)$ nằm trên giao tuyến giữa hai mặt phẳng. Vậy chiều cao ngôi nhà xác định bởi
+$$h=d(O,(\alpha))=\dfrac{|2.0+0-3.0+18|}{\sqrt{2^2+1^2+3^2}}=\dfrac{9\sqrt{14}}{7}~(\text{m}).$$}
+\hetdoan
+\btap
+\luidong\cau{Xác định vị trí tương đối giữa hai mặt phẳng $(P)$ và $(Q)$ dưới đây:
+\begin{enumerate}
+	\item $\he{(P):x+2y-z+5=0\\(Q):2x+3y-z+1=0.}$
+	\item $\he{(P):x-2y-z+1=0\\(Q):2x-4y-2z=0.}$
+	\item $\he{(P):x+y+z+1=0\\(Q):2x+2y+2z+2=0.}$
+	\item $\he{(P):3x-2y+3+1=0\\(Q):9x-6y+9x+2=0.}$
+	\item $\he{(P):x-y+2z+3=0\\2x+4y-z+1=0.}$
+	\item $\he{(P):2x-4y+6z-2=0\\(Q):3x-6y+9z+3=0.}$
+\end{enumerate}}
+\cau{Trong không gian, cho hai mặt phẳng $(P):2x-2y+z-9=0$ và $(Q):4x-4y+2z-10=0$.
+\begin{enumerate}
+	\item Xác định khoảng cách từ điểm $M(1;1;2)$ đến mặt phẳng $(P)$.
+	\item Xác định khoảng cách từ trung điểm $I$ của $A(1;1;2),B(3;1;0)$ lên mặt phẳng $(Q)$.
+	\item Xác định khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$.
+\end{enumerate}}
+\cau{Xác định góc giữa hai mặt phẳng $(P)$ và $(Q)$ sau đây:
+\begin{enumerate}
+	\item $\he{(P):2x-y-2z=0\\(Q):x-y+2=0.}$
+	\item $\he{(P):x-2y+2z-1=0\\(Q):2x+y-z+3=0.}$
+	\item $\he{(P):x+2y+2+3=0\\(Q):3x-4y+5=0.}$
+	\item $\he{(P):x+y-3z+1=0\\(Q):x+2y+z+3=0.}$
+\end{enumerate}}
+\cau{Cho hai mặt phẳng $(P):2x-y+3z+1=0$ và $(Q):mx-(m+1)y+(m+5)z-2m=0$ với $m$ là tham số thực.
+\begin{enumerate}
+	\item Xác định các giá trị của $m$ để hai mặt phẳng $(P)$ và $(Q)$ song song nhau.
+	\item Xác định các giá trị của $m$ để hai mặt phẳng $(P)$ và $(Q)$ trùng nhau.
+	\item Xác định các giá trị của $m$ để hai mặt phẳng $(P)$ và $(Q)$ cắt nhau.
+	\item Xác định các giá trị của $m$ để hai mặt phẳng $(P)$ và $(Q)$ vuông góc nhau.
+\end{enumerate}}
+\cau{Cho hai mặt phẳng $(P):2x-my+3z+6+m=0$ và $(Q):(m+3)x-2y+(5m+1)z-10=0$ với $m$ là tham số thực. Xác định các giá trị của $m$ để
+\begin{enumerate}
+	\item Hai mặt phẳng $(P)$ và $(Q)$ song song nhau.
+	\item Hai mặt phẳng $(P)$ và $(Q)$ trùng nhau.
+	\item Hai mặt phẳng $(P)$ và $(Q)$ cắt nhau.
+	\item Hai mặt phẳng $(P)$ và $(Q)$ vuông góc nhau.
+\end{enumerate}}
+\cau{Cho ba mặt phẳng $(P),(Q),(R)$ lần lượt có phương trình $Ax+By+Cz+D_1=0$, $Bx+Cy+Az+D_2=0$, $Cx+Ay+Bz+D_3=0$ trong đó $A,B,C$ không đồng thời bằng $0$. Chứng mnh rằng nếu $AB+BC+CA=0$ thì ba mặt phẳng trên đôi một vuông góc nhau.}
+\cau{Trong không gian, cho bốn mặt phẳng $(\alpha):7x+4y-4z+30=0$, $(\beta):36x-51y+12z+1=0$, $(\gamma):7x+4y-4z-6=0$ và $(\delta):12x-17y+4z-3=0$. Chứng minh rằng bốn mặt phẳng trên là bốn mặt của một hình hộp chữ nhật.}
+\cau{Trong không gian, cho mặt phẳng $(\alpha):2x+2y-z+m=0$ với $m$ là tham số thực. Xác định các giá trị $m$ sao cho khoảng cách từ gốc toạ độ đến $(\alpha)$ bằng 1.}
+\cau{Trong không gian, cho hai điểm $A(1;2;3)$, $B(3;4;4)$ và mặt phẳng $(P)$ có phương trình $2x+y+mz-1=0$ với $m$ là tham số thực. Xác định các giá trị của $m$ sao cho khoảng cách từ $A$ đến $(P)$ bằng độ dài đoạn thẳng $AB$.}
+\cau{Cho mặt phẳng $(P):x-2y+2z-5=0$ và $(Q):x+(2m-1)z+7=0$ với $m$ là tham số thực. Xác định giá trị của $m$ sao cho góc giữa hai mặt phẳng $(P)$ và $(Q)$ bằng $45^o$.}
+\cau{Cho mặt phẳng $(P):4x+my+mz+1=0$ và $(Q):x-y+7=0$ với $m$ là tham số thực. Xác định giá trị của $m$ sao cho góc giữa hai mặt phẳng $(P)$ và $(Q)$ bằng $60^o$.}
+\cau{Trong không gian, cho điểm $A(2;-1;3)$ và mặt phẳng $(P):3x-2y+4z+2=0$. Viết phương trình mặt phẳng $(Q)$ qua $A$ và song song với mặt phẳng $(P)$.}
+\cau{Trong không gian, cho điểm $A(1;0;6)$ và mặt phẳng $(P):x+2y+4z+2=0$. Viết phương trình mặt phẳng $(Q)$ qua $A$ và song song với mặt phẳng $(P)$.}
+\cau{Trong không gian, cho ba điểm $A(2;1;-1),B(-1;0;4)$ và $C(0;-2;-1)$. Lập phương trình mặt phẳng $(P)$ đi qua gốc toạ độ và song song với mặt phẳng $(ABC)$.}
+\cau{Trong không gian, cho hai điểm $A(2;4;1),B(-1;1;3)$ và mặt phẳng $(P):x-3y+2z-5=0$. Lập phương trình mặt phẳng $(Q)$ đi qua $AB$ và vuông góc với $(P)$.}
+\cau{Cho hai mặt phẳng $(P):2x-y+3z-1=0$ và $(Q):y=0$. Lập phương trình mặt phẳng $(R)$ đi qua điểm $A(1;1;1)$ và vuông góc với hai mặt phẳng.}
+\cau{Cho hai mặt phẳng $(P):x+2y+3z+4=0$ và $(Q):3x+2y-z+1=0$. Lập phương trình mặt phẳng $(R)$ đi qua điểm $A(1;1;1)$ và vuông góc với hai mặt phẳng.}
+\cau{Hình vẽ dưới minh họa hình ảnh một tòa nhà trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục tọa độ là mét).
+\hve{[scale=.85]\tkzDefPoints{0/0/D, 1.5/-1/O, 4/1/G, 5.5/0/A}
+	\tkzInterLL(D,A)(O,G)\tkzGetPoint{x}
+	\coordinate(S) at($(x)+(0,4)$);
+	\coordinate(E) at($(S)!2/3!(D)$);
+	\coordinate(F) at($(S)!2/3!(G)$);
+	\coordinate(C) at($(S)!2/3!(A)$);
+	\coordinate(B) at($(S)!2/3!(O)$);
+	\fill[red!20] (D)--(E)--(F)--(C)--(A)--(G)--cycle;
+	\fill[red!10] (D)--(G)--(A)--(O)--cycle;
+	\tkzDrawSegments[line width=.4pt](E,D B,O C,A O,D O,A E,B B,C C,F F,E)
+	\tkzDrawSegments[dashed,line width=.4pt](F,G G,A D,G)
+	\draw[-latex,line width=.4pt] (A)--($(O)!3.5/3!(A)$)node[above right]{\footnotesize$x$};
+	\draw[-latex,line width=.4pt] (D)--($(O)!4/3!(D)$)node[above left]{\footnotesize$y$};
+	\draw[-latex,line width=.4pt] (O)--($(O)+(0,3)$)node[above]{\footnotesize$z$};
+	\tkzLabelPoints(O)\tkzLabelPoints(A)
+	\tkzLabelPoints(G)\tkzLabelPoints[below left](D)
+	\tkzLabelPoints[above left](E)\tkzLabelPoints[above](B)
+	\tkzLabelPoints[above right](C)\tkzLabelPoints[above](F)
+	\tkzDrawPoints[size=2pt,black](O,A,C,B,F,E,D,G)}
+Biết $OABC.DEFG$ là hình chóp cụt có hai đáy nằm trên hai mặt phẳng song song, $OABC$ là hình chữ nhật nằm trong mặt phẳng $(Oxy)$, $OA = 100\text{ m}$, $OC = 60\text{ m}$ và điểm $D(10; 10; 8)$. Khoảng cách từ $B$ đến mặt phẳng $(OCGD)$ bằng bao nhiêu mét? (Kết quả làm tròn đến hàng phần chục).}
+\cau{Biết góc quan sát ngang của một camera là $116^\circ$. Trong không gian $Oxyz$, camera được đặt tại điểm $A(2;1;5)$ và chiếu thẳng về phía mặt phẳng $(P): 2x - y - 2z + 13 = 0$. Hỏi vùng quan sát được trên mặt phẳng $(P)$ của camera là hình tròn có diện tích bằng bao nhiêu? (Làm tròn kết quả đến chữ số hàng phần chục).}
+\cau{Một chiếc thuyền máy di chuyển trong một vùng nước có mặt đáy phẳng nhưng hơi dốc lên. Các điểm $P(0;0;-20)$, $Q(50;50;-15)$ và $R(0;50;-15)$ là các điểm thuộc mặt đáy. Trên thuyền có một cảm biến đo tiếng vọng đặt ở mặt nước.
+\hve{[scale=.8]\tkzDefPoints{-1/0/A, 0/1/B, 6/2/C, 5/1/D, 5/0/E, 6/1/F, -1/2/I, 0/3/J, 6/3/H, 5/2/G}
+	\tkzInterLL(J,G)(I,H)\tkzGetPoint{O}
+	\draw[-latex] (H)--($(H)!-.1/1!(J)$)node[right]{\footnotesize$x$};
+	\draw[-latex] (I)--($(I)!-.5/1!(J)$)node[below]{\footnotesize$y$};
+	\draw[-latex] (J)--($(J)!-.5/1!(B)$)node[above]{\footnotesize$z$};
+	\fill[blue!10] (A)--(I)--(J)--(H)--(C)--(B)--cycle;
+	\fill[brown!50] (A)--(B)--(C)--(F)--(E)--cycle;
+	\tkzDrawSegments(A,I I,J J,H H,G G,I A,B B,J B,C C,D D,A G,E E,F F,H A,E)}
+Khoảng cách từ cảm biến đến mặt đáy là bao nhiêu khi cảm biến ở điểm $A(50;50;0)$? (Làm tròn kết quả đến hàng đơn vị).}\hfill
+\hetbt
+%===============================================================
+%===============================================================
+%===============================================================
+\section{Phương trình đường thẳng}
+\bddoan
+\subsection{Phương trình tham số của đường thẳng}
+Tương tự trong mặt phẳng, ta có khái niệm \vc chỉ phương của đường thẳng $d$. 
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+	\vspace*{-.5cm}Trong mặt phẳng, cho đường thẳng $\Delta$. Một \vc $\vec{u}\neq\vec{0}$ được gọi là \textit{\vc chỉ phương} của $\Delta$ nếu giá của \vc $\vec{u}$ song song hoặc trùng với $\Delta$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\vspace*{-.5cm}\hve{[scale=.7]\hspace*{.5cm}\tkzDefPoints{-3/0.5/x', 2/1.5/x, -3/-1/y', 2/0/y, -1.5/0.8/A, 0.51/1.2/B, 1/-0.2/C, -1/-0.6/D}
+		\tkzDrawSegments(x',x)\tkzDrawSegments[dashed](y',y)
+		\tkzDrawSegments[arrows={-latex}, line width=0.7pt,\maudt](A,B C,D)
+		\tkzLabelPoint[right](x){$d$}\tkzLabelPoint[above](B){$\vec{u_1}$}
+		\tkzLabelPoint(D){$\vec{u_2}$}}
+\end{minipage}
+\end{dn}
+Chú ý rằng một đường thẳng $d$ có vô số \vc chỉ phương và các \vc chỉ phương của đường thẳng $d$ luôn cùng phương nhau, tức nếu $\vec{u}$ là một \vc chỉ phương của $d$ thì $t\vec{u}$ cũng là \vc chỉ phương của $d$ với mọi $t\neq 0$. Định lý sau đây cho ta điều kiện cần và đủ để một điểm $A(x;y;z)$ nằm trên đường thẳng $d$.
+\begin{dl}
+Trong không gian $Oxyz$, cho đường thẳng $d$ đi qua điểm $M(x_0;y_0;z_0)$ và nhận \vc $\vec{u}(a;b;c)$ làm \vc chỉ phương. Điều kiện cần và đủ để điểm $A(x;y;z)$ nằm trên đường thẳng $d$ là tồn tại số thực $t$ sao cho
+$$\he{x=x_0+at\\y=y_0+bt\\z=z_0+ct.}$$
+\end{dl}
+\begin{proof} Xét đường thẳng $d$ nhận $\vec{u}$ làm \vc chỉ phương và đi qua $M(x_0;y_0;z_0)$.\\[5pt]
+	Giả sử điểm $A(x;y;z)$, khi đó $\vt{MA}=(x-x_0;y-y_0;z-z_0)$.
+	Mặt khác, vì $d$ nhận \vc $\vec{u}$ làm \vc chỉ phương, do đó $A$ nằm trên $d$ khi và chỉ khi $\vt{MA},\vec{u}$ cùng phương nhau, hay tồn tại $t\in\R$ sao cho
+	$$\vt{MA}=t\vec{u}\Leftrightarrow\he{x-x_0=at\\y-y_0=bt\\z-z_0=ct}
+	\Leftrightarrow\he{x=x_0+at\\y=y_0+bt\\z=z_0+ct}$$
+	Định lý được chứng minh.
+\end{proof}
+\begin{dn}
+	Hệ phương trình trong Định lý 7.3.1 được gọi là \textit{phương trình tham số của đường thẳng}.
+\end{dn}
+Từ Định lý 7.3.1, ứng với mỗi giá trị tham số $t$, ta xác định được duy nhất bộ $x,y,z$ từ phương trình tham số, hay được điểm $M(x;y;z)$ nằm trên $d$. Ngược lại, nếu điểm $M(x;y;z)$ nằm trên $d$, khi đó ta xác định được số $t$ duy nhất thoả mãn phương trình tham số.
+
+Xét đường thẳng $d$ có phương trình tham số $$\he{x=x_0+at\\y=y_0+bt\\z=z_0+ct},$$ trong đó $a,b,c\neq0$, rút $t$ từ ba phương trình, ta được
+$$\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=\dfrac{z-z_0}{c}.$$
+Phương trình trên được gọi là \textit{phương trình chính tắc} của đường thẳng $\tg$. Trong trường hợp $a=0$ hoặc $b=0$ hoặc $c=0$ thì phương trình đường thẳng không có phương trình chính tắc.
+\subsection{Vị trí tương đối giữa hai đường thẳng}
+Cho hai đường thẳng $\tg_1,\tg_2$ có \vc chỉ phương lần lượt là $\vec{u}_1,\vec{u}_2$ và hai điểm $M_1\in\tg_1$, $M_2\in\tg_2$. Khi đó
+\begin{enumerate}
+	\item $\tg_1,\tg_2$ song song nhau khi và chỉ khi
+	$$\he{\vec{u}_1,\vec{u}_2~\text{cùng phương}\\\vec{u}_1,\vt{M_1M_2}~~\text{không cùng phương}}
+	\Leftrightarrow\he{\left[\vec{u}_1,\vec{u}_2\right]=\vec{0}\\\left[\vec{u}_1,\vt{M_1M_2}\right]\neq\vec{0}.}$$
+	\item $\tg_1,\tg_2$ cắt nhau khi và chỉ khi
+	$$\he{\vec{u}_1,\vec{u}_2~\text{không cùng phương}\\\vec{u}_1,\vt{M_1M_2}~~\text{đồng phẳng}}
+	\Leftrightarrow\he{\left[\vec{u}_1,\vec{u}_2\right]\neq\vec{0}\\\left[\vec{u}_1,\vec{u}_2\right].\vt{M_1M_2}=0.}$$
+	\item $\tg_1,\tg_2$ chéo nhau nhau khi và chỉ khi  $$\left[\vec{u}_1,\vec{u}_2\right].\vt{M_1M_2}\neq0.$$
+\end{enumerate}
+\begin{chuy}
+Cho hai đường thẳng $\tg_1:\he{x=x_0+a_1t\\y=y_0+b_1t\\z=z_0+c_1t}$ và $\tg_2:\he{x=x'_0+a_2t'\\y=y'_0+b_2t'\\z=z'_0+c_2t'}$. Khi đó, toạ độ giao điểm của $\tg_1$ và $\tg_2$ là nghiệm của hệ phương trình
+$$\he{x_0+a_1t=x'_0+a_2t'\\y_0+b_1t=y'_0+b_2t'\\z_0+c_1t=z'_0+c_2t'.}$$
+\begin{enumerate}
+	\item Hai đường thẳng $\tg_1$ cắt $\tg_2$ khi và chỉ khi hệ có nghiệm duy nhất $(x_0;y_0;z_0)$. Toạ độ giao điểm lúc đó là $I(x_0;y_0;z_0)$.
+	\item Hai đường thẳng $\tg_1$ trùng $\tg_2$ khi và chỉ khi hệ có vô số nghiệm.
+	\item Hai đường thẳng $\tg_1$ song song hoặc chéo với $\tg_2$ khi và chỉ khi hệ vô nghiệm.
+\end{enumerate}
+\end{chuy}
+\subsection{Vị trí tương đối giữa đường thẳng và mặt phẳng}
+Cho đường thẳng $\tg_1:\he{x=x_0+at\\y=y_0+bt\\z=z_0+ct}$ và mặt phẳng $(P):Ax+By+Cz+D=0$. Xét phương trình theo ẩn $t$
+$$A(x_0+at)+B(y_0+bt)+C(z_0+ct)+D=0$$
+\begin{enumerate}
+	\item Đường thẳng $\tg$ cắt $(P)$ tại điểm $A$ khi và chỉ khi phương trình có nghiệm duy nhất $t_0$. Hơn nữa, điểm $A$ có toạ độ $A(x_0+at_0;y_0+bt_0;z_0+ct_0)$.
+	\item Đường thẳng $\tg$ song song với $(P)$ khi và chỉ khi phương trình vô nghiệm.
+	\item Đường thẳng $\tg$ nằm trong $(P)$ khi và chỉ khi phương trình có vô số nghiệm .
+\end{enumerate}
+\subsection{Góc giữa đường thẳng và đường thẳng, đường thẳng và mặt phẳng}
+Các Định lý 7.3.2 và Định lý 7.3.3 cho ta công thức xác định góc giữa đường thẳng và đường thẳng, góc giữa đường thẳng và mặt phẳng. Phép chứng minh xem như bài tập.
+\begin{dl}
+	Trong không gian, cho hai đường thẳng $\tg_1,\tg_2$ có \vc chỉ phương $\vec{u}_1(a_1;b_1;c_1)$, $\vec{u}_2(a_2;b_2;c_2)$. Đặt $\varphi=(\tg_1,\tg_2)$, khi đó 
+	$$\cos\varphi=\left|\cos(\vec{u}_1,\vec{u}_2)\right|=\dfrac{|a_1a_2+b_1b_2+c_1c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}.$$
+\end{dl}
+\begin{dl}
+	Trong không gian, cho đường thẳng $\tg$ có \vc chỉ phương $\vec{u}(a;b;c)$ và mặt phẳng $(P)$ có \vc pháp tuyến $\vec{n}(A;B;C)$. Đặt $\varphi=(\tg,(P))$, khi đó 
+	$$\sin\varphi=\left|\cos(\vec{u},\vec{n})\right|=\dfrac{|aA+bB+cC|}{\sqrt{a^2+b^2+c^2}\sqrt{A^2+B^2+C^2}}.$$
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Trong không gian, cho điểm $A(1;2;4)$ và \vc $\vec{u}(-2;3;5)$. Lập phương trình tham số và phương trình chính tắc (nếu có) của đường thẳng $\tg$ qua $A$ và nhận $\vec{u}$ làm \vc chỉ phương.
+\end{bt}
+\loigiai{Phương trình đường thẳng $\tg$ qua $A$ và nhận $\vec{u}$ làm \vc chỉ phương có dạng
+	$$\he{x=1-2t\\y=2+3t\\z=4+5t}\Leftrightarrow\dfrac{x-1}{-2}=\dfrac{y-2}{3}=\dfrac{z-4}{5}.$$}
+\begin{bt}
+	Trong không gian, cho hai điểm $A(1;3;1),B(2;1;-2)$. Lập phương trình tham số và phương trình chính tắc (nếu có) của đường thẳng $AB$.
+\end{bt}
+\loigiai{Ta có $\vt{AB}=(1;-2;-3)$.\\
+	Vì đường thẳng $\tg$ qua $A,B$ nên $\tg$ nhận $\vt{AB}$ làm \vc chỉ phương, do đó phương trình $\tg$ có dạng
+	$$\he{x=1+t\\y=3-2t\\z=1-3t}\Leftrightarrow\dfrac{x-1}{1}=\dfrac{y-3}{-2}=\dfrac{z-1}{-3}$$}
+\begin{bt}
+	Trong không gian, cho hai điểm $A(0;-1;3),B(1;0;1),C(-1;1;2)$. Lập phương trình tham số và phương trình chính tắc (nếu có) của đường thẳng $\tg$ qua $A$ và song song với $BC$.
+\end{bt}
+\loigiai{Ta có $\vt{BC}=(-2;1;1)$. Theo giả thiết, đường thẳng $\tg$ qua $A$ và song song $BC$ nên $\tg$ nhận $\vt{BC}$ làm \vc chỉ phương, do đó phương trình đường thẳng $\tg$ có dạng
+	$$\he{x=-2t\\y=1+t\\z=3+t}\Leftrightarrow\dfrac{x}{-2}=\dfrac{y-1}{1}=\dfrac{z-3}{1}.$$}
+\begin{bt}
+Xác định vị trí tương đối giữa các cặp đường thẳng $\tg_1,\tg_2$ có phương trình sau:\\[-8pt]
+\begin{enumerate}
+	\item $\tg_1:\he{x=1+2t\\y=2+3t\\z=3+4t},\tg_2:\he{x=3+4t\\y=5+6t\\z=7+8t.}$\\[5pt]
+	\item $\tg_1:\he{x=4t\\y=1+6t\\z=-1+4t},\tg_2:\dfrac{x-2}{2}=\dfrac{y+4}{3}=\dfrac{1-z}{-2}$.\\[5pt]
+	\item $\tg_1:\dfrac{x+3}{2}=\dfrac{1-y}{1}=\dfrac{z+1}{4},\tg_2:\dfrac{x+4}{3}=\dfrac{y+2}{2}=\dfrac{z-4}{-1}$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item \begin{description}[leftmargin=0.5cm]
+	\item[\itshape\mau Cách 1:]
+	Đường thẳng $\tg_1,\tg_2$ có \vc chỉ phương lần lượt là $\vec{u}_1(2;3;4),\vec{u}_2(4;6;8)$.\\[5pt]
+	Thấy rằng $\vec{u}_2=2\vec{u}_1$ nên hai \vc $\vec{u}_1,\vec{u}_2$ cùng phương nhau.\\[5pt]
+	\sr Hai đường thẳng $\tg_1,\tg_2$ song song hoặc trùng nhau.\\[5pt]
+	Xét điểm $A(1;2;3)\in\tg_1$, dễ dàng kiểm tra được $A$ cũng thuộc $\tg_2$, do đó hai đường thẳng trên trùng nhau.
+	\item[\itshape\mau Cách 2:]Xét hệ phương trình 
+	$$\he{1+2t=3+4t'\\2+3t=5+6t'\\3+4t=7+8t'}\Leftrightarrow
+	\he{2t-4t'=2\\3t-6t'=3\\4t-8t'=4}\Leftrightarrow t-2t'=1.$$
+	Nhận thấy hệ phương trình trên có vô số nghiệm, do đó hai đường thẳng trên trùng nhau.
+\end{description}
+\item Đường thẳng $\tg_1,\tg_2$ có \vc chỉ phương lần lượt là $\vec{u}_1(4;6;4),\vec{u}_2(2;3;2)$.\\[5pt]
+Nhận thấy $\vec{u}_1=2\vec{u}_2$, do đó hai \vc trên cùng phương nhau.\\
+\sr Hai đường thẳng $\tg_1,\tg_2$ song song hoặc trùng nhau.\\[5pt]
+Xét điểm $A(0;1;-1)\in\tg_1$, dễ thấy $\dfrac{-2}{2}\neq\dfrac{5}{3}\neq\dfrac{2}{-2}$, do đó $A\notin\tg_2$.\\[5pt]
+\sr Hai đường thẳng trên song song nhau.
+\item Phương trình tham số của hai đường thẳng $\tg_1:\he{x=-3+2t\\y=1-t\\z=-1+4t}, \tg_2:\he{x=-4+3t\\y=-2+2t\\z=4-t}$.\\[5pt]
+Xét hệ phương trình
+$$\he{-3+2t=-4+3t'\\1-t=-2+2t'\\-1+4t=4-t'}\Leftrightarrow
+\he{2t-3t'=-1\\-t-2t'=-3\\4t+t'=5}\Leftrightarrow\he{t'=1\\t=1.}$$
+Nhận thấy hệ phương trình trên có nghiệm duy nhất, do đó hai đường thẳng trên cắt nhau tại điểm duy nhất $M(-1;0;3)$.
+\end{enumerate}}
+\begin{bt}
+	Cho đường thẳng $d:x+1=\dfrac{y}{-3}=\dfrac{z-5}{-1}$ và mặt phẳng $(P):3x-3y+2z+6=0$. Xác định vị trí tương đối giữa $(P)$ và $d$.
+\end{bt}
+\loigiai{Phương trình tham số của đường thẳng $d$ dạng $$\he{x=-1+t\\y=-3t\\z=5-t.}$$
+Xét phương trình
+$$3(-1+t)-3(-3t)+2(5-t)+6=0\Leftrightarrow10t=-13\Leftrightarrow t=-\dfrac{13}{10}.$$
+Vì phương trình trên có nghiệm duy nhất, do đó đường thẳng $d$ cắt mặt phẳng $(P)$ tại điểm $M\left(-\dfrac{23}{10};\dfrac{39}{10};\dfrac{63}{10}\right)$.}
+\begin{bt}
+	Trong không gian, cho điểm $M(-1;3;2)$ và mặt phẳng $(P):x-2y+4z+1=0$. Lập phương trình tham số và phương trình chính tắc (nếu có) đường thẳng $\tg$ qua $M$ và vuông góc với $(P)$.
+\end{bt}
+\loigiai{Mặt phẳng $(P)$ có \vc pháp tuyến $\vec{n}=(1;-2;4)$. Theo giả thiết, đường thẳng $\tg$ qua $M$ và vuông góc với $(P)$ nên đường thẳng $\tg$ nhận $\vec{n}$ làm \vc chỉ phương. Vậy phương trình đường thẳng $\tg$ có dạng $$\he{x=-1+t\\y=3-2t\\z=2+4t}
+	\Leftrightarrow\dfrac{x+1}{1}=\dfrac{y-3}{-2}=\dfrac{z-2}{4}.$$}
+\begin{bt}
+	Trong không gian, cho điểm $M(-1;1;3)$ và hai đường thẳng $\tg_1:\dfrac{x-1}{3}=\dfrac{y+3}{1}=\dfrac{z-1}{1}$, $\tg_2:\dfrac{x+1}{1}=\dfrac{y}{3}=\dfrac{z}{-2}$. Lập phương trình đường thẳng $\tg$ qua $M$ và vuông góc với hai đường thẳng $\tg_1,\tg_2$.
+\end{bt}
+\loigiai{Hai đường thẳng $\tg_1,\tg_2$ có \vc chỉ phương lần lượt $\vec{u}_1=(3;1;1),\vec{u}_2=(1;3;-2)$. Theo giả thiết, đường thẳng $\tg$ vuông góc với hai đường thẳng $\tg_1,\tg_2$, do đó $\tg$ nhận \vc $\vec{u}$ làm \vc chỉ phương, đo đó đường thẳng có \vc chỉ phương
+	$$\vec{u}=\left[\vec{u}_1,\vec{u}_2\right]
+	=\left(\begin{vmatrix}1&1\\3&-2\end{vmatrix},~
+	-\begin{vmatrix}3&1\\1&-2\end{vmatrix},~
+	\begin{vmatrix}3&1\\1&3\end{vmatrix}\right)
+	=(-5;7;8).$$
+Phương trình đường thẳng $\tg$ qua $M$ có \vc chỉ phương $\vec{u}$ có dạng
+	$$\he{x=-1-5t\\y=1+7t\\z=3+8t}
+	\Leftrightarrow\dfrac{x+1}{-5}=\dfrac{y-1}{7}=\dfrac{z-3}{8}.$$}
+\begin{bt}
+	Cho điểm $A(1;-2;3)$ và hai mặt phẳng $(P):x+y+z+1=0~$, $(Q):x-y+z-2=0$. Lập phương trình đường thẳng $\tg$ qua $A$ và song song với hai mặt phẳng $(P)$ và $(Q)$.
+\end{bt}
+\loigiai{Mặt phẳng $(P)$ và $(Q)$ có \vc pháp tuyến lần lượt là $\vec{n}_{(P)}=(1;1;1),\vec{n}_{(Q)}=(1;-1;1)$.\\
+	Theo giả thiết, đường thẳng $\tg$ song song với $(P)$ và $(Q)$, do đó $\tg$ có \vc chỉ phương
+	$$\vec{u}=\left[\vec{n}_{(P)},\vec{n}_{(Q)}\right]
+	=\left(\begin{vmatrix}1&1\\-1&1\end{vmatrix},~
+	-\begin{vmatrix}1&1\\1&1\end{vmatrix},~
+	\begin{vmatrix}1&1\\-1&1\end{vmatrix}\right)
+	=(2;0;-2)=(1;0;-1)$$
+	Đường thẳng $\tg$ qua $A$ và nhận \vc $\vec{u}$ làm \vc chỉ phương có phương trình 
+	$$\he{x=1+t\\y=-2\\z=3-t.}$$}
+\begin{bt}
+Trong không gian, cho đường thẳng $d:\dfrac{x}{1}=\dfrac{y-1}{1}=\dfrac{z-2}{-1}$ và mặt phẳng $(P)$ có phương trình $(P):x+2y+z-4=0$. 
+\begin{enumerate}
+	\item Xác định toạ độ hình chiếu điểm $M(1;2;1)$ lên mặt phẳng $(P)$.
+	\item Xác định hình chiếu vuông góc của đường thẳng $d$ lên $(P)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Mặt phẳng $(P)$ có \vc pháp tuyến $\vec{n}=(1;2;1)$.
+	Phương trình đường thẳng $d'$ qua $M$ và vuông góc với $(P)$ có dạng R$\he{x=1+t\\y=2+2t\\z=1+t.}$R
+	Toạ độ hình chiếu $H$ của $M$ lên mặt phẳng $(P)$ là giao điểm giữa $d'$ và mặt phẳng $(P)$, ta có phương trình 
+	$$1+t+2(2+2t)+1+t-4=0\Leftrightarrow6t+2=0\Leftrightarrow t=-\dfrac{1}{3}$$
+	Vậy toạ độ hình chiếu $H$ của $M$ lên $(P)$ là $H\left(\dfrac{2}{3};\dfrac{4}{3};\dfrac{2}{3}\right)$.
+\item Toạ độ giao điểm $A(t;1+t;2-t)$ giữa $d$ và $(P)$ thoả mãn
+	$$t+2(1+t)+2-t-4=0\Leftrightarrow2t=0\Leftrightarrow t=0\Rightarrow A(0;1;2).$$
+	Vì $M(1;2;1)$ nằm trên $d$ nên toạ độ hình chiếu của $M$ lên $(P)$ là $H\left(\dfrac{2}{3};\dfrac{4}{3};\dfrac{2}{3}\right)$.\\
+	Ta có $\vt{AH}=\left(\dfrac{2}{3};\dfrac{1}{3};-\dfrac{4}{3}\right)$, do đó đường thẳng $\tg$ qua $A,H$ nhận \vc $\vec{u}(2;1;-4)$ làm \vc chỉ phương.
+	Phương trình đường thẳng $\tg$ qua $A$ và nhận $\vec{u}$ làm \vc chỉ phương có dạng
+	$$\he{x=2t\\y=1+t\\z=2-4t}\Leftrightarrow\dfrac{x}{2}=\dfrac{y-1}{1}=\dfrac{z-2}{-4}.$$
+\end{enumerate}}
+\begin{bt}
+Một máy bay cất cánh tại một sân bay, sau khi bắt
+
+\noindent\begin{minipage}{8.85cm}
+đầu cất cánh trong thời gian ngắn máy bay sẽ bay theo một đường thẳng và sân bay nơi máy bay cất cánh được coi là một mặt phẳng. Chọn hệ tọa độ $Oxyz$, đơn vị độ dài trên mỗi trục là $1$ km. Biết rằng, 
+\end{minipage}
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{[scale=.9]%	\draw (0,0)grid(5,5);
+	\draw[-latex,line width=.4pt] (0,0)node[left]{\footnotesize$O$}--(3.5,0)node[right]{\footnotesize$x$};
+	\draw[-latex,line width=.4pt] (0,0)--(0,2.3)node[below right]{\footnotesize$y$};
+	\draw[-latex,line width=.4pt] (0,0)--(-1,-1)node[above]{\footnotesize$z$};
+	\draw[dashed] (0,0)--(3,2);
+	\node[centered,rotate around={18:(1,1)}] at(1,1.1) {\includegraphics[scale=.05,decodearray={0.5 0 0  0 0 0  0.5 0.5}]{airplane2}};}
+\end{minipage}
+
+\noindent máy bay bắt đầu cất cánh tại điểm $O(0;0;0)$ và sau một thời gian ngắn máy bay bay đến điểm $A(2;5;1{,}2)$ và sân bay máy bay cất cánh nằm trên mặt phẳng $(Oxy)$. Góc tạo bởi đường bay của máy bay cất cánh và sân bay bằng bao nhiêu (làm tròn kết quả đến hàng đơn vị theo đơn vị độ là độ)?
+\end{bt}
+\loigiai{Máy bay bay theo quỹ đạo là đường thẳng $OA$ có \vc chỉ phương $\vt{OA}=(2;5;1,2)$. Vì đường bay là mặt phẳng $(Oxy)$ nên góc $\varphi$ tạo bởi máy bay và sân bay xác định bởi
+$$\sin\varphi=\left|\cos(\vt{OA};\vec{k})\right|=\dfrac{\left|2.0+5.0+1,2.1\right|}{\sqrt{2^2+5^2+1,2^2}\sqrt{0^2+0^2+1^1}}=\dfrac{1,2}{\sqrt{30,44}}\Rightarrow\varphi\approx12,5^\circ.$$}
+\begin{bt}
+Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục tọa độ là kilômét), một máy bay đang ở vị trí $A(3;-2;1)$ và sẽ hạ cánh ở vị trí $B(4;6,5;0)$ trên đường băng. Có một lớp mây được mô phỏng bởi mặt phẳng $(\alpha)$ đi qua ba điểm $M(8;0;0); N(0;-8;0); P(0;0;0,8)$. Độ cao của máy bay khi máy bay xuyên qua đám mây để hạ cánh là bao nhiêu km (làm tròn đến chữ số thập phân thứ hai).
+\end{bt}
+\loigiai{Lớp mây được mô phỏng bởi mặt phẳng $(\alpha)$ có phương tình
+
+\noindent\begin{minipage}{9cm}
+$$\dfrac{x}{8}+\dfrac{y}{-8}+\dfrac{z}{0,8}=1\Leftrightarrow x-y+10z-8=0.$$
+Theo giả thiết, máy bay đang ở vị trí $A(3;-2;1)$ và sẽ hạ cánh ở vị trí $B(4;6,5;0)$ trên đường băng nên quỹ đạo của máy bay là đường thẳng $AB$, có phương trình tham số
+$$\he{x=3+t\\y=-2+8,5t\\z=1-t}.$$
+\end{minipage}
+\begin{minipage}{5cm}
+\hve{\tkzDefPoints{0/0/O, 1.5/0/x, 0/2/z, -1.5/-1.2/y, 1/-1/B, -1.5/1.3/A}
+	\coordinate(C) at($(A)!1/3!(B)$);
+	\draw[fill=red!10] (-2.5,0)--(-2,0)--(0,1.5)--($(O)!1.7/2!(y)$)--(-2,0);
+	\tkzDrawSegments[-latex](O,x O,y O,z)
+	\draw[dashed] (-2,0)--(O);
+	\draw[dashed] (1,-1)--(-1.5,1.3);
+	\tkzDrawPoints[size=2pt,black](A,B,C)
+	\node[above] at (A){\footnotesize$A$};
+	\node[right] at (B){\footnotesize$B$};
+	\node[left] at (C){\footnotesize$C$};
+	\node[above right] at (O){\footnotesize$O$};
+	\node[right] at (x){\footnotesize$x$};
+	\node[below left] at (y){\footnotesize$y$};
+	\node[above] at (z){\footnotesize$z$};}
+\end{minipage}
+
+\noindent Máy bay xuyên qua lớp mây tại điểm $C$ là giao điểm của đường thẳng $AB$ và mặt phẳng $(MNP)$. Do đó ta có phương trình
+$$(3+t)-(-2+8,5t)+10(1-t)-8=0\Leftrightarrow t=\dfrac{4}{5}.$$
+Vậy toạ độ điểm $C(3,4;1,4;0,6)$, hay độ cao của máy bay là $0,6$ km.}
+\begin{bt}
+Khi phát triển hệ thống hỗ trợ đỗ xe ô tô, 
+
+
+\noindent\begin{minipage}{7.3cm}
+các nhà nghiên cứu sinh học đã sao chép hệ thống định vị của loài dơi và tích hợp các cảm biến tương ứng vào cản sau của xe. Các cảm biến được cài đặt sao cho chúng sẽ phát tín hiệu khi khoảng cách đến vật cản nhỏ hơn $0,3$ m. 
+
+\tl Một người lái xe đang lùi thẳng về phía một mặt phẳng nghiêng, được cho bởi phương trình: $(\alpha):6x+2y+3z=49$. Xác  
+\end{minipage}
+\begin{minipage}{6cm}
+\vspace*{-1cm}\hve{\node[centered] at(0,0) {\includegraphics[scale=.145]{rada}};}
+\end{minipage}
+
+\noindent định điểm $R(a;b;c)$ trên đoạn $PQ$ trong đó $P(6;3;1)$ và $Q(6;4;1)$ mà tại đó cảm biến bắt đầu báo động. Tính $a-b+c$ (làm tròn kết quả đến hàng phần trăm).
+\end{bt}
+\loigiai{Đường thẳng $PQ$ có \vc chỉ phương $\vec{u}=\vt{PQ}=(0;1;0)$ và phương trình tổng quát dạng
+$$\he{x=6\\y=3+t\\z=1,}~(0\leq t\leq 1)$$
+Vì điểm $R$ nằm trên đường thẳng $PQ$ nên toạ độ điểm $R(6;3+t;1)$. Khi đến điểm $R$ thì cảm biến bắt đầu báo động, hay 
+$$d(R,(\alpha))=0,3\Leftrightarrow\dfrac{|6.0+2(3+t)+3.0-9|}{\sqrt{6^2+2^2+3^2}}=0,3\Rightarrow t=\dfrac{19}{20}.$$
+Vậy điểm $R\left(6;\dfrac{79}{2};1\right)$.}\vspace*{.25cm}
+\begin{bt}
+Trong không gian với hệ tọa độ $Oxyz$, một  
+
+\noindent\begin{minipage}{7.5cm}
+\vspace*{-.75cm}cabin cáp treo xuất phát từ điểm $A(10;3;0)$ và chuyển động đều theo đường cáp có vectơ chỉ phương $\vec{u}=(-8;-6;0)$ với tốc độ là $10$m/s (Đơn vị trên mỗi trục tọa độ là mét). Giả sử sau $t$ (s) kể từ lúc xuất phát ($t\geq0$), cabin đến điểm $N$. Một người đứng tại điểm $O(0;0;$
+\end{minipage} 
+\begin{minipage}{5cm}
+\vspace*{-1cm}\hve{\node[centered] at(0,0) {\includegraphics[scale=.08]{captreo}};}
+\end{minipage}
+
+\vspace*{-.75cm}\noindent $0)$ quan sát cabin chạy trên cáp treo, sau thời gian bao nhiêu giây thì khoảng cách giữa người quan sát và cabin gần nhau nhất (đơn vị giây)?
+\end{bt}
+\loigiai{Khi cabin đi đến điểm $N$ thì quãng đường đi được $AN=10t$. Vì $\vt{AN}$ cùng phương với $\vec{u}$ nên tồn tại $k$ sao cho 
+$$\vt{AN}=k\vec{u}\Rightarrow\left|\vt{AN}\right|=|k||\vec{u}|\Rightarrow t=|k|.$$
+Vậy $$\vt{AN}=k\vec{u}=k(-8;-6;0)\Rightarrow N(10-8t;3-6t;0).$$
+Một người đứng tại $O$ nhìn cabin thì khoảng cách từ người đó đến cabin xác định bởi
+$$ON=\sqrt{(10-8k)^2+(3-6k)^2}=\sqrt{100k^2-196k+109}.$$
+Theo giả thiết, 
+$$ON_{\min}\Leftrightarrow (100k^2-196k+109)_{\min}\Leftrightarrow k=-\dfrac{-196}{2.100}=0,98.$$
+Vậy sau $t=|k|=0,98$ s thì khoảng cách giữa người quan sát và cabin gần nhau nhất}
+\hetdoan
+\btap
+\luidong\cau{Viết phương trình các trục toạ độ trong không gian.}
+\cau{Viết phương trình đường thẳng qua $M$ và nhận \vc $\vec{u}$ làm \vc chỉ phương trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $M(1;0;1)$ và $\vec{u}=(-2;3;1)$.
+	\item $M(2;-2;1)$ và $\vec{u}=(1;2;-2)$.
+	\item $M(2;0;-1)$ và $\vec{u}=(4;3;-8)$.
+	\item $M(2;1;3)$ và $\vec{u}=(1;1;2)$.
+\end{enumerate}}
+\cau{Viết phương trình đường thẳng qua hai điểm $A,B$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A(1;1;3)$ và $B(0;1;2)$.
+	\item $A(-1;0;2)$ và $B(1;2;3)$.
+	\item $A(-1;1;2)$ và $B(2;1;-5)$.
+	\item $A(1;2;3)$ và $B(5;4;-1)$.
+\end{enumerate}}
+\cau{Trong không gian, cho ba điểm $A(3;1;2),B(-3;2;5),C(1;6;-3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Lập phương trình các cạnh của tam giác.
+	\item Lập phương trình các đường trung tuyến của tam giác.
+\end{enumerate}}
+\cau{Xác định vị trí tương đối giữa hai đường thẳng $\tg_1,\tg_2$ có phương trình:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\tg_1:\dfrac{x-1}{2}=\dfrac{y+1}{2}=\dfrac{z}{3}$ và $\tg_2:\dfrac{x-3}{-1}=\dfrac{y-3}{-2}=\dfrac{z+2}{1}$.
+	\item $\tg_1:\he{x=1+t\\y=2-t\\z=-2-2t}$ và $\tg_2:\he{x=2+t\\y=1-t\\z=1}$.
+	\item $\tg_1:\dfrac{x-1}{2}=\dfrac{y}{1}=\dfrac{z+2}{-2}$ và $\tg_2:\dfrac{x+2}{-2}=\dfrac{y-1}{-1}=\dfrac{z}{2}$.
+\end{enumerate}}
+\cau{Xác định vị trí tương đối giữa đường thẳng $d$ và mặt phẳng $(P)$ có phương trình:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $d:\he{x=1+t\\=2-t\\z=1+2t}$ và $(P):x+2y+z-5=0$.
+	\item $d:\dfrac{x-1}{-2}=\dfrac{y}{2}=\dfrac{z+5}{1}$ và $(P):3x-4y+14z-5=0$.
+	\item $d:\dfrac{x+1}{-2}=\dfrac{y-5}{2}=\dfrac{z-2}{1}$ và $(P):3x-4y+14z-5=0$.
+	\item $d:\dfrac{x-12}{4}=\dfrac{y-9}{3}=\dfrac{z-1}{1}$ và $(P):3x+5y-z-2=0$.
+	\item $d:\dfrac{x-1}{1}=\dfrac{y-2}{2}=\dfrac{z-4}{3}$ và $(P):x+4y+9z-9=0$.
+\end{enumerate}}
+\cau{Lập phương trình đường thẳng $\tg$ qua $M$ và vuông góc với mặt phẳng $(P)$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $M(1;-2;3)$ và $(P):2x-y+3z+1=0$.
+	\item $M(1;2;-2)$ và $(P):2x+y-3z+1=0$.
+	\item $M(2;3;0)$ và $(P):x+3y-z+5=0$.
+	\item $M(1;1;1)$ và $(P)\equiv(Oxy)$.
+\end{enumerate}}
+\cau{Trong không gian, cho bốn điểm $A(2;-1;0),B(1;2;2),C(3;-2;0)$ và $D(1;1;-3)$. Lập phương trình đường thẳng $\tg$ qua $D$ và vuông góc với mặt phẳng $(ABC)$.}
+\cau{Lập phương trình $\tg$ qua $M$ và vuông góc với hai đường thẳng $\tg_1,\tg_2$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $M(1;0;5)$, $\tg_1:\dfrac{x-1}{2}=\dfrac{y-3}{-2}=\dfrac{z-1}{1}$ và $\tg_2:\dfrac{x-1}{-1}=\dfrac{y-2}{1}=\dfrac{z-1}{3}$.
+	\item $M(1;-1;3)$, $\tg_1:\dfrac{x-4}{1}=\dfrac{y+2}{4}=\dfrac{z-1}{-2}$ và $\tg_2:\dfrac{x-2}{1}=\dfrac{y+1}{-1}=\dfrac{z-1}{1}$.
+	\item $M(2;1;3)$, $\tg_1:\dfrac{x+1}{1}=\dfrac{y-1}{-2}=\dfrac{z-1}{2}$ và $\tg_2\equiv Oy$.
+\end{enumerate}}
+{\fontsize{11pt}{15pt}\selectfont\cau{Trong không gian, cho điểm $A(1;0;2)$ và đường thẳng $d:\dfrac{x-1}{1}=\dfrac{y}{1}=\dfrac{z+1}{2}$. Lập phương trình đường thẳng qua $A$, cắt và vuông góc với đường thẳng $d$.}
+\cau{Lập phương trình đường vuông góc chung giữa hai đường thẳng $\tg_1:\dfrac{x+1}{2}=\dfrac{y+2}{1}=\dfrac{z-1}{1}$ và $\tg_2:\dfrac{x+2}{-4}=\dfrac{y-1}{1}=\dfrac{z+2}{-1}$.}
+\cau{Cho đường thẳng $\tg:\dfrac{x+3}{2}=\dfrac{y+1}{1}=\dfrac{z}{-1}$ và mặt phẳng $(P):x+y-3z-2=0$. Lập phương trình đường thẳng $d$ nằm trong $(P)$, cắt và vuông góc với $\tg$.}
+\cau{Cho hai đường thẳng $\tg_1:\dfrac{x+3}{2}=\dfrac{y+1}{1}=\dfrac{z}{-1}$, $\tg_2:\he{x=-1+t\\y=-1\\z=-t}$ và mặt phẳng $(P):x+y+z-1=0$. Lập phương trình đường thẳng $d$ vuông góc với $(P)$ và cắt $\tg_1,\tg_2$.}
+\cau{Trong không gian, cho đường thẳng $d:\dfrac{x+2}{1}=\dfrac{y-2}{-1}=\dfrac{z+3}{2}$ và hai điểm $A(1;-2;-3)$, $B(-1;4;1)$. Lập phương trình đường thẳng $\tg$ song song với $d$ và đi qua trung điểm $I$ của $AB$.}
+\cau{Trong không gian, cho mặt phẳng $(P):x+y-1=0$ và điểm $A(2;0;-1)$. Lập phương trình đường thẳng $\tg$ qua $A$ và song song với mặt phẳng $(P)$ và $(Oxy)$.}
+\cau{Trong không gian, cho điểm $M(1;-3;4)$, đường thẳng $\tg:\dfrac{x+2}{3}=\dfrac{y-5}{-5}=\dfrac{z-2}{-1}$ và mặt phẳng $(P):2x+z-2=0$. Lập phương trình đường thẳng $d$ qua $M$, vuông góc với $\tg$ và song song với mặt phẳng $(P)$.}
+\cau{Trong không gian, cho ba đường thẳng $\tg_1:\dfrac{x}{1}=\dfrac{y-1}{1}=\dfrac{z-1}{1},\tg_2:\dfrac{x+1}{1}=\dfrac{y}{2}=\dfrac{z-1}{1}$ và $\tg_3:\dfrac{x-2}{1}=\dfrac{y+1}{1}=\dfrac{z+3}{2}$. Lập phương trình đường thẳng $\tg$ song song với $\tg_1$ và cắt hai đường thẳng còn lại.}
+\cau{Trong không gian, cho đường thẳng $d:\dfrac{x}{1}=\dfrac{y+2}{2}=\dfrac{z-2}{-1}$ và mặt phẳng $(P):x+y+z-3=0$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ hình chiếu điểm $M(1;2;3)$ lên đường thẳng thằng $d$ và mặt phẳng $(P)$.
+	\item Xác định toạ độ hình chiếu của đường thẳng $d$ lên mặt phẳng $(P)$.
+\end{enumerate}}
+\cau{Cho đường thẳng $d:\dfrac{x+4}{3}=\dfrac{y-3}{-6}=\dfrac{z-2}{-1}$ và mặt phẳng $(P):2x+y+z-3=0$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ điểm $M'$ đối xứng với $M(-1;-3;1)$ qua mặt phẳng $(P)$.
+	\item Xác định đường thẳng $\tg$ đối xứng với $d$ qua mặt phẳng $(P)$.
+\end{enumerate}}
+\cau{Trong không gian, cho hai đường thẳng $\tg_1:\he{x=1+t\\y=5+2t\\z=2+3t}, \tg_2:\he{x=t\\y=4+t\\z=2t}$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ hình chiếu của điểm $M(3;9;8)$ lên đường thẳng $\tg_2$.
+	\item Xác định toạ độ điểm $M'$ đối xứng với $M$ qua đường thẳng $\tg_2$.
+	\item Xác định đường thẳng $\tg$ đối xứng với $\tg_1$ qua $\tg_2$.
+\end{enumerate}}
+\cau{Trong không gian, cho 3 điểm $A(2;-5;8),B(4;-3;10),C(5;-1;11)$. Lập phương trình đường cao trong tam giác $ABC$.}}
+\cau{Trong không gian $Oxyz$, một khinh khí cầu ở toạ độ $A(-16;-10;10)$ bắt đầu bay lên với vận tốc không đổi $\vec{v}(4;3;-1)$ (đơn vị vận tốc là km/h) và dự kiến bay trong khoảng 10 giờ. Biết trạm kiểm soát không lưu đặt tại vị trí gốc toạ độ $O$ và kiểm soát được các vật thể cách trạm một khoảng tối đa bằng 12km. Thời gian kể từ khi trạm kiểm soát không lưu phát hiện ra khinh khí cầu đến khi khinh khí cầu ra khỏi vùng kiểm soát là bao nhiêu phút?}
+\cau{Một công ty logistics đang thử nghiệm hệ thống giao hàng tự động bằng máy bay không người lái (drone). 
+\hve{[scale=.8]\tkzDefPoints{0/0/D, 2/0/x, 3/-1/y, 1/-1/C, .5/1.5/B, -1/1.45/A, -3/-.5/O}
+	\foreach \x in {D,x,y,C}{\coordinate(\x') at($(\x)+(0,4)$);}
+	\fill[red!20] (D')--(x')--(y')--(y)--(C)--(C')--cycle;
+	\fill[red!10] (D)--(D')--(C')--(C)--cycle;
+%	\tkzLabelPoints(D,x,y,C,D',x',y',C')
+	\tkzDrawPoints[size=2pt,black](O,A,B,C,D)
+	\tkzLabelPoints(O)\tkzLabelPoints(A)
+	\tkzLabelPoints(B)\tkzLabelPoints(C)
+	\tkzLabelPoints(D)
+	\tkzDrawSegments(D,C D,D' D',x' x',y' y',C' C,y C,C' y,y' D',C' O,A A,B)
+	\tkzDrawSegments[dashed](D,x x,y x,x')}	
+Trong không gian $Oxyz$, mỗi đơn vị trên các trục tương ứng với 1 mét trên thực tế. Mặt ngoài của một tòa nhà cao tầng được xem là một phần của mặt phẳng $(P)$ thẳng đứng, đi qua hai điểm $C(10;50;0)$ và $D(30;10;0)$. Vị trí giao hàng là điểm $B$ nằm trên mặt phẳng $(P)$ Drone bắt đầu bay từ kho hàng tại gốc tọa độ $O(0;0;0)$. Ban đầu, nó bay theo một đường thẳng đến vị trí $A(30;40;120)$. Từ vị trí $A$, drone thay đổi đường bay, di chuyển theo phương vuông góc với mặt phẳng $(P)$ đến vị trí giao hàng $B$. Tính khoảng cách từ $O$ đến $B$ (làm tròn đến hàng đơn vị).}
+\cau{Quỹ đạo của một tia sáng được theo dõi. Tia sáng xuất phát từ điểm $A(0;6;6)$ theo hướng của véc tơ $\vec{v}=(1;-1;-2)$ và đi tới mặt phẳng $xOy$, tại đó nó bị phản xạ. 
+\hve{[scale=.4]\tkzDefPoints{0/0/O, 7/0/y, 0/7/z, -4/-4/x, 6/6/A, 0/-3/B, -3/3/C}
+	\fill[black!20] (0,0)rectangle(7,7);
+	\fill[black!5] (0,0)--(7,0)--(3,-4)--(-4,-4);
+	\fill[black!12.5] (0,0)--(-4,-4)--(-4,3)--(0,7);
+	\tkzDrawSegments[-latex](O,x O,z O,y)
+	\node[right] at(y) {\footnotesize$y$};
+	\node[below] at(x) {\footnotesize$x$};
+	\node[above] at(z) {\footnotesize$z$};
+	\tkzDrawSegments[line width=.5pt,\maudt](A,B B,C)
+	\tkzDrawPoints[size=2pt,red](A,B,C)
+	\node[right] at(A) {\footnotesize$A$};
+	\node[below] at(B) {\footnotesize$B$};
+	\node[left] at(C) {\footnotesize$C$};}\vspace*{-.5cm}
+Tia sáng phản xạ và cắt mặt phẳng $xOz$ tại điểm $C$. Xác định toạ độ điểm $C$.}
+\cau{Một khối thép không gỉ hình chóp cụt tứ giác đều với độ dài cạnh lớn 8 cm và độ dài cạnh bé 4 cm, chiều cao 8 cm.\vspace*{-.5cm}
+\hve{[scale=.8]\def\x{1.5};
+	\tkzDefPoints{0/0/C, 2/-1.2/B, 3.5/1.2/D, 5.5/0/A}
+	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{x}
+	\tkzDefMidPoint(A,B)\tkzGetPoint{y}
+	\coordinate(S) at($(O)+(0,4)$);
+	\coordinate(E) at($(S)!\x/3!(A)$);
+	\coordinate(F) at($(S)!\x/3!(B)$);
+	\coordinate(G) at($(S)!\x/3!(C)$);
+	\coordinate(H) at($(S)!\x/3!(D)$);
+	\coordinate (a) at($(G)!2/3!(B)$);
+	\coordinate (b) at($(H)!1.8/3!(A)$);
+	\coordinate (P) at($(a)!1.5/1!(b)$);
+	\coordinate (Q) at($(a)!2/1!(b)$);
+	\fill[black!5] (G)--(H)--(E)--(A)--(B)--(C)--cycle;
+	\fill[black!20] (C)--(G)--(H)--(E)--(A)--(D)--cycle;
+	\draw[-latex,dashed] (O)--($(O)!2/1!(x)$)node[below]{\footnotesize$x$};
+	\draw[-latex,dashed] (O)--($(O)!2/1!(y)$)node[below]{\footnotesize$y$};
+	\draw[-latex,dashed] (O)--($(O)+(0,3)$)node[above]{\footnotesize$z$};
+	\draw[line width=.7pt,\maudt,dashed] (a)--(b);
+	\draw[line width=.7pt,\maudt] (b)--(Q);
+	\tkzDrawSegments[dashed](C,D D,H D,A)
+	\tkzDrawSegments(A,B B,C C,G B,F A,E G,H H,E E,F F,G)
+	\tkzDrawPoints[size=2pt,black](A,B,C,D,E,F,G,H,P,Q,a,b)
+	\node[below] at(O) {\footnotesize$O$};
+	\node[right] at(A) {\footnotesize$A$};
+	\node[below] at(B) {\footnotesize$B$};
+	\node[left] at(C) {\footnotesize$C$};
+	\node[below] at(D) {\footnotesize$D$};
+	\node[above] at(E) {\footnotesize$E$};
+	\node[below left] at(F) {\footnotesize$F$};
+	\node[left] at(G) {\footnotesize$G$};
+	\node[above] at(H) {\footnotesize$H$};
+	\node[above] at(P) {\footnotesize$P$};
+	\node[above] at(Q) {\footnotesize$Q$};}
+Chọn hệ trục toạ độ $Oxyz$ như hình vẽ, với $O$ tại tâm đáy lớn. Người ta khoan khối thép bằng tia laze, biết rằng tia laze đi qua điểm $P(-3,5;-9,5;6)$ và $Q(-6;-16;8)$. Xác định độ dài kênh khoan, biết đầu vào trong mặt phẳng $CDHG$ và đầu ra trong mặt phẳng $ABFE$.}
+\cau{Khi khắc phục hậu quả của thiên tai, bão lũ, một trong những giải pháp nhằm tiếp tế hàng cứu trợ đến những nơi khó tiếp cận là sử dụng flycam để xác định vị trí chính xác của người cần cứu trợ. Hai chiếc drone làm nhiệm vụ chuyển hàng cứu trợ bay lên từ cùng một địa điểm. Chiếc thứ nhất bay đến điểm cách điểm xuất phát $2,5$km về phía nam và $1,5$km về phía đông, đồng thời cách mặt đất $60$m. Chiếc thứ hai bay đến điểm cách điểm xuất phát 3km về phía bắc và $2,5$km về phía tây, đồng thời cách mặt đất 40m.Trong không gian, xét hệ tọa độ O xyz với gốc tọa độ O đặt tại điểm xuất phát của hai chiếc drone, mặt phẳng $(Oxy)$ trùng với mặt đất (được coi là mặt phẳng). Giả sử trong trường hợp khẩn cấp cần tìm một vị trí trên mặt đất để tiếp nhiên liệu và các vật dụng cứu trợ cho hai drone sao cho tổng khoảng cách từ vị trí tiếp nhiên liệu tới hai drone nhỏ nhất. Xác định vị trí tiếp nhiên liệu.}
+\cau{Trong một mô hình nông nghiệp công nghệ cao, một tấm pin năng lượng mặt trời phẳng được lắp đặt nghiêng sao cho bề mặt của nó nằm trên mặt phẳng $(P):2x+2y+z-6=0$ (xét trong hệ không gian tọa độ $Oxyz$ với đơn vị đo là mét, mặt phẳng $(Oxy)$ được xem là mặt đất phẳng).
+\hve{\node[centered] at(0,0) {\includegraphics[scale=.16]{laze}};}\vspace*{-.5cm}
+Người ta lắp đặt một robot cố định ở trên cao để kiểm tra bụi bẩn. Robot có mắt phát tia laser tại điểm $S(1;1;6)$. Robot thực hiện quét tia laser trên bề mặt tấm pin. Tại một thời điểm tia laser được chiếu theo đường thẳng $\Delta$ có vectơ chỉ phương $\vec{u}=(1;-2;-2)$ và chạm vào bề mặt tấm pin tại điểm $M$. Khi vệ sinh, nước được phun trúng điểm chạm của tia laser trên tấm pin sẽ tạo thành dòng nước chảy trên bề mặt pin xuống đất theo hướng dốc nhất, quỹ đạo chảy của dòng nước nằm trên một đường thẳng. Lập phương trình đường thẳng dòng chảy của nước.}
+\cau{Trong không gian với hệ tọa độ $Oxyz$, cho hai lớp kính lần lượt là hai mặt phẳng có phương trình $(\alpha): 2x-2y-z+3\sqrt3=0,(\beta): -4x+4y+2z+12\sqrt3=0.$ Một nguồn sáng được chiếu vào hai tấm kính này học các đường thẳng có vectơ chỉ phương lần lượt là $\vec u=(-1;1;1)$ và đi qua các điểm $M(3;0;0), N(1;1;1), P(3;5;-5)$. Biết rằng các giao điểm của các đường thẳng nói trên với hai tấm kính $(\alpha)$ và $(\beta)$ là $6$ đỉnh của một khối đa diện. Xác định thể tích khối đa diện.}\hfill
+\hetbt
+%===============================================================
+%===============================================================
+%===============================================================
+\section{Phương trình mặt cầu}
+\bddoan
+\subsection{Mặt cầu}
+\begin{dn}
+\chiac{\vspace*{-.5cm}\tl Trong không gian, cho điểm $I$ cố định và số thực dương $R$. Tập hợp các điểm $M$ trong không gian cách $I$ một khoảng $R$ được gọi là \textit{mặt cầu tâm $I$, bán kính $R$}, ký hiệu $\mathcal{S}(I,R)$.}
+{\vspace*{-1cm}\hve{[scale=.85]\tkzDefPoints{0/0/I, 0/2/m, 1/1.4/M}
+	\tkzDrawCircle(I,m)
+	\draw[line width=0.2pt](-2,0) arc[start angle=-180,end angle=0,x radius=2,y radius=0.5];
+	\draw[dashed,line width=0.2pt](2,0) arc[start angle=0,end angle=180,x radius=2,y radius=0.5];
+	%\draw[dashed,line width=0.2pt](-2,0)--(2,0);
+	\draw[line width=0.2pt](-sqrt{1.75},1.5) arc[start angle=-180,end angle=0,x radius=sqrt{1.75},y radius=0.15];
+	\draw[dashed,line width=0.2pt](sqrt{1.75},1.5) arc[start angle=0,end angle=180,x radius=sqrt{1.75},y radius=0.15];	
+	\tkzDrawPoints[size=2pt, black](I,M)\tkzLabelPoints[left](I)
+	\draw[latex-latex,dashed,\maudt](I)--(M);\tkzLabelPoints[below right=-2pt](M)
+	\draw[latex-latex,dashed,\maudt] (I)--(2,0) node[above=-2pt] at (1,0){\footnotesize$R$};}}
+\end{dn}
+Trong không gian, cho mặt cầu $\mathcal{S}(I,R)$ và điểm $M$, khi đó vị trí tương đối giữa điểm $M$ và mặt cầu $\mathcal{S}$ xác định bởi
+\begin{enumerate}
+	\item Điểm $M$ \textit{thuộc} mặt cầu khi và chỉ khi $IM=R$.
+	\item Điểm $M$ \textit{nằm trong} mặt cầu khi và chỉ khi $IM<R$.
+	\item Điểm $M$ \textit{nằm ngoài} mặt cầu khi và chỉ khi $IM>R$.
+\end{enumerate}
+\subsection{Phương trình mặt cầu trong không gian}
+Định lý sau cho ta điều kiện cần và đủ để điểm $M(x;y;z)$ trong không gian $Oxyz$ thuộc mặt cầu $\mathcal{S}$. Phép chứng minh xem như bài tập.
+\begin{dl}
+Trong không gian, cho mặt cầu $(\mathcal{S})$ tâm $I(a;b;c)$, bán kính $R$. Điểm $M(x;y;z)$ thuộc mặt cầu $(\mathcal{S})$ khi và chỉ khi
+		$$(x-a)^2+(y-b)^2+(z-c)^2=R^2$$
+\end{dl}
+\begin{dn}
+Phương trình trong Định lý 7.4.1 được gọi là \textit{phương trình mặt cầu}.
+\end{dn}
+Đặt $d=a^2+b^2+c^2-R^2$, phương trình $(x-a)^2+(y-b)^2+(z-c)^2=R^2$ được viết lại dạng 
+	$$x^2+y^2+z^2-2ax-2by-2cz+d=0.$$
+Ngược lại, mỗi phương trình dạng $$x^2+y^2+z^2-2ax-2by-2cz+d=0,$$ xác định một mặt cầu khi và chỉ khi $a^2+b^2+c^2-d>0$. Khi đó, mặt cầu có tâm $I(a;b;c)$ và bán kính $R=\sqrt{a^2+b^2+c^2-d}$. 
+\begin{dn}
+Phương trình $x^2+y^2+z^2+2ax+2by+2cz+d=0,$ với $a^2+b^2+c^2-d>0$ được gọi là phương trình \textit{dạng khai triển} của mặt cầu tâm $I(-a;-b;-c)$ và bán kính $R=\sqrt{a^2+b^2+c^2-d}$. 
+\end{dn}
+\subsection{Vị trí tương đối giữa mặt phẳng và mặt cầu}
+Trong không gian, mặt cầu $(\mathcal{S}):(x-a)^2+(y-b)^2+(z-c)^2=R^2$ tâm $I(a;b;c)$, bán kính $R$ và cho mặt phẳng $(P):Ax+By+Cz+D=0$. Gọi $d(I,(P))$ là khoảng cách từ tâm $I$ đến mặt phẳng $(P)$. Khi đó
+\begin{enumerate}
+	\item Mặt phẳng $(P)$ tiếp xúc với mặt cầu $(\mathcal{S})$ khi và chỉ khi $d(I,(P))=R$.
+	\item Mặt phẳng $(P)$ cắt mặt cầu $(\mathcal{S})$ khi và chỉ khi $d(I,(P))<R$.\\ 
+	Khi đó giao tuyến giữa $(P)$ và $(\mathcal{S})$ là đường tròn $(\mathcal{C})$ tâm $H$ là hình chiếu của $I$ lên $(P)$, bán kính $r=\sqrt{R^2-d^2}$.
+	\item Mặt phẳng $(P)$ không có điểm chung với mặt cầu $(\mathcal{S})$ khi $d(I,(P))>R$.
+\end{enumerate}
+\begin{minipage}{.3\textwidth}
+\hve{[ scale=.8]\tkzDefPoints{0/0/I, 2/0/m}
+	\tkzDrawCircle(I,m)
+	\tkzDefPoints{-2/-1.3/a, 2.5/-1.3/b, 2/-2.7/c, -2.5/-2.7/d}
+	\tkzInterLC(a,b)(I,m)\tkzGetFirstPoint{x1}
+	\tkzGetSecondPoint{x2}
+	\tkzDrawSegments(a,x1 x2,b b,c c,d d,a)
+	\tkzDrawSegments[dashed](x1,x2)
+	\draw[dashed] (I)--(0,-2) node[below]{$H$};
+	\tkzLabelPoints[right](I)
+	\tkzMarkAngle[size=.7](c,d,a)
+	\tkzLabelAngle[pos=.4](c,d,a){$P$}}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[declare function={f(\x)=sqrt(4-(\x)^2);}, scale=.8]
+	\tkzDefPoints{0/0/I, 2/0/m}
+	\tkzDefPoints{-2.2/-0.5/a, 2.7/-0.5/b, 2.2/-1.7/c, -2.7/-1.7/d, -sqrt 3/-1/A, sqrt 3/-1/B}
+	\tkzDrawArc(I,B)(A)
+	\tkzInterLC(a,b)(I,m)\tkzGetFirstPoint{x1}
+	\tkzGetSecondPoint{x2}
+	\tkzInterLC(c,d)(I,m)\tkzGetFirstPoint{y1}
+	\tkzGetSecondPoint{y2}
+	\tkzDrawArc(I,y1)(y2)
+	\tkzDrawArc[dashed](I,A)(y1)
+	\tkzDrawArc[dashed](I,y2)(B)
+	\tkzDefMidPoint(A,B)\tkzGetPoint{H}
+	\draw[line width=0.2pt](-{f(1)},-1) arc[start angle=-180,end angle=0,x radius={f(1)},y radius=0.4];
+	\draw[dashed,line width=0.2pt]({f(1)},-1) arc[start angle=0,end angle=180,x radius={f(1)},y radius=0.3];
+	\tkzDrawSegments(a,x1 x2,b b,c c,d d,a)
+	\tkzDrawSegments[dashed](x1,x2 I,H I,A A,H)
+	\draw[dashed] (I)--(H) node[right]{$H$};
+	\tkzLabelPoints[above](I)
+	\tkzMarkAngle[size=.7](c,d,a)
+	\tkzLabelAngle[pos=.4](c,d,a){$P$}}
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.8]\tkzDefPoints{0/0/I, 2/0/m}
+	\tkzDrawCircle(I,m)
+	\tkzDefPoints{-2.2/-1.8/a, 2.7/-1.8/b, 2.2/-2.8/c, -2.7/-2.8/d}
+	\tkzInterLC(a,b)(I,m)\tkzGetFirstPoint{x1}
+	\tkzGetSecondPoint{x2}
+	\tkzDrawSegments(a,x1 x2,b b,c c,d d,a)
+	\tkzDrawSegments[dashed](x1,x2)
+	\draw[dashed] (I)--(0,-2.5) node[left]{$H$};
+	\tkzLabelPoints[right](I)
+	\tkzMarkAngle[size=.7](c,d,a)
+	\tkzLabelAngle[pos=.4](c,d,a){$P$}}
+\end{minipage}
+\subsection{Vị trí tương đối giữa mặt phẳng và mặt cầu}
+Trong không gian, mặt cầu $(\mathcal{S}):(x-a)^2+(y-b)^2+(z-c)^2=R^2$ tâm $I(a;b;c)$, bán kính $R$ và cho đường thẳng $(d):\he{x=x_0+At\\y=y_0+Bt\\z=z_0+Ct}$. Xét phương trình theo biến $t$
+$$(x_0+At-a)^2+(y_0+Bt-b)^2+(z_0+Ct-c)^2=R^2.$$
+Nhận thấu phương trình trên là một phương trình bậc 2 theo ẩn $t$, do đó
+\begin{enumerate}
+	\item Nếu phương trình vô nghiệm, khi đó đường thẳng $d$ không cắt mặt cầu $(\mathcal{S})$.
+	\item Nếu phương trình có nghiệm duy nhất $t_0$, khi đó đường thẳng $d$ tiếp xúc mặt cầu $(\mathcal{S})$ tại điểm $M(x_0+At_0;y_0+Bt_0;z_0+Ct_0)$.
+	\item Nếu phương trình có hai nghiệm phân biệt $t_1,t_2$, khi đó đường thẳng $d$ cắt mặt cầu $(\mathcal{S})$ tại hai điểm  $A(x_0+At_1;y_0+Bt_1;z_0+Ct_1)$ và $A(x_0+At_2;y_0+Bt_2;z_0+Ct_2)$.
+\end{enumerate}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định tâm, bán kính của mặt cầu (nếu có) trong các trường hợp sau:
+\begin{multicols}{2}
+	\begin{enumerate}
+		\item $(x-1)^2+(y+2)^2+(z-3)^2=16$.
+		\item $x^2+y^2+z^2-2x+4y-6z+10=0$.
+		\item $2x^2+2y^2+2z^2-4x+4y-8z+48=0$.
+		\item $3x^2+3y^2+3z^2-6x+18y+15=0$.
+	\end{enumerate}
+\end{multicols}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Phương trình trên là phương trình mặt cầu tâm $I(1;-2;3)$, bán kính $R=4$.
+	\item Ta có $$a^2+b^2+c^2-d=1^2+(-2)^2+3^2-10=4>0.$$
+	Do đó, phương trình trên là phương trình mặt cầu với tâm $I(1;-2;3)$, bán kính $R=\sqrt{a^2+b^2+c^2-d}=2$.
+	\item Phương trình đã cho tương đương với $$2x^2+2y^2+2z^2-4x+4y-8z+48=0\Leftrightarrow x^2+y^2+z^2-2x+2y-4z+24=0.$$
+	Ta có $a^2+b^2+c^2-d=1^2+(-1)^2+2^2-24=-18<0$, do đó phương trình trên không phải là phương trình mặt cầu.
+	\item Phương trình đã cho tương đương với
+	 $$3x^2+3y^2+3z^2-6x+18y+15=0\Leftrightarrow x^2+y^2+z^2-2x+6y+5=0.$$
+	Ta có $$a^2+b^2+c^2-d=1+\left(-3\right)^2-5=5>0.$$
+	Do đó, phương trình trên là phương trình mặt cầu với tâm $I(1;-3;0)$, bán kính $R=\sqrt{a^2+b^2+c^2-d}=\sqrt{5}$.
+\end{enumerate}}
+\begin{bt}
+	Lập phương trình mặt cầu trong các trường hợp sau:
+	\begin{enumerate}
+		\item Mặt cầu tâm $I(1;-2;3)$, bán kính $R=2$.
+		\item Mặt cầu tâm $I(1;0;-1)$ và đi qua điểm $A(2;2;-3)$.
+		\item Mặt cầu đường kính $AB$, với $A(2;1;1)$ và $B(0;3;-1)$.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Phương trình  mặt cầu tâm $I(1;-2;3)$, bán kính $R=2$ có dạng
+	$$(x-1)^2+(y+2)^2+(z-3)^2=4.$$
+	\item Vì mặt cầu tâm $I$ đi qua $A$, do đó $R=IA=\sqrt{1^2+2^2+(-2)^2}=3$.
+	Phương trình mặt cầu tâm $I(1;0;-1)$, bán kính $R=3$ có dạng
+	$$(x-1)^2+y^2+(z+1)^2=9.$$
+	\item Trung điểm $I$ của $AB$ có toạ độ $I(1;2;0)$.
+	Ta có $AB=2\sqrt{3}$, theo giả thiết, vì mặt cầu nhận $AB$ làm đường kính, do đó $R=\dfrac{AB}{2}=\sqrt{3}$.\\
+	Phương trình mặt cầu tâm $I(1;2;0)$, bán kính $R=\sqrt{3}$ có dạng
+	$$(x-1)^2+(y-2)^2+z^2=3.$$
+\end{enumerate}}
+\begin{bt}
+Lập phương trình mặt cầu trong các trường hợp sau:
+\begin{enumerate}
+	\item Mặt cầu tâm $I(1;2;2)$ và có diện tích bằng $4\pi$.
+	\item Mặt cầu tâm $O$ và tiếp xúc với mặt phẳng $(P):x+y+z-3=0$.
+	\item Mặt cầu đi qua $A(3;-1;2),B(1;1;-2)$ và tâm $I$ thuộc trục $Ox$.
+	\item Mặt cầu đi qua $A(2;4;0),B(2;1;3),C(4;2;2)$ và tâm $I$ thuộc mặt phẳng $(Oxy)$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Gọi $R$ là bán kính mặt cầu, theo giả thiết, mặt cầu có diện tích $4\pi$, do đó\vs
+	$$4\pi R^2=4\pi\Leftrightarrow R=1.$$
+	Phương trình mặt cầu tâm $I(1;2;2)$, bán kính $R=1$ có dạng\vs
+	$$(x-1)^2+(y-2)^2+(z-2)^2=1.$$
+	\item Theo giả thiết, mặt cầu tâm $O$ tiếp xúc với mặt phẳng $(P):x+y+z-3=0$ nên
+	$$R=d\left(O,(P)\right)=\dfrac{|-3|}{\sqrt{1^2+1^2+1^2}}=\sqrt{3}.$$
+	Phương trình mặt cầu tâm $O$, bán kính $R=\sqrt{3}$ có dạng
+	$$x^2+y^2+z^2=3.$$
+	\item Giả sử tâm $I$ thuộc trục $Ox$ của mặt cầu có toạ độ $I(a;0;0)$.
+	Vì mặt cầu đi qua $A(3;-1;2),B(1;1;-2)$ nên
+	$$\begin{aligned}
+		IA=IB&\Leftrightarrow\sqrt{(3-a)^2+5}=\sqrt{(1-a)^2+5}\\
+		&\Leftrightarrow(3-a)^2=(1-a)^2\Leftrightarrow a=2\Rightarrow I(2;0;0).
+	\end{aligned}$$
+	Phương trình mặt cầu tâm $I(2;0;0)$, bán kính $R=IA=\sqrt{6}$ có dạng
+	$$(x-2)^2+y^2+z^2=6.$$
+	\item Giả sử tâm $I$ thuộc mặt phẳng $(Oxy)$ của mặt cầu có toạ độ $I(a;b;0)$.
+	Vì mặt cầu đi qua $A(2;4;0),B(2;1;3),C(4;2;2)$ nên ta có
+	$$\begin{aligned}
+		\he{IA=IB\\IA=IC}
+		&\Leftrightarrow\he{\sqrt{(x-2)^2+(y-4)^2}=\sqrt{(x-2)^2+(y-1)^2+9}\\\sqrt{(x-2)^2+(y-4)^2}=\sqrt{(x-4)^2+(y-2)^2+4}}\\
+		&\Leftrightarrow\he{y=1\\x-y=1}\Leftrightarrow\he{x=2\\y=1}\Rightarrow I(2;1;0).
+	\end{aligned}$$
+	Phương trình mặt cầu tâm $I(2;1;0)$, bán kính $R=IA=3$ có dạng
+	$$(x-2)^2+(y-1)^2+z^2=9.$$
+\end{enumerate}}
+\begin{bt}
+	Lập phương trình mặt cầu ngoại tiếp tứ diện $A(2;0;0),B(0;4;0),C(0;0;6),D(2;4;6)$.
+\end{bt}
+\loigiai{Giả sử mặt cầu có phương trình $x^2+y^2+z^2+ax+by+cz+d=0$.
+	Theo giả thiết, vì mặt cầu đi qua $A,B,C,D,$ nên ta có hệ 
+	$$\he{4+2a+d=0\\16+4b+d=0\\36+6c+d=0\\2a+4b+6c+d+56=0}
+	\Leftrightarrow\he{a=-2\\b=-4\\c=-6\\d=0.}$$
+	Vậy phương trình mặt cầu có dạng $x^2+y^2+z^2-2x-4y-6z=0$.}
+\begin{bt}
+	Hình chỏm cầu có một đáy là một phần của hình cầu bị chia bởi một mặt phẳng. Một rađa có thể phát hiện các mục tiêu trong khu vực của một hình chỏm cầu với chiều rộng trên mặt đất là một hình tròn với bán kính $450$ km và chiều cao $30$ km.\\
+	\begin{minipage}{7cm}
+		\hve{\node[centered] at(0,0) {\includegraphics[scale=.07]{rada2}};}
+	\end{minipage}
+	\begin{minipage}{7cm}
+		\hve{[scale=.8]\tkzDefPoints{0/0/I, 0/1.5/O, 3.5/1.5/y, 0/4/z, -1.5/.6/x, -3.5/4/A, -1.3/2.43/f}
+			\tkzDefPoint(-10:3){a}\tkzDefPoint(-170:3){b}
+			\tkzDrawArc(I,a)(b)
+			\draw[-latex] (O)node[below]{\footnotesize$O$}--(y)node[right]{\footnotesize$y$};
+			\draw[-latex] (O)--(z)node[right]{\footnotesize$z$};
+			\draw[-latex] (O)--(x)node[below left]{\footnotesize$x$};
+			\draw[line width=0.2pt](-2.6,1.5) arc[start angle=-180,end angle=0,x radius=2.6,y radius=0.4];
+			\draw[line width=.5pt,\maudt] (A)node[left,black]{\footnotesize$A$}--(f);
+			\draw[line width=.5pt,\maudt,dashed] (f)--(O);
+			\draw[line width=0.2pt,dashed](-2.6,1.5) arc[start angle=180,end angle=0,x radius=2.6,y radius=0.4];
+			\tkzDrawPoints[size=2pt,black](O,A)}
+	\end{minipage}\vspace*{-.5cm}
+	
+	\noindent Chọn hệ trục tọa độ $Oxyz$ với mặt phẳng $Oxy$ là mặt đất (xem mặt đất là mặt phẳng), trục $Oz$ hướng lên cao và gốc tọa độ $O$ trùng với vị trí của rađa (tham khảo hình vẽ bên), mỗi đơn vị trên trục là $1$ km. Một tên lửa được phóng lên cao, bắt đầu từ vị trí $A(30; -780; 60)$, dự định bay thẳng với tốc độ không đổi $7\text{ km/ giây}$ hướng thẳng đến vị trí của rađa. Thời gian dự kiến từ khi tên lửa bị rađa phát hiện đến khi nó bắn trúng rađa là bao nhiêu giây? (Làm tròn đến hàng đơn vị)
+\end{bt}
+\loigiai{Từ giả thiết, trục $Oy$ cắt mặt cầu tại điểm $M(0;450;0)$ và trục $Oz$ cắt mặt cầu tại điểm $N(0;0;30)$. Gọi $I$ là tâm mặt cầu, khi đó $I(0;0;a)$ với $a<0$. Vì mặt cầu đi qua $M,N$ nên
+	$$IM=IN\Leftrightarrow\sqrt{(30-a)^2}=\sqrt{450^2+a^2}\Rightarrow a=-3360.$$
+	Vậy mặt cầu có tâm $I(0;0;-3360)$ và bán kính $R=IM=3390$, phương trình mặt cầu dạng
+	$$x^2+y^2+(x+3360)^2=3390^2.$$
+	Vì tên lửa bay từ điểm $A$ và dự định hướng đến rada, do đó quỹ đạo bay của tên lửa là đường thẳng $AO$ và có phương trình
+	$$\he{x=-30t\\y=780t\\z=-60t.}$$
+	Giao điểm giữa $AO$ và mặt cầu thoả mãn phương trình
+	$$(-30t)^2+(780t)^2+(-60+3360)^2=3390^2\Rightarrow 681t^2-448t-225=0\Leftrightarrow \hoac{t=-\dfrac{1}{3}\\[5pt]t=\dfrac{225}{227}.}$$
+	Vậy đường thẳng $AO$ cắt mặt cầu tại hai điểm $L\left(-\dfrac{6750}{227};\dfrac{175500}{227};-\dfrac{13500}{227}\right)$ và $K\left(10;-260;20\right)$. Chú ý rằng tên lửa bị rada phát hiện tại điểm có hoành độ dương, hay điểm phát hiện là $K\left(10;-260;20\right)$ và thời gian dự kiện là
+	$$t=\dfrac{OM}{7}=\dfrac{10\sqrt{681}}{7}\approx37~(\text{giây}).$$}
+\hetdoan
+\newpage\btap
+\luidong\cau{Xác định tâm, bán kính của mặt cầu (nếu có) trong các trường hợp sau:\vs
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $(x-2)^2+(y+4)^2+(z-1)^2=9$.
+	\item $(x-2)^2+(y+4)^2+(z-1)^2=5$.
+	\item $x^2+y^2+z^2-6x+4y-2z-11=0$.
+	\item $2x^2+2y^2+2z^2+12x+8y+4z+32=0$.
+	\item $x^2+y^2+z^2-6x=0$.
+	\item $2x^2+y^2+4z^2-4x-z=0$.
+\end{enumerate}}
+\cau{Xác định điều kiện tham số thực $m$ để các phương trình dưới đây là phương trình mặt cầu:
+\begin{enumerate}[leftmargin=.5cm,label*=\textit{\alph*}),labelindent=0pt]
+	\item $x^2+y^2+z^2+2mx-2y+4z+2m^2+4m=0$.
+	\item $x^2+y^2+z^2+2(m+2)x-2(m-1)z+3m^2-5=0$.
+	\item $x^2+y^2+z^2+4mx+2my-2mz+9m^2-28=0$.
+	\item $x^2+y^2+z^2-4x+2my+3m^2-2m=0$.
+\end{enumerate}}
+\cau{Trong không gian, cho hai điểm $A,B$ cố định có $AB=4$. Xác định tập hợp các điểm $M$ trong không gian thoả mãn $MA=3MB$.}
+\cau{Xác định toạ độ tâm và bán kính mặt cầu đi qua $O$ và cắt các trục $Ox,Oy,Oz$ lần lượt tại các điểm $A,B,C$ khác $O$ thoả mãn tam giác $ABC$ có trọng tâm $G(-6;-12;18)$.}
+\cau{Lập phương trình mặt cầu trong các trường hợp sau:
+\begin{enumerate}[leftmargin=.7cm,label*=\textit{\alph*}),labelindent=0pt]
+	\item Mặt cầu tâm $I(2;1;-2)$ và có bán kính $R=2$.
+	\item Mặt cầu tâm $I(1;-4;0)$ và đi qua điểm $A(4;0;0)$.
+	\item Mặt cầu đường kính $AB$ với $A(1;-2;7)$ và $B(-3;8;-1)$.
+	\item Mặt cầu tâm $I(1;-2;3)$ và đi qua $M$ với $M$ là hình chiếu của $I$ lên trục $Ox$.
+	\item Mặt cầu tâm $I(2;1;-4)$ và tiếp xúc với mặt phẳng $(P):x-2y+2z-7=0$.
+	\item Mặt cầu tâm $I$ thuộc trục $Ox$ và đi qua hai điểm $A(1;1;2),B(3;2;-3)$.
+	\item Mặt cầu tâm $I(1;2;-4)$ và có thể tích bằng $36\pi$.
+	\item Mặt cầu đi qua bốn điểm $A(3;3;0),B(3;0;3)$, $C(0;3;3)$ và $D(3;3;3)$.
+	\item Mặt cầu tâm $I$ nằm trên mặt phẳng $(Oxy)$ và đi qua ba điểm $A(1;2;-4),B(1;-3;1),C(2;2;3)$.
+	\item Mặt cầu tâm $I$ thuộc đường thẳng $\tg:\dfrac{x-1}{1}=\dfrac{y}{2}=\dfrac{z+1}{1}$ và đi qua hai điểm $A(2;6;0),B(4;0;8)$.
+\end{enumerate}}
+\cau{Trong không gian, cho mặt cầu $(\mathcal{S}):(x-3)^2+(y-4)^2+(z+5)^2=12$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định tâm, bán kính của mặt cầu $(\mathcal{S})$.
+	\item Lập phương trình mặt cầu $(\mathcal{S}')$ có tâm $I$ của $(\mathcal{S})$ và bán kính gấp đôi $(\mathcal{S})$.
+	\item Lập phương trình mặt cầu $(\mathcal{S}')$ đối xứng với mặt cầu $(\mathcal{S})$ qua trục $Ox$.
+	\item Lập phương trình mặt cầu $(\mathcal{S}')$ đối xứng với mặt cầu $(\mathcal{S})$ qua mặt phẳng $Oxy$.
+	\item Lập phương trình mặt cầu $(\mathcal{S}')$ đối xứng với mặt cầu $(\mathcal{S})$ qua mặt phẳng $(P):x+4y+z+4=0$.
+\end{enumerate}}
+\cau{Trong không gian, cho mặt phẳng $(P):x-2y+2z-2=0$ và điểm $I(-1;2;-1)$. Lập phương trình mặt cầu tâm $I$ và cắt mặt phẳng $(P)$ theo giao tuyến là đường tròn có bán kính bằng $5$.}
+\cau{Trong không gian, cho điểm $I(2;3;1)$. Lập phương trình mặt cầu tâm $I$ sao cho:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Mặt cầu cắt trục $Ox$ tại hai điểm $A,B$ sao cho tam giác $AIB$ vuông tại $I$.
+	\item Mặt cầu cắt trục $Oy$ tại hai điểm $A,B$ sao cho tam giác $AIB$ đều.
+	\item Mặt cầu cắt đường thẳng $\tg:\dfrac{x+1}{1}=\dfrac{y-1}{-4}=\dfrac{z}{1}$ tại hai điểm $A,B$ sao cho $AB=4$.
+\end{enumerate}}
+\cau{Một vệ tinh thăm dò bay xung quang sao Hoả theo quỹ đạo là các đường trên mặt cầu có tâm là tâm sao Hoả. Khi gắn vào hệ trục $Oxyz$, người ta nhận thấy rằng sao Hoả có tâm $(1;-2;3)$ và trong quá trình di chuyển, vệ tinh đi qua điểm có toạ độ $(5;3;12)$. Hãy xác định khoảng cách xa nhất giữa hai điểm trên quỹ đạo, biết 1 đơn vị tương ứng 400 km.}
+\cau{Trạm điều khiển không lưu được đặt tại một điểm có toạ độ $A(a;b;0)$. Biết rằng cùng khoảng thời gian như nhau, trạm không lưu nhận được tín hiệu của ba máy bay đang ở toạ độ $(1;2;-4),(1;-3;1)$ và $(2;2;3)$ (với tốc độ truyền tín hiệu từ máy bay đến trạm là như nhau). Xác định toạ độ điểm $A$.}
+\cau{Khi gắn hệ toạ đô $Oxyz$ vào không gian với tỉ lệ $1$ đơn vị ứng với $200$ km, người ta thấy rằng không gian phủ sóng của một đài phát sóng vô tuyến có dạng là một hình cầu có phương trình $x^2+y^2+z^2-2x+4y+2z-3=0$. Xác định khoảng cách xa nhất giữa hai điểm thuộc vùng phủ sóng (tính theo km).}
+\cau{Một rada thu tín hiệu dưới nước được đặt tại điểm có toạ độ $(1;2;0)$, biết rằng rada có thể thu được tín hiệu của các vật thể nằm trong khối cầu tâm tại rada, đường kính 6 đơn vị. Một tàu ngầm di chuyển theo dạng đường thẳng có \vc chỉ phương $\vec{u}=(2;1;1)$ và đi vào vùng thu tín hiệu của rada tại điểm $A(-1;1;2)$ và ra khỏi vùng thu tại điểm $B(a;b;c)$. Xác định toạ độ điểm $B$.}
+\hetbt

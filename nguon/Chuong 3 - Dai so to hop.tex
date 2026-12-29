@@ -1,0 +1,934 @@
+\chapter{Đại số tổ hợp}
+\bddoan
+\textit{Đại số tổ hợp} là một ngành toán học, còn gọi là toán học tổ hợp hoặc lý thuyết tổ hợp, chuyên nghiên cứu các cấu hình kết hợp các phần tử của một tập hợp có hữu hạn phần tử, như hoán vị, chỉnh hợp và tổ hợp. Nó tập trung vào việc đếm và phân tích cách các đối tượng toán học có thể được kết hợp theo những quy tắc nhất định. 
+\hetdoan
+\section{Lược sử về đại số tổ hợp}
+\bddoan
+\tl Lĩnh vực toán học tổ hợp đã được nghiên cứu ở nhiều mức độ khác nhau trong nhiều xã hội cổ đại . Nghiên cứu về nó ở châu Âu bắt nguồn từ công trình của Leonardo Fibonacci vào thế kỷ 13 sau Công nguyên, người đã giới thiệu tư tưởng Ả Rập và Ấn Độ đến lục địa này. Nó vẫn tiếp tục được nghiên cứu trong thời hiện đại.
+
+Trong toán học, có hai nhánh tưởng chừng như rất khác nhau: \textit{đại số} và \textit{tổ hợp}.  
+Đại số nghiên cứu các phép toán, quy luật biến đổi và cấu trúc của các đối tượng như số, đa thức, nhóm hay ma trận.  
+Tổ hợp học lại quan tâm đến việc \textit{đếm, sắp xếp, chọn lựa} các phần tử theo quy tắc nhất định.  
+Thế nhưng, qua nhiều thế kỷ phát triển, hai nhánh ấy dần giao thoa và hình thành nên một lĩnh vực mới – \textit{đại số tổ hợp}.  
+Đây là sự kết hợp tuyệt đẹp giữa “nghệ thuật của cấu trúc” và “nghệ thuật của đếm”.
+
+
+Ngay từ thời cổ đại, những ý tưởng tổ hợp đã xuất hiện trong nhiều nền văn minh khác nhau.  
+Ở Ấn Độ, nhà toán học \textit{Pingala} (khoảng thế kỷ II trước Công nguyên) đã nghiên cứu cách sắp xếp các âm ngắn và âm dài trong thơ ca Sanskrit.  
+Bài toán ấy thực chất chính là việc đếm số cách tạo ra chuỗi gồm $n$ ký hiệu từ hai lựa chọn – điều mà ngày nay ta gọi là \textit{tổ hợp nhị phân} hay \textit{hệ số nhị thức}.  
+
+Tại Trung Quốc, trong \textit{Kinh Dịch}, mỗi quẻ gồm sáu vạch liền hoặc đứt, tạo nên $2^6 = 64$ khả năng —  
+một ví dụ cổ xưa của việc đếm theo quy tắc tổ hợp.  
+Đến châu Âu, vào thế kỷ XVII, \textit{Blaise Pascal} đã xây dựng \textit{tam giác Pascal}, thể hiện quy luật trong khai triển $(a + b)^n$, đặt nền móng cho tư duy tổ hợp hiện đại.
+
+
+Từ thế kỷ XVIII trở đi, khi đại số phát triển mạnh mẽ, các nhà toán học bắt đầu nhận ra rằng những bài toán tổ hợp có thể được diễn tả bằng ngôn ngữ đại số.  
+\textit{Leonhard Euler} dùng đa thức để mô tả các cấu trúc đếm; \textit{Arthur Cayley} nghiên cứu cây và đồ thị bằng công cụ ma trận;  
+còn \textit{Frobenius} và \textit{Schur} lại dùng đại số tuyến tính để hiểu rõ các hoán vị — từ đó sinh ra \textit{lý thuyết biểu diễn nhóm đối xứng}.  
+Những ý tưởng này dần hình thành nên “đại số tổ hợp” – một lĩnh vực dùng đại số để giải thích và mở rộng các quy luật tổ hợp cổ điển.
+
+Đến giữa thế kỷ XX, nhà toán học \textit{Gian-Carlo Rota} đã hệ thống hóa nhiều công thức tổ hợp bằng tư duy đại số,  
+đặc biệt qua \textit{công thức Möbius} và \textit{lý thuyết mạng lưới (lattice theory)}.  
+Kể từ đó, “đại số tổ hợp” được công nhận là một ngành nghiên cứu độc lập.  
+
+Nó phát triển mạnh mẽ với nhiều hướng khác nhau:  
+các \textit{hàm đối xứng}, \textit{đa thức Schur}, \textit{đại số Hopf tổ hợp},  
+và cả mối liên hệ sâu sắc với \textit{hình học đại số}, thông qua những đối tượng như \textit{đa tạp Schubert} hay \textit{đa tạp Grassmann}.
+
+Ngày nay, đại số tổ hợp không chỉ là công cụ lý thuyết mà còn là cầu nối giữa toán học thuần túy và các lĩnh vực ứng dụng. Trong \textit{khoa học máy tính}, nó giúp thiết kế thuật toán và tối ưu hóa cấu trúc dữ liệu; trong \textit{vật lý}, nó xuất hiện trong mô hình mạng và lý thuyết thống kê; và trong \textit{toán học hiện đại}, nó đóng vai trò trung tâm trong việc hiểu các cấu trúc trừu tượng.  
+
+Nhìn lại lịch sử phát triển của đại số tổ hợp, ta thấy một hành trình thú vị: từ những bài toán đếm quẻ, sắp âm tiết, đến những cấu trúc đại số phức tạp và trừu tượng. Tất cả cho thấy, toán học không chỉ là những con số khô khan, mà còn là một câu chuyện của tư duy – nơi cái cụ thể và cái trừu tượng hòa làm một. Đại số tổ hợp, vì thế, là minh chứng sinh động cho vẻ đẹp thống nhất của toán học: nơi sự chính xác của đại số gặp gỡ sự sáng tạo của tổ hợp, tạo nên một lĩnh vực vừa sâu sắc, vừa đầy cảm hứng.
+\hetdoan
+\section{Quy tắc đếm}
+\bddoan
+\subsection{Quy tắc cộng}
+
+Để đưa ra định nghĩa quy tắc cộng, ta xét một ví dụ sau. 
+\begin{vidu}
+Trong một lớp có 45 bạn, trong đó có 20 bạn nam và 25 bạn nữ. Giáo viên muốn chọn một bạn tham gia phỏng vấn đánh giá chương trình học. Hãy xác định số cách chọn ra một bạn. 
+\end{vidu}
+Để lựa chọn bạn học sinh tham gia phỏng vấn, giáo viên có thể lựa chọn học sinh nam hoặc học sinh nữ. Nếu học sinh được chọn là nam, khi đó có 20 cách lựa chọn; nếu học sinh được chọn là nữ, khi đó có 25 cách lựa chọn. Như vậy, giáo viên có $20+25=45$ cách chọn một bạn học sinh.
+
+Vậy, có thể thấy rằng để giáo viên hoàn thành công việc chọn ra một học sinh, giáo viên đứng trường việc lựa chọn hoàn thành nó bởi một trong hai hành động (lựa chọn nam hoặc nữ). Ứng với mỗi hoạt động, giáo viên có số cách thực hiện, mà mỗi cách của hành động này không trùng với hành động kia. Từ đó ta đưa ra khái niệm sau.
+\begin{dn}
+	Một công việc được hoàn thành bởi một trong hai hành động. Nếu hành động này có $m$ cách để thực hiện, hành động kia có $n$ cách để thực hiện không trùng với bất kỳ cách nào của hành động thứ nhất thì công việc đó có $m+n$ cách thực hiện.
+\end{dn}
+\begin{dn}
+	Nếu đối tượng $X_1$ có $m_1$ cách chọn, đối tượng $X_2$ có $m_2$ cách chọn,..., đối tượng $X_n$ có $m_n$ cách chọn và nếu cách chọn đối tượng của $X_i$ không trùng với bất kì cách chọn nào của đối tượng $X_j$ (với $i\neq j$  và $i,j=1,2,...,n$) thì số cách chọn của công việc đó là:\vs $$m_1+m_2+...+m_n=\sum\limits_{i=1}^nm_i\vs$$
+\end{dn}
+\subsection{Quy tắc nhân}
+\begin{dn}
+	Một công việc được hoàn thành bởi hai hành động liên tiếp. Nếu có $m$ cách để thực hiện hành động thứ nhất và ứng với mỗi cách đó có $n$ cách để hoàn thành hành động thứ hai thì có $m.n$ cách để hoàn thành công việc.
+\end{dn}
+\begin{dn}
+	Nếu mỗi đối tượng $X_1$ có $m_1$ cách chọn, sau đó với mỗi cách chọn của $X_1$, đối tượng $X_2$ có $m_2$ cách chọn, sau đó với mỗi cách chọn của $X_1,X_2$, đối tượng $X_3$ có $m_3$ cách chọn,.... Cuối cùng với mỗi cách chọn của $X_1,X_2,X_3,...,X_{n-1}$, đối tượng $X_n$ có $m_n$ cách chọn thì số cách chọn của công việc đó là:
+	$$m_1.m_2.m_3.....m_n=\prod_{i=1}^{n}m_i\vs$$  
+\end{dn}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Trong lớp học có 25 học sinh nam và 20 học sinh nữ. Hỏi có tất cả bao nhiêu cách chọn để được:
+	\begin{enumerate}
+		\item Một bạn học sinh của lớp đó.
+		\item Một đôi song ca nam nữ của lớp.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item {\mau\itshape\bfseries Định hướng:} Để chọn được 1 bạn học sinh trong lớp, ta chia công việc trên thành hai hành động, gồm hành động chọn bạn nam và hành động chọn bạn nữ. Thấy rằng chọn 1 bạn trong hai hành động này không trùng đến nhau, vì vậy ta sẽ sử dụng quy tắc cộng.
+		\begin{itemize}
+			\item Số cách chọn một bạn nam trong lớp là $n_1=25$ cách.
+			\item Số cách chọn một bạn nữ trong lớp là $n_2=20$ cách.
+		\end{itemize}
+		Vậy số cách chọn một bạn trong lớp là $n_1+n_2=45$ cách.
+		\item {\mau\itshape\bfseries Định hướng:} Để chọn được một đôi song ca nam nữ, ta chia công việc trên bằng cách thực hiện liên tiếp hai hành động gồm chọn 1 bạn nam và 1 bạn nữ. Hai hành động này thực hiện liên tiếp nhau, vì vậy ta sẽ sử dụng quy tắc nhân.
+		\begin{itemize}
+			\item Số cách chọn một bạn nam trong lớp là $n_1=25$ cách.
+			\item Số cách chọn một bạn nữ trong lớp là $n_2=20$ cách.
+		\end{itemize}
+		Vậy số cách chọn một đôi song ca nam nữ trong lớp là $n_1.n_2=500$ cách.
+\end{enumerate}}
+\begin{bt}
+	Từ các số $1,2,3,4,5,6$ có thể viết được:
+	\begin{enumerate}
+		\item Bao nhiêu số có hai chữ số.
+		\item Bao nhiêu số có bốn chữ số đôi một khác nhau? Trong đó có bao nhiêu số chẵn?
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Gọi số có hai chữ số có dạng $\overline{ab}$.\\
+		\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=6$ cách.\\
+		Vậy số các số có hai chữ số được viết từ các số trên là $n=n_1.n_2=36$.
+		\item Gọi số có bốn chữ số đôi một khác nhau có dạng $\overline{abcd}$.\\
+		\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=5$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=4$ cách.\\
+		\tl Số cách chọn $d$ là $n_4=3$ cách.\\
+		Vậy số các số có bốn chữ số đôi một khác nhau được viết từ các số trên là\vs $$n=n_1.n_2.n_3.n_4=360.$$ 
+		Gọi số có bốn chữ số đôi một khác nhau và là số chẵn có dạng $\overline{abcd}$.\\
+		\tl Số cách chọn $d$ là $n_1=3$ cách.\\
+		\tl Số cách chọn $a$ là $n_2=5$ cách.\\
+		\tl Số cách chọn $b$ là $n_3=4$ cách.\\
+		\tl Số cách chọn $c$ là $n_4=3$ cách.\\
+		Vậy số các số có bốn chữ số đôi một khác nhau và là số chẵn được viết từ các số trên là: $$n=n_1.n_2.n_3.n_4=180.$$
+	\end{enumerate}
+	\tl \textbf{\mau\itshape Nhận xét:} Ở bài toán về chữ số, cần chú ý về các chữ số có trùng nhau hay không. Nếu các số có những tính chất đặc trưng, ta ưu tiên chọn chữ số quy định đặc trưng của số đó trước.}
+\begin{bt}
+	Từ các số $0,1,2,3,4,5,6$ có thể viết được:
+	\begin{enumerate}
+		\item Bao nhiêu số có năm chữ số.
+		\item Bao nhiêu số có năm chữ số khác nhau, trong đó có bao nhiêu số chia hết cho 5, bao nhiêu số chẵn ?
+		\item Bao nhiêu số có năm chữ số, trong đó các chữ số cách đều số ở giữa thì giống nhau ? 
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Gọi số có năm chữ số dạng $\overline{abcde}$.\\
+		\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=7$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=7$ cách.\\
+		\tl Số cách chọn $d$ là $n_4=7$ cách.\\
+		\tl Số cách chọn $e$ là $n_5=7$ cách.\\
+		Vậy số các số có năm chữ số được viết từ các số trên là\vs $$n=n_1.n_2.n_3.n_4.n_5=14406\text{số}.\vs$$ 
+		\item Gọi số có năm chữ số đôi một khác nhau dạng $\overline{abcde}$.\\
+		\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=6$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=5$ cách.\\
+		\tl Số cách chọn $d$ là $n_4=4$ cách.\\
+		\tl Số cách chọn $e$ là $n_5=3$ cách.\\
+		Vậy số các số có bốn năm số đôi một khác nhau được viết từ các số trên là\vs $$n=n_1.n_2.n_3.n_4.n_5=2160.$$ 
+		Để tìm số có năm chữ số chia hết cho 5, ta cần tìm số tận cùng sao cho có tính chất chia hết cho 5, vì vậy có 2 cách chọn $e$. Dễ thấy cách chọn $e$ sẽ ảnh hướng đến việc chọn $a$, vì vậy ta sẽ chia cách chọn $e$ làm hai hành động độc lập nhau, gồm chọn $e=0$ hoặc $e=5$.
+		\begin{itemize}
+			\item Chọn $e=0$.\\
+			\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+			\tl Số cách chọn $b$ là $n_2=5$ cách.\\
+			\tl Số cách chọn $c$ là $n_3=4$ cách.\\
+			\tl Số cách chọn $d$ là $n_4=3$ cách.\\
+			Vậy số các số có năm chữ số đôi một khác nhau và có tận cùng là $0$ là $n=360$.
+			\item Chọn $e=5$.\\
+			\tl Số cách chọn $a$ là $n_1=5$ cách.\\
+			\tl Số cách chọn $b$ là $n_2=5$ cách.\\
+			\tl Số cách chọn $c$ là $n_3=4$ cách.\\
+			\tl Số cách chọn $d$ là $n_4=3$ cách.\\
+			Vậy số các số có năm chữ số đôi một khác nhau và có tận cùng là $5$ là $m=300$.
+		\end{itemize} 
+		Vậy số các số có năm chữ số đôi một khác nhau và chia hết cho $5$ là $660$ số.\\
+		 Để chọn được số có năm chữ số đôi một khác nhau và là số chẵn, ta xét hai trường hợp:
+		\begin{itemize}
+			\item Chọn $e=0$, khi đó số các số có năm chữ số và tận cùng là $0$ là $n=6.5.4.3=360$ số.
+			\item Chọn $e\in\{2;4;6\}$, khi đó ta có ba cách chọn $e$.\\
+			\tl Số cách chọn $a$ là $n_1=5$ cách.\\
+			\tl Số cách chọn $b$ là $n_2=5$ cách.\\
+			\tl Số cách chọn $c$ là $n_3=4$ cách.\\
+			\tl Số cách chọn $d$ là $n_4=3$ cách.\\
+			Vậy số các số có năm chữ số thoả mãn là $m=3.5.5.4.3=900$.
+		\end{itemize}
+		Vậy số các số chẵn có năm chữ số đôi một khác nhau là $m+n=1260$.
+		\item Vì số có năm chữ số, trong đó các chữ số cách đều số ở giữa thì giống nhau nên có dạng  $\overline{abcba}$.\\
+		\tl Số cách chọn $a$ là $n_1=6$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=7$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=7$ cách.\\
+		Vậy số các số thoả mãn là $n=6.7.7=294$.
+\end{enumerate}\vs}
+\begin{bt}
+	Cho các số $\{0;1;2;3;...;9\}$. Có thể lập được bao nhiêu số chẵn có bốn chữ số khác nhau và lớn hơn 5000 ?
+\end{bt}
+\loigiai{Gọi số có bốn chữ số có dạng $\overline{abcd}$. Để số chẵn có bốn chữ số là số lớn hơn 5000, ta sẽ chia cách chọn a thành 2 trường hợp:
+	\begin{description}
+		\item[\mau\itshape Trường hợp 1:] $a\in\{5;7;9\}$, khi đó có 3 cách chọn $a$.\\
+		\tl Số cách chọn $d$ là $n_1=5$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=8$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=7$ cách.\\
+		Vậy số các số chẵn có bốn chữ số với chữ số đầu là 5, 7 hoặc 9 là 840.
+		\item[\mau\itshape Trường hợp 2:] $a\in\{6;8\}$, khi đó có 2 cách chọn $a$.\\
+		\tl Số cách chọn $d$ là $n_1=4$ cách.\\
+		\tl Số cách chọn $b$ là $n_2=8$ cách.\\
+		\tl Số cách chọn $c$ là $n_3=7$ cách.\\
+		Vậy số các số chẵn có bốn chữ số với chữ số đầu là 6 hoặc 8 là 448.
+	\end{description}
+	 Vậy số các số chẵn có bốn chữ số khác nhau và lớn hơn 5000 là 1288.}
+\hetdoan
+\btap
+\luidong\cau{Một bạn muốn đi từ tỉnh $A$ đến tỉnh $B$ trong một ngày nhất định. Biết rằng trong ngày đó từ tỉnh $A$ đến tỉnh $B$ có 14 chuyến ô tô, 5 chuyến tàu. Hỏi bạn đó có bao nhiêu sự lựa chọn để đi từ $A$ đến $B$ ?}
+\cau{Một cửa hàng có 10 bó hoa ly, 14 bó hoa huệ, 6 bó hoa lan. Một bạn muốn mua một bó hoa tại cửa hàng này. Hỏi bạn có bao nhiêu cách để chọn hoa ?}
+\cau{Bạn $Q$ có tất cả 4 áo dài và 3 quần trắng. Hỏi khi đến trường bạn $Q$ có bao nhiêu cách để chọn trang phục ?}
+\cau{Một trường phổ thông có tất cả 12 học sinh đạt học sinh giỏi cấp tỉnh môn toán, 20 học sinh đạt học sinh giỏi cấp tỉnh môn vật lý. Trường cần chọn ra 2 bạn học sinh để đi tham dự lễ tuyên dương, gồm 1 bạn là học sinh giỏi môn toán và 1 bạn học sinh giỏi môn vật lý. Hỏi trường có bao nhiêu cách để chọn ?}
+\cau{Trong một nhóm học sinh có 8 bạn học sinh học lực trung bình, 7 học sinh học lực khá, 5 học sinh học lực giỏi. Có bao nhiêu cách để chọn ra từ nhóm đó:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Một học sinh học lực nào cũng được.
+	\item Hai học sinh học lực khác nhau.
+	\item 3 học sinh học lực khác nhau từng đôi một.
+\end{enumerate}}
+\cau{Một công ty có 5 cổng ra vào. Một người khách đến công ty có thể chọn được:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Bao nhiêu cách ra vào công ty.
+	\item Bao nhiêu cách ra vào công ty bằng 2 cổng hoàn toàn khác nhau.
+\end{enumerate}}
+\cau{Số điện thoại của vùng $A$ bao gồm 8 chữ số, biết hai số đầu tiên là 82. Hỏi có tối đa bao nhiêu thuê bao điện thoại ?}
+\cau{Cho các số tự nhiên $1, 2, 3, 4, 5, 6, 7, 8, 9$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item  Có thể lập được bao nhiêu số có 4 chữ số từ các số trên ?
+	\item Có thể lập được bao nhiêu số có 4 chữ số đôi một khác nhau từ các số trên, trong đó có bao nhiêu số chẵn, bao nhiêu số lẻ ?
+	\item Có thể lập được bao nhiêu số tự nhiên có 4 chữ số đôi một khác nhau mà luôn xuất hiện chữ số 2 ?
+\end{enumerate}}
+\cau{Cho các số tự nhiên $0, 1, 2, 3, 4, 5$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có thể lập được bao nhiêu số có ba chữ số đôi một khác nhau ?
+	\item Có thể lập được bao nhiêu số có ba chữ số đôi một khác nhau mà chia hết cho 2 ?
+	\item Có bao nhiêu số có 3 chữ số đôi một khác nhau mà lớn hơn 201 ? 
+\end{enumerate}}
+\cau{Cho các số tự nhiên $1, 2, 3, 4, 5, 6, 7, 8, 9$
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có thể lập được bao nhiêu số tự nhiên có 5 chữ số đôi một khác nhau và bắt đầu bằng 12 ?
+	\item Có thể lập được bao nhiêu số có 5 chữ số đôi một khác nhau chia hết cho 2 và bắt đầu bằng chữ số 1 ?
+	\item Có bao nhiêu số có 4 chữ số mà trong đó nhất thiết có chữ số 5 ?
+	\item Có bao nhiêu số có 4 chữ số lớn hơn 4567 ?
+\end{enumerate}}
+\hetbt
+%=========================================================================
+%=========================================================================
+%=========================================================================
+%=========================================================================
+\section{Hoán vị - Tổ hợp - Chỉnh hợp}
+\bddoan
+\tl Phép hoán vị, chỉnh hợp, và tổ hợp là những công cụ cơ bản của đại số tổ hợp và được sử dụng để xác định số lượng các sắp xếp hoặc lựa chọn khác nhau của các phần tử trong một tập hợp hữu hạn. Tuy nhiên, đằng sau sự phức tạp của các công thức, bản chất của các chúng chỉ là việc kết hợp và sắp xếp dựa trên hai phép đếm: cộng và nhân. Khi ta tách một bài toán đếm thành nhiều trường hợp loại trừ nhau, tổng số kết quả được xác định bằng phép cộng. Ngược lại, khi một quá trình được thực hiện qua nhiều bước độc lập, tổng số kết quả được xác định bằng phép nhân. Từ hai nguyên lý nền tảng này – nguyên lý cộng và nguyên lý nhân – ta có thể xây dựng toàn bộ các công thức của hoán vị, chỉnh hợp và tổ hợp.
+
+Vì thế, có thể nói rằng, các phép toán tổ hợp không phải là những công cụ tách biệt, mà là sự phát triển tự nhiên của các phép tính cơ bản, mở rộng khả năng của chúng trong việc mô tả và giải quyết các tình huống đếm phức tạp hơn. Nắm vững mối liên hệ này giúp ta không chỉ hiểu cách tính số lượng các khả năng, mà còn nhận ra tính cấu trúc và logic sâu sắc trong tư duy toán học.
+\subsection{Hoán vị}
+\begin{dn}
+Cho tập hợp $A$ gồm $n$ phần tử ($n\geq1$), mỗi kết quả của sự sắp xếp lại $n$ phần từ của tập $A$ được gọi là \textit{một hoán vị của $n$ phần tử}.
+\end{dn}
+Chú ý rằng hai hoán vị của $n$ phần tử chỉ khác nhau ở thứ tự sắp xếp của $n$ phần tử đó.
+\begin{vidu}
+Xét tập hợp $A=\{1,2,3\}$ gồm 3 phần tử, khi đó ta có các hoán vị của 3 phần tử đó là
+$$123,132,213,231,312,321.$$
+Như vậy, ta có 6 hoán vị từ tập hợp $A$.
+\end{vidu}
+Định lý sau đây cho ta hệ thức xác định số các hoán vị của tập hợp $A$ gồm $n$ phần tử.
+\begin{dl}
+Ký hiệu $P_n$ là số các hoán vị của $n$ phần tử, khi đó:
+$$P_n=n.(n-1).(n-2).....2.1=n!,$$
+và $n!$ được gọi là giai thừa. Ta quy ước $0!=1$.
+\end{dl}
+\begin{proof} Ta xét bài toán tìm số cách sắp xếp $n$ phần tử vào $n$ vị trí.
+Để xếp vào vị trí thứ nhất, ta có $n$ cách chọn một phần tử.
+Để xếp cho vị trí thứ hai, ta thấy rằng có $n-1$ cách chọn một phần tử.
+
+Tiếp tục quy trình như thế, giả sử sau khi đã sắp xếp cho $n-2$ vị trí, ta thấy vị trí thứ $n-1$ có $2$ cách chọn. Cuối cùng, vị trí thứ $n$ chỉ còn lại duy nhất 1 cách để chọn.\\
+Gọi $P_n$ là số cách để sắp xếp n phần tử vào n vị trí, khi đó:
+$$P_n=n.(n-1).(n-2).....2.1=n!$$
+Định lý được chứng minh.
+\end{proof}
+\luidong\subsection{Chỉnh hợp}
+\begin{dn}
+Cho tập hợp $A$ gồm $n$ phần tử ($n\geq1$), kết quả của việc lấy $k$ phần tử khác nhau từ $n$ phần tử ($0\leq k\leq n$) rồi sắp xếp chúng theo một thứ tự nào đó được gọi là một \textit{chỉnh hợp chập $k$ của $n$} phần tử đã cho. 
+\end{dn}
+\begin{vidu}
+Từ 4 chữ cái $A, B, C, D$, ta muốn chọn ra 2 chữ cái và sắp xếp theo thứ tự để tạo thành một “chuỗi ký tự”. Các chuỗi có thể tạo ra là:
+$$AB,\ AC,\ AD,\ BA,\ BC,\ BD,\ CA,\ CB,\ CD,\ DA,\ DB,\ DC.$$
+Vậy tổng có $12$ chuỗi ký tự có thể tạo được.
+\end{vidu}
+Định lý sau đây cho ta hệ thức xác định số các chỉnh hợp chập $k$ của tập hợp $A$ gồm $n$ phần tử.
+\begin{dl}
+Gọi $A^k_n$ là số các chỉnh hợp chập $k$ của $n$ phần tử, khi đó:
+$$\begin{aligned}
+	A^k_n&=n(n-1)(n-2)...(n-k+1)\\&=\dfrac{n(n-1)(n-2)...(n-k+1)(n-k)...2.1}{(n-k)...2.1}=\dfrac{n!}{(n-k)!}.
+\end{aligned}$$
+\end{dl}
+\begin{proof} Ta xét bài toán tìm số cách sắp xếp $n$ phần tử vào $k$ vị trí.
+Để xếp vào vị trí thứ nhất, ta có $n$ cách chọn một phần tử.
+Tiếp theo, xếp cho vị trí thứ hai, thấy rằng có $n-1$ cách chọn một phần tử.
+
+Tiếp tục quy trình như thế, giả sử sau khi đã sắp xếp cho $k-2$ vị trí, ta thấy vị trí thứ $k-1$ có $n-k+2$ cách chọn. Vị trí thứ $k$ chỉ còn lại duy nhất $n-k+1$ cách để chọn.\\
+Gọi $A^k_n$ là số cách các hoán vị chập $k$ của $n$, khi đó:
+$$\begin{aligned}
+	A^k_n=n(n-1)(n-2)...(n-k+1)&=\dfrac{n(n-1)(n-2)...(n-k+1)(n-k)...2.1}{(n-k)...2.1}\\&=\dfrac{n!}{(n-k)!}
+\end{aligned}$$
+Định lý được chứng minh.
+\end{proof}
+\begin{chuy}
+Dễ thấy hoán vị của $n$ phần tử chính là chỉnh hợp chập $n$ của $n$ phần tử đó. Vì vậy $A^n_n=P_n$.
+\end{chuy}
+\subsection{Tổ hợp}
+\begin{dn}
+Cho tập hợp $A$ gồm n phần tử ($n\geq1$), mỗi tập con gồm $k$ phần tử lấy từ $n$ phần tử của $A$ ($0\leq k\leq n$) được gọi là một \textit{tổ hợp chập $k$ của $n$} phần tử đã cho.
+\end{dn}
+\begin{vidu}
+Từ 4 số $1, 2, 3, 4$, hãy chọn ra 2 số mà không quan tâm đến thứ tự (tức là cặp $(1,2)$ và $(2,1)$ được xem là một).
+Các cặp số có thể chọn là:
+$$(1,2),\ (1,3),\ (1,4),\ (2,3),\ (2,4),\ (3,4).$$
+Vậy tổng cộng có $6$ cặp.
+\end{vidu}
+\begin{dl}
+Gọi $C^k_n$ là số các tổ hợp chập $k$ của $n$ phần tử $(0\leq k\leq n)$. Ta luôn có:
+$$C^k_n=\dfrac{n!}{(n-k)!.k!}=\dfrac{A^k_n}{k!}$$
+\end{dl}
+\begin{tinhchat}
+\begin{enumerate}
+	\item $C^k_n=C^{n-k}_n$
+	\item \textit{Công thức Pascal:} $C^{k-1}_{n-1}+C^k_{n-1}=C^k_n$ $(1\leq k\leq n)$
+\end{enumerate}
+\end{tinhchat}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+	Có 5 bạn học sinh được xếp thành một hàng ngang. Có bao nhiêu cách để sắp xếp các bạn vào hàng như vậy ?
+\end{bt}
+\loigiai{{\mau\bfseries\itshape Định hướng:} Để sắp xếp 5 bạn vào thành một hàng ngang, tức là sắp xếp 5 bạn vào 5 vị trí, ta sẽ dùng bài toán tính số hoán vị.\\
+	Số các sắp xếp 5 bạn thành một hàng ngang là $P_5=5!=120$ cách.}
+\begin{bt}
+	Có 5 quyển sách tham khảo môn Toán, 6 quyển sách tham khảo môn Vật Lý và 7 quyển sách Tiếng Anh. Có tất cả bao nhiêu cách để xếp lên một giá sách, biết rằng:
+	\begin{enumerate}
+		\item Các cuốn sách được xếp bất kì.
+		\item Các cuốn cùng môn được xếp vào một chỗ
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Số cách sắp xếp 18 quyển sách lên giá là $P_{18}=18!$ cách.
+		\item Số cách xếp sách Toán là $5!$ cách.\\
+		Số cách xếp sách Vật Lý là $6!$ cách.\\
+		Số cách xếp sách Tiếng Anh là $7!$ cách.\\
+		Vì có 3 môn nên có $3!$ cách để xếp theo 3 môn này lên giá.\\
+		Vậy, số cách xếp sách mà các quyển cùng môn được xếp vào một chỗ là $5!.6!.7!.3!$ cách.
+\end{enumerate}}
+\begin{bt}
+	Trong một đám cưới, cô dâu và chú rể mời 4 người bạn đứng thành một hàng để chụp ảnh. Có tất cả bao nhiêu cách để xếp:
+	\begin{enumerate}
+		\item Cô dâu và chú rể luôn đứng cạnh nhau.
+		\item Cô dâu và chú rể không đứng cạnh nhau.
+		\item Cô dâu luôn đứng bên trái chú rể.
+	\end{enumerate}
+\end{bt}
+\loigiai{\begin{enumerate}
+		\luidong\item {\mau\bfseries\itshape Định hướng:} Để cô dâu và chú rể luôn đứng cạnh nhau, ta sẽ “buộc” cô dâu và chú rể vào làm một, sau đó chỉ cần sắp xếp 4 người bạn vào để chụp ảnh.\\
+		\tl Số cách sắp xếp cô dâu và chú rể là $2!=2$ cách.\\
+		\tl Số cách sắp xếp cô dâu, chú rể và 4 người bạn vào để chụp ảnh $5!=120$ cách.\\
+		Vậy, số cách xếp cô dâu và chú rể luôn đứng cạnh nhau là $2.120=240$ cách.
+		\item Số cách sắp xếp 6 người đứng chụp ảnh là $6!=720$ cách.\\
+		Vậy, số cách xếp cô dâu và chú rể không đứng cạnh nhau là  $720-240=480$ cách.
+		\item Gọi $A,B,C,D,E,F$ là 6 vị trí đứng để sắp xếp chụp ảnh. Vì cô dâu luôn đứng bên trái chú rể, do đó chú rể chỉ có thể đứng tại các vị trí $B,C,D,E,F$.
+		\begin{center}
+			\begin{tabular}{>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}}
+
+				$A$& $B$ & $C$ & $D$ & $E$ & $F$  \\
+			\end{tabular}
+		\end{center}
+		Ta xét các trường hợp đứng cho chú rể:
+		\begin{itemize}
+			\item Chú rể đứng tại $B$, khi đó cô dâu có 1 cách xếp.\\
+			Số cách xếp bạn bè là $4!=24$ cách.\\
+			Vậy, số cách xếp là $24$ cách.
+			\item Chú rể đứng tại $C$, khi đó cô dâu có 2 cách xếp.\\
+			Số cách xếp bạn bè là $4!=24$ cách.\\
+			Vậy, số cách xếp là $2.24=48$ cách.
+			\item Chú rể đứng tại $D$, khi đó cô dâu có 3 cách xếp.\\
+			Số cách xếp bạn bè là $4!=24$ cách.\\
+			Vậy, số cách xếp là $3.24=72$ cách.
+			\item Chú rể đứng tại $E$, khi đó cô dâu có 4 cách xếp.\\
+			Số cách xếp bạn bè là $4!=24$ cách.\\
+			Vậy, số cách xếp là $4.24=96$ cách.
+			\item Chú rể đứng tại $F$, khi đó cô dâu có 5 cách xếp.\\
+			Số cách xếp bạn bè là $4!=24$ cách.\\
+			Vậy, số cách xếp là $5.24=120$ cách.
+		\end{itemize}
+		Vậy, số cách sắp xếp để cô dâu luôn đứng cạnh chú rể là 360 cách.
+\end{enumerate}}
+\begin{bt}
+	Có bao nhiêu cách để xếp $n$ người vào một bàn tròn gồm $n$ vị trí ?
+\end{bt}
+\loigiai{\\[-.44cm]
+	\begin{minipage}{.45\textwidth}
+		Ta sẽ đánh số cho $n$ vị trí ngồi là $1,2,3,…,n$.\\
+		Thấy rằng, khi xếp người đầu tiên vào thì ngồi ở vị trí đánh số bao nhiêu cũng như nhau, vì vậy chỉ có 1 cách để xếp vào vị trí đầu tiên.\\
+		Cách xếp $n-1$ người còn lại sẽ là số hoán vị của $n-1$, vậy có tất cả   $(n-1)!$ cách xếp.\\
+		Vậy có tất cả $(n-1)!$ cách xếp $n$ người vào một bàn tròn gồm $n$ vị trí.
+	\end{minipage}
+	\begin{minipage}{.35\textwidth}
+		\hve{[scale=.8]\tkzDefPoints{0/0/O}\draw (O) circle (1.5cm);
+			\edef\r{2.2}
+			\foreach \x in {1,2,...,8}
+			\foreach \angle in {0,45,90,135,180,225,270,315}
+			\tkzDefPoint(\angle:\r){A\x}
+			\draw [line width=0.1pt] (A\x) circle (0.4cm);
+			\tkzDefPoint(0:\r){B1}\tkzLabelPoint[centered](B1){$1$}
+			\tkzDefPoint(45:\r){B2}\tkzLabelPoint[centered](B2){$2$}
+			\tkzDefPoint(90:\r){B3}\tkzLabelPoint[centered](B3){$3$}
+			\tkzDefPoint(135:\r){B4}\tkzLabelPoint[centered](B4){$4$}
+			\tkzDefPoint(180:\r){B5}\tkzLabelPoint[centered](B5){$5$}
+			\tkzDefPoint(225:\r){B6}\tkzLabelPoint[centered](B6){$6$}
+			\tkzDefPoint(270:\r){B7}\tkzLabelPoint[centered](B7){$...$}
+			\tkzDefPoint(315:\r){B8}\tkzLabelPoint[centered](B8){$n$}}
+\end{minipage}\par}
+\begin{bt}
+	Cho các số $0,1,2,3,4,5,6,7$. 
+	\begin{enumerate}
+		\item Có tất cả bao nhiêu số có 4 chữ số đôi một khác nhau được lập từ các số trên ? Trong đó có bao nhiêu số chẵn, bao nhiêu số chia hết cho 5 ?
+		\item Có bao nhiêu số có 4 chữ số khác nhau, trong đó nhất thiết phải có mặt chữ số 5 ?
+		\item Có bao nhiêu số có 4 chữ số khác nhau và nhỏ hơn 4000 ?
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Gọi số có 4 chữ số đôi một khác nhau là $\overline{abcd}$.\\
+		Số cách chọn chữ số $a$ là 7 cách.\\
+		Số cách xếp  $\overline{bcd}$ là $A^3_7=210$ cách.\\
+		Vậy, số các số có 4 chữ số đôi một khác nhau là $7.A^3_7=1470$ số.\\
+		$\bullet$ Số các số chẵn. Ta xét các trường hợp xảy ra của $d$.
+		\begin{description}
+			\item [\mau\itshape Trường hợp 1:] Chọn $d=0$, khi đó cách xếp $\overline{abc}$ là $A^3_7=210$ cách.\\
+			 Vậy, có tất cả 210 số các số có dạng $\overline{abc0}$.
+			\item [\mau\itshape Trường hợp 2:] Chọn $d\in\{2;4;6\}$, khi đó có 3 cách chọn $d$.\\
+			Số cách chọn $a$ là $6$ cách.\\
+			Số cách xếp  $\overline{bc}$ là $A^2_6=30$ cách.\\  
+			 Vậy có tất cả 540 số có dạng $\overline{abc2},\overline{abc4},\overline{abc6}$
+		\end{description}
+		Vậy, số các số chẵn có 4 chữ số đôi một khác nhau là 750 số.\\
+		$\bullet$ Số các số chia hết cho 5. Ta xét các trường hợp xảy ra của $d$.
+		\begin{description}
+			\item [\mau\itshape Trường hợp 1:] Chọn $d=0$, khi đó cách xếp $\overline{abc}$ là $A^3_7=210$ cách.\\
+			 Vậy, có tất cả 210 số các số có dạng $\overline{abc0}$.
+			\item [\mau\itshape Trường hợp 2:] Chọn $d=5$, khi đó có 6 cách chọn $a$.\\
+			Số cách xếp  $\overline{bc}$ là $A^2_6=30$ cách.\\  
+			 Vậy có tất cả 180 số có dạng $\overline{abc5}$
+		\end{description}
+		Vậy, số các số có 4 chữ số đôi một khác nhau và chia hết cho 5 là 390 số.
+		\item Ta xét hai trường hợp xảy ra đối với $a$.
+		\begin{description}
+			\item [\mau\itshape Trường hợp 1:] Chọn $a=5$, số cần tìm có dạng $\overline{5bcd}$.\\
+			 Vậy, có tất cả 210 số các số có dạng $\overline{5bcd}$.
+			\item [\mau\itshape Trường hợp 2:] Chọn $a\neq5$, khi đó có 3 vị trí xếp chữ số 5.\\
+			Số cách chọn $a$ là 6 cách.\\
+			Số cách xếp hai vị trí còn lại là $A^2_6=30$ cách.\\  
+			 Vậy có tất cả $540$ số có dạng $\overline{abcd}$ sao cho luôn có mặt chữ số 5 và $a\neq5$.
+		\end{description}
+		 Vậy, có 750 số các số có 4 chữ số khác nhau và luôn có mặt chữ số 5.
+		\item Gọi số có 4 chữ số bé hơn 4000 có dạng $\overline{abcd}<4000$.\\
+		Số cách chọn $a$ là 3 cách.\\
+		Số cách xếp $bcd$ là $A^3_7=210$ cách.\\
+		Vậy, số các số có 4 chữ số và bé hơn 4000 là 630 số.
+\end{enumerate}}
+\begin{bt}
+	Có một hộp trong đó có 3 quả cầu đỏ và 7 quả cầu xanh. Lấy từ trong hộp ra 3 quả cầu bất kì:
+	\begin{enumerate}
+		\item Có bao nhiêu cách lấy được 3 quả như vậy ?
+		\item Có bao nhiêu cách lấy được 3 quả cầu, trong đó có 2 quả cầu xanh và 1 quả cầu đỏ ?
+		\item Có bao nhiêu cách lấy được 3 quả cầu trong đó luôn có quả màu đỏ ?
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Số cách lấy ra 3 quả cầu trong 10 quả cầu là $C^3_10=120$ cách.
+		\item Số cách lấy ra 2 quả cầu xanh trong 7 quả là $C^2_7=21$ cách.\\
+		Số cách lấy ra 1 quả cầu đỏ trong 3 quả là $C^1_3=7$ cách.\\
+		Vậy, số cách lấy được 3 quả cầu, trong đó có 2 quả cầu xanh và 1 quả cầu đỏ là 63 cách.
+		\item 
+		\begin{description}
+			\item [\mau\itshape Trường hợp 1:] Trong 3 quả chỉ có 1 quả màu đỏ, khi đó có 63 cách.
+			\item [\mau\itshape Trường hợp 2:] Trong 3 quả có 2 quả màu đỏ, 1 quả màu xanh.\\
+			Số cách lấy ra 2 quả cầu đỏ trong 3 quả là $C^2_3=3$ cách.\\
+			Số cách lấy ra 1 quả cầu xanh trong 7 quả là $C^1_7=7$ cách.\\
+			 Vậy, có tất cả $3.7=21$ cách lấy sao cho có 2 quả màu đỏ, 1 quả màu xanh.
+			\item [\mau\itshape Trường hợp 3:] Cả 3 quả lấy được đều màu đỏ, khi đó có $C^3_3=1$ cách.
+		\end{description}
+		 Vậy có tất cả $63+7+1=85$ cách lấy sao cho luôn có quả màu đỏ.
+\end{enumerate}
+\begin{nxet}
+	Ta có thể làm bài toán bằng cách lấy ra chỉ có 3 quả màu xanh, khi đó có $C^3_7=35$ cách, do đó số cách lấy ra 3 quả luôn có màu đỏ là $120-35=85$ cách.
+	\end{nxet}}
+\begin{bt}
+	Một lớp có 20 học sinh nữ và 16 học sinh nam, có tất cả bao nhiêu cách để chia số học sinh thành  4 tổ, mỗi tổ có 9 học sinh ?
+\end{bt}
+\loigiai{Số cách chia 36 học sinh thành tổ thứ nhất $C^9_{36}$ cách.\\
+	Số cách chia 27 học sinh còn lại thành tổ thứ hai $C^9_{27}$ cách.\\
+	Số cách chia 18 học sinh còn lại thành tổ thứ ba $C^9_{18}$ cách.\\
+	Số cách chia 9 học sinh còn lại thành tổ thứ tư $C^9_{9}$ cách.\\
+	Vậy, số cách chia 36 học sinh ra làm 4 tổ là $C^9_{36}C^9_{27}C^9_{18}C^9_{9}$ cách.}
+\vspace*{.25cm}
+\begin{bt}
+	Rút gọn biểu thức $A=\dfrac{P_{n+2}}{A^k_nP_{n-k}}+\dfrac{C^8_{15}+2C^9_{15}+C^{10}_{15}}{C^{10}_{17}}$.
+\end{bt}\vspace*{.25cm}
+\loigiai{\luidong\begin{itemize}
+		\item $\dfrac{P_{n+2}}{A^k_nP_{n-k}}=\dfrac{(n+2)!}{\dfrac{n!}{(n-k)!}.(n-k)!}=\dfrac{(n+2)!}{n!}=\dfrac{(n+2)(n+1)n!}{n!}=(n+2)(n+1)$
+		\item $\dfrac{C^8_{15}+2C^9_{15}+C^{10}_{15}}{C^{10}_{17}}=\dfrac{C^8_{15}+C^9_{15}+C^9_{15}+C^{10}_{15}}{C^{10}_{17}}$\\[8pt]
+		Theo công thức Pascal, khi đó $\he{C^8_{15}+C^9_{15}=C^9_{16}\\C^9_{15}+C^{10}_{15}=C^{10}_{16}}$, do đó:
+		$$\dfrac{C^8_{15}+C^9_{15}+C^9_{15}+C^{10}_{15}}{C^{10}_{17}}=\dfrac{C^9_{16}+C^{10}_{16}}{C^{10}_{17}}=\dfrac{C^{10}_{17}}{C^{10}_{17}}=1$$
+	\end{itemize}
+	Vậy $A=\dfrac{P_{n+2}}{A^k_nP_{n-k}}+\dfrac{C^8_{15}+2C^9_{15}+C^{10}_{15}}{C^{10}_{17}}=(n+2)(n+1)+1=n^2+3n+3$.}\vspace*{.25cm}
+\begin{bt}
+	Chứng minh rằng $C^1_n+2\dfrac{C^2_n}{C^1_n}+3\dfrac{C^3_n}{C^2_n}+...+p\dfrac{C^p_n}{C^{p-1}_n}+...+n\dfrac{C^n_n}{C^{n-1}_n}=\dfrac{n(n+1)}{2}$
+\end{bt}
+\loigiai{Với $1\leq k\leq n$, ta có:
+	$$k\dfrac{C^k_n}{C^{k-1}_n}=k\dfrac{\dfrac{n!}{(n-k)!k!}}{\dfrac{n!}{(n-k+1)!(k-1)!}}=k\dfrac{(n-k+1)!(k-1)!}{(n-k)!k!}=k\dfrac{n-k+1}{k}=n-k+1$$
+	Do đó:
+	$$\begin{aligned}
+		&C^1_n+2\dfrac{C^2_n}{C^1_n}+3\dfrac{C^3_n}{C^2_n}+...+p\dfrac{C^p_n}{C^{p-1}_n}+...+n\dfrac{C^n_n}{C^{n-1}_n}\\
+		\Leftrightarrow~&n+(n-1)+(n-2)+...+(n-p+1)+...+(n-n+1)
+	\end{aligned}$$
+	Dễ thấy tổng trên là tổng của dãy $n$ số dạng liên tiếp, do đó:
+	$$n+(n-1)+(n-2)+...+(n-p+1)+...+(n-n+1)=\dfrac{n(n+1)}{2}$$
+	Ta được điều cần chứng minh.}
+\begin{bt}
+	Giải phương trình $P_xA^2_x+72=6(A^2_x+2P_x)$.
+\end{bt}
+\loigiai{Điều kiện xác định $x\geq2$. Phương trình đã cho tương đương với:
+	$$\begin{aligned}
+		P_x+A^2_x+72=6(A^2_x+2P_x)
+		\Leftrightarrow~&x!\dfrac{x!}{(x-2)!}+72=6\left(\dfrac{x!}{(x-2)!}+2x!\right)\\
+		\Leftrightarrow~&x!x(x-1)+72=6\left(x(x-1)+2x!\right)\\
+		\Leftrightarrow~&x!x(x-1)-6x(x-1)+72-12x!=0\\
+		\Leftrightarrow~&(x^2-x-12)(x!-6)=0\\
+		\Leftrightarrow~&\hoac{x!=6\\x^2-x-12=0}\Leftrightarrow\hoac{x=3\\x=4\\x=-3}
+	\end{aligned}$$
+	Đối chiếu điều kiện, tập nghiệm của phương trình là $S=\{3;4\}$.}
+\hetdoan
+\btap
+\luidong\cau{Có 5 quyển sách tham khảo môn Toán, 4 quyển sách tham khảo môn Vật Lý và 6 quyển sách tham khảo môn Hoá học. Xếp số sách đó vào một ngăn trên giá theo từng môn. Hỏi có bao nhiêu cách để xếp ?}
+\cau{Có tất cả bao nhiêu cách để xếp 7 bạn $A, B, C, D, E, F, G$ vào một hàng mà:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A$ đứng chính giữa.
+	\item  $A, B$ đứng ở 2 đầu hàng.
+\end{enumerate}}
+\cau{Từ các chữ số $1, 2, 3, 4, 5$ có thể lập được bao nhiêu số có năm chữ số đôi một khác nhau ?}
+\cau{Với các số 0, 1, 3, 6, 9 có thể lập được bao nhiêu số có 4 chữ số đôi một khác nhau và:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Không bắt đầu bởi số 13.
+	\item Là số chẵn và lớn hơn 5000.
+	\item Chia hết cho 3.
+\end{enumerate}}
+\cau{Một bó hoa có 9 bông hoa màu hồng và 5 bông hoa màu đỏ. Hỏi có bao nhiêu cách lấy ra 3 bông hoa và:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có 2 bông màu hồng ?
+	\item Có ít nhất 1 bông màu hồng ?
+	\item Có đủ 2 màu ?
+\end{enumerate}}
+\cau{Một lớp học có 20 học sinh nữ trong đó có Mai, 16 học sinh nam trong đó có Thắng
+\begin{enumerate}
+	\item Chọn ngẫu nhiên 3 học sinh của lớp
+	\begin{enumerate}
+		\item Có bao nhiêu cách để chọn như vậy ?
+		\item Có bao nhiêu cách để chọn ra 3 học sinh cùng giới tính ?
+		\item Có bao nhiêu cách để chọn ra 3 học sinh có cả nam cả nữ ?
+	\end{enumerate}
+	\item Chia lớp thành 4 tổ, mỗi tổ có 9 học sinh
+	\begin{enumerate}
+		\item Có bao nhiêu cách chia như vậy ?
+		\item Có bao nhiêu cách chia để số nam và nữ đều nhau ?
+	\end{enumerate}
+	\item Chọn một ban cán sự có 5 người, ít nhất 2 nam và 2 nữ 
+	\begin{enumerate}
+		\item  Có bao nhiêu cách chọn ?
+		\item  Có bao nhiêu cách chọn để Thắng và Mai làm việc chung với nhau ?
+		\item  Có bao nhiêu cách chọn để Thắng và Mai không làm việc chung với nhau ?
+	\end{enumerate}
+\end{enumerate}}
+\cau{Có 4 người đàn ông, hai người đàn bà và một đứa trẻ được xếp vào 7 ghế đặt quanh một bàn tròn. Hỏi có bao nhiêu cách sắp xếp sao cho:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Đứa trẻ ngồi giữa hai người đàn bà.
+	\item Đứa trẻ ngồi giữa hai người đàn ông.
+\end{enumerate}}
+\cau{Cho các số 1, 2, 3, 4, 5. Hỏi có thể lập được bao nhiêu số tự nhiên:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có 5 chữ số ?
+	\item Có 5 chữ số khác nhau và bắt đầu bằng 12 ?
+	\item Có 5 chữ số khác nhau chia hết cho 2 và bắt đầu bằng chữ số 1 ?
+	\item Có 5 chữ số khác nhau và không chi hết cho 5 ?
+	\item Có 8 chữ số trong đó chữ số 1 xuất hiện 3 lần, số 2 xuất hiện 2 lần và các chữ số còn lại xuất hiện 1 lần ?
+\end{enumerate}}
+\cau{Có 8 bi xanh, 5 bi đỏ và 3 bi vàng. Có bao nhiêu cách để chọn ra từ đó 4 viên bi và:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có đúng 2 bi xanh
+	\item Số bi xanh bằng số bi đỏ
+	\item Mỗi loại có ít nhất một viên 
+	\item Có đúng 2 màu 
+\end{enumerate}}
+\cau{Trong một môn học, thầy giáo có 30 câu hỏi khác nhau gồm 5 câu hỏi khó, 10 câu hỏi trung bình và 15 câu hỏi khó. Từ 30 câu hỏi đó, có thể lập được bao nhiêu đề kiểm tra gồm 5 câu hỏi khác nhau, sao cho đều có ba mức và số câu hỏi dễ không ít hơn 2 ?}
+\cau{Rút gọn các biểu thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A=\dfrac{n+1}{(n^2-1)n}+C^2_n$
+	\item $B=\dfrac{2-C^2_{11}+\dfrac{11}{4}C^3_{10}}{2C^7_{13}+C^7_{12}-C^5_{12}+C^7_{14}}$
+	\item $C=\dfrac{C^3_nC^1_n}{\left(C^2_n\right)^2}+\dfrac{P_nP_{n+1}(n-1)^2n^2}{4\left(C^2_nn!\right)^2}$
+	\item $D=C^k_n+3C^{k-1}_n+3C^{k-2}_n+C^{k-3}_n$ với $3\leq k\leq n$
+	\item $E=C^k_n+5C^{k-1}_n+10C^{k-2}_n+10C^{k-3}_n+5C^{k-5}_n+C^{k-5}_n$ với $3\leq k\leq n$
+\end{enumerate}}
+\cau{Chứng minh các đẳng thức sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $C^{m+1}_n+C^{m-1}_n+2C^m_n=C^{m+1}_{n+2}$ với $m,n\in\N,m<n$
+	\item $C^r_n=C^{r-1}_{n-1}+C^{r-1}_{n-2}+...+C^{r-1}_{r-1}$ với $r\leq n$
+	\item $C^k_n+3C^{k-1}_n+3C^{k-2}_n+C^{k-3}_n=C^k_{n+3}$ với $3\leq k\leq n$
+	\item $2C^k_n+5C^{k+1}_n+4C^{k+2}_n+C^{k+3}_n=C^{k+2}_{n+2}+C^{k+3}_{n+3}$ với $k+3\leq n$
+	\item $C^k_n+4C^{k-1}_n+6C^{k-2}_n+4C^{k-3}_n+C^{k-4}_n=C^k_{n+3}$ với $4\leq k\leq n$
+\end{enumerate}}
+\cau{Giải các phương trình, bất phương trình sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $C^2_{2n}=20C^2_n$
+	\item $\dfrac{A^4_n}{A^3_{n+1}-C^{n-4}_n}=\dfrac{24}{23}$
+	\item $\dfrac{P_{x+1}}{A^5_xP_{x-5}}=720$
+	\item $72A^1_x-A^3_{x+1}=72$
+	\item $C^4_{n-1}-C^3_{n-1}-\dfrac{5}{4}A^2_{n-2}=0$
+	\item $\dfrac{A^4_{x+4}}{P_{x+2}}\leq\dfrac{42}{P_x}$
+	\item $2C^2_{x+1}+3A^2_x<30$
+	\item $\dfrac{1}{2}A^2_{2x}-A^2_x\leq\dfrac{6}{x}C^3_x+10$
+	\item $C^4_{x-1}-C^2_{x-1}-\dfrac{5}{4}A^2_{x-2}<0$
+	\item $72A^1_x-A^3_{x-1}\leq72$
+\end{enumerate}}
+\hetbt
+%=========================================================================
+%=========================================================================
+%=========================================================================
+%=========================================================================
+\section{Nhị thức Newton}
+\bddoan
+\subsection{Công thức nhị thức Newton}
+\begin{dl}
+Nhị thức $(a+b)^n$ được khai triển thành tổng các đơn thức dưới dạng:
+$$\begin{aligned}
+	(a+b)^n&=C^0_na^n+C^1_na^{n-1}b+C^2_na^{n-2}b^2+...+C^k_na^{n-k}b^k+...+C^{n-1}_nab^{n-1}+C^n_nb^n\\
+	&=\sum\limits_{k=0}^nC^k_na^{n-k}b^k
+\end{aligned}$$
+\end{dl}
+\begin{hqua}
+\begin{enumerate}
+	\item Khi $a=b=1$, ta được $(1+1)^n=2^n=C^0_n+C^1_n+...+C^n_n=\sum\limits_{k=0}^nC^k_n$
+	\item Khi $a=1, b=-1$, ta được $(1-1)^n=0=C^0_n-C^1_n+C^2_n-...+(-1)^nC^n_n=\sum\limits_{k=0}^n(-1)^kC^k_n$
+\end{enumerate}
+\end{hqua}
+\begin{tinhchat}
+Từ khai triển nhị thức $(a+b)^n$, ta có các tính chất:
+\begin{enumerate}
+	\item Số các số hạng của nhị thức là $n+1$.
+	\item Tổng các số mũ của $a$ và $b$ trong mỗi số hạng luôn bằng mũ của nhị thức.
+	\item Số hạng thứ $k+1$ được gọi là số hạng tổng quát của nhị thức và có dạng $C^k_na^{n-k}b^k$.
+	\item Các hệ số của nhị thức cách đều hai số hạng đầu và cuối luôn bằng nhau.
+\end{enumerate}
+\end{tinhchat}
+\subsection{Tam giác Pascal}
+\begin{center}
+\begin{tabular}{>{$n=}c<{$\hspace{20pt}}*{13}{c}}
+	0 &&&&&&&1&&&&&& \\
+	1 &&&&&&1&&1&&&&& \\
+	2 &&&&&1&&2&&1&&&& \\
+	3 &&&&1&&3&&3&&1&&& \\
+	4 &&&1&&4&&6&&4&&1&& \\
+	5 &&1&&5&&10&&10&&5&&1& \\
+	6 &1&&6&&15&&20&&15&&6&&1
+\end{tabular}
+\end{center}
+\textit{Tam giác Pascal} được xây dựng theo quy tắc đơn giản nhưng mang ý nghĩa sâu sắc: mỗi số trong tam giác bằng tổng hai số ngay phía trên nó, trong khi các cạnh ngoài luôn bằng $1$. Mỗi dòng thứ $n$ của tam giác tương ứng với các hệ số nhị thức $C^0_n,C^1_n,\cdots,C^n_n$, từ đó liên hệ chặt chẽ với tổ hợp chập $k$ của $n$ phần tử. Tam giác Pascal không chỉ giúp khai triển nhị thức một cách nhanh chóng mà còn ứng dụng rộng rãi trong xác suất, số học, và nhiều lĩnh vực toán học khác, thể hiện sự liên kết kỳ diệu giữa các phép toán cộng, nhân và các mô hình toán học.
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho khai triển $(1-2x)^{12}$.
+\begin{enumerate}
+	\item Tìm tổng 3 số hạng đầu tiên theo luỹ thừa tăng dần của $x$ trong khai triển.
+	\item Tìm số hạng thứ 8 của khai triển (theo thứ tự từ trái sáng phải).
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Số hạng tổng quát của khai triển $C^k_{12}1^{12-k}(-2x)^k=C^k_{12}(-2x)^k$.\\
+	Số hạng đầu tiên của khai triển ứng với $k=0$ có dạng $$C^0_{12}=1.$$
+	Số hạng thứ hai của khai triển ứng với $k=1$ có dạng $$C^1_{12}(-2x)^1=-24x.$$
+	Số hạng thứ ba của khai triển ứng với $k=2$ có dạng $$C^2_{12}(-2x)^2=264x^2.$$
+	 Vậy, tổng 3 số hạng đầu của khai triển là $264x^2-24x+1$.
+	\item Số hạng thứ 8 của khai triển ứng với $k=7$ có dạng $$C^7_{12}(-2x)^7=-101376x^7.$$
+\end{enumerate}}
+\begin{bt}
+Cho khai triển $\left(\dfrac{x}{3}+\dfrac{3}{x}\right)^{12}$.
+\begin{enumerate}
+	\item Tìm hệ số của số hạng chứa $x^4$ trong khai triển.
+	\item Tìm số hạng trong khai triển độc lập với $x$.
+\end{enumerate}
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triển có dạng $$C^k_{12}\left(\dfrac{x}{3}\right)^{12-k}\left(\dfrac{3}{x}\right)^k
+=C^k_{12}3^{2k-12}x^{12-2k}.$$
+\begin{enumerate}
+	\item Số hạng chứa $x^4$ ứng với $12-2k=4\Leftrightarrow k=4$.\\
+	 Vậy hệ số của số hạng chứa $x^4$ là $C^4_{12}3^{-4}$. 
+	\item Số hạng độc lập với $x$ ứng với $12-2k=0\Leftrightarrow k=6$.\\
+	 Vậy, số hạng độc lập với $x$ là $C^6_{12}$. 
+\end{enumerate}}
+\begin{bt}
+Cho khai triển $\left(x-\dfrac{1}{3}\right)^n$. Xác định số hạng chính giữa của khai triển biết rằng hệ số của số hạng thứ ba là 5.
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triển là $$C^k_nx^{n-k}\left(-\dfrac{1}{3}\right)^k.$$
+Số hạng thứ ba trong khai triển ứng với $k=2$, dạng $$C^2_nx^{n-2}\left(-\dfrac{1}{3}\right)^2=\dfrac{C^2_n}{9}x^n-2.$$
+Theo giả thiết, hệ số của số hạng thứ ba là 5, do đó $$\dfrac{C^2_n}{9}=5\Leftrightarrow n=10.$$
+Vậy khai triển đã cho có dạng $$\left(x-\dfrac{1}{3}\right)^{10}.$$
+Số hạng chính giữa ứng với $k=5$ có dạng $C^5_{10}x^5\left(-\dfrac{1}{3}\right)^5$.}
+\begin{bt}
+Xác định số hạng chứa $x^6,x^{12}$ trong khai triển $A=(2x-1)^{11}+\left(x^2+1\right)^7$.
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triên $(2x-1)^{11}$ là $$C^n_{11}(2x)^{11-n}(-1)^n=C^n_{11}2^{11-n}(-1)^nx^{11-n}~(0\leq n\leq 11)$$
+Số hạng tổng quát của khai triên $\left(x^2+1\right)^7$ là
+$$C^m_7(x^2)^{7-m}1^m=C^m_7x^{14-2m}~(0\leq m\leq 7)$$
+ Số hạng tổng quát của khai triển $A$ là
+$$C^n_{11}2^{11-n}(-1)^n(x)^{11-n}+C^m_7x^{14-2m}~(0\leq n\leq 11,0\leq m\leq 7)$$
+\begin{itemize}
+	\item Số hạng chứa $x^6$ thoả mãn $\he{11-n=6\\14-2m=6}\Leftrightarrow\he{n=5\\m=4}$, có dạng
+	$$C^5_{11}2^6(-1)^5x^6+C^4_7x6=(C^4_7-C^5_{11}2^6)x^6=-295331x^6$$
+	\item Thấy rằng số hạng chứa $x^{12}$ chỉ nằm trong khai triển $(x^2+1)^7$ và ứng với $$14-2m=12\Leftrightarrow m=1$$ 
+	 Do đó số hạng chứa $x^{12}$ có dạng $C^2_7x^{12}$.
+\end{itemize}}
+\begin{bt}
+Xác định số hạng chứa $x^5$ trong khai triển $A=x(1-2x)^5+x^2(1+3x)^{10}$.
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triên $x(1-2x)^5$ là $$xC^n_5(-2x)^n=C^n_5(-2)^nx^{n+1}~(0\leq n\leq 5)$$
+Số hạng tổng quát của khai triên $x^2(1+3x)^{10}$ là
+$$x^2C^m_{10}(3x)^m1^{10-m}=C^m_{10}3^mx^{m+2}~(0\leq m\leq 10)$$
+ Số hạng tổng quát của khai triển $A$ là
+$$C^n_5(-2)^nx^{n+1}+C^m_{10}3^mx^{m+2}~(0\leq n\leq 5,0\leq m\leq 10)$$
+\begin{itemize}
+	\item Số hạng chứa $x^5$ thoả mãn $\he{n+1=5\\m+2=5}\Leftrightarrow\he{n=4\\m=3}$, có dạng
+	$$C^4_5(-2)^4x^5+C^3_{10}3^3x^5=(16C^4_6+27C^3_{10})x^5\vs$$
+\end{itemize}}
+\begin{bt}
+Xác định số hạng nguyên của khai triển $(\sqrt{3}+\sqrt[3]{2})^9$.
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triển là 
+$C_{9}^{n}(\sqrt{3})^{9-n}(\sqrt[3]{2})^{n}`(0\leq n\leq9)$.\\[6pt]
+Để số hạng trong khai triển là nguyên thì $$\he{9-n=2q\\n=3p}\Leftrightarrow\he{\dfrac{9-n}{2}\in\Z\\\dfrac{n}{3}\in\Z}\quad(*)$$
+Lại có $0\leq n\leq9$ nên giá trị $n$ thoả mãn điều kiện (*) ứng với $n=\{3;9\}$.
+\begin{itemize}
+	\item Với $n=3$ thì số hạng đó là $C^3_93^32=4536$.
+	\item Với $n=9$ thì số hạng đó là $C^9_93^02^3=8$.
+\end{itemize}}
+\begin{bt}
+Xác định hệ số của $x^4$ trong khai triển $A=(1+2x+3x^2)^{10}$.
+\end{bt}
+\loigiai{Cho khai triển $(1+2x+3x^2)^{10}$ có dạng: 
+$$\begin{aligned}
+	A=\sum\limits_{k=0}^{10}C^k_{10}1^{10-k}(2x+3x^2)^k
+	&=\sum\limits_{k=0}^{10}C^k_{10}1^{10-k}\sum\limits_{i=0}^{k}C^i_k(2x)^{k-i}(3x^2)^i\\
+	&=\sum\limits_{k=0}^{10}\sum\limits_{i=0}^{k}C^k_{10}C^i_k2^{k-i}3^ix^{k+i},
+\end{aligned}$$
+trong đó $0\leq i\leq k\leq10$.\\
+Hệ số ứng với $x^4$ thoả mãn $k+i=4$. Kết hợp điều kiện $0\leq i\leq k\leq10$, ta được:
+$$(i;k)\in\{(0;4),(1;3),(2;2)\}$$
+Vậy hệ số trong ứng với $x^4$ trong khai triển là
+$$C^4_{10}C^0_42^43^0+C^3_{10}C^1_32^23^1+C^2_{10}C^2_22^03^2$$}
+\begin{bt}
+Xác định số hạng chứa $x^8$ trong khai triển $\left(\dfrac{1}{x^3}+\sqrt{x^5}\right)^n$ biết rằng $C^{n+1}_{n+4}-C^n_{n+3}=7(n+3)$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}
+	\item Ta có 
+	$$\begin{aligned}[t]
+		&C^{n+1}_{n+4}-C^n_{n+3}=7(n+3)\\
+		\Leftrightarrow~& C^{n+1}_{n+3}+C^n_{n+3}-C^n_{n+3}=7(n+3)\\
+		\Leftrightarrow~&
+		C^{n+1}_{n+3}=7(n+3)
+		\Leftrightarrow\dfrac{(n+3)!}{(n+1)!2!}=7(n+3)
+		\Leftrightarrow n=12.
+	\end{aligned}$$
+	Vậy khai triển có dạng $\left(\dfrac{1}{x^3}+\sqrt{x^5}\right)^{12}$.
+	\item Số hạng tổng quát của khai triển là $$C^k_{12}(x^{-3})^{12-k}(\sqrt{x^5})^k=C^k_{12}\sqrt{x^{11k-72}}.$$
+	Số hạng chứa $x^8$ ứng với $11k-72=16\Leftrightarrow k=8$.\\
+	 Hệ số của số hạng chứa $x^8$ là $C^8_{12}=495$.
+\end{itemize}}
+\begin{bt}
+Giả sử $P(x)=(1+2x)^n=a_0+a_1x+a_2x^2+...+a_nx^n$ thoả mãn hệ thức:
+$$a_0+\dfrac{a_1}{2}+\dfrac{a_2}{2^2}+...+\dfrac{a_n}{2^n}=2^{12}.$$
+Hãy xác định hệ số lớn nhất trong các hệ số $\{a_0,a_1,...,a_n\}$.
+\end{bt}
+\loigiai{Số hạng tổng quát của khai triển $(1+2x)^n$ là $$C^k_n(2x)^k=C^k_n2^kx^k.$$
+Từ đó ta được $a_0=C^0_n, a_1=C^1_n2,a_2=C^2_n2^2,...,a_n=C^n_n2^n$. Theo giả thiết ta có:
+$$\begin{aligned}
+	a_0+\dfrac{a_1}{2}+\dfrac{a_2}{2^2}+...+\dfrac{a_n}{2^n}=2^{12}&\Leftrightarrow
+	C^0_n+\dfrac{2C^1_n}{2}+\dfrac{2^2C^2_n}{2^2}+...+\dfrac{2^nC^n_n}{2^n}=2^{12}\\
+	&\Leftrightarrow C^0_n+C^1_n+C^2_n+...+C^n_n=2^{12}\\
+	&\Leftrightarrow2^n=2^{12}\Leftrightarrow n=12
+\end{aligned}$$
+Vậy biểu thức $P(x)$ có dạng $P(x)=(1+2x)^{12}$ với số hạng tổng quát $$C^k_{12}2^kx^k,~0\leq k\leq 12.$$
+\begin{itemize}
+	\item Giải bất phương trình $a_k>a_{k+1}$:
+	$$\begin{aligned}
+		C^k_{12}2^k>C^{k+1}_{12}2^{k+1}&\Leftrightarrow C^k_{12}>2C^{k+1}_{12}\\
+		&\Leftrightarrow\dfrac{12!}{(12-k)!k!}>\dfrac{12!.2}{(11-k)!(k+1)!}\\
+		&\Leftrightarrow\dfrac{1}{12-k}>\dfrac{2}{k+1}\Leftrightarrow k+1>24-2k\Leftrightarrow k>\dfrac{23}{3}
+	\end{aligned}$$
+	Vì $k\in\N,k\leq12$ nên $a_k>a_{k+1}$ với mọi $k\in\{8,9,10,11,12\}$.
+	\item Giải bất phương trình $a_k<a_{k+1}$ ta được $k\leq\dfrac{23}{3}$, hay $a_k< a_{k+1}$ với mọi $k\in\{0,1,2,...,7\}$.
+	\item Giải phương trình $a_k= a_{k+1}$ ta được $k=\dfrac{23}{3}$, hay phương trình vô nghiệm.
+\end{itemize}
+Kết hợp hai bất phương trình trên, ta được dãy:
+$$a_0<a_1<a_2<a_3<a_4<...<a_7<a_8>a_9>a_{10}>a_{11}>a_{12}$$
+Vậy hệ số lớn nhất ứng với $a_8=C^8_{12}2^8$.}
+\begin{bt}
+	Tính giá trị các biểu thức:
+	\begin{enumerate}
+		\item $A=C^0_{2021}+C^1_{2021}+C^2_{2021}+...+C^{2021}_{2021}$
+		\item $B=C^0_{2021}-C^1_{2021}+C^2_{2021}-C^3_{2021}+...-C^{2021}_{2021}$
+		\item $C=C^0_{2001}+2C^1_{2001}+4C^2_{2001}+...+2^{2001}C^{2001}_{2001}$
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+		\item Xét khai triển $(1+x)^{2021}$ ta được:
+		$$(1+x)^{2021}=C^0_{2021}+xC^1_{2021}+x^2C^2_{2021}+....+x^{2021}C^{2021}_{2021}$$
+		Thay $x=1$ vào khai triển ta được:
+		$$(1+1)^{2021}=2^{2021}=C^0_{2021}+C^1_{2021}+C^2_{2021}+....+C^{2021}_{2021}$$
+		Vậy $A=2^{2021}$.
+		\item Xét khai triển $(1+x)^{2021}$ ta được:
+		$$(1+x)^{2021}=C^0_{2021}+xC^1_{2021}+x^2C^2_{2021}+....+x^{2021}C^{2021}_{2021}$$
+		Thay $x=-1$ vào khai triển ta được:
+		$$(1-1)^{2021}=0=C^0_{2021}-C^1_{2021}+C^2_{2021}-C^3_{2021}+....-C^{2021}_{2021}$$
+		Vậy $B=0$.
+		\item Xét khai triển $(1+x)^{2001}$ ta được:
+		$$(1+x)^{2001}=C^0_{2001}+xC^1_{2001}+x^2C^2_{2001}+....+x^{2001}C^{2001}_{2001}$$
+		Thay $x=2$ vào khai triển ta được:
+		$$(1+2)^{2001}=3=C^0_{2001}+2C^1_{2001}+2^2C^2_{2001}+2^3C^3_{2001}+....+2^{2001}C^{2001}_{2001}$$
+		Vậy $C=3^{2001}$.
+\end{enumerate}}
+\begin{bt}
+	Tính giá trị biểu thức $P=C^1_{12}+C^3_{12}+...+C^{11}_{12}$.
+\end{bt}
+\loigiai{Xét khai triển $(1+x)^{12}$ ta được:
+	$$(1+x)^{12}=C^0_{12}+xC^1_{12}+x^2C^2_{12}+....+x^{12}C^{12}_{12}$$
+	Thay $x=1$ vào khai triển trên ta được:
+	\begin{align}\tag{1}
+		(1+1)^{12}=2^{12}=C^0_{12}+C^1_{12}+C^2_{12}+....+C^{11}_{11}+C^{12}_{12}
+	\end{align}
+	Thay $x=-1$ vào khai triển trên ta được:
+	\begin{align}\tag{2}
+		(1-1)^{12}=0=C^0_{12}-C^1_{12}+C^2_{12}+....-C^{11}_{11}+C^{12}_{12}
+	\end{align}
+	Trừ vế theo vế của $(1)$ và $(2)$ ta có:
+	$$\begin{aligned}
+		2^{12}=2C^1_{12}+2C^3_{12}+...+2C^{11}_{12}
+		\Leftrightarrow2^{11}=C^1_{12}+C^3_{12}+...+C^{11}_{12}
+	\end{aligned}$$
+	Vậy giá trị biểu thức $P=2^{11}$.}\vspace*{.25cm}
+\begin{bt}
+	Cho khai triển $(1+x+x^2+x^3)^5=a_0+a_1x+a_2^2+...+a_{15}x^{15}$. Tính giá trị biểu thức $$A=a_0+a_1+a_2+...+a_{15}$$
+\end{bt}
+\loigiai{Thay $x=1$ vào khai triển đã cho ta được:
+	$$\begin{aligned}
+		&(1+1+1^2+1^3)^5=a_0+a_1+a_2^2+...+a_{15}\\
+		\Leftrightarrow~&4^5=a_0+a_1+a_2^2+...+a_{15}
+	\end{aligned}$$
+	Vậy $A=4^5$.}\vspace*{.25cm}
+\begin{bt}
+	Tính tổng $S=C^0_{1009}C^1_{1009}+C^1_{1009}C^2_{1009}+...+C^{1008}_{1009}C^{1009}_{1009}$
+\end{bt}
+\loigiai{Xét khai triển $$\begin{aligned}
+		&(x+1)^{1009}(x+1)^{1009}\\
+		=~&\left(C^0_{1009}+xC^1_{1009}+...+x^{1009}C^{1009}_{1009}\right)\left(C^0_{1009}+xC^1_{1009}+...+x^{1009}C^{1009}_{1009}\right)
+	\end{aligned}$$
+	Số hạng ứng với $x^{1008}$ là: 
+	\begin{align}\tag{1}	C^0_{1009}C^{1008}_{1009}+C^1_{1009}C^{1007}_{1009}+C^2_{1009}C^{1006}_{1009}+...+C^{1007}_{1009}C^1_{1009}+C^{1008}_{1009}C^0_{1009}
+	\end{align}
+	Mặt khác $C^0_{1009}=C^{1009}_{1009},C^1_{1009}=C^{1008}_{1009},C^2_{1009}=C^{1007}_{1009},...,C^{1009}_{1009}=C^0_{1009}$, thay vào $(1)$ ta được:
+	$$C^0_{1009}C^1_{1009}+C^1_{1009}C^2_{1009}+...+C^{1008}_{1009}C^{1009}_{1009}$$
+	Khai triển đã cho tương đương với $(x+1)^{2008}$ có hệ số ứng với $x^{1008}$ là $C^{1008}_{2008}$. Do đó:
+	$$C^0_{1009}C^1_{1009}+C^1_{1009}C^2_{1009}+...+C^{1008}_{1009}C^{1009}_{1009}=C^{1008}_{2008}$$}
+\begin{bt}
+	Chứng minh rằng $C^1_n+2C^2_n+3C^3_n+...+kC^k_n+...+nC^n_n=n2^{n-1}$.
+\end{bt}
+\loigiai{Xét khai triển $(1+x)^n$ ta được:
+	\begin{align}\tag{1}
+		(1+x)^n=C^0_n+xC^1_n+x^2C^2_n+...+x^kC^k_n+...+x^nC^n_n
+	\end{align}
+	Lấy đạo hàm hai vế của biểu thức $(1)$ ta có:
+	\begin{align}\tag{2}
+		n(1+x)^{n-1}=C^1_n+2xC^2_n+...+kx^{k-1}C^k_n+...+nx^{n-1}C^n_n
+	\end{align}
+	Thay $x=1$ vào $(2)$ thu được:
+	$$n2^{n-1}=C^1_n+2C^2_n+3C^3_n+...+kC^k_n+...+nC^n_n$$}
+\begin{bt}
+	Chứng minh rằng $\left(C^0_n\right)^2+\left(C^1_n\right)^2+\left(C^3_n\right)^2+...+\left(C^n_n\right)^2=C^n_{2n}$.
+\end{bt}
+\loigiai{Xét khai triển $(1+x)^n(1+x)^n$ ta có:
+	$$(x+1)^n(x+1)^n=\left(C^0_n+xC^1_n+...+x^nC^n_n\right)\left(C^0_n+xC^1_n+...+x^nC^n_n\right)$$
+	Số hạng ứng với $x^n$ là: 
+	\begin{align}\tag{1}	C^0_nC^n_n+C^1_nC^{n-1}_n+C^2_nC^{n-2}_n+...+C^{n-1}_nC^1_n+C^n_nC^0_n
+	\end{align}
+	Mặt khác $C^0_n=C^n_n,C^1_n=C^{n-1}_n,C^2_n=C^{n-2}_n,...,C^n_n=C^0_n$, thay vào $(1)$ ta được:
+	$$\left(C^0_n\right)^2+\left(C^1_n\right)^2+\left(C^3_n\right)^2+...+\left(C^n_n\right)^2$$
+	Cho khai triển đã cho tương đương với $(x+1)^{2n}$ có hệ số ứng với $x^n$ là $C^n_{2n}$. Do đó:
+	$$\left(C^0_n\right)^2+\left(C^1_n\right)^2+\left(C^3_n\right)^2+...+\left(C^n_n\right)^2=C^n_{2n}$$}
+\hetdoan
+\btap
+\luidong\cau{Cho khai triển các nhị thức $(3x+5)^4$, $(x-1)^4$, $(6x-y)^5,\left(\sqrt{x}+\dfrac{1}{\sqrt{xy}}\right)^6$.}
+\cau{Xác định số hạng tổng quát và số hạng của các khai triển sau:
+	\begin{enumerate}
+		\item Cho khai triển $(3x+5)^7$ và số hạng thứ 4.
+		\item Cho khai triển $(1-5x)^9$ và số hạng thứ 5.
+		\item Cho khai triển $(2\sqrt{x}-1)^{18}$ và số hạng thứ 9.
+		\item Cho khai triển $\left(\dfrac{1}{x}-x\right)^{10}$ và số hạng thứ 7.
+		\item Cho khai triển $\left(\dfrac{2}{\sqrt[3]{x^2}}-\dfrac{\sqrt{x}}{2}\right)^9$ và số hạng thứ 8.
+\end{enumerate}}
+\cau{Tìm hệ số của số hạng trong các khai triển sau:
+	\begin{enumerate}
+		\item Hệ số của $x^8$ trong khai triển $\left(x+\dfrac{1}{x}\right)^{12}$.
+		\item Hệ số của $x^{21}$ trong khai triển $(2-3x)^{25}$.
+		\item Hệ số của $x^{31}$ trong khai triển $\left(x+\dfrac{1}{x^2}\right)^40$.
+		\item Hệ số của $x^2$ trong khai triển $(\sqrt[3]{x^{-2}}+x)^7$.
+		\item Hệ số của $x^7$ trong khai triển $\left(\dfrac{3}{4^3}\sqrt[3]{x^2}+\dfrac{2}{3}\sqrt{x}\right)^{12}$.
+		\item Hệ số của $x^{12}y^{13}$ trong khai triển $(x+y)^{25}$.
+		\item Hệ số của $x^{25}y^{10}$ trong khai triển $(x^3+xy)^{15}$.
+		\item Hệ số của $x^4$ trong khai triển $(2+\sqrt{x}-3x^2)^5$.
+		\item Hệ số của $x^8$ trong khai triển $\left[1+x^2(1-x)\right]^8$.
+\end{enumerate}}
+\cau{Xác định số hạng không phụ thuộc vào $x$ trong các khai triển $\left(x^2+\dfrac{1}{x}\right)^{12},\left(x^2-\dfrac{1}{x}\right)^6$, $\left(\sqrt[3]{x}+\dfrac{1}{\sqrt[4]{x}}\right)^7$, $\left(2x^3+\dfrac{1}{x^2}\right)^{10},\left(x^2+\dfrac{1}{x}\right)^{15}$}
+\cau{Xác định số hạng chính giữa của các khai triển $\left(\dfrac{1}{\sqrt[5]{x}}+\sqrt[3]{x}\right)^{10},(x^2+xy)^{20},(x^3-xy)^{15}$.}
+\cau{Xác định hệ số của $x^3$ trong khai triển $$A=(x+1)^{10}+(x-1)^5.$$}
+\cau{ Xác định hệ số của $x^9$ và $x^{12}$ trong khai triển:
+	$$P(x)=(1+x)^9+(1+x)^{10}+...+(1+x)^{14}$$}
+\cau{Xác định hê số của $x^{14}$ trong khai triển:
+	$$P(x)=(1+x)+2(1+x)^2++...+20(1+x)^{20}$$}
+\cau{Xác định số hạng chứa $x^2$ trong khai triển $\left(x^3+\dfrac{2}{x^2}\right)^n$, biết tổng ba hệ số của ba số hạng đầu tiên là 33.}
+\cau{Xác định hệ số của số hạng chứa $x^5$ trong khai triển $\left(x^3+\dfrac{1}{x^2}\right)^n$, biết tổng ba hệ số của ba số hạng đầu tiên là 11.}
+\cau{Xác định giá trị của $A^2_n$ biết rằng số hạng thứ 7 của khai triển $\left(\sqrt[3]{x}+\dfrac{1}{x}\right)^n$ không phụ thuộc vào $x$.}
+\cau{Xác định hệ số của số hạng chứa $x^{12}$ trong khai triển $(1+x^2)^n$, biết rằng tổng các hệ số của khai triển là 1024.}
+\cau{Xác định số hạng độc lập với $x$ trong khai triển $\left(x\sqrt[3]{x}+\dfrac{1}{\sqrt[5]{x^{28}}}\right)^n$ biết rằng $n$ thoả mãn $C^n_n+C^{n-1}_n+C^{n-2}_n=79$.}
+\cau{Cho khai triển $P(x)=(3x+2)^9=a_0+a_1x+a_2x^2+...+a_9x^9$. Hãy xác định hệ số lớn nhất trong các hệ số $\{a_0,a_1,...,a_9\}$.}
+\cau{Cho khai triển $P(x)=(1+2x)^{12}=a_0+a_1x+a_2x^2+...+a_{12}x^{12}$. Hãy xác định hệ số lớn nhất trong các hệ số $\{a_0,a_1,...,a_{12}\}$.}
+\cau{Cho khai triển $P(x)=\left(\dfrac{1}{3}+\dfrac{2}{3}x\right)^{10}=a_0+a_1x+a_2x^2+...+a_{10}x^{10}$. Hãy xác định hệ số lớn nhất trong các hệ số $\{a_0,a_1,...,a_{10}\}$.}
+\cau{Tính các tổng sau:
+	\begin{enumerate}
+		\item $A=C^0_n-C^1_n+C^2_n-...+(-1)^nC^n_n$.
+		\item $B=C^0_{2n}+C^1_{2n}+C^3_{2n}+...+C^{2n}_{2n}$.
+		\item $C=C^0_{2023}+C^1_{2023}+C^2_{2023}+...+C^{2023}_{2023}$.
+		\item $D=C^0_{2023}+2C^1_{2023}+4C^2_{2023}+...+2^{2023}C^{2023}_{2023}$.
+		\item $E=3^{16}C^0_{16}-3^{15}C^1_{15}+3^{14}C^2_{16}-...+C^{16}_{16}$.
+		\item $F=C^0_n+5C^1_n+5^2C^2_n+...+5^nC^n_n$ với mọi $n\in\N$.
+		\item $G=\dfrac{1}{(n-1)!1!}+\dfrac{1}{(n-3)!3!}+\dfrac{1}{(n-5)!5!}+...+\dfrac{1}{(n-1)!1!}$ với mọi $n=2k,k\in\N$.
+		\item $H=2C^1_{2019}+3C^2_{2019}+...+2019C^{2018}_{2019}+2020+C^{2019}_{2019}$\\
+\end{enumerate}}\vs
+\cau{Xác định số tự nhiên $n$ thoả mãn $$C^1_{2n+1}+C^3_{2n+1}+C^5_{2n+1}+...+C^{2n+1}_{2n+1}=4096.$$}
+\cau{Xác định số tự nhiên $n$ thoả mãn $$C^0_n+4C^1_n+4^2C^2_n+...+4^nC^n_n=15625.$$}
+\cau{Giả sử $(1+x+x^2+x^3+...+x^{10})^{11}=a_0+a_1x+a_2x^2+...+a_{110}x^{110}$. Tính giá trị biểu thức $P=a_0-a_1+a_2-...+a_{110}$.}
+\cau{Chứng minh rằng với mọi $n\in\N$, ta được:
+	$$C^0_n+\dfrac{3}{2}C^1_n+...+\dfrac{2^{n}+1}{2^n}C^n_n=\dfrac{2^{2n}+3^n}{2^n}-1$$}
+\hetbt

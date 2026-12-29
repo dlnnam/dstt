@@ -1,0 +1,1273 @@
+\chapter{Phương pháp toạ độ trong mặt phẳng}
+\bddoan
+\tl Trong Chương 2, ta đã xây dựng các khái niệm cơ bản về mặt phẳng toạ độ $Oxy$ và toạ độ của điểm, \vc trong mặt phẳng toạ độ và các vấn đề liên quan. Ở chương này, ta sẽ xây dựng điều kiện để kiểm tra toạ độ một điểm nằm trên đường thẳng, đường tròn hay các đường Conic trong mặt phẳng toạ độ.
+\hetdoan
+\section{Phương trình đường thẳng trong mặt phẳng toạ độ}
+\bddoan
+\subsection{Vectơ chỉ phương và phương trình tham số}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+\vspace*{-.5cm}Trong mặt phẳng, cho đường thẳng $\Delta$. Một \vc $\vec{u}\neq\vec{0}$ được gọi là \textit{\vc chỉ phương} của $\Delta$ nếu giá của \vc $\vec{u}$ song song hoặc trùng với $\Delta$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-.5cm}\hve{[scale=.7]\hspace*{.5cm}\tkzDefPoints{-3/0.5/x', 2/1.5/x, -3/-1/y', 2/0/y, -1.5/0.8/A, 0.51/1.2/B, 1/-0.2/C, -1/-0.6/D}
+	\tkzDrawSegments(x',x)\tkzDrawSegments[dashed](y',y)
+	\tkzDrawSegments[arrows={-latex}, line width=0.7pt,\maudt](A,B C,D)
+	\tkzLabelPoint[right](x){$\tg$}\tkzLabelPoint[above](B){$\vec{u_1}$}
+	\tkzLabelPoint(D){$\vec{u_2}$}}
+\end{minipage}
+\end{dn}
+Từ định nghĩa, dễ dàng chứng minh được một đường thẳng $\Delta$ có vô số \vc chỉ phương. Ngược lại, mỗi \vc $\vec{u}\neq\vec{0}$ có thể là \vc chỉ phương của vô số đường thẳng. Nếu $\vec{u}$ là một \vc chỉ phương của $\tg$ thì $k\vec{u}~(k\neq0)$ cũng là một \vc chỉ phương của $\tg$.
+
+Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $\Delta$ đi qua điểm $A(x_0;y_0)$ và nhận $\vec{u}=(a;b)$ với $a^2+b^2\neq0$ làm \vc chỉ phương. Định lý sau cho ta điều kiện cần và đủ để xác định một điểm $M(x;y)$ nằm trên $\Delta$. Phép chứng minh xem như bài tập.
+\begin{dl}
+Trong mặt phẳng $Oxy$, cho đường thẳng $\tg$ có \vc chỉ phương $\vec{u}=(a;b)$ và đi qua điểm $A(x_0;y_0)$. Điều kiện cần và đủ để một điểm $M(x;y)$ nằm trên $\tg$ là tồn tại số thực $t$ sao cho
+\begin{equation}
+	\he{x=x_0+at\\y=y_0+bt.}\tag{1}
+\end{equation}
+\end{dl}
+\begin{dn}
+Phương trình $(1)$ trong Định lý 3.1.1 được gọi là \textit{phương trình tham số} của đường thẳng $\tg$.
+\end{dn}
+\begin{chuy}
+Xét đường thẳng $\tg$ có phương trình tham số $\he{x=x_0+at\\y=y_0+bt.}$\vspace*{.25cm}
+\begin{enumerate}
+	\item Với mỗi giá trị $t\in\R$, ta xác định được giá trị $x,y$ từ phương trình tham số, khi đó điểm $M(x;y)$ nằm trên $\tg$.
+	\item Xét điểm $M(x;y)$ nằm trên $\tg$, ta xác định được duy nhất số $t$ thoả mãn phương trình tham số.
+\end{enumerate}
+\end{chuy}
+
+Giả sử đường thẳng $\tg$ có phương trình tham số $\he{x=x_0+at\\y=y_0+bt}$ với $ab\neq0$, rút $t$ từ hai phương trình, ta được
+$$\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=t.$$
+Phương trình trên được gọi là \textit{phương trình chính tắc} của đường thẳng $\tg$. Nếu $a=0$ hoặc $b=0$ thì đường thẳng không có phương trình chính tắc.
+\subsection{Vectơ pháp tuyến và phương trình tổng quát}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+Trong mặt phẳng, cho đường thẳng $\Delta$. Một \vc $\vec{n}\neq\vec{0}$ được gọi là \textit{\vc pháp tuyến} của $\Delta$ nếu giá của \vc $\vec{n}$ vuông góc với $\Delta$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-1cm}\hve{[scale=.7,rotate=20]
+	\tkzDefPoints{-4/0/x', 3/0/x, -2/-1/y', -2/2.5/y, 1/-1/z', 1/2.5/z, -2/-0.5/A, -2/1/B, 1/2.2/C, 1/0.6/D}
+	\tkzDrawSegments(x',x)\tkzDrawSegments[dashed](y',y z',z)
+	\tkzDrawSegments[arrows={-latex}, line width=0.7pt,\maudt](A,B C,D)
+	\tkzLabelPoint[right](x){$\tg$}
+	\tkzLabelPoint[above right=-3pt](B){$\vec{n_1}$}
+	\tkzLabelPoint[right](D){$\vec{n_2}$}}
+\end{minipage}
+\end{dn}
+Tương tự với \vc chỉ phương, được một đường thẳng $\Delta$ có vô số \vc pháp tuyến. Ngược lại, mỗi \vc $\vec{n}\neq\vec{0}$ có thể là \vc pháp tuyến của vô số đường thẳng. Nếu $\vec{n}$ là một \vc pháp tuyến của $\tg$ thì $k\vec{n}~(k\neq0)$ cũng là một \vc pháp tuyến của $\tg$.
+
+Xét đường thẳng $\tg$ có \vc chỉ phương $\vec{u}=(a;b)$ và \vc pháp tuyến $\vec{n}=(c;d)$. Từ định nghĩa, khi đó $\vec{u}$ vuông góc với $\vec{n}$, điều này tương đương với
+$$\vec{u}.\vec{n}=0\Leftrightarrow ac+bd=0.$$
+Mặt khác, vì đường thẳng $\tg$ có vô số \vc pháp tuyến, nên dễ thấy $c=-b$ và $d=a$ thoả mãn đẳng thức trên. Hay nói cách khác, nếu $\vec{u}=(a;b)$ là một \vc chỉ phương của $\tg$ thì $\vec{n}=(-b;a)$ là một \vc pháp tuyến của $\tg$.
+
+Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $\Delta$ đi qua điểm $A(x_0;y_0)$ và nhận $\vec{n}=(a;b)$ với $a^2+b^2\neq0$ làm \vc pháp tuyến. Định lý sau cho ta điều kiện cần và đủ để xác định một điểm $M(x;y)$ nằm trên $\Delta$. Phép chứng minh xem như bài tập.
+\begin{dl}
+	Trong mặt phẳng $Oxy$, cho đường thẳng $\tg$ có \vc pháp tuyến $\vec{n}=(a;b)$ và đi qua điểm $A(x_0;y_0)$. Điểm $M(x;y)$ nằm trên $\tg$ khi và chỉ khi
+	$$a(x-x_0)+b(y-y_0)=0.$$
+\end{dl}
+\begin{proof}
+Theo giả thiết, điểm $M(x;y)$ nằm trên $\tg$ khi và chỉ khi $\vt{IM}$ vuông góc với $\vec{u}$, tức $\vt{IM}.\vec{n}=0.$ Mặt khác $\vt{IM}=(x-x_0;y-y_0)$, do đó
+$$a(x-x_0)+b(y-y_0)=0.$$
+Định lý được chứng minh.
+\end{proof}
+
+Từ Định lý 3.1.2, đặt $c=-ax_0-by_0$, đẳng thức trở thành
+\begin{equation}
+	ax+by-ax_0-by_0=0\Leftrightarrow ax+by+c=0.\tag{2}
+\end{equation}
+Từ đó dẫn đến khái niệm sau.
+\begin{dn}
+	Phương trình $(2)$ được gọi là \textit{phương trình tổng quát} của đường thẳng $\tg$.
+\end{dn}
+Mọi đường thẳng đều có phương trình tổng quát dạng $ax+by+c=0$ với $a^2+b^2>0$. Ngược lại, mỗi phương trình có dạng $ax+by+c=0$ với $a^2+b^2>0$ đều là phương trình của một đường thẳng, nhận $\vec{n}=(a;b)$ làm \vc pháp tuyến.
+\begin{hqua}
+	Phương trình đường thẳng đi qua hai điểm $A(a;0)$ và $B(0;b)$ với $ab\neq0$ có dạng $$\dfrac{x}{a}+\dfrac{y}{b}=1.$$ 
+	Phương trình trên được gọi là \textit{phương trình đoạn chắn} của đường thẳng.
+\end{hqua}
+Xét phương trình tồng quát của đường thẳng $\tg$ có dạng $ax+by+c=0$. Nếu $b\neq0$, ta có thể đưa phương trình về dạng:
+$$y=-\dfrac{a}{b}x-\dfrac{c}{b}.$$
+Đặt $k=-\dfrac{a}{b},m=-\dfrac{c}{b}$, phương trình trở thành $y=kx+m$. Số $k$ trong phương trình được gọi là \textit{hệ số góc} của đường thẳng $\tg$ và phương trình $y=kx+m$ được gọi là \textit{phương trình của $\tg$ theo hệ số góc.}
+\subsection{Một số bài tập}
+\begin{bt}
+Trong mặt phẳng toạ độ, cho điểm $M(2;1)$. Viết phưuong trình tham số, phương trình tổng quát của đường thẳng $d$ đi qua $M$ và nhận \vc $\vec{u}=(3;4)$ làm \vc chỉ phương.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+\item Phương trình tham số của đường thẳng $d$ qua $M$ và nhận $\vec{u}$ làm \vc chỉ phương là
+	$$\he{x=x_0+at\\y=y_0+bt}\Leftrightarrow\he{x=2+3t\\y=1+4t}~(t\in\R).$$
+\item Vì đường thẳng nhận \vc $\vec{u}=(3;4)$ làm \vc chỉ phương, do đó \vc pháp tuyến của đường thẳng là $\vec{n}=(4;-3)$. Phương trình tổng quát của đường thẳng qua $M$ và nhận $\vec{n}$ làm \vc pháp tuyến là
+	$$4(x-2)-3(y-1)=0\Leftrightarrow4x-3y-5=0.$$
+\end{itemize}}
+\begin{bt}
+Trong mặt phẳng toạ độ, cho điểm $M(-2;3)$. Viết phưuong trình tham số, phương trình tổng quát của đường thẳng $d$ đi qua $M$ và nhận \vc $\vec{n}=(5;1)$ làm \vc pháp tuyến.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+\item Phương trình tổng quát của đường thẳng qua $M$ và nhận $\vec{n}$ làm \vc pháp tuyến là
+	$$5(x+2)+1(y-3)=0\Leftrightarrow5x+y+7=0$$
+\item Vì đường thẳng nhận \vc $\vec{n}=(5;1)$ làm \vc pháp tuyến, do đó \vc chỉ phương của đường thẳng là $\vec{n}=(1;-5)$. Phương trình tham số của đường thẳng qua $M$ và nhận $\vec{u}$ làm \vc chỉ phương là
+	$$\he{x=x_0+at\\y=y_0+bt}\Leftrightarrow\he{x=-2+t\\y=3-5t}~(t\in\R).$$
+\end{itemize}}
+\begin{bt}
+Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A(5;1),B(3;-5)$. Viết phương trình tham số, phương trình tổng quát của đường thẳng $d$ đi qua hai điểm $A,B$.
+\end{bt}
+\loigiai{\luidong\begin{itemize}[leftmargin=.5cm]
+\item Đường thẳng $d$ đi qua $A,B$ nên nhận $\vt{AB}=(-2;-6)$ làm \vc chỉ phương, do đó phương trình tham số có dạng
+	$$\he{x=x_0+at\\y=y_0+bt}\Leftrightarrow\he{x=5-2t\\y=1-6t}~(t\in\R).$$
+\item Vì đường thẳng có \vc chỉ phương $\vt{AB}$ nên \vc pháp tuyến của đường thẳng là $\vec{n}=(6;-2)$, do đó phương trình tổng quát của đường thẳng có dạng
+	$$6(x-5)-2(y-1)=0\Leftrightarrow6x-2y-28=0.$$
+\end{itemize}}
+\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ có $A(1;3),B(-1;-1),C(5;-3)$. Viết phương trình tổng quát của:
+	\begin{enumerate}
+		\item Đường thẳng $AB$.
+		\item Đường cao $AH$ của tam giác $ABC$.
+		\item Đường trung tuyến $AM$ của tam giác $ABC$.
+		\item Đường trung trực ứng với cạnh $BC$ của tam giác $ABC$.
+	\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item Vì đường thẳng $AB$ có \vc chỉ phương $\vec{u}=-\dfrac{1}{2}\vt{AB}=-\dfrac{1}{2}(-2;-4)=(1;2)$ nên \vc pháp tuyến của đường thẳng là $\vec{n}=(2;-1)$.
+	Phương trình tổng quát của đường thẳng $AB$ qua $A(1;3)$ và nhận $\vec{n}$ làm \vc pháp tuyến có dạng
+	$$2(x-1)-(y-3)=0\Leftrightarrow2x-y+1=0.$$
+\item Đường cao $AH$ qua $A$ và vuông góc với đường thẳng $BC$, do đó đường cao $AH$ nhận \vc $\vec{n}=\vt{BC}=\dfrac{1}{2}(6;-2)=(3;-1)$ làm \vc pháp tuyến, hay đường cao $AH$ qua $A$ và nhận $\vec{n}$ làm \vc pháp tuyến có phương trình dạng
+	$$3(x-1)-(y-3)=0\Leftrightarrow3x-y=0.$$
+\item Trung điểm $M$ của $BC$ có toạ độ $M(2;-2)$.
+	Đường thẳng $AM$ nhận \vc $\vt{AM}=(1;-5)$ làm \vc chỉ phương, do đó đường trung tuyến $AM$ có \vc pháp tuyến $\vec{n}=(5;1)$. Phương trình đường trung tuyến $AM$ có dạng
+	$$5(x-1)+(y-3)=0\Leftrightarrow5x+y-8=0.$$
+\item Đường trung trực của $BC$ qua $M$ và nhận \vc $\vec{n}=(3;-1)$ làm \vc pháp tuyến có phương trình
+	$$3(x-2)-(y+2)=0\Leftrightarrow3x-y-8=0.$$
+\end{enumerate}}
+\begin{bt}
+	Trong mặt phẳng toạ độ, cho tam giác $ABC$ có $M(1;1),N(5;7),P(-1;4)$ lần lượt là trung điểm các cạnh $BC,CA,AB$. Xác định phương trình đường trung trực của $BC$.
+\end{bt}
+\loigiai{Vì tam giác $ABC$ có $P,N$ là trung điểm $AB,BC$
+	
+\noindent\begin{minipage}{.49\textwidth}
+	nên $PN$ là đường trung bình trong tam giác, hay $PN$ vuông góc với đường trung trực của $BC$. Do đó, đường trung trực nhận $\vec{n}=\dfrac{1}{3}\vt{PN}=(2;1)$ làm \vc pháp tuyến. Phương trình đường trung trực của $BC$ qua $M$ và nhận $\vec{n}$ làm \vc pháp tuyến có dạng
+	$$\begin{aligned}
+		&2(x-1)+(y-1)=0\Leftrightarrow2x+y-3=0
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{\tkzDefPoints{0/0/B, 5/0/C, 1.5/3/A}
+	\tkzDefMidPoint(B,C)\tkzGetPoint{M}
+	\tkzDefMidPoint(B,A)\tkzGetPoint{P}
+	\tkzDefMidPoint(A,C)\tkzGetPoint{N}
+	\tkzDrawSegments(A,B B,C C,A N,P)
+	\tkzDefLine[perpendicular=through M](B,C)\tkzGetPoint{h}
+	\tkzMarkRightAngle[size=.15](h,M,C)
+	\tkzDrawLine[add=0.1 and -0.2,\maudt,line width=.5pt](M,h)
+	\tkzLabelPoints[above](A)\tkzLabelPoints[left](B,P)
+	\tkzLabelPoints[right](C,N)\tkzLabelPoints[below right](M)}
+\end{minipage}\hspace*{15cm}}
+\hetdoan
+\btap
+\luidong\cau{Viết phương trình tổng quát, phương trình tham số của đường thẳng đi qua điểm $A$ và có \vc chỉ phương $\vec{u}$ trong các trường hợp:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A(0;0)$ và $\vec{u}=(1;2)$.
+	\item $A(0;3)$ và $\vec{u}=(3;-2)$.
+	\item $A(1;2)$ và $\vec{u}=(4;5)$.
+	\item $A(2;-3)$ và $\vec{u}=(1;-3)$.
+\end{enumerate}}
+\cau{Viết phương trình tổng quát, phương trình tham số của đường thẳng đi qua điểm $A$ và có \vc pháp tuyến $\vec{n}$ trong các trường hợp:	
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A(1;0)$ và $\vec{n}=(-2;2)$.
+	\item $A(3;4)$ và $\vec{n}=(-3;-1)$.
+	\item $A(3;-2)$ và $\vec{n}=(-1;1)$.
+	\item $A(1;-3)$ và $\vec{n}=(1;3)$.
+\end{enumerate}}
+\cau{Viết phương trình tổng quát, phương trình tham số của đường thẳng đi qua hai điểm $A,B$ trong các trường hợp:	
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $A(1;0)$ và $B(2;1)$.
+	\item $A(0;0)$ và $B(3;2)$.
+	\item $A(-1;2)$ và $B(3;-2)$.
+	\item $A(-3;8)$ và $B(2;2)$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ, cho tam giác $ABC$ có $A(-4;1),B(4;5),C(6;-3)$. Viết phương trình tổng quát của:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Các đường thẳng $AB,BC,CA$.
+	\item Đường cao tương ứng các đỉnh của tam giác.
+	\item Đường trung tuyến ứng với các đỉnh của tam giác.
+	\item Đường trung trực của các cạnh trong tam giác.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ, cho tam giác $ABC$ có $M(2;1),N(5;3),P(3;-4)$ lần lượt là trung điểm các cạnh $BC,CA,AB$. 
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ các đỉnh của tam giác $ABC$.
+	\item Viết phương trình các cạnh của tam giác
+	\item Viết phương trình đường trung trực của $BC,AC,AB$.
+\end{enumerate}}
+\cau{Chứng minh nếu đường thẳng đi qua hai điểm $A(x_1;y_1),B(x_2;y_2)$ có phương trình chính tắc thì phương trình có dạng $$\dfrac{x-x_1}{x_2-x_1}=\dfrac{y-y_1}{y_2-y_1}.$$}
+\hetbt
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\section{Vị trí tương đối, góc, khoảng cách}
+\bddoan
+\subsection{Vị trí tương đối giữa hai đường thẳng}
+Trong mặt phẳng toạ độ $Oxy$, cho hai đường thẳng $\tg_1:a_1x+b_1y+c_1=0$ và $\tg_2:a_2x+b_2y+c_2=0$. Giả sử một điểm $M(x;y)$ nằm trên cả hai đường thẳng $\tg_1$ và $\tg_2$, tức toạ độ điểm $M$ toả mãn hệ phương trình
+$$\he{a_1x+b_1y+c_1=0\\a_2x+b_2y+c_2=0.}$$
+Ngược lại, nếu hệ phương trình $\he{a_1x+b_1y+c_1=0\\a_2x+b_2y+c_2=0}$ nhận cặp $(x_0;y_0)$ làm nghiệm, khi đó điểm $M(x_0;y_0)$ chính là điểm nằm trên cả $\tg_1$ và $\tg_2$. Từ đó ta có kết luận về vị trí tương đối giữa hai đường thẳng qua định lý sau.
+\begin{dl}
+Cho hai đường thẳng $\tg_1:a_1x+b_1y+c_1=0$ và $\tg_2:a_2x+b_2y+c_2=0$. Xét hệ phương trình
+$$\he{a_1x+b_1y+c_1=0\\a_2x+b_2y+c_2=0.}$$
+\begin{enumerate}
+	\item Nếu hệ có nghiệm duy nhất $(x_0;y_0)$ thì đường thẳng $\tg_1$ cắt $\tg_2$ tại $M(x_0;y_0)$.
+	\item Nếu hệ có vô số nghiệm thì đường thẳng $\tg_1$ trùng $\tg_2$.
+	\item Nếu hệ vô nghiệm thì đường thẳng $\tg_1$ song song $\tg_2$.
+\end{enumerate}
+\end{dl}
+
+Giả sử đường thẳng $\tg_1$ nhận $\vec{u}_1$ làm \vc chỉ phương và $\vec{n}_1$ làm \vc pháp tuyến, đường thẳng $\tg_2$ nhận $\vec{u}_2$ làm \vc chỉ phương và $\vec{n}_2$ làm \vc pháp tuyến, ta có thể xác định vị trí tương đối giữa $\tg_1$ và $\tg_2$ như sau
+\begin{enumerate}
+	\item Nếu $\vec{u}_1,\vec{u}_2$ (tương ứng $\vec{n}_1,\vec{n}_2$) cùng phương nhau thì $\tg_1$ song song hoặc trùng $\tg_2$.
+	\item Nếu $\vec{u}_1,\vec{u}_2$ (tương ứng $\vec{n}_1,\vec{n}_2$) không cùng phương nhau thì $\tg_1$ cắt $\tg_2$ tại điểm duy nhất.
+\end{enumerate}
+\begin{chuy}
+Giả sử phương trình hai đường thẳng $\tg_1,\tg_2$ lần lượt là $\tg_1:a_1x+b_1y+c_1=0$ và $\tg_2:a_2x+b_2y+c_2=0$ với $a_2,b_2,c_2\neq0$, ta có thể xác định vị trí tương đối giữa hai đường thẳng qua hệ số của hai phương trình. \vspace*{.25cm}
+\begin{enumerate}
+	\item Nếu $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\neq\dfrac{c_1}{c_2}$ thì $\tg_1$ song song $\tg_2$.\vspace*{.25cm}
+	\item Nếu $\dfrac{a_1}{a_2}\neq\dfrac{b_1}{b_2}$ thì $\tg_1$ cắt $\tg_2$.\vspace*{.25cm}
+	\item Nếu $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}$ thì $\tg_1$ trùng $\tg_2$.
+\end{enumerate}
+\end{chuy}
+\subsection{Khoảng cách từ một điểm đến một đường thẳng}
+Định lý sau cho ta công thức xác định khoảng cách từ một điểm đến một đường thẳng trong mặt phẳng toạ độ.
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $\tg:ax+by+c=0$ và điểm $M(x_0,y_0)$. Khi đó khoảng cách $d(M,\tg)$ từ điểm $M$ đến đường thẳng $\tg$ xác định theo
+$$d(M,\tg)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$$
+\end{dl}
+\begin{proof}
+Gọi $M'(x_{M'},y_{M'})$ là hình chiếu của $M$ lên $\tg$, khi đó $d(M,\tg)=MM'$.
+Vì $MM'\perp\tg$ nên tồn tại $k\in\R$ sao cho $\vt{MM'}=k\vec{n}$, tức
+
+\noindent\begin{minipage}{.55\textwidth}
+	 $$d(M,\tg)=MM'=|\vt{MM'}|=|k|\sqrt{a^2+b^2}$$
+	Từ  $\vt{MM'}=k\vec{n}$ ta có 
+	$$\begin{aligned}[t]	
+		&\he{x_{M'}-x_0=ka\\y_{M'}-y_0=kb}
+		\Leftrightarrow\he{x_{M'}=ka+x_0\\y_{M'}=kb+y_0}
+	\end{aligned}$$
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[rotate=10]\hspace*{-.5cm}\tkzDefPoints{-3/0/x', 2/0/x, 0.4/1.5/M}
+	\tkzDefPointBy[projection=onto x'--x](M)\tkzGetPoint{M'}
+	\tkzDrawSegments(x',x)\tkzDrawSegments[\maudt,dashed,line width=.7pt](M,M')
+	\tkzLabelPoints[above](M)\tkzLabelPoints(M')
+	\node[right] at (x) {$\tg$};
+	\tkzMarkRightAngle[size=.2](M,M',x)
+	\tkzLabelSegment[left](M,M'){\mau\footnotesize$d(M,\tg)$}}
+\end{minipage}\vspace*{.25cm}
+Vậy điểm $M'$ có toạ độ $M'(ka+x_0;kb+y_0)$. Mặt khác, vì $M'\in\tg$ nên toạ độ điểm $M'$ thoả mãn
+$$\begin{aligned}
+	a(ka+x_0)+b(kb+y_0)+c=0
+	&\Leftrightarrow k(a^2+b^2)=-(ax_0+by_0+c)\\
+	&\Leftrightarrow k=-\dfrac{ax_0+by_0+c}{a^2+b^2}
+\end{aligned}$$
+Điều này kéo theo
+$$d(M,\tg)=|k|\sqrt{a^2+b^2}=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}.$$ 
+\end{proof}
+\begin{hqua}
+Trong mặt phẳng toạ độ $Oxy$, cho hai đường thẳng $d_1,d_2$. Khi đó khoảng cách giữa hai đường thẳng $d_1,d_2$ xác định bởi
+$$d(d_1,d_2)=d(M,d_1)=d(N,d_2),$$
+trong đó $M\in d_1$ và $N\in d_2$. Nếu $d_1$ cắt hoặc trùng $d_2$ thì ta quy ước $d(d_1,d_2)=0$.
+\end{hqua}
+\subsection{Góc giữa hai đường thẳng}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+Hai đường thẳng $a$ và $b$ cắt nhau tạo thành bốn góc. Số đo góc nhỏ nhất trong tất cả các góc đó là \textit{số đo góc giữa hai đường thẳng $a$ và $b$}, hay đơn giản là \textit{góc giữa $a$ và $b$}, ký hiệu là $(a,b)$. 
+
+Nếu $a$ và $b$ song song hoặc trùng nhau thì $(a;b)=0^\circ$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.65]\hspace*{.5cm}\tkzDefPoints{-1/1/y', 6/-2/y, -1/-1/x',5/2/x, 3.5/0/z, 5/-0.5/b, 3/1.5/u1, 4/2/u2, 2/-0.8/u3, 3/-1.23/u4}
+		\tkzDrawSegments(y',y x',x)
+		\tkzDefPointBy[projection=onto x--x'](z)\tkzGetPoint{z1}
+		\tkzDefPointBy[projection=onto y--y'](b)\tkzGetPoint{z2}
+%		\tkzDrawSegments[arrows={-latex}](z1,z z2,b u1,u2 u3,u4)
+		\tkzInterLL(x',x)(y',y)\tkzGetPoint{K}
+		\tkzMarkAngle[size=0.8,\maudt](y,K,x)
+		\tkzLabelAngle[pos=1.5](y,K,x){\footnotesize$(a,b)$}
+		\node[right] at (x) {$a$};\node[right] at (y) {$b$};
+%		\node[below right] at (z) {$\vec{n}_a$};
+%		\node[above] at (b) {$\vec{n}_b$};
+%		\node[above] at (u2) {$\vec{u}_a$};
+%		\node[below] at (u4) {$\vec{u}_b$};
+		}
+\end{minipage}
+\end{dn}
+
+Ta sẽ xây dựng công thức xác định góc giữa hai đường thẳng $a$ và $b$ trong mặt phẳng toạ độ. Trước hết, ta có nhận xét sau.
+\begin{nxet}
+Giả sử $\vec{n}_a,\vec{n}_b$ lần lượt là \vc pháp tuyến của hai đường thẳng $a$ và $b$. Khi đó
+\begin{enumerate}
+	\item Nếu $(\vec{n}_a,\vec{n}_b)\leq90^\circ$ thì $(a,b)=(\vec{n}_a,\vec{n}_b)$.
+	\item Nếu $(\vec{n}_a,\vec{n}_b)>90^\circ$ thì $(a,b)=180^\circ-(\vec{n}_a,\vec{n}_b)$.
+\end{enumerate}
+Kết quả hoàn toàn tương tự với \vc chỉ phương $\vec{u}_a,\vec{u}_b$ của $a$ và $b$.
+\end{nxet}
+Từ nhận xét trên, ta có định lý sau. Phép chứng minh xem như bài tập.
+\begin{dl}
+Trong mặt phẳng toạ độ, cho đường thẳng $a:a_1x+b_1y+c_1=0$ và $b:a_2x+b_2y+c_2=0$. Khi đó góc giữa hai đường thẳng $a$ và $b$, $(a,b)$, được xác định bởi
+$$\cos(a,b)=\dfrac{|a_1a_2+b_1b_2|}{\sqrt{a_1^2+b_1^2}\sqrt{a_2^2+b_2^2}}.$$
+\end{dl}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xét vị trí tương đối và xác định giao điểm (nếu có) của hai đường thẳng:
+\begin{enumerate}
+	\item $\tg_1:2x-5y+3=0$ và $\tg_2:5x+2y-3=0$.
+	\item $\tg_1:10x+2y-3=0$ và $\tg_2:5x+y-1,5=0$.
+	\item $\tg_1:\he{x=-1-5t\\y=2+4t}$ và $\tg_2:\he{x=-6+5t\\y=2-4t}$.
+	\item $\tg_1:\he{x=1-4t\\y=2+2t}$ và $\tg_2:2x+3y-6=0$.
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+\item \begin{description}
+	\item[\itshape\mau Cách 1:]
+	Xét hệ phương trình $$\he{2x-5y+8=0\\5x+2y-9=0}\Leftrightarrow\he{x=1\\y=2.}$$
+	Vì hệ phương trình có nghiệm duy nhất, do đó hai đường thẳng $\tg_1,\tg_2$ cắt nhau tại điểm $M(1;2)$.
+	\item[\itshape\mau Cách 2:]
+	Đường thẳng $\tg_1$ và $\tg_2$ có \vc pháp tuyến lần lượt là $\vec{n}_1=(2;-5)$, $\vec{n}_2=(5;2)$. Vì $$\dfrac{2}{5}\neq\dfrac{-5}{2}$$ nên hai \vc $\vec{n_1},\vec{n_2}$ không cùng phương, do đó hai đường thẳng cắt nhau tại $M$. Toạ độ điểm $M$ là nghiệm của hệ phương trình $$\he{2x-5y+8=0\\5x+2y-9=0}\Leftrightarrow\he{x=1\\y=2}\Rightarrow M(1;2).$$
+	\item[\itshape\mau Cách 3:] Từ phương trình tổng quát của hai đường thẳng, thấy rằng $\dfrac{2}{5}\neq\dfrac{-5}{2}$ nên hai đường thẳng cắt nhau tại $M$.
+	Toạ độ điểm $M$ là nghiệm của hệ phương trình $$\he{2x-5y+8=0\\5x+2y-9=0}\Leftrightarrow\he{x=1\\y=2}\Rightarrow M(1;2).$$
+\end{description}
+\item Từ phương trình tổng quát của hai đường thẳng $\tg_1:10x+2y-3=0$ và $\tg_2:5x+y-1,5=0$, thấy rằng 
+	$$\dfrac{10}{5}=\dfrac{2}{1}=\dfrac{3}{1,5}=2,$$ do đó hai đường thẳng $\tg_1,\tg_2$ trùng nhau.
+\item Đường thẳng $\tg_1:\he{x=-1-5t\\y=2+4t}$ có \vc chỉ phương $\vec{u}_1=(-5;4)$, đường thẳng $\tg_2:\he{x=-6+5t\\y=2-4t}$ có \vc chỉ phương $\vec{u}_2=(5;-4)$. Vì $$\dfrac{-5}{5}=\dfrac{4}{-4}$$ nên hai \vc $\vec{u}_1,\vec{u}_2$ cùng phương nhau. Xét điểm $A(-1;2)$ thuộc đường thẳng $\tg_1$, thay vào phương trình đường thẳng $\tg_2$, ta được hệ phương trình
+	$$\he{-1=-6+5t\\2=2-4t}.$$
+	Dễ dàng chứng minh được hệ phương trình không có nghiệm, hay điểm $A$ không nằm trên $\tg_2$. Vậy hai đường thẳng $\tg_1,\tg_2$ song song nhau.
+\item Đường thẳng $\tg_1:\he{x=1-4t\\y=2+2t}$ có \vc chi phương $\vec{u}_1=(-4;2)$, do đó $\tg_1$ có \vc pháp tuyến $\vec{n}_1=(1;2)$. Đường thẳng $\tg_2:2x+3y-6=0$ có \vc pháp tuyến $\vec{n}_2=(2;3)$. Vì $$\dfrac{1}{2}\neq\dfrac{2}{3}$$ nên hai đường thẳng $\tg_1,\tg_2$ cắt nhau tại $M$. Vì $M\in\tg_1$ nên $M(1-4t,2+2t)$, $t\in\R$. 
+	Mặt khác, vì $M\in\tg_2$ nên 
+	$$2(1-4t)+3(2+2t)-6=0\Leftrightarrow-2t+2=0\Leftrightarrow t=1$$
+	Thay $t=1$ vào $M$ ta được toạ độ điểm $M(-3;4)$.
+\end{enumerate}}
+\begin{bt}
+Trong mặt phẳng toạ độ, cho đường thẳng $d:x-3y+7=0$ và điểm $M(1;5)$.
+\begin{enumerate}
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và song song với $d$.
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và vuông góc với $d$.
+\end{enumerate}
+\end{bt}
+\loigiai{Từ giả thiết, đường thẳng $d$ có \vc pháp tuyến $\vec{n}_d=(1;-3)$ và \vc chỉ phương $\vec{u}_d=(3;1)$.
+\begin{enumerate}
+\item Vì đường thẳng $\tg$ song song với $d$ nên \vc pháp tuyến của $\tg$ là \vc pháp tuyến của $d$. Phương trình đường thẳng $\tg$ qua $M$ và có \vc pháp tuyến $\vec{n}_d$ có dạng
+	$$(x-1)-3(y-5)=0\Leftrightarrow x-3y+14=0.$$
+\item Vì đường thẳng $\tg$ vuông góc với $d$ nên \vc pháp tuyến của $\tg$ là \vc chỉ phương của $d$. Phương trình đường thẳng $\tg$ qua $M$ và có \vc pháp tuyến $\vec{u}_d$ có dạng
+	$$3(x-1)+(y-5)=0\Leftrightarrow 3x-y-8=0.$$
+\end{enumerate}}
+\begin{bt}
+Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(3;-2)$ và đường thẳng $d:3x+4y-11=0$. Xác định khoảng cách từ $M$ đến $d$.
+\end{bt}
+\loigiai{Khoảng cách từ điểm $M$ đến đường thẳng $d$ xác định bởi 
+$$d(M,d)=\dfrac{|3.3+4.(-2)-11|}{\sqrt{3^2+4^2}}=2.$$}
+\begin{bt}
+Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $d_1:2x-3y-1=0$ và đường thẳng $d_2:6x-9y+19=0$. Xác định khoảng cách giữa hai đường thẳng.
+\end{bt}
+\loigiai{Thấy rằng $\dfrac{2}{6}=\dfrac{-3}{-9}\neq\dfrac{-1}{19}$ nên hai đường thẳng $d_1,d_2$ song song nhau. Xét điểm $A(-1;-1)\in d_1$, khi đó khoảng cách giữa hai đường thẳng $d_1,d_2$ xác định bởi
+$$d(d_1,d_2)=d(A,d_2)=\dfrac{|6.(-1)-9(-1)+19|}{\sqrt{2^2+(-3)^2}}=\dfrac{22\sqrt{13}}{13}.$$}
+\begin{bt}
+Xác định góc giữa hai đường thẳng $d_1:2x-y+3=0$ và $d_2:x-3y+1=0$.
+\end{bt}
+\loigiai{Ta có $\vec{n}_{d_1}=(2;-1),\vec{n}_{d_2}=(1;-3)$. Khi đó $\cos$ góc giữa $d_1,d_2$ là
+$$\cos(d_1,d_2)=|\cos(\vec{n}_{d_1},\vec{n}_{d_2})|=\dfrac{|2.1+(-1)(-3)|}{\sqrt{2^2+(-1)^2}\sqrt{1^2+(-3)^2}}=\dfrac{1}{\sqrt{2}}\Rightarrow(d_1,d_2)=45^\circ.$$}
+\begin{bt}
+Xác định góc giữa hai đường thẳng $d_1:x+2y+1=0$ và $d_2:\he{x=t\\y=99+2t}$.
+\end{bt}
+\loigiai{Ta có $\vec{n}_{d_1}=(1;2),\vec{u}_{d_2}=(1;2)\Rightarrow\vec{u}_{d_2}=(2;-1)$. Thấy rằng $$\vec{n}_{d_1}\vec{n}_{d_2}=1.2+2.(-1)=0.$$ Điều này kéo theo $d_1\perp d_2$.}
+\begin{bt}
+Cho hai đường thẳng $d_1:\sqrt{3}x-y+7=0$ và $d_2:mx+y+1=0$ với $m$ là tham số thực. Xác định các giá trị của $m$ sao cho hai đường thẳng hợp nhau góc $30^\circ$.
+\end{bt}
+\loigiai{Ta có $\vec{n}_{d_1}=(\sqrt{3};-1),\vec{n}_{d_2}=(m;1)$. Khi đó $\cos$ góc giữa $d_1,d_2$ xác định bởi
+$$\cos(d_1,d_2)=|\cos(\vec{n}_{d_1},\vec{n}_{d_2})|=\dfrac{|m\sqrt{3}-1|}{\sqrt{(\sqrt{3})^2+(-1)^2}\sqrt{m^2+1^2}}=\dfrac{|m\sqrt{3}-1|}{2\sqrt{m^2+1^2}}.$$
+Theo giả thiết, vì $(d_1,d_2)=30^\circ$ nên
+$$\begin{aligned}
+	\cos(d_1,d_2)=\cos30^\circ
+	&\Leftrightarrow\dfrac{|m\sqrt{3}-1|}{2\sqrt{m^2+1^2}}=\dfrac{\sqrt{3}}{2}\\
+	&\Leftrightarrow(m\sqrt{3}-1)^2=3(m^2+1)
+	\Leftrightarrow-2m\sqrt{3}=2\Leftrightarrow m=-\dfrac{1}{\sqrt{3}}.
+\end{aligned}$$}
+\begin{bt}
+Trong mặt phẳng $Oxy$, cho điểm $M(-3;5)$ và đường thẳng $\tg:x-2y+3=0$.
+\begin{enumerate}
+	\item Xác định toạ độ hình chiếu của $M$ lên $\tg$.
+	\item Xác định toạ độ điểm $M'$ đối xứng với $M$ qua $\tg$.
+\end{enumerate}
+\end{bt}
+\loigiai{Đường thẳng $\tg$ có \vc pháp tuyến $\vec{n_\tg}=(1;-2)$
+\begin{enumerate}
+	\item Gọi $d$ là đường thẳng qua $M$ và vuông góc với $\tg$, khi đó $d$ nhận $\vec{n}_\tg$ làm \vc chỉ phương, khi đó phương trình tham số của đường thẳng $d$ qua $M(-3;5)$ và có \vc chỉ phương $\vec{u}_d=(1;-2)$ có dạng
+	$$d:\he{x=-3+t\\y=5-2t.}$$
+	Gọi $H$ là hình chiếu của $M$ lên $\tg$, vì $H\in d$ nên $H(-3+t;5-2t)$. Mặt khác, vì $H\in\tg$ nên
+	$$(-3+t)-2(5-2t)+3=0\Leftrightarrow5t-10=0\Leftrightarrow t=2.$$
+	Với $t=2$, khi đó toạ độ hình chiếu của $M$ lên $\tg$ là $H(-1;1)$
+	\item Từ 1, điểm $H(-1;1)$ là hình chiếu của $M$ lên $\tg$. Gọi $M'$ là điểm đối xứng với $M$ qua $\tg$, khi đó $H$ là trung điểm $MM'$, hay
+	$$\he{x_{M'}=2x_H-x_M=1\\y_{M'}=2y_H-y_M=-3}\Rightarrow M'(1;-3).$$
+	Vậy toạ độ điểm $M'$ đối xứng $M$ qua $\tg$ là $M'(1;-3)$.
+\end{enumerate}}
+\begin{bt}
+Có hai con tàu $A,B$ xuất phát từ hai bến, chuyển động
+
+\noindent\begin{minipage}{.55\textwidth}
+theo phương là đường thẳng. Trên mặt phẳng toạ độ $Oxy$, với đơn vị trên mỗi trục tính bằng km, tại thời điểm $t$ (giờ), vị trí của tàu $A$ xác định bởi công thức 
+$$\he{x=3-33t\\y=-4+25t,}$$
+vị trí tàu $B$ có toạ độ $B(4-30t;3-40t)$. Nếu tàu $A$ đứng yên tại vị trí ban đầu, tàu $B$ chạy, xác định khoảng cách ngắn nhất giữa hai tàu.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-1cm}\hve{[scale=.9]\hspace*{.25cm}\tkzDefPoints{0/0/O, -1/0/x', 4/0/x, 0/-1/y', 0/4/y}
+	\htd
+	\draw[\maudt] (-1,2)--(4,4);
+	\node[centered] at(2,3.2) {\includegraphics[scale=.045]{cargo}};
+	\node[centered] at(2,3.7) {\footnotesize$B$};
+	\node[centered] at(1,.5) {\includegraphics[scale=.045]{ship}};
+	\node[centered] at(1,1) {\footnotesize$A$};}
+\end{minipage}
+\end{bt}
+\loigiai{Tại thời điểm ban đầu ($t=0$), toạ độ của tàu $A$ dạng $(3;-4)$. Vì tàu $B$ chuyển động trên đường thẳng, và toạ độ $B$ thoả mãn
+$$\he{x=4-30t\\y=3-40t}$$
+nên phương trình đường thẳng quỹ đạo của tàu $B$ có dạng
+$$\tg:4x-3y-7=0.$$
+Khoảng cách ngắn nhất giữa tàu $A(3;-4)$ và tàu $B$ chính là khoảng cách từ $A$ lên quỹ đạo của tàu $B$, và xác định bởi
+$$d(A,\tg)=\dfrac{\left|4.3-3.(-4)-7\right|}{\sqrt{4^2+(-3)^2}}=\dfrac{17}{5}~(\text{km}).$$}
+\begin{bt}
+Một thiết bị âm thanh được phát từ vị trí $A(2;3)$. Người ta dự định đặt một máy thu tín hiệu trên đường thẳng $\tg$ có phương trình $x-2y-1=0$. Xác định vị trí điểm $M$ đặt máy thu để nhận được tín hiệu sớm nhất.
+\end{bt}
+\loigiai{Với $M$ là điểm đặt máy thu tín hiệu, khi đó để thu được tín hiệu sớm nhất thì đoạn thẳng $AM$ có độ dài nhỏ nhất. Bài toán quy về việc tìm điểm $M$ trên $\tg$ sao cho đoạn thẳng  $AM$ có độ dài nhỏ nhất.
+
+\noindent\begin{minipage}{.55\textwidth}
+	Gọi $A'$ là hình chiếu của $A$ lên $\tg$. Vì $AA'M$ là tam giác vuông nên
+	$$AA'\leq AM\Rightarrow AM\geq AA'=d(A,\tg).$$
+	Vậy điểm $M$ là hình chiếu của $A$ lên $\tg$ thì $AM_{\min}$.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[rotate=10]\tkzDefPoints{-2/0/x, 3/0/x', 0/0/A', 0/1.5/A, 2/0/M}
+	\tkzDrawSegments(x,x' A,A' A,M)
+	\node[right] at(x') {\footnotesize$\tg$};
+	\tkzLabelPoints[above](A)\tkzLabelPoints[below](M,A')
+	\tkzMarkRightAngle[size=.15](A,A',M)}
+\end{minipage}
+
+\noindent Gọi $d$ là đường thẳng qua $A$ và vuông góc với $\tg$, khi đó $\vec{n}_d=\vec{u}_{\tg}=(2;1)$. Phương trình đường thẳng $d$ qua $A(2;3)$ và $\vec{n}_d=(2;1)$ có dạng
+$$2(x-2)+(y-3)=0\Leftrightarrow2x+y-7=0.$$
+Với $A'$ là hình chiếu của $A$ lên $\tg$, khi đó toạ độ $A'$ là nghiệm của hệ phương trình
+$$\he{x-2y-1=0\\2x+y-7=0}\Leftrightarrow\he{x=3\\y=1}\Rightarrow M(3;1).$$
+Vậy điểm $M(3;1)$ nằm trên $\tg$ máy thu sẽ nhận được tín hiệu sớm nhất.}\vspace*{.25cm}
+\begin{bt}
+Nhân dịp nghỉ hè, Nam về quê với ông bà ngoại.\\
+\begin{minipage}{.49\textwidth}
+Nhà ông bà ngoại có một ao cá có dạng hình chữ nhật $ABCD$ với chiều dài $AD=15$ m, chiều rộng $AB=12$ m. Phần tam giác $DEF$ là hàng rào nơi ông bà ngoại nuôi vịt, $AE=5$ m, $CF=6$ m (Hình vẽ). Chọn hệ trục tọa độ $Oxy$, với điểm $O$ trùng $B$, các tia $Ox, Oy$ tương ứng trùng với các tia $BC,$
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-1cm}\hve{[scale=.5]\hspace*{-.25cm}
+	\node[centered] at(0,0) {\includegraphics[scale=.125]{cauca}};
+	%	\draw[step=.1cm,color=black!50] (-5,-5)grid(5,5);
+	%	\node at(0,0) {O};
+	\tkzDefPoints{3.26/.05/F,0/0/O,3.26/-2.6/C,3.26/2.7/D,-1.25/2.73/E, -3.35/-2.6/B,-3.35/2.7/A}
+	\tkzDrawPoints[size=4.5pt,color=red!50!black](F,C,D,E,B,A)
+	\draw[line width=1.5pt,color=red!50!black] (E)--(F);
+	\tkzLabelPoints[above](A,E) 
+	\tkzLabelPoints[below right](F)\tkzLabelPoints(C)
+	\tkzLabelPoints[below right](B) \tkzLabelPoints[above](D)}
+\end{minipage}\\
+$BA$. Chọn $1$ là đơn vị trên mặt phẳng tọa độ tương ứng với $1$ m trong thực tế. Nam đứng ở vị trí $B$ câu cá. Tính khoảng cách từ Nam đến hàng rào $EF$.
+\end{bt}
+\loigiai{Khi chọn hệ trục tọa độ $Oxy$ với điểm $O$ trùng $B$, các tia $Ox, Oy$ tương ứng trùng với các tia $BC,BA$ và $1$ là đơn vị trên mặt phẳng tọa độ tương ứng với $1$ m, ta xác định được toạ độ $B(0;0),A(0;12),D(15;12),C(15;12)$ và 
+
+\noindent\begin{minipage}{.5\textwidth}
+$E(5;12),F(15;6)$. Đường thẳng $EF$ có \vc chỉ phương $$\vec{u}=\dfrac{1}{2}\vt{EF}=\dfrac{1}{2}(10;-6)=(5;-3),$$ do đó \vc pháp tuyến của $EF$ là $\vec{n}=(3;5)$. Phương trình đường thẳng $EF$ có dạng
+$$3(x-5)+5(y-12)=0\Leftrightarrow3x+5y-75=0.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-1cm}\hve{[scale=.8]\tkzDefPoints{0/0/O, 6/0/x, 0/5/y, 0/4/A, 1/4/E, 5/4/D, 5/2/F, 5/0/C}
+	\tkzDrawSegments[->](O,x O,y)
+	\tkzDrawPoints[size=3,fill=black](O,A,E,D,F,C)\tkzLabelPoints[below left=-2pt](O)
+	\node[below right=-2pt] at(O) {$B$};
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)
+	\draw (0,4)node[left]{$A$}--(1,4)node[above]{$E$}--(5,4)node[above left]{$D$} --(5,2)node[right]{$F$}--(5,0)node[below]{$C$};
+	\draw (1,4)--(5,2);}
+\end{minipage}\\[.25cm]
+Vì bạn Nam đứng ở điểm $B(0;0)$, do đó khoảng cách từ Nam đến hàng rào $EF$ xác định bởi
+$$d(O,EF)=\dfrac{\left|3.0+5.0-75\right|}{\sqrt{3^2+5^2}}=\dfrac{75}{\sqrt{34}}~(\text{m}).$$}\vspace*{-.25cm}
+\begin{bt}
+Một hồ nước nhân tạo được xây dựng ở góc trong\\[.15cm]
+\begin{minipage}{.5065\textwidth}
+một công viên giải trí. Trong mô hình minh họa bên cạnh, hồ nước được giới hạn bởi các trục tọa độ và đồ thị hàm số $y=-x^2+4$. Một đơn vị trên mỗi trục tương ứng với 100 m.Trong công viên có một đường chạy dạng đoạn thẳng được thiết kế để nối hai điểm $A(0;6)$ và $B(3;0)$. Người ta dự định xây dựng bên bờ hồ một bến thuyền đạp nước sao cho khoảng cách từ bến thuyền đến con đường này là ngắn nhất. Xác định toạ độ điểm đó.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\vspace*{-.5cm}\hve{[yscale=.7]\tkzDefPoints{0/0/O, -.5/0/x', 4/0/x, 0/-.5/y', 0/7/y}
+	\fill[color=cyan!10] plot[domain=0:2,smooth](\x,{4-(\x)^2})--(0,0)--cycle;
+	\draw[\maudt,line width=.7pt] (0,6)node[left]{\footnotesize$6$}-- (3,0)node[below]{\footnotesize$3$};
+	\node[above right=-2pt] at(0,6) {\footnotesize$A$};
+	\node[above right=-2pt] at(3,0) {\footnotesize$B$};
+	\node[left,color=red!50!black] at(0,4) {\footnotesize$4$};
+	\draw[domain=0:2,smooth,color=cyan!30,line width=.7pt] plot(\x,{4-(\x)^2}) node[below]{\color{red!50!black}\footnotesize$2$};
+	\htd}
+\end{minipage}
+\end{bt}
+\loigiai{Phương trình đường thẳng $AB$ qua $A(0;6)$ và $B(3;0)$ có dạng
+$$\dfrac{x}{3}+\dfrac{y}{6}=1\Leftrightarrow2x+y-6=0.$$
+Xét điểm $M$ nằm trên bờ hồ, khi đó điểm $M(x;-x^2+4)$. Khoảng cách từ $M$ đến đường thẳng $AB$ xác định bởi
+$$d(M,AB)=\dfrac{\left|2x+(-x^2+4)-6\right|}{\sqrt{2^2+1^2}}=\dfrac{\left|-x^2+2x-6\right|}{\sqrt{5}}.$$
+Ta có 
+$$-x^2+2x-6=-(x-1)^2-5\leq-5\Rightarrow\left|-x^2+2x-6\right|\geq5.$$
+Vậy $d(M,AB)_{\min}=\sqrt{5}$ khi $x=1$, hay điểm $M(1;3)$ thoả mãn bài toán.}
+\hetdoan
+\btap
+\luidong\cau{Xác định vị trí tương đối và tìm giao điểm (nếu có) của các cặp đường thẳng sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $d_1:x-2y+1=0$ và $d_2:-3x+6y-10=0$.
+	\item $d_1:3x-2y+6=0$ và $d_2:2x+y-4=0$.
+	\item $d_1:3x-2y-6=0$ và $d_2:-6x-2y-8=0$.
+	\item $d_1:\he{x=-1+t\\y=-2-2t}$ và $d_2:\he{x=2-2t\\y=-8+4t}$.
+	\item $d_1:\he{x=2+4t\\y=2-8t}$ và $d_2:\he{x=2-2t\\y=-2+4t}$.
+	\item $d_1:\he{x=3+\dfrac{3}{2}t\\[5pt]y=-1+\dfrac{4}{3}t}$ và $d_2:\he{x=\dfrac{9}{2}+9t\\[5pt]y=\dfrac{1}{3}+8t}$.
+	\item $d_1:7x+2y+1=0$ và $d_2:\he{x=4+t\\y=1-5t}$.
+	\item $d_1:\he{x=4+2t\\y=1-3t}$ và $d_2:3x+2y-14=0$.
+\end{enumerate}}
+\cau{Cho đường thẳng $d:4x-10y+1=0$ và điểm $M(2;3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và song song với $d$.
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và vuông góc với $d$.
+\end{enumerate}}
+\cau{Cho đường thẳng $d:\he{x=1-2t\\y=3+4t}$ và điểm $M(2;3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và song song với $d$.
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và vuông góc với $d$.
+\end{enumerate}}
+\cau{Cho đường thẳng $d:\dfrac{x-1}{3}=\dfrac{y+4}{-2}$ và điểm $M(0;3)$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và song song với $d$.
+	\item Viết phương trình đường thẳng $\tg$ qua $M$ và vuông góc với $d$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(-4;3)$ và đường thẳng $\tg:3x-2y+5=0$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ hình chiếu của $M$ lên $\tg$.
+	\item Xác định toạ độ điểm $M'$ đối xứng với $M$ qua $\tg$.
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho điểm $M(2;1)$ và đường thẳng $\tg:x+y-3=0$.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Xác định toạ độ hình chiếu của $M$ lên $\tg$.
+	\item Xác định toạ độ điểm $M'$ đối xứng với $M$ qua $\tg$.
+\end{enumerate}}
+\cau{Tìm khoảng cách từ điểm $M$ đến đường thẳng $d$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $M(2;4)$ và đường thẳng $d:x-5y+4=0$.
+	\item $M(4;1)$ và đường thẳng $d:3x+4y+11=0$.
+	\item $M(4;5)$ và đường thẳng $d:x-y+1=0$.
+\end{enumerate}}
+\cau{Tìm khoảng cách giữa hai đường thẳng $d_1,d_2$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Đường thẳng $d_1:2x-3y+10=0$ và đường thẳng $d_2:4x-6y+2=0$.
+	\item Đường thẳng $d_1:x-3y-3=0$ và đường thẳng $d_2:\he{x=-2-6t\\y=5+2t.}$
+	\item Đường thẳng $d_1:x+4y+21=0$ và đường thẳng $d_2:2x+8y+42=0$.
+	\item Đường thẳng $d_1:\he{x=1+5t\\y=6+2t}$ và đường thẳng $d_2:\he{x=1+2t\\y=4-t.}$
+\end{enumerate}}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ có $A(2;5),B(-2;1)$ và $C(6;-1)$. Xác định diện tích tam giác $ABC$.}
+\cau{Xác định góc giữa hai đường thẳng $d_1,d_2$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt,leftmargin=.5cm]
+	\item $d_1:2x-y+1=0$ và $d_2:x-3y+3=0$.
+	\item $d_1:-2x+y+5=0$ và $d_2:3x+y+3=0$.
+	\item $d_1:x-2y+1=0$ và $d_2:3x-y+3=0$.
+	\item $d_1:\he{x=-1+\sqrt{3}t\\y=1-t}$ và $d_2:\he{x=-1+\sqrt{3}t\\y=4-t.}$
+	\item $d_1:\he{x=3+t\\y=-2t}$ và $d_2:\he{x=-1+t\\y=5+3t.}$
+	\item $d_1:\he{x=-1+2t\\y=1+4}$ và $d_2:\he{x=-1+t\\y=4-3t.}$
+	\item $d_1:2x+5y-2=0$ và $d_2:\he{x=2+t\\y=4-t.}$
+	\item $d_1:6x-5y+15=0$ và $d_2:\he{x=10-6t\\y=1+5t.}$
+	\item $d_1:3x+4y+1=0$ và $d_2:\he{x=15+12t\\y=1+5t.}$
+\end{enumerate}}
+\cau{Một con phà chở khách qua sông từ điểm $A(3;4)$ đến điểm $B(3;50)$ bên kia sông. Vì chịu tác động của gió và dòng chảy của nước, con phà cập bến tại điểm $C(38;50)$. Xác định góc lệch của con phà so với dự tính ban đầu.}
+\cau{Trong hệ trục tọa độ $Oxy$, chuyển động của một tàu thủy được thể hiện như sau: Tàu khởi hành từ vị trí $A(1;2)$ chuyển động thẳng đều với vận tốc (tính theo giờ) được biểu thị bởi \vc $\vec{v}(5;4)$. Xác định vị trí của tàu trên mặt phẳng tọa độ tại thời điểm sau khi khởi hành $1,5$.}
+\cau{Để tham gia một phòng tập thể dục, người tập phải trả một khoản phí tham gia ban đầu và phí sử dụng phòng tập. Đường thẳng $d$ ở hình dưới biểu thị tổng chi phí (đơn vị: triệu đồng) để tham gia một phòng tập thể dục theo thời gian tập của một người (đơn vị: tháng).
+\hve{[scale=.7]\tkzDefPoints{0/0/O, 8/0/x, 0/5/y}
+	\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\node[right]at(x){\footnotesize\textit{tháng}};
+	\node[above]at(y){\footnotesize\textit{chi phí}};
+	\draw[dashed] (7,0)node[below]{\color{red!50!black}\footnotesize$7$}--(7,4)-- (0,4)node[left]{\color{red!50!black}\footnotesize$4$};
+	\draw[line width=.7pt,\maudt] (0,.5)node[left]{\footnotesize$0,5$}--(7,4)--(8,4.5);}	 
+Xác định tổng chi phí mà người đó phải trả khi tham gia phòng tập thể dục với thời gian 24 tháng.}
+\cau{Có hai con tàu $A, B$ xuất phát từ hai bến, chuyển động theo đường thẳng ra ngoài biển. Trên màn hình rađa của trạm điều khiển (xem như mặt phẳng tọa độ $Oxy$ với đơn vị trên các trục tính bằng kilô-mét), tại thời điểm $t$ (giờ), vị trí của tàu $A$ có tọa độ được xác định bởi công thức $\he{x=3-33t\\y=-4+25t}$, vị trí tàu $B$ có tọa độ là $(4-30t;3-40t)$. Số đo góc giữa hai đường đi của tàu $A$ và $B$ bằng bao nhiêu độ? (làm tròn kết quả đến hàng đơn vị)}
+\cau{Trong mặt phẳng $Oxy$, một trung tâm kiểm soát được đặt ở vị trí có tọa độ $O(0;0)$, đơn vị trên mỗi trục tính theo kilômét. Một ô tô chuyển động hướng về trung tâm kiểm soát, đi qua hai vị trí $A(50;10), B(20;25)$. Khi ô tô ở gần trung tâm kiểm soát nhất, xác định tọa độ của vị trí ô tô.}
+\cau{Bác Bình có một cái ao cá, giữa ao là một khu đất hình tròn bán kính $1,5$ m (xem hình vẽ).
+\hve{[scale=.7]
+	\tkzDefPoints{0/0/C, 0/5/A, 2/5/B, 0/2/K, 5/2/I, 5/0/H}
+	\draw[color=cyan!40,fill=cyan!20,line width=.7pt] (5,2)node[right]{\color{red!50!black}\footnotesize$I$} circle(1.5cm);
+	\fill[color=red!20] (A)--(B)--(C)--cycle;
+	\tkzDrawSegments[dashed](K,I I,H)
+	\draw[\maudt,line width=.7pt] (B)--(C);
+	\draw[\maudt,line width=.7pt] (0,0)rectangle(7,5);
+	\tkzLabelPoints[above left](A)\tkzLabelPoints[above](B)
+	\tkzLabelPoints[below left](C)\tkzLabelPoints[left](K)
+	\tkzLabelPoints[below](H)
+	\tkzMarkRightAngles[size=.25](C,A,B C,K,I K,C,H I,H,C)} 
+Bác Bình muốn xây một cây cầu nối từ phần đất liền (là tam giác $ABC$) nối ra khu đất. Biết $AC = 5$ m, $AB = 2$ m và $IH = 2m, IK = 5$ m. Chiều dài cây cầu ngắn nhất mà bác Bình có thể xây là (làm tròn kết quả đến hàng phần trăm)}
+\cau{Hai bạn Tình và Thương chơi rất thân với nhau, từ nhà Tình đến nhà Thương phải đi qua đường Trần Hưng Đạo có phương trình $d: 2x + y + 5 = 0$. Giả sử nhà bạn Tình có tọa độ $A(1; -3)$ và nhà bạn Thương có tọa độ $B(-4; 2)$. Tình đến nhà Thương theo đường thẳng với mục tiêu là chọn đường đi ngắn nhất. Hỏi Tình phải qua điểm có tung độ bằng bao nhiêu trên đường Trần Hưng Đạo?}\hfill
+\hetbt
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\section{Đường tròn trong mặt phẳng toạ độ}
+\bddoan
+\subsection{Phương trình đường tròn trong mặt phẳng toạ độ}
+\noindent\begin{minipage}{.55\textwidth}
+\tl Trong mặt phẳng toạ độ $Oxy$, cho đường tròn $ (\mathcal{C})$ có tâm $I(a;b)$ và bán kính $R$. Một điểm $M(x;y)$ nằm trên đường tròn $ (\mathcal{C})$ khi và chỉ khi
+$$\begin{aligned}
+	IM=R&\Leftrightarrow\sqrt{(x-a)^2+(y-b)^2}=R\\
+	&\Leftrightarrow(x-a)^2+(y-b)^2=R^2.
+\end{aligned}$$
+Từ đó ta có định lý sau.
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[scale=.85]\tkzDefPoints{-1.5/0/x', 3/0/x, 0/-1.5/y', 0/3/y, 0/0/O, 0.6/0.6/I, 2/2/M}
+	\htd
+	\tkzDrawSegments[-](I,M)
+	\tkzDrawCircle[line width=.7pt,\maudt](I,M)
+	\tkzLabelPoints[above left=-3pt](I)\tkzDrawPoint[size=3pt,fill=black](I)
+	\tkzLabelPoints[above right](M)
+	\draw[dashed] (0,0.6)--(0.6,0.6);
+	\draw[dashed] (0.6,0)--(0.6,0.6);
+	\node[left] at (0,0.6) {$b$};
+	\node[below] at (0.6,0) {$a$};}
+\end{minipage}
+\begin{dl}
+Trong mặt phẳng toạ độ, cho đường tròn $(\mathcal{C})$ có tâm $I(a,b)$ và bán kính $R$. Điều kiện cần và đủ để điểm $M(x,y)$ thuộc đường tròn $(\mathcal{C})$ là
+\begin{equation*}
+(x-a)^2+(y-b)^2=R^2.\tag{1}
+\end{equation*}
+\end{dl}
+\begin{dn}
+Phương trình $(1)$ trong Định lý 3.1.3 được gọi là \textit{phương trình đường tròn} tâm $I(a;b)$, bán kính $R$.
+\end{dn}
+\subsection{Dạng khai triển của phương trình đường tròn}
+Xét đường tròn $(\mathcal{C})$ có tâm $I(a;b)$, bán kính $R$, khi đó ta xác định được phương trình $(\mathcal{C})$ có dạng
+$$(x-a)^2+(y-b)^2=R^2\Leftrightarrow x^2+y^2-2ax-2by+a^2+b^2-R^2=0.$$
+Đặt $c=a^2+b^2-R^2$, phương trình trên trở thành
+$$x^2+y^2-2ax-2by+c=0.$$
+Phương trình trên được gọi là \textit{dạng khai triển} của đường tròn. Dễ dàng thấy rằng mọi đường tròn đều có thể viết lại dưới dạng khai triển. Tuy nhiên, điều ngược lại cơ bản không đúng. Định lý sau cho ta điều kiện cần và đủ để phương trình dạng 
+$$x^2+y^2-2ax-2by+c=0$$
+là phương trình đường tròn. Phép chứng minh xem như bài tập.
+\begin{dl}
+Phương trình dạng $x^2+y^2-2ax-2by+c=0$ là phương trình đường tròn khi và chỉ khi
+	$$a^2+b^2-c>0.$$
+Khi đó đường tròn có tâm $I(a;b)$ và bán kính $R=\sqrt{a^2+b^2-c}$.
+\end{dl}
+Trong mặt phẳng toạ độ $Oxy$, xét điểm $M(x,y)$ thoả mãn phương trình $$x^2+y^2-2ax-2by+c=0,$$ từ Định lý 3.3.2, khi đó
+\begin{enumerate}
+	\item Nếu $a^2+b^2-c<0$ thì không tồn tại $M$ thoả mãn.
+	\item Nếu $a^2+b^2-c=0$ thì quỹ tích $M$ là điểm $I(a,b)$.
+	\item Nếu $a^2+b^2-c>0$ thì điểm $M$ nằm trên đường tròn $(\mathcal{C})$ tâm $I(a,b)$, bán kính $R=\sqrt{a^2+b^2-c}$.
+\end{enumerate}
+\subsection{Phương trình tiếp tuyến của đường tròn}
+Trong mặt phẳng toạ độ $Oxy$, xét đường tròn $(\mathcal{C}):$
+
+\noindent\begin{minipage}{.535\textwidth}
+$(x-a)^2+(y-b)^2=R^2$ có tâm $I(a;b)$, bán kính $R$. Với $M(x_0;y_0)$ nằm trên đường tròn $(\mathcal{C})$, gọi $\tg$ là tiếp tuyến của $(\mathcal{C})$ tại $M$, khi đó $IM\perp\tg$, hay $\tg$ là đường thẳng qua $M$ và nhận $\vt{IM}$ làm \vc pháp tuyến. Vậy phương trình tiếp tuyến $\tg$ của $(\mathcal{C})$ tại $M(x_0;y_0)$ có dạng\vs
+$$(a-x_0)(x-x_0)+(b-y_0)(y-y_0)=0.$$
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.75,rotate=85]
+	\tkzDefPoints{0/0/I, 2/0/M, 2/3/x, 2/-3/x'}
+	\tkzDrawCircle(I,M)
+	\tkzDrawPoint[size=3pt,fill=black](I)
+	\tkzDrawSegments[\maudt,line width=.7pt](x,x')\tkzDrawSegments[dashed](I,M)
+	\tkzLabelPoint[above](x){$\tg$}
+	\tkzLabelPoints(I)\tkzLabelPoints[above](M)
+	\tkzMarkRightAngle[size=.2](I,M,x)}
+\end{minipage}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Xác định tâm và bán kính đường tròn (nếu có) của các phương trình sau:
+\begin{enumerate}
+	\item $(x-2)^2+(y+1)^2=4$
+	\item $x^2+y^2+2x+4y+1=0$
+	\item $2x^2+2y^2-4x+2y-4=0$
+	\item $4x^2+4y^2+16x+8y+24=0$
+\end{enumerate}
+\end{bt}
+\loigiai{\luidong\begin{enumerate}
+	\item Dễ thấy đây là phương trình đường tròn có tâm $I(2;-1)$, bán kính $R=\sqrt{4}=2$.
+	\item Từ phương trình, ta có $a=-1,b=-2,c=1$. Theo Định lý 1.3.2, ta có $$a^2+b^2-c=4>0.$$
+	Vậy phương trình $x^2+y^2+2x+4y+1=0$ là phương trình đường tròn có tâm $I(-1;-2)$, bán kính $R=\sqrt{a^2+b^2-c}=\sqrt{4}=2$.
+	\item Phương trình $2x^2+2y^2-4x+2y-4=0$ tương đương với
+	$$x^2+y^2-2x+y-2=0.$$
+	Từ phương trình, ta có $a=1,b=-\dfrac{1}{2},c=-2$. Theo Định lý 1.3.2, ta có $$a^2+b^2-c=\dfrac{13}{4}>0.$$
+	Vậy phương trình $2x^2+2y^2-4x+2y-4=0$ là phương trình đường tròn có tâm $I\left(1;-\dfrac{1}{2}\right)$, bán kính $R=\sqrt{a^2+b^2-c}=\sqrt{\dfrac{13}{4}}=\dfrac{\sqrt{13}}{2}$.
+	\item Phương trình $4x^2+4y^2+16x+8y+24=0$ tương đương với
+	$$x^2+y^2+4x+2y+6=0.$$
+	Từ phương trình, ta có $a=-2,b=-1,c=6$. Theo Định lý 1.3.2, ta có $$a^2+b^2-c=-1<0.$$
+	Vậy phương trình $4x^2+4y^2+16x+8y+24=0$ không phải là phương trình đường tròn.
+\end{enumerate}}
+\begin{bt}
+	Viết phương trình đường tròn tâm $I(2;1)$ và đi qua $O$.
+\end{bt}
+\loigiai{Vì đường tròn tâm $I$ và đi qua $O$ nên $R=IO=\sqrt{5}$. Phương trình đường tròn tâm $I(2;1)$, bán kính $R=\sqrt{5}$ có dạng
+	$$(x-2)^2+(y-1)^2=5\Leftrightarrow x^2+y^2-4x-2y=0.$$}
+\begin{bt}
+	Viết phương trình đường tròn đường kính $AB$ với $A(1;2),B(3;4)$.
+\end{bt}
+\loigiai{Gọi $I$ là trung điểm $AB$, khi đó toạ độ $I(2;3)\Rightarrow$ đường tròn nhận $I$ làm tâm. Ta có $AB=2\sqrt{2}$, vì đường tròn nhận $AB$ làm đường kính nên $R=\dfrac{AB}{2}=\sqrt{2}$. Phương trình đường tròn tâm $I(2;3)$, bán kính $R=2$ có dạng 		
+	$$(x-2)^2+(y-3)^2=2\Leftrightarrow x^2+y^2-4x-6y+11=0.$$}
+\begin{bt}
+	Viết phương trình đường tròn tâm $I(0;1)$ và tiếp xúc với đường thẳng $d:3x+4y+1=0$.
+\end{bt}
+\loigiai{Khoảng cách từ $I$ đến đường thẳng $d$ là 
+	$$d(I,d)=\dfrac{|3.0+4.1+1|}{\sqrt{3^2+4^2}}=1.$$
+	Vì đường tròn tiếp xúc với đường thẳng $d$ nên $R=d(I,d)=1$. Phương trình đường tròn tâm $I(0;1)$, bán kính $R=1$ có dạng $$x^2+(y-1)^2=1\Leftrightarrow x^2+y^2-2y=0.$$}
+\begin{bt}
+	Viết phương trình đường tròn $(\mathcal{C})$ đi qua ba điểm $A(-3;-1),B(-1;3),C(-2;2)$.
+\end{bt}
+\loigiai{\luidong\begin{description}
+\item[\itshape\mau Cách 1:] {\mau \textit{\textbf{Sử dụng phương pháp đại số.}}}\\
+	Giả sử phương trình đường tròn $(\mathcal{C})$ có dạng
+	$$x^2+y^2+2ax+2by+c=0.$$
+	Theo giả thiết, vì $(\mathcal{C})$ đi qua ba điểm $A(-3;-1),B(-1;3),C(-2;2)$ nên ta có hệ phương trình
+	$$\he{-6a-2b+c+10=0\\-2a+6b+c+10=0\\-4a+4b+c+8=0}\Leftrightarrow
+	\he{a=-2\\b=1\\c=-20.}$$
+	Vậy phương trình đường tròn $(\mathcal{C})$ có dạng
+	$$x^2+y^2-4x+2y-20=0$$
+\item[\itshape\mau Cách 2:] {\mau \textit{\textbf{Sử dụng tính chất hình học.}}}\\
+	Gọi $I$ là tâm đường tròn $(\mathcal{C})$, khi đó $I$ là giao điểm giữa ba đường trung trực của tam giác $ABC$, bán kính $R=IA$.
+	\begin{itemize}
+		\item Đường trung trực $d_1$ ứng với cạnh $BC$ qua trung điểm $M\left(-\dfrac{3}{2};\dfrac{5}{2}\right)$ của $BC$ và có \vc pháp tuyến $\vec{n}_{d_1}=\vt{BC}=(-1;-1)$ có phương trình là
+		$$d_1:x+y-1=0.$$
+		\item Đường trung trực $d_2$ ứng với cạnh $AB$ qua trung điểm $N(-2;1)$ của $AB$ và có \vc pháp tuyến $\vec{n}_{d_2}=\vt{AB}=(2;4)$ có phương trình là
+		$$d_2:x+2y=0.$$
+	\end{itemize}
+	Toạ độ tâm $I$ thoả mãn hệ $$\he{x+y-1=0\\x+2y=0}\Leftrightarrow\he{x=-2\\y=1}\Rightarrow I(2;-1)\Rightarrow IA=5.$$
+	Phương trình đường tròn tâm $I(2;-1)$, bán kính $R=5$ là
+	$$(x-2)^2+(y+1)^2=25.$$
+\end{description}}
+\newpage\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $d:x+2y-5=0$ và hai điểm $A(4;6), B(-4;2)$. Viết phương trình đường tròn tâm $I$ nằm trên $d$ và đi qua $A,B$.
+\end{bt}
+\loigiai{Vì tâm $I$ nằm trên đường thẳng $d$, nên toạ độ $I$ có dạng $I(5-2y;y)$. Theo giả thiết, vì đường tròn $(\mathcal{C})$ đi qua $A$ và $B$ nên
+$$\begin{aligned}
+	IA=IB&\Leftrightarrow\sqrt{(-1+2y)^2+(6-y)^2}=\sqrt{(-9+2y)^2+(2-y)^2}\\
+	&\Leftrightarrow 5y^2-16y+37=5y^2-40y+85\\
+	&\Leftrightarrow24y=48\Leftrightarrow y=2.
+\end{aligned}$$
+Vậy đường tròn $(\mathcal{C})$ có tâm $I(1;2)$, bán kính $R=IA=5$ và phương trình có dạng $$(x-1)^2+(y-2)^2=25.\vs$$}
+\begin{bt}
+Một cánh cổng hình bán nguyệt rộng $8,4$ m và cao
+
+\noindent\begin{minipage}{.505\textwidth}
+	$4,2$ m. Mặt đường dưới cổng được chia thành hai làn đều nhau cho xe ra vào. Một chiếc xe tải rộng $2,8$ m không chỏ hàng nếu đi đúng làn đường quy định và có thể đi qua cổng mà không làm hư cổng thì chiều cao của xe tối đa là bao nhiêu (xem mặt cắt đứng của xe là một hình chữ nhật)?
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-.5cm}\hve{[scale=.38]
+	\tkzDefPoints{0/0/O, 5/0/x, 0/.96/O',0/5/x', -4/0.6/x1, 4/0.6/x2, -3.72/2.5/y1,3.72/2.5/y2}
+	\fill[green!40!white] (-7.5,-1.5)--(-5,0)--(-7.5,0);
+	\fill[green!40!white] (7.5,-1.5)--(5,0)--(7.5,0);
+	\fill[pattern=bricks,pattern color=red!50!black] (-5.5,0)--(-7.5,0)--(-7.5,2.7)--(-5.5,2.7)--cycle;
+	\fill[pattern=bricks,pattern color=red!50!black] (5.5,0)--(7.5,0)--(7.5,2.7)--(5.5,2.7)--cycle;
+	\tkzDrawSemiCircles[fill=black!25](O,x)
+	\tkzDrawArc[fill=green!40!white](O',x2)(x1)
+	\tkzDrawArc[fill=white](O',y2)(y1)
+	\fill[white] (-.833333,2.5)--(-7.5,-1.5)--(7.5,-1.5)--(.8333333,2.5);
+	\fill[black!10] (-.81,2.5)--(-7.3,-1.5)--(7.3,-1.5)--(.81,2.5);
+	\draw (-.833333,2.5)--(-7.5,-1.5);\draw (.833333,2.5)--(7.5,-1.5);
+	\draw (-.81,2.5)--(-7.3,-1.5);\draw (.81,2.5)--(7.3,-1.5);
+	\draw (-3.72,2.5)--(3.72,2.5);
+	\draw (-5,0)--(-7.5,0);\draw (-7.5,2.7)--(-5.5,2.7);
+	\draw (5,0)--(7.5,0);\draw (7.5,2.7)--(5.5,2.7);
+	\draw[fill=white] (-5.5,2.7)rectangle(-5.4,0);
+	\draw[fill=white] (5.5,2.7)rectangle(5.4,0);
+	\draw[domain=-5.4:5.4,smooth] plot(\x,{-.1*(\x)^2+5.6});
+	\draw (-7.5,2.8)--(-5.4,2.8)--plot[domain=-5.4:5.4,smooth](\x,{-.1*(\x)^2+5.7})--(5.4,2.8) --(7.5,2.8);
+	\draw[fill=white] (-.4,-1.5)--(-.32,-1)--(.32,-1)--(.4,-1.5);
+	\draw[fill=white] (-.24,0)--(-.16,1)--(.16,1)--(.24,0)--cycle;
+	\draw[fill=white] (-.08,2)--(-.05,2.4)--(.05,2.4)--(.08,2)--cycle;
+	\draw [\maudt,line width=.7pt,latex-latex](-5,0)--(5,0);
+	\node[below,color=red!50!black] at(0,0) {\footnotesize$8,4$ m};
+	\draw [\maudt,line width=.7pt,latex-latex](0,0)--(0,5);
+	\node[left,color=red!50!black] at(0,3) {\footnotesize$4,2$ m};}
+\end{minipage}
+\end{bt}
+\loigiai{Khi xe tải đi đúng làn đường quy định, toàn bộ xe tải phải đi về phía bên phải của làn, hay toàn bộ mặt cắt đứng của xe phải nằm về nửa bên phải của hình bán nguyệt. Từ giả thiết mặt cắt xe xem là một hình chữ nhật và bề rộng xe là $2,8$ m, bài toán trở thành: Đặt một hình chữ nhật có bề rộng $2,8$ đơn vị vào một nửa hình bán nguyệt có bán kính $4,2$ sao cho bề rộng của hình tiếp xúc với đáy của hình bán nguyệt, xác định chiều dài lớn nhất của hình chữ nhật.
+
+\noindent\begin{minipage}{.505\textwidth}
+Chọn hệ trục $Oxy$ với tâm $O$ trùng với tâm hình bán nguyệt. Từ giả thiết, phương trình đường tròn tâm $O$, bán kính $R=4,2$ có dạng
+$$x^2+y^2=17,64.$$
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.5]\tkzDefPoints{0/0/O, -4.5/0/x', 5/0/x, 0/-1/y', 0/5/y, 4.2/0/z}
+	\tkzDrawSemiCircle(O,z)
+	\draw[\maudt,fill=red!10,line width=.5pt] (0,0)node[below right]{$A$}--(2.8,0) node[below]{$B$}--(2.8,3.13)node[above right]{$C$}--(0,3.13)node[left]{$D$}--cycle;
+	\htd}
+\end{minipage}
+
+\noindent Do đó hình bán nguyệt phía trên có phương trình
+	$$y=\sqrt{17,64-x^2}.$$
+Xét hình chữ nhật $ABCD$ với $AB=2,8$, cạnh $AB$ nằm trên trục $Ox$. Ta dễ dàng chứng minh được để hình chữ nhật $ABCD$ có chiều dài lớn nhất thì đỉnh $A$ trùng $O$, đỉnh $C$ nằm trên đường tròn. Vậy chiều caolớn nhất của xe tải là
+$$h_{\max}=y(2,8)=\dfrac{7\sqrt{5}}{5}$$}
+\begin{bt}
+Trong mặt phẳng tọa độ $Oxy$ (1 đơn vị tương ứng 1 km), một trạm thu phát sóng mạng điện thoại di động 4G được đặt tại vị trí tâm $I(1; 1)$. Biết rằng trạm thu phát sóng này được thiết kế với bán kính phủ sóng là $R=3$ km. Một người đang đứng ở vị trí $B(5;4)$ nằm ngoài vùng phủ sóng và di chuyển tới vị trí $A$ để có thể kết nối mạng 4G. Xác định toạ độ điểm $A$ để quãng đường đi ngắn nhất.
+\end{bt}
+\loigiai{Để người đó bắt đầu có thể kết nối mạng 4G thì cần tới điểm $A$ nằm trên đường tròn tâm $I(1;1)$, bán kính $R=3$. Phương trình đường tròn $(\mathcal{C})$ có dạng
+	
+\noindent\begin{minipage}{.5\textwidth}
+$$(x-1)^2+(y-1)^2=9.$$
+Gọi $M$ là điểm bất kỳ nằm trên đường tròn $(C)$, xét tam giác $IBM$, ta có
+$$MB\geq IB-IM=\sqrt{4^2+3^2}-3=2.$$
+Vậy quãng đường ngắn nhất $MB_{\min}=2$ khi ba điểm $I,M,B$ thẳng hàng, hay điểm $A$ là giao điểm của đoạn thẳng $IB$ với đường tròn $(\mathcal{C})$.
+\end{minipage}
+\begin{minipage}{.4\textwidth}
+\hve{[scale=.6]\tkzDefPoints{0/0/O, 4/3/B}
+	\tkzDefPoint(-30:3){A}
+	\tkzInterLC(I,B)(I,A)\tkzGetFirstPoint{a}\tkzGetSecondPoint{b}
+	\draw[line width=.5pt] (0,0)node[below]{\footnotesize$I$}circle(3cm);
+	\tkzDrawSegments[\maudt,line width=.7pt](I,A I,B A,B)
+	\tkzDrawPoints[size=3pt,fill=black](A,B,I,b)
+	\node[above] at(b) {\footnotesize$A$};
+	\node[right]at(A){\footnotesize$M$};
+	\node[above]at(B){\footnotesize$B$};}
+\end{minipage}
+
+Với $A(x;y)$ là điểm nằm trên $IB$ sao cho $IA=\dfrac{3}{5}IB$, ta có
+$$\vt{IA}=\dfrac{3}{5}\vt{IB}\Leftrightarrow(x-1;y-1)=\dfrac{3}{5}(4;3)=\left(\dfrac{12}{5};\dfrac{9}{5}\right)\Rightarrow\he{x=\dfrac{17}{5}\\[5pt]y=\dfrac{14}{5}.}$$
+Vậy để quãng đường ngắn nhất thì người đó cần tới điểm $A\left(\dfrac{17}{5};\dfrac{14}{5}\right)$.}\vspace*{.25cm}
+\begin{bt}
+Một bánh xe đạp hình tròn khi gắn trên hệ trục tọa
+
+\noindent\begin{minipage}{.515\textwidth}
+\vspace*{-.25cm}độ $Oxy$ có phương trình $(\mathcal{C}):(x+1)^2+(y+2)^2=16$. Người ta thấy một hòn sỏi $M$ bị kẹt trên bánh xe và một điểm $A$ nằm trên nan xe cùng với tâm của đường tròn tạo thành một tam giác cân tại $A$ có diện tích bằng $4$. Khi bánh xe quay tròn, xác định quỹ đạo chuyển động của điểm $A$?
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-.5cm}\hve{[scale=.5]\draw[line width=.25cm] (0,0)circle(4cm);
+	\tkzDefPoint(210:4.25){a}\tkzDefPoint(310:.3){b}
+	\tkzDefPoint(240:4.25){d}\tkzDefPoint(340:.3){e}
+	\tkzDefMidPoint(a,b)\tkzGetPoint{c}
+	\tkzDefLine[perpendicular=through c](a,b)\tkzGetPoint{z}
+	\tkzInterLL(c,z)(d,e)\tkzGetPoint{h}
+	%\tkzDrawLine(c,z)
+	\tkzDefPoints{0/0/I}
+	\draw[line width=.08cm,color=white] (0,0)circle(4cm);
+	\foreach \x in {0,15,30,45,...,345}{\tkzDefPoint(\x:3.75){a\x}
+			\draw[line width=2pt](a\x)--(\x:3.6);
+			\draw[color=black!60](\x:3.6)--(\x+100:.3);}
+	\draw[fill=black](0,0)circle(.3cm);\draw[fill=white](0,0)circle(.1cm);
+	\draw[\maudt,fill=red!10,line width=.7pt,fill opacity=0.7] (0,0)--(210:4.25)node[below left,fill opacity=1]{\footnotesize$M$}--(h)node[below right=-5pt,fill opacity=1]{\footnotesize$A$}--cycle;
+	\tkzDrawPoints[size=3pt,fill=black](a,h,I)
+	\tkzLabelPoints[above left,color=red!50!black](I)}
+\end{minipage}
+\end{bt}
+\loigiai{Theo giả thiết, bánh xe là đường tròn với phương trình $(x+1)^2+(y+2)^2=16$ nên $(\mathcal{C})$ có tâm $I(-1;-2)$ và bán kính $R=4$.
+
+Xét tam giác $IMA$, gọi $H$ là trung điểm $IM$, khi đó $H$ là trung điểm $IM$ và $IH=\dfrac{R}{2}=2$. Theo giả thiết, vì tam giác $IAM$ cân tại $A$ và có diện tích bằng 4 nên $AH$ vuông góc với $IM$ và $$AH=\dfrac{2S_{IAM}}{MI}=2.$$
+Xét tam giác $IHA$ vuông tại $H$ có
+$$IA=\sqrt{IM^2+AH^2}=2\sqrt{2}.$$
+Vậy, khi điểm $M$ chuyển động quanh đường tròn $(\mathcal{C})$ thì điểm $A$ luôn cách $I$ khoảng $r=2\sqrt{2}$, hay quỹ tích điểm $A$ là đường tròn tâm $I$, bán kính $r=2\sqrt{2}$ và có phương trình
+$$(x+1)^2+(y+2)^2=8.$$}
+\hetdoan
+\btap
+\luidong\cau{Xác định tâm và bán kính đường tròn (nếu có) của các phương trình sau:
+\begin{enumerate}
+	\item $(x-1)^2+(y-1)^2=4$.
+	\item $2(x+1)^2+2(y+1)^2=40$.
+	\item $x^2+y^2+2x+2y-14=0$.
+	\item $2x^2+2y^2-16x-4y+14=0$.
+	\item $2x^2+y^2+2x+2y-14=0$.
+	\item $4x^2+4y^2+4x+2y+16=0$.
+\end{enumerate}}
+\cau{Cho phương trình $$x^2+y^2+2(m-1)x+2(m+2)y+2-m=0,$$ với $m$ là tham số thực.
+\begin{enumerate}
+	\item Xác định giá trị tham số $m$ để phương trình đã cho là phương trình đường tròn.
+	\item Xác định giá trị tham số $m$ để đường tròn có bán kính $R=1$.
+	\item Xác định quỹ tích tâm $I$ của đường tròn khi $m$ thay đổi.
+	\item Xác định bán kính nhỏ nhất của đường tròn khi $m$ thay đổi.
+	\item Chứng minh rằng đường tròn luôn đi qua hai điểm cố định với mọi giá trị tham số $m$.
+\end{enumerate}}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có tâm $I(1;-2)$ và đi qua $A(3;4)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có tâm $I(0;1)$ và đi qua $A(-2;2)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có tâm $I(2;-3)$ và đi qua $A(-2;1)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có đường kính $AB$ với $A(-1;2)$ và $B(3;4)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có đường kính $AB$ với $A(-2;3)$ và $B(4;5)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ có đường kính $AB$ với $A(-3;7)$ và $B(1;1)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ tâm $I(2;6)$ và tiếp xúc với đường thẳng $d:x-y+1=0$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ tâm $I(0;5)$ và tiếp xúc với đường thẳng $d:x+y-9=0$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ tâm $I(1;3)$ và tiếp xúc với đường thẳng $d:3x+y-12=0$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ đi qua ba điểm $A(-2;4),B(3;5)$ và $C(4;0)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ đi qua ba điểm $A(-1;6),B(-6;2)$ và $C(2;3)$.}
+\cau{Viết phương trình đường tròn $(\mathcal{C})$ đi qua ba điểm $A(1;2),B(3;1)$ và $C(-3;-1)$.}
+\cau{Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $d:2x-y-5=0$ và hai điểm $A(1;2),B(4;1)$. Viết phương trình đường tròn $(\mathcal{C})$ có tâm nằm trên $d$ và đi qua $A,B$.}
+\cau{Trong mặt phẳng toạ độ, cho hai đường thẳng $d_1:x+3y+8=0, d_2:3x-4y+10=0$ và điểm $A(-2;1)$. Viết phương trình đường tròn $(\mathcal{C})$ có tâm nằm trên $d_1$, đi qua $A$ và tiếp xúc $d_2$.}
+\cau{Trong mặt phẳng toạ độ, cho ba đường thẳng $d_1:4x-3y-16=0, d_2:3x+4y+3=0$ và $\tg:2x-y+3=0$. Viết phương trình đường tròn $(\mathcal{C})$ có tâm nằm trên $\tg$ và tiếp xúc $d_2$.}
+\cau{Một trạm thu phát sóng điện thoại di động đặt ở vị trí $I$ có tọa độ $(2; -3)$ trong mặt phẳng tọa độ (đơn vị trên hai trục là kilômét), biết trạm thu phát sóng đó được thiết kế với bán kính phủ sóng $2\text{km}$. Có bao nhiêu giá trị nguyên của tham số $m$ để một người dùng điện thoại ở vị trí có tọa độ $M(2; m)$ có thể sử dụng được dịch vụ của trạm này?}
+\cau{Trong không gian với hệ trục tọa độ $Oxy$, đài kiểm soát không lưu sân bay có tọa độ $O(0;0)$, mỗi đơn vị trên trục ứng với $1\text{km}$. Máy bay bay trong phạm vi cách đài kiểm soát $10\text{km}$ sẽ hiển thị trên màn hình ra đa. Một máy bay đang ở vị trí $A(-12; -14)$, chuyển động theo đường thẳng $d$ có vectơ chỉ phương là $\vec{u}=(1; 1)$ và hướng về đài kiểm soát không lưu. Xác định tọa độ vị trí sớm nhất mà máy bay xuất hiện trên màn hình ra đa.}
+\newpage\luidong\cau{Ném đĩa là môn thể thao thi đấu trong Thế vận hội Olympic mùa hè, khi thực hiện cú ném, vận động viên thường quay lưng lại với hướng ném, sau đó xoay ngược chiều kim đồng hồ một vòng rưỡi của đường tròn để lấy đà rồi thả tay ra khỏi đĩa.\vspace*{-1cm}
+\hve{\tkzDefPoints{0/0/O,.4/.3/M,-.5/1/I,1.8/.6/d}
+	\node[centered] at(0,0) {\includegraphics[scale=.15]{nemdia}};
+	\tkzDrawPoint(O)
+	%\draw[step=.2cm,black!45] (-2.5,-2.5)grid(2.5,2.5);
+	\draw[dashed](-.5,1)ellipse(1.8cm and .8cm);
+	\begin{scope}
+		\clip (-.145,1.8)circle(.25cm); % chỉ vẽ trong elip
+		\node at (0,0){\includegraphics[scale=.15]{nemdia}};
+	\end{scope}
+	\draw[line width=.7pt,\maudt] (-.5,1)node[left]{\color{black}\footnotesize$I$}-- (.4,.3)node[below]{\color{black}\footnotesize$M$};
+	\draw[dashed,-latex] (M)--(d)node[right]{\footnotesize$d$};}\vspace*{-1cm}
+	
+Giả sử đĩa chuyển động trên một đường tròn tâm $I(0 ; 3)$, bán kính $5$ trong mặt phẳng tọa độ $Oxy$. Đến điểm $M(4 ; 7)$, đĩa được ném đi. Trong những giây đầu tiên ngay sau khi được ném đi, quỹ đạo chuyển động của chiếc đĩa có phương trình $ax + by - 22 = 0$. Tìm giá trị của $b$.}
+\cau{Nhà ông An, Bình, Cường có ba khu vườn ở các vị trí có tọa độ lần lượt là $A(-12;8)$, $B(-10;-6)$, $C(6;2)$. Cả ba nhà muốn khoan chung một cái giếng có đặt mô-tơ. Vì muốn lực đẩy nước đến ba nhà như nhau nên họ quyết định đặt mô-tơ ở vị trí $M$ cách đều ba khu vườn, rồi nối ống dẫn nước từ vị trí $M$ về đến từng vườn. Chi phí lắp đặt $1\text{m}$ ống dẫn nước là $30.000$ đồng. Chi phí mỗi nhà phải trả để lắp đặt đường ống nước là bao nhiêu?}\hfill
+\hetbt
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\section{Ba đường Conic}
+\bddoan
+\tl Các đường conic đã được nghiên cứu từ thời Hy Lạp cổ đại, và được xem là một nhánh quan trọng của toán học. Vào những năm 320 trước Công nguyên, các nhà toán học Hy Lạp như \textit{Menaechmus}, \textit{Appollonius}, \textit{Archimedes} đã nghiên cứu đến các đường này. Appollonius đã viết cuốn sách gồm tám chương về các đường conic, trong đó ông đã đưa ra một số phương pháp cụ thể để xác định một đường conic thông qua việc sử dụng hình học. Kể từ đó, các đường conic được ứng dụng trong nhiều lĩnh vực, ví dụ trong thiên văn học, trong kính viễn vọng vô tuyến, bộ thu tín hiệu vệ tinh và thậm chí cả kiến trúc.
+\subsection{Elip và phương trình chính tắc của elip}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+Trong mặt phẳng, cho hai điểm $F_1,F_2$ cố định cách nhau một khoảng $2c>0$. Với mỗi số thực $a>c$, tập hợp các điểm $M$ trong mặt phẳng thoả mãn $$MF_1+MF_2=2a$$ được gọi là \textit{đường elip}. Các điểm $F_1,F_2$ được gọi là \textit{tiêu điểm} và $F_1F_2=2c$ được gọi là \textit{tiêu cự} của elip.
+\end{minipage}
+\begin{minipage}{.2\textwidth}
+\hve{[xscale=1.1]\hspace*{.5cm}\tkzDefPoints{-2.5/0/x', 2.5/0/x, 0/-2/y', 0/2.2/y, 0/0/O, -1.32/0/F1, 1.32/0/F2, 1/1.3/M}
+	%\htd
+	\draw[line width=.6pt,\maudt](0,0) ellipse (2cm and 1.5 cm);
+	\tkzDrawPoints[size=3pt,fill=black](F1,F2,M)
+	\tkzDrawSegments[dashed](F1,M F2,M)
+	\tkzLabelPoints[above](M)
+	\node[below=2pt] at (F1) {$F_1$};
+	\node[below=2pt] at (F2) {$F_2$};}
+\end{minipage}
+\end{dn}
+\noindent\begin{minipage}{.5\textwidth}
+\tl Xét một đường elip có tiêu điểm $F_1,F_2$, trung điểm $O$ của $F_1F_2$ được gọi là \textit{tâm} của hình elip. Xét đường thẳng $d_1$ nối hai tiêu điểm $F_1,F_2$, đường thẳng $d_2$ vuông góc với $d_1$ và đi qua tâm lần lượt cắt elip tại bốn điểm $A_1,A_2,B_1,B_2$ được gọi là các \textit{đỉnh} của elip. Đoạn thẳng $~A_1A_2=2a$ được gọi là 
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+	\hve{[scale=.8,yscale=1.1]\tkzDefPoints{-3/0/x', 3.6/0/x, 0/-2/y', 0/2.2/y, 0/0/O, -2/0/F1, 2/0/F2,-2.8/0/A1,2.8/0/A2,0/1.5/B1, 0/-1.5/B2, 2.8/-1.5/R, -2.8/-1.5/Q, 2.8/1.5/S, -2.8/1.5/P}
+		%\htd
+		\draw[line width=.6pt,\maudt](0,0) ellipse (2.8cm and 1.5 cm);
+		\tkzDrawPoints[size=2pt,fill=black](F1,F2,A1,A2,B1,B2,P,Q,R,S)
+		\node[below] at (F1) {\footnotesize$F_1$};
+		\node[below] at (F2) {\footnotesize$F_2$};
+		%\node[above right] at (F1) {$-c$};
+		%\node[above left] at (F2) {$c$};
+		\draw[dashed] (2.8,1.5)--(2.8,-1.5)--(-2.8,-1.5)--(-2.8,1.5)--cycle;
+		\node[below right] at (2.8,-1.5) {\footnotesize$R$};
+		\node[above left] at (-2.8,1.5) {\footnotesize$P$};
+		\node[above right] at (2.8,1.5) {\footnotesize$S$};
+		\node[below left] at (-2.8,-1.5) {\footnotesize$Q$};
+		\node[left] at (-2.8,0) {\footnotesize$A_1$};
+		\node[right] at (2.8,0) {\footnotesize$A_2$};
+		\node[above] at (0,1.5) {\footnotesize$B_2$};
+		\node[below] at (0,-1.5) {\footnotesize$B_1$};
+		\tkzDrawSegments(A1,A2 B1,B2)}
+\end{minipage}
+
+\noindent\textit{trục lớn} và đoạn thẳng $B_1B_2=2b$ được gọi là \textit{trục bé} của elip. Hình chữ nhật $PQRS$ có các cạnh song song với trục lớn, trục bé của đường elip và đi qua bốn đinh được gọi là hình chữ nhật \textit{cơ sở} của elip. Ngoài ra, giá trị $e=\dfrac{c}{a}$ được gọi là \textit{tâm sai} của elip.
+
+Trong mặt phẳng toạ độ $Oxy$, cho đường elip có tâm trùng với $O$, các tiêu điểm $F_1,F_2$ nằm trên trục $Ox$. Định lý sau cho ta phương trình xác định toạ độ điểm $M(x;y)$ nằm trên elip.
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, cho một elip có hai tiêu điểm thuộc trục hoành và nhận $O$ làm tâm thì tập hợp các điểm $M(x;y)$ nằm trên elip thoả mãn phương trình
+\begin{equation*}
+	(E):\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1~\text{với}~a>b>0,\tag{1}
+\end{equation*}
+với các giá trị $a,b$ định nghĩa trên.
+
+\tl Ngược lại, mỗi phương trình có dạng trên đều là phương trình của một elip có hai tiêu điểm $F_1\left(-\sqrt{a^2-b^2};0\right)$ và $F_2\left(\sqrt{a^2-b^2};0\right)$, tiêu cự $2c=2\sqrt{a^2-b^2}$ và tổng khoảng cách từ điểm thuộc elip đến hai tiêu cự bằng 2a.
+\end{dl}
+\begin{dn}
+Phương trình $(1)$ trong Định lý 3.4.1 được gọi là \textit{phương trình chính tắc} của elip.
+\end{dn}
+\subsection{Hypebol và phương trình chính tắc của hypebol}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+	Trong mặt phẳng, cho hai điểm $F_1,F_2$ cố định cách nhau một khoảng $2c>0$. Với mỗi số thực $a<c$, tập hợp các điểm $M$ trong mặt phẳng thoả mãn $$\left|MF_1-MF_2\right|=2a$$ được gọi là \textit{đường hypebol}. Các điểm $F_1,F_2$ được gọi là \textit{tiêu điểm} và $F_1F_2=2c$ được gọi là \textit{tiêu cự} của hypebol.
+\end{minipage}
+\begin{minipage}{.2\textwidth}
+\hve{[rotate=-45,scale=.6]
+	\hspace*{.5cm}\draw[domain=-5:-.2,smooth,\maudt] plot(\x,{1/\x});
+	\draw[domain=5:.2,smooth,\maudt] plot(\x,{1/\x});
+	\tkzDefPoints{sqrt(2)/sqrt(2)/f2, -sqrt(2)/-sqrt(2)/f1, 0.3/3.33333333333/M}
+	\tkzDrawPoints[size=3pt,fill=black](f1,f2,M)
+	%	\draw[dashed,domain=-5:5] plot(\x,0);
+	%	\draw[dashed,domain=-5:5] plot(0,\x);
+	\node[below left] at(f1) {\footnotesize$F_1$};
+	\node[below right] at(f2) {\footnotesize$F_2$};
+	%	\draw ($(f1)!1.5!(f2)$)--($(f2)!1.5!(f1)$);
+	%	\draw (-2,0)--(0,2)--(2,0)--(0,-2)--cycle;
+	\tkzDrawSegments[dashed](M,f1 M,f2)
+	\tkzLabelPoints[above](M)}
+\end{minipage}
+\end{dn}
+\noindent\begin{minipage}{.5\textwidth}
+	\tl Xét một đường hypebol có tiêu điểm $F_1,F_2$, trung điểm $O$ của $F_1F_2$ được gọi là \textit{tâm} của hình hypebol. Đường thẳng $d_1$ nối hai tiêu điểm $F_1,F_2$ được gọi là \textit{trục thực}, đồng thời cắt hypebol tại các điểm $A_1,A_2$ được gọi là \textit{đỉnh} của hypebol. Đoạn thẳng $A_1A_2=2a$ được gọi là \textit{độ dài} trục thực của hypebol. Đường thẳng $d_2$ đi qua tâm và vuông góc với trục thực được gọi là \textit{trục ảo}. Xét 2 điểm $B_1,B_2$ 
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\hve{[rotate=-45,scale=.6]
+	\hspace*{.5cm}\draw[domain=-5:-.2,smooth,\maudt] plot(\x,{1/\x});
+	\draw[domain=5:.2,smooth,\maudt] plot(\x,{1/\x});
+	\tkzDefPoints{sqrt(2)/sqrt(2)/f2, -sqrt(2)/-sqrt(2)/f1, 0.3/3.33333333333/M}
+	\tkzDrawPoints[size=3pt,fill=black](f1,f2)
+	\draw[dashed,domain=-5:5] plot(\x,0);
+	\draw[dashed,domain=-5:5] plot(0,\x);
+	\draw[domain=-3:3] plot(\x,{-1*\x});
+	\node[below right=-2pt] at(-1,-1) {\footnotesize$A_1$};
+	\node[below left=-2pt] at(1,1) {\footnotesize$A_2$};
+	\node[below left=-2pt] at(1,-1) {\footnotesize$B_1$};
+	\node[above left=-2pt] at(-1,1) {\footnotesize$B_2$};
+	\node[below left] at(f1) {\footnotesize$F_1$};
+	\node[below right] at(f2) {\footnotesize$F_2$};
+	\draw ($(f1)!1.5!(f2)$)--($(f2)!1.5!(f1)$);
+	\draw (-2,0)--(0,2)--(2,0)--(0,-2)--cycle;}
+\end{minipage}\\
+nằm trên trục ảo, đối xứng nhau qua $O$ và $B_1B_2=2b$ với $b=\sqrt{c^2-a^2}$, đoạn thẳng $B_1B_2=2b$ được gọi là \textit{độ dài} trục ảo của hypebol. Hình chữ nhật đi qua bốn điểm $A_1,A_2,B_1,B_2$ và có các cạnh song song với 2 trục của hypebol được gọi là hình chữ nhật \textit{cơ sở} của hypebol. Hai đường thẳng đi qua các đường chéo của hình chữ nhật cơ sở được gọi là các đường \textit{tiệm cận} của hypebol.
+
+Trong mặt phẳng toạ độ $Oxy$, cho đường hypebol có các tiêu điểm $F_1,F_2$ nằm trên trục $Ox$ và $O$ là trung điểm $F_1F_2$. Định lý sau cho ta phương trình xác định toạ độ điểm $M(x;y)$ nằm trên hypebol.
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, elip có hai tiêu điểm thuộc trục hoành nhận $O$ làm trung điểm đoạn nối hai tiêu điểm thì tập hợp các điểm $M(x;y)$ nằm trên elip thoả mãn phương trình
+\begin{equation*}
+(H):\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1~\text{với}~a,b>0.\tag{2}
+\end{equation*}
+\tl Ngược lại, mỗi phương trình có dạng trên đều là phương trình của một hypebol có hai tiêu điểm $F_1(-\sqrt{a^2+b^2};0)$ và $F_2(\sqrt{a^2+b^2};0)$, tiêu cự $2c=2\sqrt{a^2+b^2}$ và tổng khoảng cách từ điểm thuộc elip đến hai tiêu cự bằng 2a.
+\end{dl}
+\begin{dn}
+	Phương trình $(2)$ trong Định lý 3.4.2 được gọi là \textit{phương trình chính tắc} của hypebol.
+\end{dn}
+\subsection{Parabol và phương trình chính tắc của parabol}
+\begin{dn}
+\begin{minipage}{.65\textwidth}
+\vspace*{-.5cm}
+	Trong mặt phẳng, cho điểm $F$ và đường thẳng $\tg$ cố định không đi qua $F$. Tập hợp tất cả các điểm $M$ cách đểu $F$ và $\tg$, tức
+	$$MF=d(M,\tg)$$ được gọi là \textit{đường parabol}. Điểm $F$ được gọi là \textit{tiêu điểm}, $\tg$ được gọi là \textit{đường chuẩn} và khoảng cách từ $F$ đến $\tg$ được gọi là \textit{tham số tiêu} của parabol.
+\end{minipage}
+\begin{minipage}{.2\textwidth}
+\hve{\hspace*{.5cm}\tkzDefPoints{-1.5/0/x', 3/0/x, 0/-2/y', 0/2/y, 0/0/O, 0.5/0/F, 2/sqrt(2)/M, -0.5/2.5/A, -0.5/-2.5/B}
+%	\htd
+	\tkzDefPointBy[projection=onto A--B](M)\tkzGetPoint{z}
+	\draw[domain=-sqrt(3):sqrt(3), rotate=-90,\maudt,line width=.6pt, smooth] plot (\x,{(\x)^2});
+	\tkzDrawSegments[dashed,line width=.6pt](M,F M,z)
+	\tkzDrawSegments[line width=.6pt](A,B)
+	\node[above] at (A) {$\tg$};
+	\tkzDrawPoints[size=3pt,fill=black](F,M)
+	\tkzLabelPoints[below right](F)\tkzLabelPoints[above](M)
+	\tkzMarkRightAngle[size=.15,line width=.4pt](M,z,A)}
+\end{minipage}
+\end{dn}
+Trong mặt phẳng toạ độ $Oxy$, cho đường parabol có tiêu điểm $F$ và đường chuẩn $\tg$ nằm trên trục $Ox$. Định lý sau cho ta phương trình xác định toạ độ điểm $M(x;y)$ nằm trên parabol.
+\begin{dl}
+Parabol có tiêu điểm $F$, đường chuẩn $\tg$. Gọi $H$ là hình chiếu của $F$ lên $\tg$. Khi đó với hệ toạ độ có gốc trùng với trung điểm $HF$, $Ox$ trùng tia $OF$ thì phương trình parabol dạng
+\begin{equation*}
+	(P):y^2=2px~\text{với}~p>0.\tag{3}
+\end{equation*}
+\tl Ngược lại, mỗi phương trình có dạng trên đều là phương trình của một parabol có tiêu điểm $F\left(\dfrac{p}{2};0\right)$ và đường chuẩn $\tg:x=-\dfrac{p}{2}$.
+\end{dl}
+\begin{dn}
+	Phương trình $(3)$ trong Định lý 3.4.3 được gọi là \textit{phương trình chính tắc} của parabol.
+\end{dn}
+\subsection{Một số bài tập}\setcounter{bt}{0}
+\begin{bt}
+Cho elip có phương trình $(E):\dfrac{x^2}{4}+\dfrac{y^2}{1}=1$. Xác định độ dài các trục, tiêu cự, tiêu điểm, tâm sai, toạ độ các đỉnh của elip.
+\end{bt}
+\loigiai{Từ phương trình chính tắc của elip, ta có
+$$\he{a^2=4\\b^2=1}\Leftrightarrow\he{a=2\\b=1.}$$
+Với $a=2,b=1$, khi đó
+$$c=\sqrt{a^2-b^2}=\sqrt{2^2-1^2}=\sqrt{3}.$$
+Vậy elip có trục lớn $2a=4$, trục bé $2b=1$, tiêu cự $2c=2\sqrt{3}$ và tâm sai $e=\dfrac{c}{a}=\dfrac{\sqrt{3}}{2}$. Trong mặt phẳng $Oxy$, elip có toạ độ các đỉnh lần lượt là
+$$A_1(2;0),A_2(-2;0),B_1(0;-1),B_2(0;1).$$}
+\begin{bt}
+Lập phương trình chính tắc của elip biết rằng elip có độ dài trục lớn bằng 10 và tiêu cự bằng 6.
+\end{bt}
+\loigiai{Theo giả thiết, vì elip có độ dài trục lớn bằng 10 và tiêu cự bằng 6 nên
+$$\he{2a=10\\2c=6}\Leftrightarrow\he{a=5\\c=6}\Rightarrow b=\sqrt{a^2-c^2}=3.$$
+Vậy, phương trình chính tắc của elip có dạng
+$$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\Leftrightarrow \dfrac{x^2}{25}+\dfrac{y^2}{9}=1.$$}
+\begin{bt}
+Cho hypebol có phương trình chính tắc $(H):\dfrac{x^2}{25}-\dfrac{y^2}{9}=1$. Xác định toạ độ tiêu điểm, độ dài các trục, tiêu cự của hypebol và toạ độ đỉnh của hypebol.
+\end{bt}
+\loigiai{Từ phương trình chính tắc của elip, ta có
+	$$\he{a^2=25\\b^2=9}\Leftrightarrow\he{a=5\\b=3.}$$
+Với $a=5,b=3$, khi đó
+	$$c=\sqrt{a^2+b^2}=\sqrt{5^2+3^2}=\sqrt{34}.$$
+Vậy elip có tiêu điểm $F_1(-\sqrt{34};0), F_2(\sqrt{34};0)$, độ dài trục thực $2a=10$, trục ảo $2b=6$, tiêu cự $2c=2\sqrt{34}$ và toạ độ đỉnh $A_1(-5;0),A_2(5;0)$.}
+\begin{bt}
+Mái vòm của một đường hầm có mặt cắt nửa hình \\[.15cm]
+\noindent\begin{minipage}{.5\textwidth}
+elip. Chiều rộng của đường hầm là 20 m, điểm cao nhất của mái vòm là 6 m. Gọi $h$ là chiều cao theo đơn vị mét của mái vòm tại điểm cách tâm của đường hầm 4 m. Xác định giá trị $h$.
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\vspace*{-.5cm}\hve{[scale=.5]
+	\draw[fill=red!10](-5.5,0)rectangle(5.5,5);
+	\begin{scope}
+		\clip (-5,0)rectangle(5,5);
+		\draw[fill=white] (0,0)ellipse(4cm and 3.5cm);
+	\end{scope}
+	\draw[latex-latex] (-4,4.25)--(4,4.25);\draw[latex-latex] (-4.75,0)--(-4.75,3.5);
+	\draw[dashed] (4,0)--(4,4.25);\draw[dashed] (-4,0)--(-4,4.25);
+	\draw[dashed] (0,3.5)--(-4.75,3.5);
+	\node[centered,inner sep=1.5pt,fill=red!10] at(0,4.25) {\footnotesize$20$m};
+	\node[centered, inner sep=1.5pt,fill=red!10] at(-4.75,1.75) {\footnotesize$6$m};
+	\draw[latex-latex] (1.2,0)--(1.2,3.3);
+	\node[centered,inner sep=1.5pt,fill=white] at(1.2,1.5) {\footnotesize$h$};}
+\end{minipage}
+\end{bt}
+\loigiai{Theo giả thiết, mái vòm là một nửa hình elip với trục lớn $2a=20$ và một nửa trục bé $b=6$. Chọn hệ toạ độ $Oxy$ với tâm $O$ trùng với tâm elip, các trục toạ độ trùng với trục lớn, trục bé của elip. Phương trình chính tắc của đường elip có dạng
+	
+\noindent\begin{minipage}{.5\textwidth}
+$$\dfrac{x^2}{100}+\dfrac{y^2}{36}=1\Rightarrow y=\pm6\sqrt{1-\dfrac{x^2}{100}}.$$
+Vì mái vòm là nửa trên của elip, do đó đường cong của mái vòm là đường
+$$y=6\sqrt{1-\dfrac{x^2}{100}}.$$
+\end{minipage}
+\begin{minipage}{.35\textwidth}
+\hve{[scale=.22]\tkzDefPoints{0/0/O, -12/0/x', 12/0/x, 0/-7/y', 0/8/y}
+	\htd
+	\draw[\maudt] (0,0)ellipse(10 cm and 6 cm);
+	\node[above] at(7,5) {\footnotesize$y=6\sqrt{1-\dfrac{x^2}{100}}$};}
+\end{minipage}
+
+\noindent Với điểm cách tâm của elip một đoạn bằng 4 thì chiều cao $h$ tương ứng với
+$$h=y(4)=6\sqrt{1-\dfrac{4^2}{100}}=\dfrac{6\sqrt{21}}{5}~(\text{m}).$$}
+\begin{bt}
+Đề chụp toàn cảnh có thể sử dụng một gương
+
+\noindent\begin{minipage}{.45\textwidth}
+hypebol. Máy ảnh được hướng về phía đỉnh của gương và tâm quang học của máy ảnh được đặt tại một tiêu điểm của gương. Biết rằng mặt cắt ngang của tấm gương là đường hypebol có phương trình chính tắc
+$$\dfrac{x^2}{25}-\dfrac{y^2}{16}=1.$$
+\end{minipage}
+\begin{minipage}{.3\textwidth}
+\vspace*{-.75cm}\hve{[scale=1.3]
+	\hspace*{.5cm}\tkzDefPoints{1.5/0/f1, -1.5/0/f2}
+	\draw[domain=1:2,samples=200,smooth,yscale=.6,dashed]
+	plot (\x,{sqrt(5)/2*sqrt(\x*\x-1)});
+	\draw[domain=1:2,samples=200,smooth,yscale=.6,dashed]
+	plot (\x,{-sqrt(5)/2*sqrt(\x*\x-1)});
+	\draw (2.5,.11)--(2.5,-.11);
+	\begin{scope}[xscale=-1,yscale=.6]
+		\fill[red!10] plot[domain=1:1.8,samples=200,smooth] (\x,{sqrt(5)/2*sqrt(\x*\x-1)}) --plot[domain=1.8:1,samples=200,smooth](\x,{-sqrt(5)/2*sqrt(\x*\x-1)})--cycle;
+		\draw[domain=1:2,samples=200,smooth]
+		plot (\x,{sqrt(5)/2*sqrt(\x*\x-1)});
+		\draw[domain=1:2,samples=200,smooth]
+		plot (\x,{-sqrt(5)/2*sqrt(\x*\x-1)});
+	\end{scope}
+	\draw[yscale=.6](-1.8,{sqrt(5)/2*sqrt(1.8*1.8-1)})--(-1.8,{-1*sqrt(5)/2*sqrt(1.8*1.8-1)});
+	\fill[black!20,yscale=1.2] (2.5,.11)--(2.56,.09)--(2.58,.09) --(2.58,.1)--(2.6,.1)--(2.6,0)--(2.5,0)--cycle;
+	\draw[yscale=1.2] (1.5,0)--(1.5,0.17)--(1.55,0.17)--(1.56,0.11)--(1.67,.11)--(1.67,.18)--(1.9,.22) --(2,.22)--(2.5,.18)--(2.5,.11)--(2.56,.09)--(2.58,.09)--(2.58,.1)--(2.6,.1)--(2.6,0);
+	\begin{scope}[yscale=-1.2]
+		\fill[black!20] (2.5,.11)--(2.56,.09)--(2.58,.09) --(2.58,.1)--(2.6,.1)--(2.6,0)--(2.5,0)--cycle;
+		\draw (1.5,0)--(1.5,0.17)--(1.55,0.17)--(1.56,0.11)--(1.67,.11)--(1.67,.18)--(1.9,.22) --(2,.22)--(2.5,.18)--(2.5,.11)--(2.56,.09)--(2.58,.09)--(2.58,.1)--(2.6,.1)--(2.6,0);
+	\end{scope}
+	\draw[fill=black!20,yscale=1.2] (1.56,-0.11)rectangle(1.67,.11);
+	\draw[fill=black!40,yscale=1.2] (1.9,-.22)rectangle(2,.22);
+	\tkzDrawPoints[size=3pt,fill=black](f1,f2)
+	\draw [yscale=.6](-1.3,{sqrt(5)/2*sqrt(1.3*1.3-1)})--(-.8,1.8)node[above]{\footnotesize \textit{Gương hypebol}};
+	\draw [yscale=.6](f1)--(.5,-1.5)node[below]{\footnotesize \textit{Tâm máy ảnh}};}
+\end{minipage}
+
+\noindent Xác định khoảng cách từ quang tâm của máy ảnh đến đỉnh của gương.
+\end{bt}
+\loigiai{Từ phương trình chính tắc của hypebol, ta có
+$$\he{a^2=25\\b^2=16}\Leftrightarrow\he{a=5\\b=6}\Rightarrow c=\sqrt{a^2+b^2}=\sqrt{41}.$$
+Vậy quang tâm của máy ảnh có toạ độ $F_2(\sqrt{41},0)$ và đỉnh của gương có toạ độ $A_1(-5;0)$. Khoảng cách từ quang tâm của máy ảnh đến gương xác định bởi
+$$A_1F_2=\sqrt{41}+5.$$}
+\hetdoan
+\newpage\btap
+\luidong\cau{Xác định độ dài các trục, tiêu cự, tiêu điểm, tâm sai, toạ độ các đỉnh của các đường elip cho bởi phương trình chính tắc sau.
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$.
+	\item $\dfrac{x^2}{36}+\dfrac{y^2}{16}=1$.
+	\item $\dfrac{x^2}{100}+\dfrac{y^2}{64}=1$
+	\item $x^2+5y^2=25$.
+	\item $4x^2+16y^2=1$.
+	\item $\dfrac{x^2}{4}+4y^2=1$.
+\end{enumerate}
+\end{multicols}}
+\cau{Xác định toạ độ tiêu điểm, độ dài các trục, tiêu cự của hypebol và toạ độ đỉnh của các đường hypebol cho bởi phương trình chính tắc sau.
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $\dfrac{x^2}{16}-\dfrac{y^2}{12}=1$.
+	\item $\dfrac{x^2}{19}-\dfrac{y^2}{9}=1$.
+	\item $\dfrac{x^2}{9}-\dfrac{y^2}{3}=1$
+	\item $9x^2-y^2=9$.
+	\item $7x^2-9y^2=63$.
+	\item $\dfrac{x^2}{25}-9y^2=1$.
+\end{enumerate}
+\end{multicols}}
+\cau{Xác định toạ độ tiêu điểm và phương trình đường chuẩn của các parabol cho bởi phương trình chính tắc sau.
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item $y^2=3x$.
+	\item $y^2=6x$.
+	\item $y^2=12x$
+	\item $y^2=\dfrac{1}{4}x$.
+\end{enumerate}
+\end{multicols}}
+\cau{Lập phương trình chính tắc của elip trong các trường hợp sau.
+\begin{enumerate}[label*=\textit{\alph*}),labelindent=0pt]
+	\item Có trục lớn bằng 8 và trục bé bằng 6.
+	\item Có trục lớn bằng 10 và tiêu cự bằng 6.
+	\item Có một tiêu điểm $F(-2;0)$ và có độ dài trục bé bằng $4\sqrt{6}$.
+	\item Đi qua điểm $M\left(2;\dfrac{5}{3}\right)$ và một tiêu điểm $F(-2;0)$.
+	\item Đi qua hai điểm $M(2;-\sqrt{2})$ và $N(-\sqrt{6};1)$.
+\end{enumerate}}
+\cau{Một nhà mái vòm chứa máy bay có mặt cắt nửa hình elip cao 10 m, rộng 24 m. 
+\hve{\draw (3.5,0)--(1.5,1);\draw (-3.5,0)--(-1.5,1);
+	\fill[black!10] (3.5,0)--(1.5,1)--(-1.5,1)--(-3.5,0)--cycle;
+	\draw[\maudt](3.1,.2) arc[start angle=0,end angle=180,x radius=3.1,y radius=2.4];
+	\draw[\maudt](2.7,.4) arc[start angle=0,end angle=180,x radius=2.7,y radius=2];
+	\draw[\maudt](2.3,.6) arc[start angle=0,end angle=180,x radius=2.3,y radius=1.6];
+	\draw[\maudt](1.9,.8) arc[start angle=0,end angle=180,x radius=1.9,y radius=1.2];
+	\draw[\maudt](1.5,1) arc[start angle=0,end angle=180,x radius=1.5,y radius=.8];
+	\node[centered] at(0,.8) {\includegraphics[scale=.15]{frontofplane}};
+	%\draw[black!50] (-3.5,0)grid(3.5,4);
+	%\draw[fill=red](0,0)circle(.05cm);
+	%\draw (0,0)ellipse(3.5cm and 2.8cm);
+	\draw[\maudt](3.5,0) arc[start angle=0,end angle=180,x radius=3.5,y radius=2.8];}\vspace*{-.5cm}
+Tính khoảng cách theo phương thẳng đứng từ một điểm cách chân tường 4 m đến nóc nhà vòm.}
+\cau{Một người kỹ sư thiết kế một đường hầm một chiều có mặt cắt là một nửa hình elip, chiều rộng của hầm là 12 m, khoảng cách từ điểm cao nhất của elip so với mặt đường là 3 m. 
+\hve{[scale=.5]
+	\draw[fill=red!10](-5.5,0)rectangle(5.5,5);
+	\begin{scope}
+		\clip (-5,0)rectangle(5,5);
+		\draw[fill=white] (0,0)ellipse(4cm and 3.5cm);
+	\end{scope}
+	\draw[latex-latex] (-4,4.25)--(4,4.25);\draw[latex-latex] (-4.75,0)--(-4.75,3.5);
+	\draw[dashed] (4,0)--(4,4.25);\draw[dashed] (-4,0)--(-4,4.25);
+	\draw[dashed] (0,3.5)--(-4.75,3.5);
+	\node[centered,inner sep=1.5pt,fill=red!10] at(0,4.25) {\footnotesize$12$m};
+	\node[centered, inner sep=1.5pt,fill=red!10] at(-4.75,1.75) {\footnotesize$3$m};}	
+Người kĩ sư phải đưa ra cảnh báo cho các loại xe có thể đi qua hầm. Một chiếc xe có chiều rộng bằng 3 mét thì chiều cao lớn nhất có thể đi qua hầm là bao nhiêu?}
+\cau{Tháp “Skyfarm” là một dạng nhà nhiều tầng hình hyperbol có phương trình
+	$$\dfrac{x^2}{28^2}-\dfrac{y^2}{42^2}=1,$$
+bên trong có thể làm từ nông nghiệp cho đến nuôi trồng thuỷ sản và năng lượng được thiết kế theo hướng tự cung cấp.
+\hve{[scale=.03]
+	\draw[domain=28:40,samples=200,\maudt] plot(\x,{42*sqrt((\x)^2/28^2-1)});
+	\draw[domain=28:60,samples=200,\maudt] plot(\x,{-42*sqrt((\x)^2/28^2-1)});
+	\begin{scope}[xscale=-1]
+		\draw[domain=28:40,samples=200,\maudt] plot(\x,{42*sqrt((\x)^2/28^2-1)});
+		\draw[domain=28:60,samples=200,\maudt] plot(\x,{-42*sqrt((\x)^2/28^2-1)});
+	\end{scope}
+	\draw[\maudt] (0,42.85)ellipse(40cm and 7cm);
+	\draw[\maudt](-60,-79.6) arc[start angle=-180,end angle=0,x radius=60,y radius=10];
+	\draw[\maudt,dashed](60,-79.6) arc[start angle=0,end angle=180,x radius=60,y radius=10];
+	\draw[latex-latex] (0,42.85)--(0,-79.6);
+	\node[centered,fill=white,inner sep=2pt] at(0,0) {\footnotesize$150$m};}
+Biết chiều cao của tháp là 150 m và khoảng cách từ nóc tháp đến tấm đối xứng của hypebol bằng $\dfrac{2}{3}$ khoảng cách từ tâm đối xứng đến đáy. Xác định bề rộng của nóc tháp.}
+\cau{Một gương hypebol (được sử dụng trong một số kính thiên văn) có tính chất là một tia sáng hướng vào tiêu điểm sẽ bị phản xạ sang tiêu điểm khác. 
+\hve{[scale=.2]
+	\tkzDefPoints{0/10/A, -12/0/F1, 12/0/F2}
+	\fill[black!10] plot[domain=7:12,samples=200](\x,{(1/sqrt(49))*sqrt(95*(\x)^2-4655)})-- plot[domain=12:7,samples=200](\x,{-(1/sqrt(49))*sqrt(95*(\x)^2-4655)});
+	\draw[domain=7:12,samples=200,\maudt] plot(\x,{(1/sqrt(49))*sqrt(95*(\x)^2-4655)});
+	\draw[domain=7:12,samples=200,\maudt] plot(\x,{-(1/sqrt(49))*sqrt(95*(\x)^2-4655)});
+	\begin{scope}[xscale=-1]
+		\draw[domain=7:12,samples=200,\maudt,dashed] plot(\x,{(1/sqrt(49))*sqrt(95*(\x)^2-4655)});
+		\draw[domain=7:12,samples=200,\maudt,dashed] plot(\x,{-(1/sqrt(49))*sqrt(95*(\x)^2-4655)});
+	\end{scope}
+	\draw[-latex,red,line width=.7pt] (0,10)--(4.5,6.25);
+	\draw[red,line width=.7pt] (4.5,6.25)--(7.5,3.75);
+	\draw[dashed,red,line width=.7pt] (7.5,3.75)--(F2);
+	\draw[-latex,red,line width=.7pt] (7.5,3.75)--(0,2.31);
+	\draw[red,line width=.7pt] (0,2.31)--(-12,0);
+	\tkzDrawPoints[size=3pt,fill=black](A,F1,F2)
+	\draw (10,-10)--(2,-12)node[above]{\footnotesize\textit{Gương}};}
+Gương trong hình vẽ có phương trình $$\dfrac{x^2}{36}-\dfrac{y^2}{64}=1.$$ 
+Xác định điểm $M$ trên gương sẽ nhận được tia sánh đi qua điểm $(10;0)$ và bị phản xạ sang tiêu điểm còn lại?}
+\cau{Một chiếc đèn có mặt cắt ngang là hình parabol như hình dưới. \vspace*{-.5cm}
+\hve{[scale=.1,declare function={f(\x)=3*(\x)^2/40;},rotate=-90]
+	\tkzDefPoints{0/8/S}
+	\draw[\maudt,domain=-20:20,smooth] plot(\x,{3*(\x)^2/40});
+	\foreach \x in {-4,-8,4,8,12,-12,-16,16}{\draw[red] (S)--(\x,{f(\x)})--(\x,30);}
+	\tkzDrawPoints[size=15pt,yellow!80!black](S)
+	\draw[\maudt] (20,30)node[below]{\footnotesize$B$}--(-20,30)node[above]{\footnotesize$A$};}\vspace*{-.5cm}
+Hình parabol có chiều rộng giữa hai mép vành là $AB=40$ cm và chiều sâu $h=30$ cm ($h$ bằng khoảng cách từ $O$ đến $AB$). Bóng đèn nằm ở tiêu điểm $S$. Viết phương trình chính tắc của parabol đó.}\hfill
+\hetbt
