@@ -8,10 +8,9 @@ timezone: Asia/Ho_Chi_Minh
 # TODO: sửa hai dòng dưới cho đúng repository của bạn.
 #  - Repo dạng <user>.github.io : url = https://<user>.github.io, baseurl = ""
 #  - Repo dự án (vd. ca-notes)  : url = https://<user>.github.io, baseurl = "/ca-notes"
-url: "https://duonglengocnam2001.github.io"
-baseurl: "/tailieu"
-
-github_username: duonglengocnam2001
+url: "https://dlnnam.github.io"
+baseurl: "/dstt"
+github_username: dlnnam
 
 # ===== Chatbot =====
 chat_endpoint: ""   # dán địa chỉ Cloudflare Worker, xem chat-worker/HUONG-DAN.md
