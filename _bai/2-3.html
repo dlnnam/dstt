@@ -1,0 +1,252 @@
+---
+layout: "bai"
+title: "Tính định thức bằng phương pháp khai triển"
+chuong: 2
+muc: 3
+ten_chuong: "Ma trận và Định thức"
+permalink: "/bai/2-3/"
+truoc: "/bai/2-2/"
+sau: "/bai/2-4/"
+---
+
+<div class="intro">
+<span class="tl"></span>Việc xác định định thức của một ma trận theo định nghĩa tương đối khó khăn vì số phép thế sẽ tăng khi $n$ tăng. Do đó định nghĩa <a href="{{ '/bai/2-2/' | relative_url }}#dinhthuc">2.2.5</a> chỉ áp dụng khi xác định định thức của ma trận vuông cấp $2,3$ hoặc dạng đặc biệt.
+<span class="par"></span>
+Trong mục này, chúng ta sẽ trình bày một số phương pháp để xác định định thức của một ma trận một cách dễ dàng hơn.
+<h2>Định thức con và phần bù đại số</h2>
+Cho ma trận vuông cấp $n$ 
+$$A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
+\end{pmatrix}$$
+Xét hai bộ chỉ số $1\leq i_1&lt;i_2&lt;...&lt;i_r\leq n$ và $1\leq j_1&lt;j_2&lt;...&lt;j_r\leq n$ với $1\leq k&lt;n$.
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 2.3.1</p>
+<ol class="">
+<li> Ma trận cấp $r$ được tạo thành từ việc lấy các thành phần của $r$ dòng và $r$ cột trong bộ hai chỉ số được gọi là <em><strong>ma trận con cấp $r$</strong></em> của $A$. Định thức của ma trận này được gọi là <em><strong>định thức con cấp $r$</strong></em> và ký hiệu $M_{i_1...i_r}^{j_1...j_r}$.
+</li><li> Ma trận cấp $n-r$ được tạo thành từ việc bỏ đi các thành phần của $r$ dòng và $r$ cột trong bộ hai chỉ số được gọi là <em><strong>ma trận phần bù</strong></em>. Định thức của ma trận $\hat{M}_{i_1...i_r}^{j_1...j_r}$ được gọi là <em><strong>định thức con bù</strong></em> của định thức $M_{i_1...i_r}^{j_1...j_r}$.
+</li><li> Giá trị 
+	$$A_{i_1...i_r}^{j_1...j_r}=(-1)^{i_1+...+i_r+j_1+...+j_r}\hat{M}_{i_1...i_r}^{j_1...j_r}$$
+	được gọi là <strong><em>phần phụ đại số</em></strong> của $M_{i_1...i_r}^{j_1...j_r}$.
+</li></ol>
+</div>
+Ta xét cho trường hợp đơn giản nhất, với 1 hàng mà 1 cột, khi đó với mỗi phần tử $a_{ij}$ của $A$, ta thu được phần bù đại số của $a_{ij}$ là
+$$A_{ij}=(-1)^{i+j}\hat{M}_{ij}
+	=(-1)^{i+j}\begin{vmatrix}
+	a_{11}&amp;\cdots&amp;a_{1(j-1)}&amp;a_{1(j+1)}&amp;\cdots&amp;a_{1n}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	a_{(i-1)1}&amp;\cdots&amp;a_{(i-1)(j-1)}&amp;a_{(i-1)(j+1)}&amp;\cdots&amp;a_{(i-1)n}\\
+	a_{(i+1)1}&amp;\cdots&amp;a_{(i+1)(j-1)}&amp;a_{(i+1)(j+)}&amp;\cdots&amp;a_{(i+1)n}\\
+	\cdots&amp;\cdots\cdots&amp;&amp;\cdots&amp;\cdots\\
+	a_{n1}&amp;\cdots&amp;a_{n(j-1)}&amp;a_{1(j+1)}&amp;\cdots&amp;a_{nn}
+\end{vmatrix}$$
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 2.3.1</p>
+Cho ma trận $A=\begin{pmatrix}
+	1&amp;4&amp;5&amp;6\\2&amp;0&amp;2&amp;9\\
+	0&amp;4&amp;1&amp;0\\-6&amp;1&amp;0&amp;7
+\end{pmatrix}$. Hãy xác định $A_{32}$ và $A_{13}^{12}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Phần bù đại số của phần tử $a_{32}=4$ là
+	$$A_{32}=(-1)^{3+2}\begin{vmatrix}
+		1&amp;5&amp;6\\2&amp;2&amp;9\\-6&amp;0&amp;7\end{vmatrix}=(-1).(-256)=256$$
+Khi chọn dòng 1, dòng 3, cột 1, cột 2, ta thu được
+$$M_{13}^{12}=\begin{vmatrix}1&amp;4\\0&amp;4\end{vmatrix}=4~\text{và}~
+\hat{M}_{13}^{12}=\begin{vmatrix}2&amp;9\\0&amp;7\end{vmatrix}=14$$
+Vậy phần bù đại số của $M_{13}^{12}$ là
+$$A_{13}^{12}=(-1)^{1+2+1+3}.\hat{M}_{13}^{12}=-14$$
+<span class="qed">□</span></details>
+<h2>Khai triển định thức theo một dòng hoặc một cột</h2>
+Xét định thức cấp $n$
+$$D=\begin{vmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
+\end{vmatrix}$$
+<ol class="">
+<li> Chọn hàng thứ $i$ trong định thức $(1\leq i\leq n)$, khi đó 
+$$D=a_{i1}(-1)^{i+1}A_{i1}+a_{i2}(-1)^{i+2}A_{i2}+...+a_{in}(-1)^{i+n}A_{in}$$
+</li><li> Chọn cột thứ $j$ trong định thức $(1\leq j\leq n)$, khi đó 
+$$D=a_{1j}(-1)^{1+j}A_{1j}+a_{2j}(-1)^{2+j}A_{2j}+...+a_{nj}(-1)^{n+j}A_{nj}$$
+</li></ol>
+<div class="env env-remark" id="chuy-1"><p class="env-head">Chú ý 2.3.1</p>
+Ta nên khai triển theo dòng hoặc cột mà có nhiều số $0$ nhất có thể.
+</div>
+<div class="env env-example" id="vidu-2"><p class="env-head">Ví dụ 2.3.2</p>
+Tính định thức
+ $$D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}$$
+bằng phương pháp khai triển theo hàng hoặc cột.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li> Khai triển theo dòng thứ nhất, khi đó
+$$\begin{aligned}
+	D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	&amp;=9.(-1)^{1+1}.\begin{vmatrix}3&amp;8&amp;0\\3&amp;0&amp;3\\0&amp;7&amp;1\end{vmatrix}
+	+5.(-1)^{1+3}.\begin{vmatrix}0&amp;3&amp;0\\1&amp;3&amp;3\\0&amp;0&amp;1\end{vmatrix}\\
+	&amp;=9.(-87)-5.3=-798
+\end{aligned}$$
+</li><li> Khai triển theo cột thứ tư, khi đó
+$$\begin{aligned}
+	D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	&amp;=3.(-1)^{3+4}.\begin{vmatrix}9&amp;0&amp;5\\0&amp;3&amp;8\\0&amp;0&amp;7\end{vmatrix}
+	+1.(-1)^{4+4}.\begin{vmatrix}9&amp;0&amp;5\\0&amp;3&amp;8\\1&amp;3&amp;0\end{vmatrix}\\
+	&amp;=3.(-189)-231=-798
+\end{aligned}$$
+</li></ul>
+<span class="qed">□</span></details>
+<div class="env env-example" id="dtmttamgiac"><p class="env-head">Ví dụ 2.3.3</p>
+Xét ma trận tam giác trên
+$$A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;a_{13}&amp;\cdots&amp;a_{1n}\\0&amp;a_{22}&amp;a_{23}&amp;\cdots&amp;a_{2n}\\
+	0&amp;0&amp;a_{33}&amp;\cdots&amp;a_{3n}\\\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	0&amp;0&amp;0&amp;\cdots&amp;a_{nn}
+\end{pmatrix}$$
+Sử dụng phương pháp khai triển theo hàng hoặc cột, tính định thức của ma trận.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Khai triển theo dòng thứ nhất, ta được
+$$\begin{aligned}
+	\det A=a_{11}(-1)^{1+1}\begin{vmatrix}
+		a_{22}&amp;a_{23}&amp;\cdots&amp;a_{2n}\\0&amp;a_{33}&amp;\cdots&amp;a_{3n}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\0&amp;0&amp;\cdots&amp;a_{nn}
+	\end{vmatrix}
+	&amp;=a_{11}a_{22}(-1)^{1+1}\begin{vmatrix}
+		a_{33}&amp;\cdots&amp;a_{3n}\\
+		\cdots&amp;\cdots&amp;\cdots\\0&amp;\cdots&amp;a_{nn}
+	\end{vmatrix}\\
+	&amp;=...=a_{11}a_{12}...a_{nn}
+\end{aligned}$$
+<span class="qed">□</span></details>
+<h2>Định lý Laplace</h2>
+Khi tính định thức bằng phương pháp khai triển theo hàng hoặc theo cột sẽ gây khó khăn nếu cỡ của ma trận tương đối lớn (nếu định thức cấp $n$, khi đó bài toán trở thành tính định thức cấp $n-1$), do đó ta cần xây dựng cách khai triển định thức một cách dễ tiếp cận hơn. 
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 2.3.1 (Định lý Laplace)</p>
+Xét ma trận vuông cấp $n$
+$$A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
+\end{pmatrix}.$$
+Lấy ra $k$ hàng cố định của $A$, khi đó định thức $\det A$ bằng tổng tất cả các tích của các định thức con cấp $k$ nằm trên $k$ hàng đã cho với phần phụ đại số của chúng. Tức là
+$$\det A=\sum\limits_{1\leq j_1&lt;j_2&lt;...&lt;j_k\leq n}M_{i_1...i_k}^{j_1...j_k}A_{i_1...i_k}^{j_1...j_k}$$
+</div>
+<div class="env env-example" id="vidu-4"><p class="env-head">Ví dụ 2.3.4</p>
+Tính định thức
+$D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}$
+bằng định lý Laplace.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Chọn dòng 1 và dòng 2 cố định, khi đó áp dụng định lý Laplace ta được
+$$\begin{aligned}
+	D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	&amp;=\begin{vmatrix}9&amp;0\\0&amp;3\end{vmatrix}.(-1)^{1+2+1+2}.\begin{vmatrix}0&amp;3\\7&amp;1\end{vmatrix}
+	+\begin{vmatrix}9&amp;5\\0&amp;8\end{vmatrix}.(-1)^{1+2+1+3}.\begin{vmatrix}3&amp;3\\0&amp;1\end{vmatrix}\\
+	&amp;+\begin{vmatrix}9&amp;0\\0&amp;0\end{vmatrix}.(-1)^{1+2+1+4}.\begin{vmatrix}3&amp;0\\0&amp;7\end{vmatrix}
+	+\begin{vmatrix}0&amp;5\\3&amp;8\end{vmatrix}.(-1)^{1+2+2+3}.\begin{vmatrix}1&amp;3\\0&amp;1\end{vmatrix}\\
+	&amp;+\begin{vmatrix}0&amp;0\\3&amp;0\end{vmatrix}.(-1)^{1+2+2+4}.\begin{vmatrix}1&amp;3\\0&amp;1\end{vmatrix}
+	+\begin{vmatrix}5&amp;0\\8&amp;3\end{vmatrix}.(-1)^{1+2+3+4}.\begin{vmatrix}1&amp;3\\0&amp;0\end{vmatrix}\\
+	&amp;=-567-216+0-15+0+0=-798
+\end{aligned}$$
+<span class="qed">□</span></details>
+<span class="par"></span>
+Nhận thấy phương pháp khai triển định thức theo hàng hoặc cột chính là hệ quả của định lý Laplace, khi ta chọn $k=1$. Chú ý rằng định lý Laplace cũng đúng khi ta chọn ra $k$ cột cố định.
+<span class="par"></span>
+Ta xét một ma trận đặc biệt, ma trận $A$ cấp $n$ có dạng
+$$A=\begin{pmatrix}
+	B&amp;0\\D&amp;C
+\end{pmatrix},$$
+trong đó $B,C$ là những ma trận vuông cấp $k$ và $n-k$, $D$ là ma trận cấp $(n-k)\times k$, còn $0$ biểu thị các ma trận cỡ $k\times(n-k)$. Dễ thấy ma trận phần bù của $B$ là $C$ và các ma trận phần bù cấp $k$ khác $B$ của $k$ cột đầu tiên (hoặc hàng) của ma trận $A$ sẽ có một cột (hoặc hàng) chỉ toàn số $0$, do đó định thức của ma trận đó bằng $0$. Do đó định thức của ma trận $A$ khi khai triển theo $k$ dòng đầu tiên sẽ được
+$$\det A=\det B.(-1)^{1+...+k+1+...+k}\det C=\det B.\det C\vs$$
+<span class="par"></span>
+Xét $B,C$ là những ma trận cùng cấp $n$ và $D=-I_n$, khi đó định thức ma trận $A$ xác định bởi
+$$\det A=\begin{vmatrix}B&amp;0\\-I_n&amp;C\end{vmatrix}
+=\begin{vmatrix}B&amp;BC\\-I_n&amp;0\end{vmatrix}
+=-\begin{vmatrix}-I_n&amp;0\\B&amp;BC\end{vmatrix}=-\det(-I)\det(BC)$$
+Mặt khác, ta có $\det A=\det B.\det C$, kết hợp ta được
+$$-\det(-I)\det(BC)=\det B.\det C\Leftrightarrow \det(BC)=\det B.\det C$$
+Từ đó ta có hệ quả sau:
+<div class="env env-corollary" id="hqua-1"><p class="env-head">Hệ quả 2.3.1</p>
+Cho $A,B$ là hai ma trận vuông cùng cấp, khi đó
+	$$\det(AB)=\det A.\det B$$
+</div>
+<h2>Tính định thức bằng phép biến đổi sơ cấp</h2>
+Trong ví dụ <a href="#dtmttamgiac">2.3.3</a>, có thể thấy rằng định thức của một ma trận tam giác trên bằng tích của các phần tử trên đường chéo chính. Từ đó thấy rằng nếu đưa được một ma trận về dạng tam giác trên thì định thức được tính một cách đơn giản.
+<span class="par"></span>
+ Xét một ma trận vuông $A=(a_{ij})_{n\times n}$, các phép biến đổi sau trên các hàng của $A$ được gọi là <em><strong>phép biến đổi sơ cấp</strong></em> hàng:
+<ol class="">
+	<li> Đổi chỗ hai hàng.
+	</li><li> Nhân một hàng với một số khác $0$.
+	</li><li> Cộng bội của một hàng với một hàng.
+</li></ol>
+Phép biến đổi trên còn được gọi là phương pháp <em><strong>khử Gauss - Jordan</strong></em>.
+<div class="env env-theorem" id="dltamgiactren"><p class="env-head">Định lý 2.3.2</p>
+Mọi ma trận vuông đều đưa được về dạng tam giác trên nhờ các phép biến đổi sơ cấp hàng.
+</div>
+Trên cơ sở của định lý <a href="#dltamgiactren">2.3.2</a>, ta đưa một ma trận vuông bất kỳ trở thành ma trận tam giác trên bằng thuật toán sau:
+{<ul class="tu-nhan">
+<li class="co-nhan"><strong>Bước 1:</strong>  Xác định một dòng $i$ thoả mãn $a_{i1}\neq0$, rồi đổi chỗ dòng đó với dòng 1, chú ý đổi dấu của định thức. Nếu không tồn tại thì định thức bằng $0$.
+</li><li class="co-nhan"><strong>Bước 2:</strong>  Lần lượt trừ từ dòng thứ $i\geq2$ đi tích của dòng thứ 1 (của ma trận mới) với $\dfrac{a_{i1}}{a_{11}}$. Khi đó ta thu được một ma trận chỉ có phần tử $a_{11}\neq0$, còn $a_{i1}=0$ với mọi $2\leq i\leq n$.
+</li><li class="co-nhan"><strong>Bước 3:</strong>  Tiếp tực thực hiện quy trình trên với ma trận con cấp $n-1$ ở góc phải dưới cùng. Sau tối đa $n-1$ bước ta thu được ma trận tam giác trên.
+</li></ul>}
+<div class="env env-example" id="vidu-5"><p class="env-head">Ví dụ 2.3.5</p>
+	Tính định thức
+	$D=\begin{vmatrix}9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1\end{vmatrix}$
+	bằng phương pháp Gauss - Jordan.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Đổi chỗ dòng $3$ với dòng $4$, ta được
+$$\begin{aligned}
+	D=-\begin{vmatrix}1&amp;3&amp;0&amp;3\\0&amp;3&amp;8&amp;0\\9&amp;0&amp;5&amp;0\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	&amp;=-\begin{vmatrix}1&amp;3&amp;0&amp;3\\0&amp;3&amp;8&amp;0\\0&amp;-27&amp;5&amp;-27\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	=-\begin{vmatrix}1&amp;3&amp;0&amp;3\\0&amp;3&amp;8&amp;0\\0&amp;0&amp;77&amp;-27\\0&amp;0&amp;7&amp;1\end{vmatrix}\\
+	&amp;=-77\begin{vmatrix}1&amp;3&amp;0&amp;3\\0&amp;3&amp;8&amp;0\\0&amp;0&amp;1&amp;\dfrac{-27}{77}\\0&amp;0&amp;7&amp;1\end{vmatrix}
+	=-77\begin{vmatrix}1&amp;3&amp;0&amp;3\\0&amp;3&amp;8&amp;0\\0&amp;0&amp;1&amp;\dfrac{-27}{77}\\[8pt]0&amp;0&amp;0&amp;\dfrac{38}{11}\end{vmatrix}
+	=-798
+\end{aligned}$$
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 2.3</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Cho định thức
+$$\begin{vmatrix}
+	1&amp;2&amp;3\\2&amp;5&amp;3\\1&amp;0&amp;8
+\end{vmatrix}$$
+<ol class="alpha">
+	<li> Xác định phần bù đại số của các phần tử nằm ở dòng cuối cùng.
+	</li><li> Xác định phần bù đại số của các phần tử nằm ở cột thứ hai.
+	</li><li> Tìm phần phụ đại số xác định bởi các định thức con cấp hai xác định bởi dòng 1 và dòng 3.
+	</li><li> Tìm phần phụ đại số xác định bởi các định thức con cấp hai xác định bởi cột 2 và cột 3.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Cho định thức
+$$\begin{vmatrix}
+	1&amp;1&amp;3&amp;-4\\5&amp;2&amp;1&amp;6\\1&amp;0&amp;7&amp;8\\-2&amp;0&amp;9&amp;-7
+\end{vmatrix}$$
+<ol class="alpha">
+<li> Xác định phần bù đại số của các phần tử nằm ở dòng cuối cùng.
+</li><li> Xác định phần bù đại số của các phần tử nằm ở cột thứ hai.
+</li><li> Tìm phần phụ đại số xác định bởi các định thức con cấp hai xác định bởi dòng 1 và dòng 3.
+</li><li> Tìm phần phụ đại số xác định bởi các định thức con cấp hai xác định bởi cột 2 và cột 4.
+</li></ol></li>
+<li class="bt" id="bt-3" value="3">Tính các định thức sau bằng phương pháp khai triển theo dòng thứ 2.<span id="bttinh1"></span>
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$a)$</strong> $\begin{vmatrix}3&amp;2&amp;1\\2&amp;5&amp;3\\3&amp;4&amp;2\end{vmatrix}$
+</li><li class="co-nhan"><strong>$c)$</strong>  $\begin{vmatrix}7&amp;3&amp;1&amp;6\\2&amp;-8&amp;6&amp;-3\\1&amp;2&amp;5&amp;-1\\5&amp;-3&amp;3&amp;4\end{vmatrix}$
+</li><li class="co-nhan"><strong>$b)$</strong> $\begin{vmatrix}4&amp;2&amp;-1\\-3&amp;-6&amp;1\\1&amp;0&amp;3\end{vmatrix}$
+</li><li class="co-nhan"><strong>$d)$</strong> $\begin{vmatrix}1&amp;2&amp;3&amp;4\\2&amp;3&amp;4&amp;1\\1&amp;4&amp;2&amp;3\\2&amp;4&amp;3&amp;1\end{vmatrix}$
+</li></ol>
+</div></li>
+<li class="bt" id="bt-4" value="4">Làm lại <a href="#bttinh1">3</a> bằng phương pháp khai triển theo cột thứ 2.</li>
+<li class="bt" id="bt-5" value="5"><span id="bttinh2"></span>Tính các định thức sau bằng phương pháp Laplace theo dòng thứ 1 và 3:
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$a)$</strong> $\begin{vmatrix}
+	1&amp;5&amp;6&amp;8\\-1&amp;0&amp;2&amp;4\\0&amp;1&amp;3&amp;-3\\0&amp;2&amp;5&amp;4
+\end{vmatrix}$
+</li><li class="co-nhan"><strong>$c)$</strong> $\begin{vmatrix}
+	1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}-2&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}4\\2&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}4&amp;\hspace*{-.15cm}5&amp;\hspace*{-.15cm}1\\8&amp;\hspace*{-.15cm}6&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}-3&amp;\hspace*{-.15cm}4\\-1&amp;\hspace*{-.15cm}-2&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}-1&amp;\hspace*{-.15cm}4\\0&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}0&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}2
+\end{vmatrix}$
+</li><li class="co-nhan"><strong>$b)$</strong>  $\begin{vmatrix}
+	0&amp;3&amp;-1&amp;2\\1&amp;2&amp;5&amp;8\\0&amp;0&amp;3&amp;1\\1&amp;2&amp;6&amp;4
+\end{vmatrix}$
+</li><li class="co-nhan"><strong>$d)$</strong> $\begin{vmatrix}
+	1&amp;\hspace*{-.15cm}0&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}-4\\0&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}-2&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}-4\\-3&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}0&amp;\hspace*{-.15cm}-1\\4&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}-1&amp;\hspace*{-.15cm}0\\5&amp;\hspace*{-.15cm}4&amp;\hspace*{-.15cm}-3&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}1
+\end{vmatrix}$
+</li></ol>
+</div></li>
+<li class="bt" id="bt-6" value="6">Làm lại bài tập <a href="#bttinh2">5</a> bằng phương pháp Laplace theo cột thứ 2 và 3.</li>
+<li class="bt" id="bt-7" value="7">Làm lại bài tập <a href="#bttinh1">3</a> và <a href="#bttinh2">5</a> bằng phương pháp Gauss - Jordan.</li>
+</ol>

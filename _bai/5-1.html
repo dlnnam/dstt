@@ -1,0 +1,213 @@
+---
+layout: "bai"
+title: "Ánh xạ tuyến tính"
+chuong: 5
+muc: 1
+ten_chuong: "Ánh xạ tuyến tính"
+permalink: "/bai/5-1/"
+truoc: "/bai/4-5/"
+sau: "/bai/5-2/"
+---
+
+<span class="par"></span>
+<div class="intro">
+<span class="tl"></span>Khi nghiên cứu đến các cấu trúc đại số, việc nghiên cứu đến các cấu trúc con (nhóm con, vành con, không gian con,...) của một cấu trúc là một vấn đề quan trọng. Bên cạnh đó, người ta còn nghiên cứu đến sự liên quan (cấu xạ) lẫn nhau giữa các cấu trúc có cùng tính chất. Trong chương này, chúng ta sẽ nghiên cứu đến một loại ánh xạ đặc biệt giữa hai không gian vector, đó là <em><strong>ánh xạ tuyến tính</strong></em>.
+<h2>Định nghĩa</h2>
+<div class="env env-definition" id="dnaxtt"><p class="env-head">Định nghĩa 5.1.1</p>
+Cho $V$ và $W$ là hai $K-$không gian vector. Một ánh xạ $f:V\to W$ được gọi là một <em><strong>ánh xạ tuyến tính</strong></em> nếu nó thoả mãn hai điều kiện sau:
+<ol class="">
+	<li> $f(x+y)=f(x)+f(y)$ với mọi $x,y\in V$,
+	</li><li> $f(\lambda x)=\lambda f(x)+f(y)$ với mọi $x\in V,\lambda\in K$.
+</li></ol>
+</div>
+Chú ý rằng trong định nghĩa <a href="#dnaxtt">5.1.1</a>, phép cộng và nhân với vô hướng trên $V$ và $W$ tuy ký hiệu như nhau, nhưng sự xác định phải xác định theo tính chất trên từng không gian.
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 5.1.1</p>
+Xét $\R$ không gian vector $\R^2,\R^3$. Ánh xạ $f:\R^2\to \R^3$ xác định bởi
+$$f(a,b)=(a+b,a-b,b)$$
+là một ánh xạ tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, với mọi $x,y\in\R^2$, khi đó $x=(a_1,b_1),y=(a_2,b_2)$ và $\lambda\in \R$, ta có
+$$\begin{aligned}
+	&amp;f(x+y)\begin{aligned}[t]
+		&amp;=f(a_1+a_2,b_2+b_2)\\
+		&amp;=(a_1+a_2+b_1+b_2,a_1+a_2-b_1-b_2,b_1+b_2)\\
+		&amp;=(a_1,a_1-b_1,b_1)+(a_2,a_2-b_2,b_2)=f(x)+f(y)
+	\end{aligned}\\
+	&amp;f(\lambda x)=f(\lambda a_1,\lambda b_1)=(\lambda a_1,\lambda a_1-\lambda b_1,\lambda b_1)=\lambda(a_1,a_1-b_1,b_1)=\lambda f(x)
+\end{aligned}$$
+Vậy $f$ là một ánh xạ tuyến tính.
+<span class="qed">□</span></details>
+<div class="env env-example" id="phepchieuctac"><p class="env-head">Ví dụ 5.1.2</p>
+Xét $K$ và $K^n$ là các $K-$không gian vector. Ánh xạ
+$$\begin{aligned}
+	f:K^n&amp;\to K\\(x_1,...,x_i,...,x_n)&amp;\mapsto x_i
+\end{aligned}$$
+là một ánh xạ tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với mỗi $x=(x_1,...,x_i,...,x_n),y=(y_1,...,y_i,...,y_n)\in K^n$ và $\lambda\in K$, ta có
+$$\begin{aligned}
+	&amp;f(x+y)=f(x_1+y_1,...,x_i+y_i,...,x_n+y_n)=x_i+y_i=f(x)+f(y)\\
+	&amp;f(\lambda x)=f(\lambda x_1,...,\lambda x_i,...,\lambda x_n1)=\lambda x_i=\lambda f(x)
+\end{aligned}$$
+Vậy $f$ là một ánh xạ tuyến tính và được gọi là <em><strong>phép chiếu</strong></em> từ $K^n$ lên $K$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 5.1.3</p>
+Xét $V$ là một $K-$không gian vector và $W$ là một không gian con. Ánh xạ
+$$\begin{aligned}
+	f:W&amp;\to V\\x&amp;\mapsto f(x)=x
+\end{aligned}$$
+là một ánh xạ tuyến tính và được gọi là <em><strong>ánh xạ nhúng</strong></em>.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Từ định nghĩa không gian con ta có ngay điều cần chứng minh.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Xét một trường hợp đặc biệt, khi $W=V$, khi đó ánh xạ nhúng xác định như trên là ánh xạ đồng nhất $id_V$, do đó ánh xạ đồng nhất trên không gian vector cũng là một ánh xạ tuyến tính.
+<div class="env env-theorem" id="dldactrung"><p class="env-head">Định lý 5.1.1</p>
+Ánh xạ $f:V\to W$ là một ánh xạ tuyến tính khi và chỉ khi
+$$f(\alpha x+\beta y)=\alpha f(x)+\beta f(y)\vs$$
+với mọi $x,y\in V,\alpha,\beta\in K$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Với $f$ là ánh xạ tuyến tính, khi đó với mọi $x,y\in V,\alpha,\beta\in K$ ta có
+$$f(\alpha x+\beta y)=f(\alpha x)+f(\beta y)=\alpha f(x)+\beta f(y)\vs$$
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Với ánh xạ $f$ thoả mãn điều kiện trên, ta chứng minh rằng $f$ thoả mãn hai điều kiện của ánh xạ tuyến tính.
+<span class="par"></span>
+Thật vậy, với mọi $x,y\in V,\alpha \in K$, ta có
+$$\begin{aligned}
+	&amp;f(x+y)=f(1.x+1.y)=1.f(x)+1.f(y)=f(x)+f(y)\\
+	&amp;f(\alpha x)=f(\alpha x+0.y)=\alpha f(x)+0f(y)=\alpha f(x)+0_W=\alpha f(x)
+\end{aligned}\vs$$
+Vậy $f$ là một ánh xạ tuyến tính.
+</li></ul>
+<span class="qed">□</span></details>
+<span class="par"></span>
+Từ định lý <a href="#dldactrung">5.1.1</a>, ta có thể tổng quát hoá trở thành: Ánh xạ $f:V\to W$ là một ánh xạ tuyến tính khi và chỉ khi
+$$f(\lambda_1 x_1+...+\lambda_n x_n)=\lambda_1 f(x_1)+...+\lambda_n f(x_n)\vs$$
+với mọi $x_i\in V,\lambda_i\in K,i=\overline{1,n}$.
+<span class="par"></span>
+Ánh xạ tuyến tính về bản chất là một ánh xạ từ $V$ vào $W$, do đó tương tự như tính đơn ánh, toàn ánh và song anh, ta có định nghĩa đối với ánh xạ tuyến tính như sau:
+<div class="env env-definition" id="phanloaiaxtt"><p class="env-head">Định nghĩa 5.1.2</p>
+Một ánh xạ tuyến tính $f:V\to W$ được gọi là
+<ol class="">
+	<li> <em><strong>đơn cấu</strong></em> (monomorphism) nếu nó là một đơn ánh;
+	</li><li> <em><strong>toàn cấu</strong></em> (epimorphism) nếu nó là một toàn ánh;
+	</li><li> <em><strong>đẳng cấu</strong></em> (isomorphism) nếu nó là một song ánh.
+</li></ol>
+</div>
+Hơn nữa, nếu $f:V\to W$ là một đẳng cấu thì ta thường ký hiệu $V\cong W$. Từ định nghĩa <a href="#phanloaiaxtt">5.1.2</a>, nếu $f$ là một đẳng cấu thì $f$ là song ánh, do đó $f^{-1}:W\to V$ cũng là một đẳng cấu. Do đó $V\cong W\Leftrightarrow W\cong V$.
+<h2>Tính chất của ánh xạ tuyến tính</h2>
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 5.1.2</p>
+Cho $f:V\to W$ là một ánh xạ tuyến tính. Khi đó
+<ol class="">
+	<li> $f(0_V)=0_W$,
+	</li><li> $f(-x)=-f(x)$ với mọi $x\in V$.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ol class="">
+<li> Ta có $f(0_V)=f(0x)=0f(x)=0_W$ với mọi $x\in V$.
+</li><li> Với mọi $x\in V$, ta có $$f(0)=f(x+(-x))=f(x)+f(-x)=0\Leftrightarrow f(-x)=-f(x)$$
+</li></ol>
+<span class="qed">□</span></details>
+<div class="env env-corollary" id="hqua-1"><p class="env-head">Hệ quả 5.1.1</p>
+Cho $f:V\to W$ là một ánh xạ tuyến tính. Với mọi $x,y\in V$, khi đó
+$$f(x-y)=f(x)-f(y)$$
+</div>
+<h2>Sự xác định ánh xạ tuyến tính</h2>
+Một ánh xạ được gọi là xác định nếu ta xác định được ảnh của tất cả các phần tử trong tập nguồn. Định lý sau đây giúp ta xác định một ánh xạ tuyến tính.
+<div class="env env-theorem" id="xdaxtt"><p class="env-head">Định lý 5.1.3 (Định lý về sự xác định ánh xạ tuyến tính)</p>
+Cho $V$ là một $K-$không gian vector $n$ chiều và $V'$ là một $K-$không gian vector tuỳ ý. Gọi $E=\{e_1,...,e_n\}$ là một cơ sở của $V$ và $\{a_1,...,a_n\}$ là một hệ gồm $n$ vector trong $V'$. Khi đó tồn tại duy nhất một ánh xạ tuyến tính $f:V\to V'$ sao cho $f(e_i)=a_i$ với mọi $i=\overline{1,n}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với mỗi vector $x\in V$, ta có sự biểu thị theo cơ sở $E$ dạng:
+	$$x=\lambda_1e_1+\lambda_2e_2+...+\lambda_ne_n$$
+Ta xác định một ánh xạ $f:V\to V'$ như sau
+	$$f(x)=\lambda_1a_1+\lambda_2a_2+...+\lambda_na_n$$
+Dễ dàng chứng minh được ánh xạ $f$ xác định như trên là một ánh xạ tuyến tính, thoả mãn $f(e_i)=a_i~\forall i=\overline{1,n}$.
+<span class="par"></span>
+Giả sử tồn tại ánh xạ tuyến tính $g:V\to V$ xác định $g(e_i)=a_i~\forall i=\overline{1,n}$. Khi đó 
+$$\begin{aligned}
+	g(x)=&amp;g(\lambda_1e_1+\lambda_2e_2+...+\lambda_ne_n)\\
+	&amp;=\lambda_1g(e_1)+\lambda_2g(e_2)+...+\lambda_ng(e_n)\\
+	&amp;=\lambda_1a_1+\lambda_2a_2+...+\lambda_na_n=f(x)
+\end{aligned}$$
+Vậy $g=f$, hay ánh xạ $f$ xác định duy nhất.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Định lý <a href="#xdaxtt">5.1.3</a> có ý nghĩa một ánh xạ tuyến tính $f:V\to V'$ hoàn toàn xác định bởi ảnh của một cơ sở nào đó của $V$.
+<div class="env env-example" id="vidu-4"><p class="env-head">Ví dụ 5.1.4</p>
+Xét $\R$ không gian vector $\R^3$, cho cơ sở
+$$E=\{e_1=(1,0,0),e_2=(1,2,0),e_3=(0,0,1)\}$$
+Xác định ánh xạ tuyến tính $f:\R^3\to\R$ biết rằng $f(e_1)=0,f(e_2)=2,f(e_3)=1$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Giả sử $x\in\R^3$ có toạ độ $(x_1,x_2,x_3)$, khi đó
+	$$x=x_1e_1+x_2e_2+x_3e_3\vs$$
+Ánh xạ tuyến tính $f$ được xác định bởi
+$$f(x)=f(x_1e_1+x_2e_2+x_3e_3)=x_1f(e_1)+x_2f(e_2)+x_3f(e_3)=2x_2+x_3$$
+Ta toàn hoàn xác định được ảnh của một vector $x$ ngẫu nhiên qua $f$. Giả sử vector $x=(2,2,1)\in\R^3$, khi đó toạ độ của $x$ qua cơ sở $E$ là $(1,1,1)$. Do đó
+$$f(x)=3\vs$$
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 5.1</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Xét $\R$ không gian vector $\R^2$. Ánh xạ $f:\R^2\to\R^2$ xác định dưới đây có là ánh xạ tuyến tính không?
+<ol class="alpha">
+<li> $f(x,y)=(x,0)$.
+</li><li> $f(x,y)=(y,x)$.
+</li><li> $f(x,y)=(x^2,y^2)$.
+</li><li> $f(x,y)=(x+1,y-2)$.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Xét $\R$ không gian vector $\R^3$ và $\R^2$. Ánh xạ $f:\R^2\to\R^2$ xác định dưới đây có là ánh xạ tuyến tính không?
+<ol class="alpha">
+	<li> $f(x,y,z)=(x,y+z)$.
+	</li><li> $f(x,y,z)=(xy,z)$.
+	</li><li> $f(x,y,z)=(x,x+y+z)$.
+	</li><li> $f(x,y,z)=(2x-y,y+z-1)$.
+</li></ol></li>
+<li class="bt" id="bt-3" value="3">Xét $\R$ không gian vector $M_2(\R)$.  Ánh xạ $f:M_2(\R)\to\R$ xác định dưới đây có là ánh xạ tuyến tính không?
+<ol class="alpha">
+	<li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=a+d$.
+	</li><li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=2a-b$.
+	</li><li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=a^2+d^2$.
+	</li><li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix} =\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}$.
+</li></ol></li>
+<li class="bt" id="bt-4" value="4">Xét $\R$ không gian vector $\R_2[x]$.  Ánh xạ $f:\R_2[x]\to\R_2[x]$ xác định dưới đây có là ánh xạ tuyến tính không?
+<ol class="alpha">
+	<li> $f(ax^2+bx+c)=0$.
+	</li><li> $f(ax^2+bx+c)=(a+b)x^2+(a+c)x+c$.
+	</li><li> $f(ax^2+bx+c)=(a+1)x^2+bx$.
+</li></ol></li>
+<li class="bt" id="bt-5" value="5">Với $\R_2[x],\R_3[x]$ là các $\R$ không gian vector. Chứng minh rằng ánh xạ $f:\R_2\to\R^3$ xác định bởi
+$$f(ax^2+bx+c)=\dfrac{1}{3}ax^3+\dfrac{1}{2}bx^2+cx$$
+là một ánh xạ tuyến tính.</li>
+<li class="bt" id="bt-6" value="6">Với $\R_n[x]$ là một $\R$ không gian vector. Xét ánh xạ $I:\R_n[x]\to\R$ xác định bởi
+$$I(p(x))=\tp_0^1p(x)dx.$$
+Chứng minh rằng $I$ là một ánh xạ tuyến tính.</li>
+<li class="bt" id="bt-7" value="7">Cho ánh xạ tuyến tính $f:V\to W$ và hệ vector $E=\{e_1,e_2,...,e_n\}$. Chứng minh rằng nếu hệ  $\{f(e_2),...,f(e_n)\}$ độc lập tuyến tính thì hệ $E$ cũng độc lập tuyến tính.</li>
+<li class="bt" id="bt-8" value="8">Cho ánh xạ tuyến tính $f:V\to W$ là đơn cấu và hệ vector $E=\{e_1,e_2,...,e_n\}$. Chứng minh rằng nếu hệ $E$ độc lập tuyến tính thì hệ cũng $\{f(e_2),...,f(e_n)\}$ độc lập tuyến tính.</li>
+<li class="bt" id="bt-9" value="9">Cho $V$ và $W$ là hai $K$ không gian vector cùng chiều và $f:V\to W$ là một ánh xạ tuyến tính. Chứng minh các mệnh đề sau là tương đương:
+<ol class="">
+	<li> $f$ là một đơn cấu;
+	</li><li> $f$ là một toàn cấu;
+	</li><li> $f$ là một đẳng cấu.
+</li></ol></li>
+<li class="bt" id="bt-10" value="10">Xét ánh xạ $f:\R_3[x]\to\R_2[x]$ xác định bởi
+$$f(ax^3+bx^2+cx+d)=3ax^2+2bx+c.$$
+Chứng minh $f$ là một toàn cấu nhưng không đơn cấu.</li>
+<li class="bt" id="bt-11" value="11">Trong $\R$ không gian vector $\R^3$, xét cơ sở chính tắc $E=\{e_1=(1,0,0),e_2=(0,1,0),e_3=(0,0,1)\}$. Cho ánh xạ tuyến tính $f:\R^3\to \R^2$ thoả mãn:
+$$f(e_1)=(1,0),f(e_2)=(1,1),f(e_3)=(1,1)$$
+Xác định $f(x,y,z)$ và ảnh của vector $x=(1,2,3)$ qua ánh xạ $f$.</li>
+<li class="bt" id="bt-12" value="12">Trong $\R$ không gian vector $\R_2[x]$, xét cơ sở chính tắc $E=\{e_1=1,e_2=x,e_3=x^2\}$. Cho ánh xạ tuyến tính $f:\R_2[x]\to \R_2[x]$ thoả mãn:
+	$$f(e_1)=1+x,f(e_2)=3-x^2,f(e_3)=4+2x-3x^2$$
+Xác định ảnh của vector $x=2-2x+3x^2$ qua ánh xạ $f$.</li>
+<li class="bt" id="bt-13" value="13">Cho $f:V\to U$ và $g:V\to W$ là hai ánh xạ tuyến tính. Xét ánh xạ
+$$\begin{aligned}
+	\varphi:V&amp;\to U\times W,\\ x&amp;\mapsto\varphi(x)=\left(f(x),g(x)\right)
+\end{aligned}$$
+Chứng minh $\varphi$ là ánh xạ tuyến tính.</li>
+<li class="bt" id="bt-14" value="14">Cho $f:V\to U$ và $g:U\to W$ là hai ánh xạ tuyến tính. Xét ánh xạ hợp thành $gf$ cũng là ánh xạ tuyến tính.</li>
+</ol>

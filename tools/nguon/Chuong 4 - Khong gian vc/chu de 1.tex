@@ -1,0 +1,132 @@
+\chapter{Không gian vector}
+\section{Không gian vector}
+\bddoan
+\tl Trong đại số tuyến tính, cùng với khái niệm về ma trận, không gian vector là một khái niệm quan trọng, giúp ta giải quyết một số vấn đề về hệ phương trình tuyến tính cũng như tổng quát hoá một số cấu trúc đại số thường gặp.
+
+Ở bậc phổ thông, chúng ta được làm quen khái niệm vector, được hiểu là tập hợp các đoạn thẳng có hướng, trên đó xác định một số phép toán như tổng hai vector hay tích một vector với một số thực.\vs
+\subsection{Định nghĩa}
+\begin{dn}[label=dnkgvt]
+Cho $V$ là một tập hợp khác $\emptyset$ và một trường $K$. Trên $V$ ta xác định hai phép toán
+$$\begin{aligned}
+	&\text{Phép cộng}~+:V\times V\to V,~(x,y)\mapsto x+y\\
+	&\text{Phép nhân với vô hướng}~+:K\times V\to V,~(\alpha,x)\mapsto \alpha x.
+\end{aligned}$$
+$V$ cùng hai phép toán trên được gọi là \textbf{\textit{một không gian vector trên trường $K$}} (hoặc $K-$ không gian vector) nếu thoả mãn các tiên đề:\vspace*{.15cm}
+\begin{enumerate}
+	\item Phép cộng có tính chất giao hoán: $x+y=y+z$ với mọi $x,y\in V$.\vspace*{.15cm}
+	\item Phép cộng có tính chất kết hợp: $(x+y)+z=x+(y+z)$ với mọi $x,y,z\in V$.\vspace*{.15cm}
+	\item Tồn tại phần tử $\theta\in V$ sao cho $x+\theta=x$ với mọi $x\in V$.\vspace*{.15cm}
+	\item Với mọi $x\in V$, tồn tại $-x\in V$ sao cho $x+(-x)=(-x)+x=\theta$.\vspace*{.15cm}
+	\item Phép nhân có tính kết hợp: $(\alpha\beta)x=\alpha(\beta x)$ với mọi $x\in V,\alpha,\beta\in K$.\vspace*{.15cm}
+	\item Phép nhân phân phối với phép cộng,
+	$$\begin{aligned}
+		&(\alpha+\beta)x=\alpha x+\beta x~\forall x\in V,\forall\alpha,\beta\in K\\
+		&\alpha(x+y)=\alpha x+\beta y~\forall x,y\in V,\forall\alpha\in K
+	\end{aligned}$$
+	\item Phần tử $1$ thoả mãn $1x=x$ với mọi $x\in V$.
+\end{enumerate}
+\end{dn}
+Xét $V$ là một $K-$ không gian vector, khi đó mỗi phần tử của $V$ được gọi là một \textit{\textbf{vector}}; mỗi phần tử của $K$ được gọi là một \textit{\textbf{vô hướng}}; phần tử $\theta$ được gọi là \textit{\textbf{vector không}}.
+
+Từ định nghĩa, thấy rằng $(V,+)$ lập thành một nhóm Abel, do đó một $K-$không gian vector có thể định nghĩa là một nhóm cộng Abel thoả mãn các tiên đề về tích vô hướng 5,6,7.
+\subsection{Các tính chất cơ bản của không gian vector}
+\begin{tinhchat}[label=tchatvc]
+Cho $V$ là một $K-$không gian vector. Khi đó với mọi $x,y\in V, \forall\alpha,\beta\in K$ ta có
+\begin{enumerate}
+	\item Vector $\theta$ và vector đối $-x$ xác định duy nhất.
+	\item Nếu $x+y=z$ thì $x=z-y$.\vspace*{.15cm}
+	\item Nếu $x+y=x+z$ thì $x=y$.\vspace*{.15cm}
+	\item $\alpha x=\theta$ khi và chỉ khi $x=\theta$ hoặc $\alpha=0$.\vspace*{.15cm}
+	\item $\alpha x=\beta x$ khi và chỉ khi $x=\theta$ hoặc $\alpha=\beta$.\vspace*{.15cm}
+	\item $(-\alpha)x=\alpha(-x)=-\alpha x$.
+\end{enumerate}	
+\end{tinhchat}
+\subsection{Ví dụ về không gian vector}
+\begin{vidu}[label=vdkgvt1]
+Dễ dàng kiểm tra được các tập số $\Q,\R,\C$ là các $\Q$ không gian vector với phép cộng các số trên đó và phép nhân với vô hướng là phép nhân một số với một số hữu tỉ.
+\end{vidu}
+\begin{vidu}[label=vdkgvt2]
+Xét $V=\R\times \R$, trên $V$ ta xác định phép cộng và phép nhân với một số thực như sau
+$$\begin{aligned}
+	(x_1,x_2)+(y_1,y_2)&=(x_1+y_1,x_2+y_2)\\
+	\alpha(x_1,x_2)&=(\alpha x_1,\alpha x_2)
+\end{aligned}$$
+Với mọi $(x_1,x_2),(y_1,y_2)\in V,\alpha\in\R$. Khi đó $V$ là một $\R$ không gian vector.
+\end{vidu}
+\begin{proof}
+Với mọi $x=(x_1,x_2),y=(y_1,y_2),z=(z_1,z_2)\in V$, $\alpha,\beta\in\R$, ta kiểm tra các điều kiện
+\begin{enumerate}
+\item $\begin{aligned}[t]
+	x+y=(x_1,x_2)+(y_1,y_2)=(x_1+y_1,x_2+y_2)&=(y_1+x_1,y_2+x_2)\\
+	&=(y_1,y_2)+(x_1,x_2)=y+x.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	(x+y)+z=(x_1+y_1,x_2+y_2)+(z_1,z_2)&=(x_1+y_1+z_1,x_2+y_2+z_2)\\
+	&=(x_1,x_2)+(y_1+z_1,y_2+z_2)\\&=x+(y+z).
+\end{aligned}$
+\item Đặt $\theta=(0,0)$, dễ dàng kiểm tra được $\theta\in V$ và
+	$$x+\theta=(x_1,x_2)+(0,0)=(x_1+0,x_2+0)=(x_1,x_2)=x.$$
+\item Với $x=(x_1,x_2)$, đặt $-x=(-x_1,-x_2)$, ta kiểm tra được $-x\in V$ và
+	$$x+(-x)=(-x)+x=(x_1,x_2)+(-x_1,-x_2)=(0,0)=\theta.$$
+\item $(\alpha\beta)x=(\alpha\beta)(x_1,x_2)=(\alpha\beta x_1,\alpha\beta x_2)=\alpha(\beta x_1,\beta x_2)=\alpha(\beta x).$
+\item $\begin{aligned}[t]
+	(\alpha+\beta)x=(\alpha+\beta)(x_1,x_2)
+	&=\left((\alpha+\beta)x_1,(\alpha+\beta)x_2\right)\\
+	&=(\alpha x_1,\alpha x_2)+(\beta x_1,\beta x_2)=\alpha x+\beta y.
+\end{aligned}$
+\item $\begin{aligned}[t]
+	\alpha(x+y)=\alpha(x_1+y_1,x_2+y_2)
+	&=\left(\alpha x_1+\alpha y_1,\alpha x_2+\alpha y_2\right)\\
+	&=(\alpha x_1,\alpha x_2)+(\alpha y_1,\alpha y_2)=\alpha x+\alpha y.
+\end{aligned}$
+\item $1.x=1(x_1,x_2)=(1x_1,1x_2)=(x_1,x_2)=x$.
+\end{enumerate}
+Vậy $V$ là một $\R$ không gian vector.
+\end{proof}
+
+Từ ví dụ \ref{vdkgvt2}, ta có thể tổng quát hoá lên như sau: Cho $K$ là một trường và $n$ là số nguyên dương. Xét tập 
+$$V=K\times K\times\cdots\times K=K^n=\left\{(x_1,x_2,...,x_n)~|~x_i\in K\forall i=\overline{1,n}\right\}$$
+Trên $V$, ta định nghĩa phép cộng và nhân với vô hướng như sau:
+$$\begin{aligned}
+	x+y&=(x_1+y_1,x_2+y_2,...,x_n+y_n)\\
+	\alpha x&=(\alpha x_1,\alpha x_2,...,\alpha x_n),
+\end{aligned}$$
+với $x,y\in V$ và $\alpha\in K$. Khi đó $V$ là một $K-$ không gian vector. Hơn nữa, khi $n=1$, ta có kết quả của ví dụ \ref{vdkgvt1}.
+\begin{vidu}
+Xét tập các ma trận hệ số thực cỡ $m\times n$ 
+$$M_{m\times n}(R)=\left\{(a_{ij})_{m\times n}~|~a_{ij}\in\R~\forall i=\overline{1,m},j=\overline{1,n}\right\}$$
+Khi đó $M_{m\times n}(\R)$ lập thành một $\R$ không gian vector với phép cộng là phép cộng hai ma trận và phép nhân với vô hướng là phép nhân một ma trận với một số thực.
+\end{vidu}
+\begin{proof}
+	Từ các tính chất của vector, ta có ngay điều cần chứng minh.
+\end{proof}
+
+Từ các ví dụ trên, có thể thấy rằng khái niệm không gian vector rộng hơn so với khái niệm đã gặp ở bậc phổ thông, mỗi phần tử của một không gian vector có thể là một số, một ma trận,...
+\hetdoan
+\btap\label{btap}
+\cau{Tập số thực $\Z$ với phép cộng và nhân các số thông thường có phải là một $\Q$ không gian vector không?}
+\cau{\label{btapqcan2}Ký hiệu
+$$\Q[\sqrt{2}]=\left\{a+b\sqrt{2}~|~a,b\in\Q\right\}$$
+khi đó $\Q[\sqrt{2}]$ với phép cộng và nhân các số đã biết có phải là một $\Q$ không gian vector không?}
+\cau{Tập $\Q[\sqrt{2}]$ trong bài tập \ref{btapqcan2} có phải là một $\R$ không gian vector không?}
+\cau{Ký hiệu 
+	$$K_n[x]=\left\{a_nx^n+...+a_1x+a_0~|~a_i\in K\right\}$$
+là tập các đa thức hệ số thuộc $K$ có bậc bé hơn hoặc bằng $n$. Chứng minh rằng $K_n[x]$ là một $K$ không gian vector với hai phép toán cộng hai đa thức và nhân một vô hướng với một đa thức.}
+\cau{Cho $V_1,V_2$ lần lượt là hai $K-$không gian vector. Xét tập $V=V_1\times V_2$, trên $V$ ta định nghĩa hai phép toán:
+$$\begin{aligned}
+	(x_1,y_1)+(x_2,y_2)&=(x_1+x_2,y_1+y_2)\\
+	\alpha(x_1,y_1)&=(\alpha x_1,\alpha y_1),
+\end{aligned}$$ với $x_1,x_2\in V_1,y_1,y_2\in V_2,\alpha\in K$.\\
+Chứng minh rằng $V$ là một $K-$không gian vector.}
+\cau{Biết rằng tập $\Q[\sqrt{2}]$ trong bài tập \ref{btapqcan2} là một trường. Xét tập $V=\Q\times \Q$, ta xác định hai phép toán sau:
+$$\begin{aligned}
+	(a_1,a_2)+(b_1,b_2)&=(a_1+b_1,a_2+b_2)\\
+	(a+b\sqrt{2})(a_1,a_2)&=(aa_1+2ba_2,ba_1+aa_2),
+\end{aligned}$$ với $(a_1,a_2),(b_1,b_2)\in V,a+b\sqrt{2}\in\Q[\sqrt{2}]$. Chứng minh $V$ là một $\Q[\sqrt{2}]$ không gian vector.}
+\cau{Xét tập $V=\R^*_+\times\R$, với $\R^*_+=(0;+\infty)$. Trên $V$ xác định phép cộng và nhân với một số như sau:
+$$\begin{aligned}
+	(a_1,a_2)+(b_1,b_2)&=(a_1+b_1,a_2+b_2)\\
+	r(a_1,a_2)&=(a_1^r,ra^2),
+\end{aligned}$$
+với $(a_1,a_2),(b_1,b_2)\in V,r\in\R$. Chứng minh $V$ là một $\R$ không gian vector.}
+\hetbt

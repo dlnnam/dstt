@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[utf8]{vietnam}
+\makeatletter
+\special{papersize=\the\paperwidth,\the\paperheight}
+\usepackage[top=1.8cm, bottom=1.2cm, outer=2cm, inner=2cm]{geometry}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{amsthm, amsfonts, amscd, amssymb, amsmath, amsxtra, blindtext, color,colortbl,diagbox,enumitem ,etoolbox, fontenc,framed, graphicx,hyperref ,intcalc, indentfirst,ifthen, latexsym, lmodern, longtable,multido,mathrsfs ,marginnote, microtype, mdframed, multicol,multirow, parcolumns,pgfplots, tabularx, tikz, tkz-tab, titlesec,titletoc, tkz-euclide, verbatim, xcolor, wrapfig, yhmath, scrextend, tocbibind, tikz-cd}
+\usepackage[parfill]{parskip}
+\usetikzlibrary{calc} 
+\usepackage[most]{tcolorbox}
+\linespread{1.25}
+\usepackage[all,cmtip]{xy}
+\setcounter{secnumdepth}{4}
+%\usepackage{showframe}
+\setlength{\parindent}{0.5cm}
+\usepackage[open,openlevel=1]{bookmark}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{dn}[1][]{%Định nghĩa
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title={Định nghĩa \thetcbcounter},
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},
+	sharp corners, breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section,]{dl}[1][]{%Định lý
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Định lý~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,fontupper=\itshape,
+	title style={white},
+	sharp corners, breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{chuy}[1][]{%Chú ý
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Chú ý~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},
+	sharp corners,breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{bt}{%Bài tập
+	breakable,
+	enhanced,
+	colback=white,
+	boxrule=-1pt,
+	arc=0pt,
+	outer arc=0pt,
+	title=Bài tập~\thetcbcounter,
+	fonttitle=\bfseries\itshape\strut,
+	coltitle=black,
+	colbacktitle=green!20!white,
+	title style={green!20!white},
+	overlay={\draw[line width=1.5pt,green!20!white] (frame.south west) -- (frame.south east);}}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{tinhchat}[1][]{%Tính chất
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Tính chất~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},fontupper=\itshape,
+	sharp corners,breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{hqua}[1][]{%Hệ quả
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Hệ quả~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},fontupper=\itshape,
+	sharp corners,breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{bode}[1][]{%Bổ đề
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Bổ đề~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},fontupper=\itshape,
+	sharp corners,breakable,#1}
+%========================================================================
+\newtcolorbox[auto counter, number within=section]{vidu}[1][]{%Ví dụ
+	enhanced,
+	boxrule=-1pt,left skip=-.5cm,
+	borderline west={2.5pt}{0pt}{red!50!black},
+	colback=white,title=Ví dụ~\thetcbcounter~,
+	fonttitle=\bfseries\strut,coltitle=red!50!black,
+	colbacktitle=white,
+	title style={white},
+	sharp corners,breakable,#1}
+%========================================================================
+%\newcommand{\chapnumfont}{
+%	\fontsize{144}{0}
+%	\selectfont
+%}
+%\colorlet{chapnumcol}{black!65}
+%\titleformat{\chapter}[display]
+%{\bfseries}
+%{\begin{tikzpicture}
+%		\node[minimum width=\textwidth, text=black!35, fill=black!35, inner sep=3, outer sep=0, anchor=south] (rectinit) {\huge CHAPTER};
+%		\node[minimum width=.68\textwidth, text=white, inner sep=1, outer sep=0, anchor=south west, text width=.68\textwidth, align=right] at (rectinit.south west) (chapname) {\Huge CHƯƠNG~~};
+%		\node[minimum width=.2\textwidth, inner sep=0, outer sep=0, anchor=south west, text width=.2\textwidth] at (3.3,0) {\chapnumfont\textcolor{chapnumcol}{\thechapter}};
+%\end{tikzpicture}}
+%{1pt}
+%{\fontsize{20pt}{0}\selectfont}
+\makeatletter
+\renewcommand\@makechapterhead[1]{%
+%\vspace*{20pt}
+{\setlength{\parindent}{0pt} \raggedleft \normalfont
+	\ifnum \value{secnumdepth} >-1
+	\if@mainmatter
+	{{\fontsize{20pt}{0pt}\bfseries\selectfont\bfseries\color{red!50!black}Chương} \fontsize{100pt}{0pt}\color{red!50!black}\bfseries \thechapter
+		\par}\nobreak
+	\fi
+	\fi
+	\interlinepenalty\@M
+	\fontsize{22pt}{0pt} \bfseries	\color{red!50!black}#1\par\nobreak
+	\vskip 20pt}}
+\makeatother
+%========================================================================
+\renewcommand*\thesection{\arabic{section}}
+\titleformat{\section}[block]
+{\bfseries\large\filright\color{red!50!black}}
+{}
+{0pt}
+{\tikz[overlay] \shade[left color=red!10!white] (0,-1ex) rectangle (\dimexpr\textwidth,1.2em);\tikz[overlay] \draw[line width=1pt,color=red!50!black] (0,-1ex) -- (\textwidth,-1ex);% Set background shaded rectangle
+\hspace*{1.5cm}\thesection.~}[]
+%========================================================================
+\renewcommand*\thesubsubsection{\arabic{subsubsection}}
+\titleformat{\subsubsection}[block]
+{\bfseries\large\filright\color{red!50!black}}
+{}
+{0pt}
+{\tikz[overlay] \shade[left color=red!10!white] (0,-1ex) rectangle (\dimexpr\textwidth,1.2em);\tikz[overlay] \draw[line width=1pt,color=red!50!black] (0,-1ex) -- (\textwidth,-1ex);% Set background shaded rectangle
+\hspace*{1.5cm}}[]
+%========================================================================
+\renewcommand\thesubsection{\arabic{subsubsection}}
+\titleformat{\subsection}
+{\bfseries}{}{0cm}{\color{red!50!black}}
+%========================================================================
+\renewcommand\theparagraph{\underline{Dạng \arabic{paragraph}:}}
+\titleformat{\paragraph}
+{\bfseries\itshape}{}{1cm}{\theparagraph\hspace*{0.2cm}}
+\renewcommand\thesubparagraph{\arabic{subparagraph}}
+\titleformat{\subparagraph}
+{\bfseries\filcenter\Large}{}{0cm}{}
+%========================================================================
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+%========================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\nouppercase{\color{red!50!black}\bfseries\rightmark}}
+\fancyhead[RO]{\color{red!50!black}\bfseries\thepage}
+\fancyfoot[L]{}
+\fancyfoot[R]{\itshape }
+%\renewcommand{\footrulewidth}{0.7pt}
+\renewcommand{\headrulewidth}{0.7pt}
+\assignpagestyle{\chapter}{fancy} 
+%========================================================================
+\newcommand{\phuongphap}[1]{%
+\begin{center}
+	\begin{tcolorbox}[width=.875\textwidth,colback=white]
+		\tl\underline{\bfseries\itshape Phương pháp:}\\
+		#1
+	\end{tcolorbox}
+\end{center}}
+%========================================================================
+\newcommand{\loigiai}[1]{
+	\vspace*{-0.25cm}\begin{center}
+		{\textit{\textbf{Lời giải}}}
+	\end{center}
+	#1}
+\allowdisplaybreaks 
+%========================================================================
+\newcommand{\chtn}{\subsection{CÂU HỎI TRẮC NGHIỆM}\setcounter{ex}{0}}
+%========================================================================
+\newcommand{\cau}[1]{\begin{ex}\normalfont 
+		#1\end{ex}}
+%========================================================================
+\newcommand{\he}[1]{\begin{cases}#1\end{cases}\hspace*{-0.35cm}}
+%========================================================================
+\newcommand{\hoac}[1]{\left[\begin{matrix}#1\end{matrix}\right.}
+%========================================================================
+\newtheorem{ex}{\color{red!50!black}}
+%========================================================================
+\newcommand{\hve}[1]{\begin{center}\begin{tikzpicture}#1\end{tikzpicture}\end{center}}
+%========================================================================
+\newcommand{\sr}{\hspace*{0.5cm}$\Rightarrow~$}
+%========================================================================
+\newcommand{\tg}{\Delta}
+\newcommand{\goc}[1]{\widehat{#1}}
+\newcommand{\ssong}{\parallel}
+\newcommand{\vt}[1]{\overrightarrow{#1}}
+\newcommand{\vc}{vectơ\enskip}
+%========================================================================
+\newcommand{\chia}[2]{\noindent\begin{minipage}{.65\textwidth}
+		#1\end{minipage}
+	\begin{minipage}{.35\textwidth}
+		#2\end{minipage}}
+\newcommand{\chiad}[2]{\noindent\begin{minipage}{.55\textwidth}
+		#1\end{minipage}
+	\begin{minipage}{.45\textwidth}
+		#2\end{minipage}}
+\newcommand{\chiac}[2]{\noindent\begin{minipage}{.6\textwidth}
+		#1\end{minipage}
+	\begin{minipage}{.4\textwidth}
+		#2\end{minipage}}
+\newcommand{\chiadoi}[2]{\noindent\begin{minipage}{.5\textwidth}
+		#1\end{minipage}
+	\begin{minipage}{.5\textwidth}
+		#2\end{minipage}}
+%========================================================================
+\newcommand{\htd}{\tkzDrawSegments[->](x',x y',y)
+	\tkzDrawPoints[size=3,fill=black](O)\tkzLabelPoints[below left](O)
+	\tkzLabelPoints[right](x)\tkzLabelPoints[above](y)}
+\newcommand{\tdx}{\draw[shift={(\x,0)}] (0pt,2pt)--(0pt,-2pt) node[below]{\footnotesize $\x$}}
+\newcommand{\tdy}{\draw[shift={(0,\y)}] (2pt,0pt)--(-2 pt,0pt) node[left]{\footnotesize $\y$}}
+%========================================================================
+\newcommand{\vs}{\vspace*{-0.3cm}}
+\newcommand{\tl}{\hspace*{0.5cm}}
+\newcommand{\CHTN}{\itshape Câu hỏi trắc nghiệm chương}
+\newcommand{\tnghiem}{\subparagraph{\CHTN}}
+\newcommand{\nh}{\displaystyle\int}
+\newcommand{\tp}{\nh\limits}
+%========================================================================
+\input{Tn}
+%========================================================================
+\input{muc luc}
+\newcommand{\fontmoi}{\fontsize{12pt}{17pt}\selectfont}
+\newcommand{\bddoan}{\begin{addmargin}[2.5cm]{0cm}}
+\newcommand{\hetdoan}{\end{addmargin}}
+\renewenvironment{proof}{{\noindent\bfseries\color{red!50!black}Chứng minh.}}{\unskip\nobreak\hfill $\square$\vspace*{-.5cm}\newline}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\newcommand{\btap}{\subsubsection{Bài tập~\thesection }\setcounter{ex}{0}\begin{multicols}{2}}
+\newcommand{\hetbt}{\end{multicols}}
+
+%=======================================================================
+\begin{document}
+	%label*=\textit{\alph*}),wide=.5cm
+\tableofcontents
+\include{loi mo dau}
+\input{Ndung/Chuong 1 - Tap hop va anh xa/chu de 1}
+\input{Ndung/Chuong 1 - Tap hop va anh xa/chu de 2}
+\input{Ndung/Chuong 1 - Tap hop va anh xa/chu de 3}
+\input{Ndung/Chuong 2 - Ma tran va dinh thuc/chu de 1}
+\input{Ndung/Chuong 2 - Ma tran va dinh thuc/chu de 2}
+\input{Ndung/Chuong 2 - Ma tran va dinh thuc/chu de 3}
+\input{Ndung/Chuong 2 - Ma tran va dinh thuc/chu de 4}
+\input{Ndung/Chuong 2 - Ma tran va dinh thuc/chu de 5}
+\input{Ndung/Chuong 3 - He phuong trinh tuyen tinh/chu de 1}
+\input{Ndung/Chuong 3 - He phuong trinh tuyen tinh/chu de 2}
+\input{Ndung/Chuong 3 - He phuong trinh tuyen tinh/chu de 3}
+\input{Ndung/Chuong 4 - Khong gian vc/chu de 1}
+\input{Ndung/Chuong 4 - Khong gian vc/chu de 2}
+\input{Ndung/Chuong 4 - Khong gian vc/chu de 3}
+\input{Ndung/Chuong 4 - Khong gian vc/chu de 4}
+\input{Ndung/Chuong 4 - Khong gian vc/chu de 5}
+\input{Ndung/Chuong 5 - Anh xa tuyen tinh/chu de 1}
+\input{Ndung/Chuong 5 - Anh xa tuyen tinh/chu de 2}
+\input{Ndung/Chuong 5 - Anh xa tuyen tinh/chu de 3}
+\input{Ndung/Chuong 5 - Anh xa tuyen tinh/chu de 4}
+\input{Ndung/Chuong 6 - Dang song tuyen tinh va toan phuong/chu de 1}
+\input{Ndung/Chuong 6 - Dang song tuyen tinh va toan phuong/chu de 2}
+\include{Reference}
+\end{document}

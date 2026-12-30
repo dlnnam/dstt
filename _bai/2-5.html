@@ -1,0 +1,162 @@
+---
+layout: "bai"
+title: "Hạng của ma trận"
+chuong: 2
+muc: 5
+ten_chuong: "Ma trận và Định thức"
+permalink: "/bai/2-5/"
+truoc: "/bai/2-4/"
+sau: "/bai/3-1/"
+---
+
+<div class="intro">
+<h2>Định nghĩa</h2>
+<div class="env env-definition" id="dnrank"><p class="env-head">Định nghĩa 2.5.1</p>
+Cho ma trận $A=(a_{ij})_{m\times n}$. Số nguyên không âm $r$ thoả mãn tồn tại một định thức con cấp $r$ của $A$ khác $0$ và mọi định thức con cấp lớn hơn $r$ (nếu có) đều bằng $0$ được gọi là <em><strong>hạng</strong></em> của ma trận $A$, ký hiệu $\text{rank}A$.
+</div>
+Ta xét một ma trận đặc biệt như sau:
+$$A=\begin{bmatrix}
+	a_{11}&amp;\cdots&amp;a_{1r}&amp;\cdots&amp;a_{1n}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	0&amp;\cdots&amp;a_{rr}&amp;\cdots&amp;a_{rn}\\
+	0&amp;\cdots&amp;0&amp;\cdots&amp;0\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	0&amp;\cdots&amp;0&amp;\cdots&amp;0\\
+\end{bmatrix}_{m\times n},$$
+trong đó $a_{11},a_{22},...,a_{rr}\neq0$. 
+<div class="env env-example" id="vdurank"><p class="env-head">Ví dụ 2.5.1</p>
+	$\text{rank}A=r$ với $A$ là ma trận trên.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Dễ thấy $$\begin{vmatrix}
+	a_{11}&amp;\cdots&amp;a_{1r}\\
+	\cdots&amp;\cdots&amp;\cdots\\
+	0&amp;\cdots&amp;a_{rr}
+\end{vmatrix}=a_{11}a_{12}...a_{rr}\neq0$$ và mọi ma trận con cấp lớn hơn $r$ đều có một hàng chỉ có số $0$ nên định thức của nó luôn bằng $0$.<br>
+Vậy hạng của ma trận $A$ bằng $r$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Ta thấy rằng ma trận $A$ và ma trận chuyển vị của nó luôn liên kết với nhau, ví dụ $\det A=\det A^T,\left(A^T\right)^{-1}=\left(A^{-1}\right)^T$, vậy hạng của $A$ và $A^T$ có liên hệ được với nhau không? 
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 2.5.1</p>
+Với $A$ là ma trận cỡ $m\times n$, khi đó $\text{rank}A=\text{rank}A^T$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Dễ thấy ta luôn có một tương ứng $1-1$ giữa các ma trận con cấp $r$ của ma trận $A$ và $A^T$. Vì $\det A_r=\det A_r^T$, do đó tập các định thức con cấp $r$ của $A$ và $A^T$ là một. Vậy $\text{rank}A=\text{rank}A^T$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Từ định nghĩa <a href="#dnrank">2.5.1</a>, ta dễ dàng thấy rằng $\text{rank}A_{m\times n}\leq\min\left\{m,n\right\}$.
+<h2>Phương pháp xác định hạng của ma trận bằng định thức con</h2>
+Để xác định hạng của một ma trận, ta cần xác định số nguyên không âm $r$ thoả mãn định nghĩa <a href="#dnrank">2.5.1</a>. Dễ dàng thấy rằng nếu định thức của ma trận con cấp $k$ bằng $0$ thì mọi định thức của ma trận con cấp lớn hơn $k$ cũng bằng $0$, từ đó ta xây dựng được phương pháp tính hạng của ma trận $A$ như sau:
+<ul class="tu-nhan">	<li class="co-nhan"><strong>Bước 1:</strong>  Xác định một ma trận con cấp $r$ thoả mãn $D_r\neq0$.
+</li><li class="co-nhan"><strong>Bước 2:</strong>  Xác định tất cả các định thức con cấp $r+1$ chứa $D$. Khi đó
+<ul class="">
+	<li> Nếu tất cả các định thức này đều bằng $0$ thì $\text{rank}A=r$.
+	</li><li> Nếu tồn tại một định thức con cấp $r+1$ khác $0$, ta tiếp tục tính tất cả các định thức con cấp $r+2$ chứa định thức con này và tiếp tục quá trình.
+</li></ul>
+</li></ul>
+<div class="env env-example" id="vidu-2"><p class="env-head">Ví dụ 2.5.2</p>
+Xác định hạng của ma trận 
+$$A=\begin{pmatrix}
+	2&amp;-1&amp;3&amp;-2&amp;4\\4&amp;-2&amp;5&amp;1&amp;7\\2&amp;-1&amp;1&amp;8&amp;2
+\end{pmatrix}$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta nhận xét rằng $\text{rank}A_{3\times5}\leq3$.
+<ul class="">
+	<li> Có một định thức con cấp hai $D_2=\begin{vmatrix}
+		-1&amp;3\\-2&amp;5
+	\end{vmatrix}=1\neq0$.
+	</li><li> Xét các định thức con cấp 3 chứa $D_2$, khi đó thấy rằng
+	$$D_3=\begin{vmatrix}
+		2&amp;-1&amp;3\\4&amp;-2&amp;5\\2&amp;-1&amp;1
+	\end{vmatrix}=0,~D'_3=\begin{vmatrix}
+	-1&amp;3&amp;-2\\-2&amp;5&amp;1\\-1&amp;1&amp;8
+	\end{vmatrix}=0,~D''_3=\begin{vmatrix}
+	-1&amp;3&amp;4\\-2&amp;5&amp;7\\-1&amp;1&amp;2
+	\end{vmatrix}=0\vs$$
+</li></ul>
+Vậy $\text{rank}A=2$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Nhận thấy phương pháp sử dụng định thức con khá phức tạp khi cấp của ma trận lớn, do đó ta cần xác định một phương pháp đơn giản hơn để giải quyết bài toán tìm hạng.
+<h2>Phương pháp xác định hạng của ma trận bằng Gauss - Jordan</h2>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 2.5.2</p>
+Ma trận $A$ cỡ $m\times n$ được gọi là <em><strong>ma trận bậc thang</strong></em> nếu với mọi $i=1,...,m$ thoả mãn các điều kiện sau:
+<ol class="">
+	<li> Nếu hàng thứ $i$ của $A$ bằng $0$ thì tất cả các hàng tiếp theo đều bằng $0$.
+	</li><li> Nếu phần tử khác $0$ đầu tiên của hàng thứ $i$ nằm ở cột thứ $j$ thì phần tử khác $0$ đầu tiên của hàng thứ $i+1$ nằm ở cột thứ $k$ với $k&gt;j$.
+</li></ol>
+</div>
+Ma trận $A$ trong ví dụ <a href="#vdurank">2.5.1</a> là một ma trận bậc thang. Một ví dụ đặc trưng hơn của ma trận bậc thang là ma trận tam giác trên.
+<span class="par"></span>
+Từ định lý <a href="{{ '/bai/2-3/' | relative_url }}#dltamgiactren">2.3.2</a>, ta biết rằng mọi ma trận vuông đều có thể sử dụng các phép biến đổi sơ cấp để chuyển về dạng tam giác trên, do đó với ma trận bất kỳ, ta có định lý
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 2.5.2</p>
+	Mọi ma trận đều đưa được về ma trận bậc thang nhờ biến đổi sơ cấp hàng.
+</div>
+Vì các phép biến đổi hàng không làm thay đổi định thức của một ma trận vuông, do đó nó không làm thay đổi định thức của các ma trận con cấp $r$ của ma trận $A$ bất kỳ, từ đó ta có định lý:
+<div class="env env-theorem" id="dlrankquamtbacthang"><p class="env-head">Định lý 2.5.3</p>
+	Các phép biến đổi sơ cấp hàng không làm thay đổi hạng của ma trận.
+</div>
+Định lý <a href="#dlrankquamtbacthang">2.5.3</a> là cơ sở để xác định hạng của ma trận $A$ bằng phương pháp Gauss - Jordan, như sau:
+<ul class="tu-nhan">		
+	<li class="co-nhan"><strong>Bước 1:</strong>  Dùng phép biến đổi sơ cấp hàng, đưa ma trận $A$ về ma trận bậc thang $B$.
+	</li><li class="co-nhan"><strong>Bước 2:</strong>  Hạng của $A$ chính là hạng của $B$ và là số hàng khác $0$ của $B$.
+</li></ul>
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 2.5.3</p>
+	Xác định hạng của ma trận 
+	$$A=\begin{pmatrix}
+		2&amp;-1&amp;3&amp;-2&amp;4\\4&amp;-2&amp;5&amp;1&amp;7\\2&amp;-1&amp;1&amp;8&amp;2
+	\end{pmatrix}$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Sử dụng phương pháp Gauss - Jordan, ta được
+	$$\begin{pmatrix}
+		2&amp;-1&amp;3&amp;-2&amp;4\\4&amp;-2&amp;5&amp;1&amp;7\\2&amp;-1&amp;1&amp;8&amp;2
+	\end{pmatrix}
+	\rightarrow\begin{pmatrix}
+		2&amp;-1&amp;3&amp;-2&amp;4\\0&amp;0&amp;-1&amp;5&amp;-1\\0&amp;0&amp;-2&amp;10&amp;-2
+	\end{pmatrix}
+	\rightarrow\begin{pmatrix}
+		2&amp;-1&amp;3&amp;-2&amp;4\\0&amp;0&amp;-1&amp;5&amp;-1\\0&amp;0&amp;0&amp;0&amp;0
+	\end{pmatrix}$$
+Vậy $\text{rank}A=2$.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 2.5</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Tìm hạng của ma các ma trận sau:
+<div class="multicols">
+<ol class="alpha">
+<li> $\begin{bmatrix}2&amp;1&amp;3\\1&amp;-2&amp;0\\4&amp;5&amp;6\end{bmatrix}$.
+</li><li> $\begin{bmatrix}4&amp;0&amp;-1\\2&amp;3&amp;2\\5&amp;7&amp;2\end{bmatrix}$.
+</li></ol>
+</div>
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$c)$</strong> $\begin{bmatrix}2&amp;-1&amp;3&amp;4&amp;5\\-1&amp;2&amp;6&amp;4&amp;0\\0&amp;6&amp;4&amp;8&amp;9\end{bmatrix}$.
+</li><li class="co-nhan"><strong>$d)$</strong>  $\begin{bmatrix}
+	3&amp;-1&amp;0&amp;4\\0&amp;5&amp;0&amp;-7\\1&amp;4&amp;6&amp;0\\0&amp;0&amp;-2&amp;5
+\end{bmatrix}$.
+</li></ol>
+</div>
+<div class="multicols">
+<ol class="alpha">
+<li class="co-nhan"><strong>$e)$</strong>  $\begin{bmatrix}
+	0&amp;9&amp;-2&amp;-3\\0&amp;-9&amp;0&amp;3\\1&amp;4&amp;5&amp;2\\0&amp;3&amp;-2&amp;-1
+\end{bmatrix}$.
+</li><li class="co-nhan"><strong>$f)$</strong>  $\begin{bmatrix}
+	1&amp;0&amp;1&amp;0&amp;1\\0&amp;1&amp;0&amp;1&amp;0\\2&amp;1&amp;0&amp;2&amp;1\\0&amp;1&amp;0&amp;1&amp;0
+\end{bmatrix}$.
+</li></ol>
+</div>
+<span class="par"></span>
+</li>
+<li class="bt" id="bt-2" value="2">Tìm hạng của ma trận sau theo tham số $m$
+$$\begin{bmatrix}
+	1&amp;1&amp;1&amp;1\\2&amp;3&amp;1&amp;4\\-1&amp;1&amp;0&amp;2\\2&amp;2&amp;3&amp;m
+\end{bmatrix}.\vs$$</li>
+<li class="bt" id="bt-3" value="3">Tìm hạng của ma trận sau theo tham số $m$
+$$\begin{bmatrix}
+	1&amp;&amp;1&amp;1\\2&amp;3&amp;4&amp;1\\3&amp;4&amp;6&amp;6\\4&amp;4&amp;m+4&amp;m+7
+\end{bmatrix}.\vs$$</li>
+<li class="bt" id="bt-4" value="4">Chứng minh rằng phép biến đổi sơ cấp cột không làm thay đổi hạng của ma trận.</li>
+</ol>

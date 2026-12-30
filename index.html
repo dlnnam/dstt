@@ -1,0 +1,14 @@
+---
+layout: home
+title: Đại số tuyến tính
+---
+<section class="hero"><div class="hero-text"><h1>Đại số tuyến tính</h1>
+<p class="lead">Từ ánh xạ, ma trận và hệ phương trình đến không gian vector, trị riêng và dạng toàn phương. Mỗi bài có định nghĩa, chứng minh, ví dụ và bài tập.</p>
+<p><a href="{{ '/bai/1-1/' | relative_url }}">Bắt đầu từ bài 1.1</a></p></div></section>
+<section class="block"><h2>Truy cập nhanh</h2><p class="nhanh">{% for c in site.data.chuong %}<a class="tag" href="#chuong-{{ c.so }}">Chương {{ c.so }}</a> {% endfor %}</p></section>
+{% assign ds = site.bai | sort: "permalink" %}
+{% for c in site.data.chuong %}<section class="block" id="chuong-{{ c.so }}"><h2>Chương {{ c.so }}. {{ c.ten }}</h2><ul class="plain-list">
+{% for b in ds %}{% if b.chuong == c.so %}<li><a href="{{ b.url | relative_url }}">{{ b.chuong }}.{{ b.muc }}. {{ b.title }}</a></li>{% endif %}{% endfor %}</ul></section>{% endfor %}
+<section class="block"><h2>Trợ giảng AI và cách dùng</h2>
+<p>Bấm “Hỏi trợ giảng” ở góc dưới để hỏi về khái niệm, chứng minh hoặc nhờ kiểm tra lời giải. Trong bài học, bạn có thể bôi đen một đoạn rồi bấm “Hỏi đoạn này”. Với bài tập, bấm “Gợi ý” cạnh đề bài: trợ giảng sẽ hướng dẫn từng bước để bạn tự giải.</p>
+<p>Chứng minh được thu gọn sẵn; hãy thử tự chứng minh trước khi mở.</p></section>

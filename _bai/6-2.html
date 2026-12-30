@@ -1,0 +1,232 @@
+---
+layout: "bai"
+title: "Dạng toàn phương"
+chuong: 6
+muc: 2
+ten_chuong: "Dạng song tuyến tính, dạng toàn phương"
+permalink: "/bai/6-2/"
+truoc: "/bai/6-1/"
+sau: ""
+---
+
+<div class="intro">
+<h2>Định nghĩa</h2>
+Ta xét một dạng song tuyến tính đặc biệt sau.
+<div class="env env-definition" id="songtt"><p class="env-head">Định nghĩa 6.2.1</p>
+Cho $V$ là một không gian vector và $\varphi$ là một dạng song tuyến tính đối xứng trên $V$. Ánh xạ $\omega:V\to\R$ xác định bởi
+$$\omega(x)=\varphi(x,x)~\forall x\in V$$
+được gọi là <em><strong>dạng toàn phương</strong></em> trên $V$ ứng với dạng song tuyến tính đối xứng $\varphi$, và $\varphi$ được gọi là <em><strong>dạng cực</strong></em> của $\omega$.
+</div>
+Từ định nghĩa <a href="#songtt">6.2.1</a>, có thể thấy rằng mỗi dạng song tuyến tính đối xứng $\varphi$ chỉ có duy nhất một dạng toàn phương, hơn nữa nếu $\omega$ là một dạng toàn phương của $V$ thì chỉ có duy nhất một dạng cực $\varphi$ xác định bởi:
+$$\varphi(x,y)=\dfrac{1}{2}\left(\omega(x+y)-\omega(x)-\omega(y)\right)$$
+<span class="par"></span>
+Xét dạng song tuyến tính $\varphi$ trong ví dụ <a href="{{ '/bai/6-1/' | relative_url }}#vd3">6.1.3</a>, khi đó dạng toàn phương ứng với $\varphi$ xác đinh bởi
+$$\omega=\varphi(x,x)=2x_1^2+x_1x_2-x_2x_3-3x_3^2$$
+Có thể thấy rằng $\omega$ là một đa thức 3 biến, trong đó bậc của các đơn thức đều là bậc hai, điều đó giúp ta hiểu được phần nào nguồn gốc của tên gọi "toàn phương".
+<span class="par"></span>
+Ngược lại, xét dạng toàn phương
+$$\omega(p(x))=\tp_0^1p^2(x)dx$$
+khi đó ta xác định được dạng cực của $\omega$ là
+$$\varphi(p(x),q(x))=\dfrac{1}{2}\left(\omega(p(x)+q(x))-\omega(p(x))-\omega(q(x))\right)=\tp_0^1p(x)q(x)dx$$
+Vậy $\omega$ chính là dạng toàn phương ứng với dạng song tuyến tính trong ví dụ <a href="{{ '/bai/6-1/' | relative_url }}#vd2">6.1.2</a>
+<h2>Ma trận của dạng toàn phương</h2>
+Xét một dạng song tuyến tính đối xứng $\varphi:V\times V\to\R$, khi đó dễ dàng kiểm tra được ma trận $A$ của $\varphi$ đối với cơ sở $E$ nào đó là một ma trận đối xứng. Xét dạng toàn phương $\omega$ ứng với $\varphi$, khi đó
+$$\omega(x)=\varphi(x,x)=[x]^TA[x]$$
+Như vậy, ma trận $A$ của dạng song tuyến tính $\varphi$ lập tức trở thành ma trận của dạng toàn phương $\omega$.
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 6.2.1</p>
+Xác định ma trận của dạng toàn phương $\omega:\R^3\to\R$ xác định bởi
+$$\omega(x_1,x_2,x_3)=3x_1^2+x_2^2-x_3^2-2x_1x_2+14x_2x_3$$
+đối với cơ sở chính tắc.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta xác định được dạng cực của $\omega$ có dạng
+$$\varphi(x,y)=\dfrac{1}{2}\left(\omega(x+y)-\omega(x)-\omega(y)\right)$$
+Xét cơ sở $E=\{(1,0,0),(0,1,0),(0,0,1)\}$, khi đó 
+$$\begin{aligned}
+	&amp;a_{11}=\varphi(e_1,e_1)=3,a_{12}=\varphi(e_1,e_2)=-1,a_{13}=\varphi(e_1,e_3)=0\\
+	&amp;a_{21}=\varphi(e_2,e_1)=-1,a_{22}=\varphi(e_2,e_2)=1,a_{23}=\varphi(e_2,e_3)=7\\
+	&amp;a_{31}=\varphi(e_3,e_1)=0,a_{32}=\varphi(e_3,e_2)=7,a_{33}=\varphi(e_3,e_3)=1
+\end{aligned}$$
+Ma trận của $\omega$ đối với cơ sở $E$ có dạng
+$A=\begin{bmatrix}
+	3&amp;-1&amp;0\\-1&amp;1&amp;7\\0&amp;7&amp;-1
+\end{bmatrix}.$
+<span class="qed">□</span></details>
+<h2>Dạng chính tắc của một dạng toàn phương</h2>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 6.2.2</p>
+Giả sử $\omega$ là một dạng toàn phương trên không gian vector $n$ chiều $V$. Nếu có một cơ sở nào đó để biểu thức toạ độ của $\omega$ có dạng
+$$\omega(x_1,...,x_n)=\lambda_1x_1^2+\lambda_2x_2^2+...+\lambda_nx_n^2$$
+với $\lambda_i\in\R$ được gọi là <em><strong>dạng chính tắc</strong></em> của dạng toàn phương $\omega$. Đặc biệt nếu $\lambda_i=\{-1;0;1\}$ thì dạng chính tắc của $\omega$ còn được gọi là <em><strong>dạng chuẩn tắc</strong></em>.
+</div>
+Từ định nghĩa, nếu đối với cơ sở $E$, $\omega$ có dạng chính tắc thì ma trận của $\omega$ đối với cơ sở đó có dạng đường chéo
+$$A=\begin{bmatrix}
+	\lambda_1&amp;0&amp;\cdots&amp;0\\0&amp;\lambda_2&amp;\cdots&amp;0\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\0&amp;0&amp;\cdots&amp;\lambda_n
+\end{bmatrix}$$
+Vậy bài toán trở thành tìm một cơ sở để biểu thức toạ độ đối với cơ sở đó có dạng chuẩn tắc.
+<h2>Phương pháp Lagrange</h2>
+Cho $\omega$ là một dạng toàn phương trên $V$, giả sử đối với một cơ sở $E=\{e_1,...,e_n\}$ của $V$, $\omega$ có biểu thức toạ độ dạng
+$$\omega(x_1,...,x_n)=\sum\limits_{i,j=1}^na_{ij}x_ix_j$$
+Với $A$ là ma trận của $\omega$ với cơ sở $E$. 
+<span class="par"></span>
+Giả sử tồn tại $a_{ii}\neq0$, không mất tính tổng quát, giả sử $a_{11}\neq0$, khi đó ta nhóm những hạng tử chứa $x_1$:
+$$\begin{aligned}
+	\omega=a_{11}x_1^2+2\sum\limits_{i=2}^na_{1i}x_1x_i+...+a_{nn}x_n^2
+	&amp;=a_{11}\left(x_1^2+2\sum\limits_{i=2}^n\dfrac{a_{1i}}{a_{11}}x_i\right)+...+a_{nn}x_n^2\\
+	&amp;=a_{11}\left(x_1+\sum\limits_{i=2}^n\dfrac{a_{1i}}{a_{11}}x_i\right)^2+Q_1
+\end{aligned}$$
+trong đó $Q_1$ không chứa $x_1$ nữa.<br>
+Đặt 
+$$y_1=x_1+\sum\limits_{i=2}^n\dfrac{a_{1i}}{a_{11}}x_i,y_i=x_i,i=\overline{2,n}$$
+Khi đó
+$$\omega=a_{11}y_1^2+Q_1,$$
+trong đó $Q_1$ không chứa $y_1$ và là dạng toàn phương với các biến $y_i,i=\overline{2,n}$. Tiếp tục quá trình trên với $Q_1$ cho đến khi thu được biểu thức không chứa các số hạng chéo nữa.
+<span class="par"></span>
+Ngược lại, nếu $a_{ii}=0$ với mọi $i=\overline{1,n}$, khi đó tồn tại ít nhất một số hạng $2a_{ij}x_ix_j$ với $a_{ij}\neq0$. Đặt
+$$x_i=y_i+y_j,x_j=y_i-y_j,x_k=y_k,k\neq i,j$$
+khi đó ta được $2a_{ij}x_ix_j=2a_{ij}(y_i^2-y_j^2)$, dạng toàn phương được đưa về dạng chứa các hạng tử bình phương. Ta tiếp tục làm lại quá trình trên.
+<div class="env env-example" id="vidu-2"><p class="env-head">Ví dụ 6.2.2</p>
+Đưa dạng toàn phương $\omega:\R^3\to\R$ xác định bởi
+	$$\omega(x_1,x_2,x_3)=3x_1^2+x_2^2-x_3^2-2x_1x_2+14x_2x_3$$
+về dạng chính tắc.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta có
+$$\begin{aligned}
+	\omega(x_1,x_2,x_3)&amp;=3x_1^2+x_2^2-x_3^2-2x_1x_2+14x_2x_3\\
+	&amp;=3\left(x_1^2-\dfrac{2}{3}x_1x_2\right)+x_2^2-x_3^2+14x_2x_3\\
+	&amp;=3\left(x_1-\dfrac{1}{3}x_2\right)^2+\dfrac{2}{3}x_2^2-x_3^2+14x_2x_3
+\end{aligned}$$
+Đặt $y_1=x_1-\dfrac{1}{3}x_2,y_2=x_2,y_3=x_3$, khi đó
+$$\begin{aligned}
+	\omega(y_1,y_2,y_3)&amp;=3y_1^2+\dfrac{2}{3}y_2^2-y_3^2+14y_2y_3\\
+	&amp;=3y_1^2+\dfrac{2}{3}\left(y_2^2+2\dfrac{21}{2}y_2y_3\right)-y_3^2
+	=3y_1^2+\dfrac{2}{3}\left(y_2+\dfrac{21}{2}y_3\right)^2-\dfrac{149}{2}y_3^2
+\end{aligned}$$
+Đặt $z_1=y_1,z_2=y_2+\dfrac{21}{2}y_3,z_3=y_3$, khi đó
+$$\omega(z_1,z_2,z_3)=3z_1^2+\dfrac{2}{3}z_2^2-\dfrac{149}{2}z_3^2$$
+Vậy với phép đặt như trên thì
+$$\begin{aligned}
+	&amp;z_1=y_1=x_1-\dfrac{1}{3}x_2\\
+	&amp;z_2=y_2+\dfrac{21}{2}y_3=x_2+\dfrac{21}{2}x_3\\
+	&amp;z_3=y_3=x_3
+\end{aligned}\quad\text{hay}\quad\begin{aligned}
+	&amp;x_1=z_1+\dfrac{1}{3}z_2-\dfrac{1}{7}z_3\\
+	&amp;x_2=z_2-\dfrac{21}{2}z_3\\
+	&amp;x_3=z_3
+\end{aligned}$$
+thì dạng toàn phương $\omega$ đưa về dạng chính tắc
+$$\omega(z_1,z_2,z_3)=3z_1^2+\dfrac{2}{3}z_2^2-\dfrac{149}{2}z_3^2$$
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 6.2.3</p>
+Đưa dạng toàn phương $\omega:\R^3\to\R$ xác định bởi
+$$\omega(x_1,x_2,x_3)=4x_1x_2+6x_1x_3+10x_2x_3$$
+về dạng chính tắc.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Đặt $x_1=y_1+y_2,x_2=y_1-y_2,x_3=y_3$, khi đó dạng toàn phương trở thành
+$$\begin{aligned}
+	\omega(y_1,y_2,y_3)&amp;=4(y_1+y_2)(y_1+y_2)+6(y_1+y_2)y_3+10(y_1-y_2)y_3\\
+	&amp;=4y_1^2-4y_2^2+16y_1y_3-4y_2y_3\\
+	&amp;=4(y_1^2+4y_1y_3)-4y_2^2-4y_2y_3\\
+	&amp;=4(y_1+2y_3)^2-4y_2^2-4y_2y_3-16y_3^2
+\end{aligned}$$
+Đặt $z_1=y_2+2y_3,z_2=y_2,z_3=y_3$, khi đó
+$$\begin{aligned}
+	\omega(z_1,z_2,z_3)=4z_1^2-4(z_2^2+z_2z_3)-16z_3^2
+	=4z_1^2-4\left(z_2+\dfrac{1}{2}z_3\right)^2-15z_3^2
+\end{aligned}$$
+Đặt $t_1=z_1,t_2=z_2+\dfrac{1}{2}z_3,t_3=z_3$, ta đưa dạng toàn phương về dạng chính tắc
+$$\omega(t_1,t_2,t_3)=4t_1^2-4t_2^2-15t_3^2$$
+Vậy với phép đặt như trên thì
+$$\begin{aligned}
+	&amp;t_1=z_1=y_2+2y_3=\dfrac{1}{2}x_1+\dfrac{1}{2}x_2+2x_3\\
+	&amp;t_2=z_2+\dfrac{1}{2}z_3=y_2+\dfrac{1}{2}y_3=\dfrac{1}{2}x_1-\dfrac{1}{2}x_2+\dfrac{1}{2}x_3\\
+	&amp;t_3=z_3=y_3=x_3
+\end{aligned}\quad\text{hay}\quad\begin{aligned}
+	&amp;x_1=t_1+t_2-\dfrac{5}{2}t_3\\
+	&amp;x_2=t_1-t_2-\dfrac{3}{2}t_3\\
+	&amp;x_3=t_3
+\end{aligned}$$
+thì dạng toàn phương $\omega$ đưa về dạng chính tắc
+$$\omega(t_1,t_2,t_3)=4t_1^2-4t_2^2-15t_3^2$$
+<span class="qed">□</span></details>
+<span class="par"></span>
+Dễ thấy với mỗi phép đặt, mỗi dạng toàn phương ta có thể thu được các dạng chính tắc khác nhau và mọi dạng toàn phương đều có thể đưa về dạng chính tắc. Tuy nhiên, các hệ số trong dạng chính tắc đều tuân theo quy luật sau đây:
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 6.2.1 (Luật quán tính)</p>
+	Số các hệ số dương, hệ số âm, hệ số bằng không trong dạng chính tắc của một dạng toàn phương trên một không gian vector không phụ thuộc vào cơ sở của không gian đó.
+</div>
+Số các hệ số âm, hệ số dương và hệ số bằng không trong dạng chính tắc của một dạng toàn phương $\omega$ được gọi là <em><strong>chỉ số quán tính</strong></em> của $\omega$.
+<h2>Phân loại dạng toàn phương</h2>
+Giả sử $\omega$ là một dạng toàn phương trên $V$, khi đó dễ dàng có được $\omega(\theta)=0$, tuy nhiên điêu ngược lại chưa hẳn đúng. Do đó ta có khái niệm sau:
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 6.2.3</p>
+Dạng toàn phương $\omega$ trên $V$ được gọi là <em><strong>xác định</strong></em> nếu $\omega(x)=0$ kéo theo $x=\theta$.
+</div>
+Giả sử $\omega$ là dạng toàn phương xác định trên $V$ ứng với dạng cực $\varphi$, xét hai vector $x,y\neq\theta$, khi đó $\omega(x)\neq0,\omega(y)\neq0$.
+<span class="par"></span>
+Ta xét hai khả năng giữa $x$ và $y$ sau
+<ul class="tu-nhan">
+<li class="co-nhan"><strong>Trường hợp 1:</strong>  Tồn tại $t\in\R$ sao cho $x=ty$, khi đó
+	$$\omega(x)=\omega(ty)=t^2\omega(y)$$
+	Vì $t^2&gt;0$ nên $\omega(x)\omega(y)&gt;0$.
+</li><li class="co-nhan"><strong>Trường hợp 2:</strong>  Không tồn tại $t\in\R$ sao cho $x=ty$, tức $x-ty=\theta$, khi đó
+	$$\omega(x-ty)=\varphi(x-ty,x-ty)=t^2\omega(y)-2\varphi(x,y)+\omega(x)=0$$
+	Dễ thấy phương trình trên là phương trình bậc hai ẩn $t$ và vô nghiệm, do đó
+	$$\varphi^2(x,y)-\omega(x)\omega(y)&lt;0
+	\Leftrightarrow\omega(x)\omega(y)&gt;\varphi^2(x,y)&gt;0$$
+	Do đó $\omega(x)\omega(y)&gt;0$.
+</li></ul>
+Từ đó ta có định lý sau:
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 6.2.2</p>
+	Nếu $\omega$ là dạng toàn phương xác định thì $\omega(x)$ cùng dấu với mọi $x\neq\theta$, tức là $\omega(x)\omega(y)&gt;0$ với mọi $x,y\neq\theta$.
+</div>
+Từ định lý trên, nếu $\omega$ là một dạng toàn phương xác định, khi đó chỉ xảy ra hai khả năng $\omega(x)&gt;0$ hoặc $\omega(x)&lt;0$ với mọi $x\neq\theta$. Do đó ta có khải niệm sau:
+<div class="env env-definition" id="dn-4"><p class="env-head">Định nghĩa 6.2.4</p>
+Cho $\omega$ là một dạng toàn phương xác định trên $V$. Khi đó
+<ol class="">
+	<li> $\omega$ được gọi là <em><strong>xác định dương</strong></em> nếu $\omega(x)&gt;0$ với mọi $x\neq\theta$.
+	</li><li> $\omega$ được gọi là <em><strong>xác định âm</strong></em> nếu $\omega(x)&lt;0$ với mọi $x\neq\theta$.
+</li></ol>
+</div>
+Định lý sau đây giúp ta xác định điều kiện để một dạng toàn phương là xác định dương hay không.
+<div class="env env-theorem" id="dl-3"><p class="env-head">Định lý 6.2.3</p>
+Dạng toàn phương $\omega$ xác định dương khi và chỉ khi tất cả hệ số trong dạng chính tắc của nó đều dương.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Điều kiện đủ của định lý là hiển nhiên, ta sẽ chứng minh điều kiện đủ của định lý.
+Giả sử $\omega$ có một dạng chính tắc dạng
+$$\omega(x_1,x_2,...,x_n)=\lambda_1x_1^2+\lambda_2x_2^2+...+\lambda_nx_n^2$$
+Ngược lại, giả sử tồn tại $1\leq k&lt;n$ giá trị $\lambda_i&lt;0$, không mất tính tổng quát, ta xem là $\lambda_1,...,\lambda_k$, khi đó dạng chính tắc được viết lại dạng
+$$\omega(x)=0\Leftrightarrow
+\lambda_{k+1}x_{k+1}^2+...+\lambda_nx_n^2+\lambda_1x_1^2+\lambda_2x_2^2+...+\lambda_{k}x_k^2=0$$ 
+Dễ dàng xác định được $x=\left(x_1,0,...,0,\sqrt{\dfrac{-\lambda_1}{\lambda_{k+1}}}x_1,0,...,0\right)\neq\theta$ và $\omega(x)=0$, điều này mâu thuẫn giả thiết.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Nếu một dạng toàn phương chưa đưa được về dạng chính tắc, khi đó ta có thể dùng tiêu chuẩn sau để xác định 
+<div class="env env-theorem" id="dl-4"><p class="env-head">Định lý 6.2.4 (Tiêu chuẩn Sylvester)</p>
+Dạng toàn phương 
+$\omega(x_1,...,x_n)=\sum\limits_{i,j=1}^na_{ij}x_ix_j$
+xác định dương khi và chỉ khi các định thức con chính (định thức con tạo thành từ $k$ dòng, $k$ cột đầu tiên) đều dương.
+</div>
+</div>
+<h2 id="bai-tap">Bài tập 6.2</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Tìm dạng chính tắc của các dạng toàn phương $\omega(x_1,x_2,x_3)$ sau:
+<ol class="alpha">
+<li> $x_1^2+x_2^2+2x_3^2+4x_1x_2+4x_1x_3+x_2x_3$.
+</li><li> $x_1^2-x_2^2-x_3^2+4x_1x_2-2x_1x_3+3x_2x_3$.
+</li><li> $x_1^2-5x_2^2+4x_3+4x_1x_2-2x_1x_3$.
+</li><li>$-2x_1^2-3x_2^2+x_3^2+2x_1x_2-4x_1x_3$.
+</li><li> $x_1x_2+x_1x_3+x_2x_3$.
+</li><li> $x_1x_2+x_1x_3-4x_2x_3$.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Xem trong các dạng toàn phương sau đâu là dạng xác định dương, đâu là dạng xác định âm:
+<ol class="alpha">
+<li> $x_1^2+3x_2^2+x_3^2+4x_1x_2$.
+</li><li> $x_1^2-x_2^2+5x_3^2-6x_1x_2-2x_2x_3$.
+</li><li> $2x_1^2+x_2^2+3x_3^2+x_1x_2-8x_1x_3+x_2x_3$.
+</li><li>$3x_1^2+2x_2^2+5x_3^2-4x_1x_2+2x_1x_3$.
+</li></ol></li>
+<li class="bt" id="bt-3" value="3">Với $m$ là tham số, xác định $m$ để 
+$$\omega=x_1^2+mx_2^2+2x_1x_2$$
+là xác định dương.</li>
+</ol>

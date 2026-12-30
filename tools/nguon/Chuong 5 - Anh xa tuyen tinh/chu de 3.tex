@@ -1,0 +1,162 @@
+\section{Ma trận của ánh xạ tuyến tính}
+\bddoan
+\tl Xét giả sử $A\in M_{m\times n}(K)$ gồm các ma trận cỡ $m\times n$. Xét vector $x\in K^m$ được viết dưới dạng ma trận cột. Khi đó xét ánh xạ
+$$\begin{aligned}
+	f:K^n&\to K^m\\x&\mapsto f(x)=Ax
+\end{aligned}$$
+Với phép nhân xác định là phép nhân ma trận. Khi đó dễ dàng xác định được $f$ là một ánh xạ tuyến tính. Vậy mỗi ma trận $A$ cỡ $m\times n$ đều tạo được một ánh xạ tuyến tính từ $K^n$ đến $K^m$. Vấn đề đặt ra nếu ta có một ánh xạ tuyến tính $f:V\to W$ với $\dim V=n,\dim W=m$, liệu rằng ta có tìm được một ma trận $A$ biểu thị cho ánh xạ $f$ được không?
+\subsection{Ma trận của ánh xạ tuyến tính}
+Cho $V,W$ là các $K-$không gian vector có $\dim V=n,\dim W=m$. Giả sử $E={e_1,...,e_n}$ là một cơ sở của $V$ và $E'={e'_1,...,e'_m}$ là một cơ sở của $W$. Theo định lý \ref{xdaxtt}, khi đó một ánh xạ tuyến tính $f:V\to W$ hoàn toàn được xác định nhờ hệ vector $\{f(e_1),...,f(e_n)\}$ trong $W$. Giả sử hệ vector $\{f(e_1),...,f(e_n)\}$ được biểu diễn theo cơ sở $E'$ có dạng
+$$\begin{aligned}
+	&f(e_1)=a_{11}e'_1+a_{21}e'_2+...+a_{m1}e'_m\\
+	&\cdots\cdots\cdots\\
+	&f(e_n)=a_{1n}e'_1+a_{2n}e'_2+...+a_{mn}e'_m\\
+\end{aligned}$$
+Chú ý rằng các hệ số $a_{ij},i=\overline{1,m},j=\overline{1,n}$ hoàn toàn xác định $f$.
+\begin{dn}
+Ma trận toạ độ cột của hệ vector $\{f(e_1),...,f(e_n)\}$
+$$A=\begin{bmatrix}
+	a_{11}&a_{12}&\cdots&a_{1n}\\
+	\cdots&\cdots&\cdots&\cdots\\
+	a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{bmatrix}$$
+được gọi là \textit{\textbf{ma trận của ánh xạ tuyến tính $f$}} đối với cặp cơ sở $E$ và $E'$.
+\end{dn}
+Từ định nghĩa, có thể thấy rằng ma trận của ánh xạ tuyến tính $f$ là khác nhau đối với các cặp cơ sở $(E,E')$ khác nhau, do đó ta luôn muốn đưa $A$ về dạng ma trận đơn giản nhất, tức ma trận có nhiều phần tử là số $0$ nhất có thể (thường là ma trận đường chéo).
+\begin{vidu}
+Tìm ma trận của ánh xạ tuyến tính $f:\R^2\to\R^2$ đối với cơ sở chính tắc xác định bởi
+$$f(x,y)=(x+2y,x-y)$$
+\end{vidu}
+\begin{proof}
+Xét cơ sở chính tắc $E=\{e_1=(1,0),e_2=(0,1)\}$, khi đó ta có
+$$\begin{aligned}
+	&f(e_1)=f(1,0)=(1,1)=e_1+e_2\\
+	&f(e_2)=f(0,1)=(2,-1)=2e_1-e_2
+\end{aligned}$$
+Vậy ma trận của ánh xạ tuyến tính $f$ đối với cơ sở chính tắc là:
+$A=\begin{bmatrix}1&2\\1&-1\end{bmatrix}.$
+\end{proof}
+\begin{vidu}
+Xét ánh xạ tuyến tính $f:\R^3\to\R^2$ xác định bởi\vs
+$$f(x_1,x_2,x_3)=(2x_1,x_2-x_3)\vs$$
+Tìm ma trận của ánh xạ $f$ đối với cặp cơ sở $E,E'$ trong đó
+$$\begin{aligned}
+	&E=\{e_1=(1,0,1),e_2=(1,2,-1),e_3=(0,0,1)\}\\
+	&E'=\{e'_1=(1,0),e'_2=(0,2)\}
+\end{aligned}$$
+\end{vidu}
+\begin{proof}
+Xét cặp cơ sở $E,E'$, khi đó ta có
+$$\begin{aligned}
+	&f(e_1)=f(1,0,1)=(2,-1)=2e_1-\dfrac{1}{2}e_2\\
+	&f(e_2)=f(1,2,-1)=(2,3)=2e_1+\dfrac{3}{2}e_2\\
+	&f(e_3)=f(0,0,1)=(0,-1)=0e_1-\dfrac{1}{2}e_2
+\end{aligned}$$
+Vậy ma trận của ánh xạ tuyến tính $f$ đối với cặp cơ sở $E,E'$ là:
+$$A=\begin{bmatrix}2&2&0\\-\dfrac{1}{2}&\dfrac{3}{2}&-\dfrac{1}{2}\end{bmatrix}\vs$$
+\end{proof}
+\subsection{Biểu diễn ánh xạ tuyến tính qua ma trận}
+Bây giờ ta sẽ đi xây dựng bài toán chuyển một ánh xạ tuyến tính $f:V\to W$ về dạng ma trận như vấn đề nêu ra ở đầu mục.
+
+Cho ánh xạ tuyến tính $f:V\to W$, biết $E=\{e_1,...,e_n\}$ và $E'=\{e'_1,...,e'_m\}$ lần lượt là cơ sở của $V$ và $W$, khi đó ta xác định được ma trận của ánh xạ $f$ bởi cặp cơ sở $E,E'$ là $A=(a_{ij})_{m\times n}$.
+
+Cho $x\in V$, khi đó ta có sự biểu thị tuyến tính
+$$x=x_1e_1+x_2e_2+...+x_ne_n\vs$$
+Khi đó
+$$\begin{aligned}
+	&f(x)=f(x_1e_1+x_2e_2+...+x_ne_n)\\
+	\Leftrightarrow~&y_1e'_1+...+y_me'_m=x_1f(e_1)+...+x_nf(e_n)\\
+	\Leftrightarrow~&y_1e'_1+...+y_me'_m=x_1(a_{11}e'_1+...+a_{m1}e'_m)+...+x_n(a_{1n}e'_1+...+a_{mn}e'_m)\\
+	\Leftrightarrow~&y_1e'_1+...+y_me'_m=(x_1a_{11}+...+x_na_{1n})e'_1+...+(x_1a_{m1}+...+x_na_{mn})e'_n
+\end{aligned}$$
+Biểu thị dưới dạng ma trận ta được
+$$\begin{bmatrix}y_1\\\cdots\\y_m\end{bmatrix}
+=\begin{bmatrix}
+	a_{11}&\cdots&a_{1n}\\
+	\cdot&\cdots&\cdots\\
+	a_{m1}&\cdots&a_{mn}
+\end{bmatrix}\begin{bmatrix}x_1\\\cdots\\x_n\end{bmatrix}$$
+Vậy $$\begin{bmatrix}f(x)\end{bmatrix}=A\left[x\right],$$
+trong đó $\begin{bmatrix}f(x)\end{bmatrix}$ là vector cột của $f(x)$, $\left[x\right]$ là vector cột của $x$ đối với cặp cơ sở $E',E$.
+\begin{dn}
+Biểu thức
+$$\begin{bmatrix}f(x)\end{bmatrix}=A\left[x\right]$$
+xác định trên được gọi là \textit{\textbf{biểu thức toạ độ}} của ánh xạ tuyến tính $f$ đối với cặp cơ sở $E,E'$.
+\end{dn}
+Biểu đồ giao hoán sau giúp ta hiểu được hình ảnh của biểu thức toạ độ cung cấp cho ta một cách hiệu quả để xác định ánh xạ tuyến tính
+\begin{center}
+\begin{tikzcd}
+	x \arrow[dd, "\text{toạ độ}"'] \arrow[ddrrr, phantom] \arrow[rrr, "f"] &  & & f(x) \\
+	&  & & \\
+	\left[x\right]_E \arrow[rrr, "Ax"] &  & &  \begin{bmatrix}f(x)\end{bmatrix}_{E'}\arrow[uu, "\text{toạ độ}"]
+\end{tikzcd}
+\end{center}
+\begin{vidu}
+Xét ánh xạ tuyến tính $f:\R^3\to\R^3$ xác định bởi
+$$f(x_1,x_2,x_3)=(x_1-x_2,x_2-x_3,x_1-x_3)$$
+Xác định $f(2,2,1)$ bằng cách dùng ma trận $f$ đối với cơ sở chính tắc.
+\end{vidu}
+\begin{proof}
+Xét cơ sở chính tắc $E=\{e_1=(1,0,0),e_2=(0,1,0),e_3=(0,0,1)\}$, khi đó
+$$\begin{aligned}
+	&f(e_1)=f(1,0,0)=(1,0,1)=e_1+e_3\\
+	&f(e_2)=f(0,1,0)=(-1,1,0)=-e_1+e_2\\
+	&f(e_3)=f(0,0,1)=(0,-1,-1)=-e_2-e_3
+\end{aligned}$$
+Vậy ma trận của ánh xạ $f$ với cơ sở $E$ là $A=\begin{bmatrix}
+	1&-1&0\\
+	0&1&-1\\
+	1&0&-1
+\end{bmatrix}$\\[5pt]
+Xét vector $x=(2,0,0)=2e_1+2e_2+1e_3$, do đó ảnh của $x$ là
+$$\begin{bmatrix}y_1\\y_2\\y_3\end{bmatrix}=\begin{bmatrix}
+1&-1&0\\0&1&-1\\1&0&-1\end{bmatrix}\begin{bmatrix}2\\2\\1\end{bmatrix}
+=\begin{bmatrix}0\\1\\1\end{bmatrix}.$$
+\end{proof}
+\hetdoan
+\btap
+\cau{Cho ánh xạ tuyến tính $f:\R^4\to \R^3$ xác định bởi
+$$f(x_1,x_2,x_3,x_4)=(2x_1,3x_2,x_3+x_4)$$
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Xác định ma trận của $f$ đối với cặp cơ sở chính tắc.
+\item Xác định ma trận của $f$ đối vớicơ sở $E,E'$ trong đó $E=\{(1,2,1,1),(2,3,1,0),(3,1,1,-2)$, $(4,2,-1,-6)\}$ và $E'$ là cơ sở chính tắc.
+\item Xác định ma trận của $f$ đối vớicơ sở $E,E'$ trong đó $E$ là cơ sở chính tắc và $E'=\{(1,2,0),(0,1,1),(0,0,2)\}$.
+\end{enumerate}}
+\cau{Tìm ma trận đối với cặp cơ sở chính tắc của ánh xạ tuyến tính $f:\R_2[x]\to\R_1[x]$ xác định bởi
+$$f(ax^2+bx+c)=-(2b+3a)x+(b+c)$$}
+\cau{Cho $A=\begin{bmatrix}1&3\\-2&5\end{bmatrix}$ là ma trận của ánh xạ tuyến tính $f:\R^2\to\R^2$ xác định bởi cơ sở $E=\{e_1=(1,3),e_2=(-1,4)\}$.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Tìm $f(e_1),f(e_2)$.
+\item Tìm $f(1,1)$.
+\end{enumerate}}
+\cau{Cho ma trận $A=\begin{bmatrix}
+		1&3&-1\\2&0&5\\6&-2&4
+\end{bmatrix}$ là ma trận của ánh xạ tuyến tính $f:\R_2[x]\to\R_2[x]$ đối với cơ sở $E=\{e_1=3x+3x_2,e_2=2x^2+3x-1$,$e_3=2x_2+7x+3\}$.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+	\item Tìm $f(e_1),f(e_2),f(e_3)$.
+	\item Tìm $f(x^2+x+1)$.
+\end{enumerate}}
+\cau{Cho $\R$ không gian vector $\R_2[x]$ và $f:\R_2[x]\to\R_2[x]$ là ánh xạ tuyến tính có ma trận 
+$$A=\begin{bmatrix}
+	1&-3&3\\3&-5&3\\6&-6&4
+\end{bmatrix}$$ đối với cơ sở $S=\{e_1=1,e_2=x-2,e_3=(x-2)^2\}$.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Tìm $f(e_1),f(e_2),f(e_3)$.
+\item Tìm $f(2x^2+3x-5)$.
+\item Tìm $\text{Im}f,\text{Ker}f$. 
+\item Chứng minh $f$ là một đẳng cấu.
+\end{enumerate}}
+\cau{Xét $\R$ không gian vector $\R_n[x]$. Xét ánh xạ
+$$\begin{aligned}
+	f:\R_n[x]&\to\R_n[x]\\p(x)&\mapsto D(p(x)),
+\end{aligned}$$
+trong đó $D(p(x))$ là phép lấy đạo hàm.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Chứng minh $f$ là một ánh xạ tuyến tính.
+\item Tìm ma trận của $f$ đối với cơ sở chính tắc.
+\end{enumerate}}
+\cau{Cho $f:V\to W$ và $g:W\to U$ là hai ánh xạ tuyến tính. Giả sử $E_1,E_2,E_3$ lần lượt là các cơ sở của $V,W,U$. Nếu $A$ là ma trận của $g$ theo cặp cơ sở $E_2,E_3$ và $B$ là ma trận của $f$ theo cặp cơ sở $E_1,E_2$. Chứng minh ma trận của $gf$ theo cơ sở $E_1,E_3$ là $AB$.}
+\cau{Cho $f:V\to W$ là một ánh xạ tuyến tính. Cho $E_1,E_2$ là hai cơ sở của $V$ và $E'_1,E'_2$ là những cơ sở của $W$. Gọi $A$ là ma trận của $f$ theo cặp cơ sở $E_1,E'_1$ và $B$ là ma trận của $f$ theo cặp cơ sở $E_2,E'_2$. Chứng minh rằng
+$$B=P_2^{-1}AP_1,$$
+trong đó $P_1$ là ma trận đổi toạ độ từ $E_1$ sang $E_2$, $P_2$ là ma trận đổi toạ độ từ $E'_1$ sang $E'_2$.}
+\hetbt

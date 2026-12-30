@@ -1,0 +1,41 @@
+\section{Hệ phương trình tuyến tính thuần nhất}
+\bddoan
+%Trong mục này, chúng ta tìm hiểu về tập nghiệm của hệ phương trình tuyến tính thuần nhất \eqref{hepttttn} và mối liên hệ giữa hệ \eqref{hepttt} và \eqref{hepttttn}.\vs
+\subsection{Nghiệm của hệ phương trình tuyến tính thuần nhất}
+Xét hệ phương trình tuyến tính thuần nhất \eqref{hepttttn} có ma trận hệ số $A$ và mà trận bổ sung $\overline{A}$. Dễ dàng thấy rằng $\text{rank}A=\text{rank}\overline{A}$, do đó hệ \eqref{hepttttn} luôn có nghiệm và nhận $(0,0,...,0)$ làm nghiệm. Nghiệm này được gọi là \textit{\textbf{nghiệm tầm thường}}.\vspace*{-.1cm}
+\begin{enumerate}
+	\item Nếu $\text{rank}A=n$, khi đó hệ \eqref{hepttttn} luôn tương đương với một hệ Cramer với $n$ nghiệm, do đó hệ chỉ có duy nhất nghiệm tầm thường.\vspace*{-.1cm}
+	\item Nếu $\text{rank}A=r<n$, khi đó hệ \eqref{hepttttn} có vô số nghiệm phụ thuộc vào $n-r$ tham số, hay nói cách khác hệ có nghiệm không tâm thường.\vspace*{-.1cm}
+\end{enumerate}
+\begin{vidu}
+Giải hệ phương trình tuyến tính thuần nhất
+	$\he{x_1+2x_2+3x_3+5x_4=0\\[-3pt]2x_1+3x_2+4x_3+6x_4=0\\[-3pt]3x_1+4x_2+5x_3+7x_4=0\\[-3pt]x_1-2x_3+3x_3-4x_4=0}$.
+\end{vidu}
+\begin{proof}
+Xét ma trận hệ số
+$$A=\begin{bmatrix}
+	1&2&3&5\\2&3&4&6\\3&4&5&7\\1&-2&3&-4
+\end{bmatrix}\rightarrow\begin{bmatrix}
+	1&2&3&5\\0&1&2&4\\0&0&6&1\\0&0&0&0
+\end{bmatrix}$$
+Nhận thấy $\text{rank}A=3$, do đó hệ phương trình có vô số nghiệm phụ thuộc theo $1$ tham số. Đặt $x_3=\alpha$, khi đó hệ phương trình đã cho tương đương với hệ
+$$\he{x_1+2x_2+3\alpha+5x_5=0\\x_2+2\alpha+x_4=0\\6\alpha+x_4=0}\Leftrightarrow\he{x_1=-19\alpha\\x_2=4\alpha\\x_4=-6\alpha}$$
+Vậy tập nghiệm của hệ phương trình có dạng
+$S=\left\{(-19\alpha,4\alpha,\alpha,-6\alpha)~|~\alpha\in\R\right\}.$
+\end{proof}
+\subsection{Liên hệ giữa hệ phương trình tuyến tính tổng quát và thuần nhất}
+Xét hệ phương trình tổng quát \eqref{hepttt} 
+$$\sum\limits_{j=1}^na_{ij}x_i=b_i,~i=\overline{1,m}$$
+và hệ phương trình tuyến tính thuần nhất \eqref{hepttttn} liên kết với \eqref{hepttt}:
+$$\sum\limits_{j=1}^na_{ij}x_i=0,~i=\overline{1,m}$$
+Giả sử rằng hệ \eqref{hepttt} có một nghiệm là $\lambda=(\lambda_1,..,\lambda_n)$ và hệ \eqref{hepttttn} có một nghiệm là $u=(u_1,...,u_n)$, khi đó ta có:
+\begin{enumerate}
+	\item $\lambda+u=(\lambda_1+u_1,...,\lambda_n+u_n)$ cũng là một nghiệm của hệ phương trình tổng quát \eqref{hepttt}.
+	\item Nếu hệ \eqref{hepttt} có một nghiệm là $\mu=(\mu_1,...,\mu_n)$ thì $\mu-\lambda=(\mu_1-\lambda_1,...,\mu_n-\lambda_n)$ cũng là một nghiệm của hệ phương trình tuyến tính \eqref{hepttttn}.
+	\item Nếu đặt $N$ là tập nghiệm của hệ phương trình tuyến tính thuần nhất \eqref{hepttttn} thì tập
+	$$\lambda+N=\left\{\lambda+u~|~u\in N\right\}$$
+	là tập nghiệm của hệ phương trình \eqref{hepttt}.
+\end{enumerate}
+
+Từ đó có thể thấy rằng để giải một hệ phương trình tuyến tính thuần nhất \eqref{hepttt}, ta chỉ cần tìm một nghiệm của hệ \eqref{hepttt} và tập nghiệm của hệ phương trình tuyến tính thuần nhất liên kết. Hay nói cách khác, có một tương ứng $1-1$ giữa tập nghiệm của hệ \eqref{hepttt} và hệ phương trình tuyến tính liên kêt \eqref{hepttttn}.
+\hetdoan

@@ -1,0 +1,134 @@
+---
+layout: "bai"
+title: "Hệ phương trình tuyến tính"
+chuong: 3
+muc: 1
+ten_chuong: "Hệ phương trình tuyến tính"
+permalink: "/bai/3-1/"
+truoc: "/bai/2-5/"
+sau: "/bai/3-2/"
+---
+
+<span class="par"></span>
+<div class="intro">
+<span class="tl"></span>Giải một hệ phương trình tuyến tính và nghiên cứu đến tập nghiệm của hệ là trung tâm của đại số tuyến tính, bài toán tìm nghiệm của một hệ phương trình tuyến tính được ứng dụng rộng lớn trong các lĩnh vực như kinh tế, vật lý,... Trong chương này, chúng ta sẽ tìm hiểu một số vấn đề trọng tâm của hệ phương trình tuyến tính như tập nghiệm của hệ phương trình, một số thuật toán giải hệ phương trình tuyến tính, phương trình Cramer và định lý Kronecker - Capeli.
+<h2>Định nghĩa</h2>
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 3.1.1</p>
+Cho hai số nguyên dương $m$ và $n$. <em> Hệ phương trình tuyến tính</em> trên $K$ là một hệ gồm $m$ phương trình bậc nhất $n$ ẩn
+&lt;span id="hepttt"&gt;&lt;/span&gt;$$\he{a_{11}x_1+a_{12}x_2+...+a_{1n}x_n=b_1\\a_{21}x_1+a_{22}x_2+...+a_{2n}x_n=b_2\\\cdots\cdots\\a_{m1}x_1+a_{m2}x_2+...+a_{mn}x_n=b_m}\tag{3.1}$$
+</div>
+Trong phương trình <a href="#hepttt">(3.1)</a>, các giá trị $x_1,x_2,...,x_n\in K$ là các <em><strong>ẩn</strong></em>; các giá trị $a_{ij}$, $i=\overline{1,m},j=\overline{1,n}$ được gọi là <em><strong>hệ số</strong></em> của phương trình; $b_i,i=\overline{1,m}$ được gọi là <em><strong>hệ số tự do</strong></em> của phương trình.
+<span class="par"></span>
+Ta xét một hệ phương trình tuyến tính đặc biệt với hệ số tự do bằng $0$.
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 3.1.2</p>
+<em><strong>Hệ phương trình tuyến tính thuần nhất</strong></em> là hệ phương trình tuyến tính có dạng
+&lt;span id="hepttttn"&gt;&lt;/span&gt;$$\he{a_{11}x_1+a_{12}x_2+...+a_{1n}x_n=0\\a_{21}x_1+a_{22}x_2+...+a_{2n}x_n=0\\\cdots\cdots\\a_{m1}x_1+a_{m2}x_2+...+a_{mn}x_n=0}\tag{3.2}$$
+</div>
+Ta còn gọi hệ phương trình <a href="#hepttttn">(3.2)</a> là <em><strong>hệ phương trình liên kết</strong></em> với <a href="#hepttt">(3.1)</a>.
+<span class="par"></span>
+Nghiệm của hệ phương trình <a href="#hepttt">(3.1)</a> là một bộ gồm $n$ giá trị $(\alpha_1,\alpha_2,...,\alpha_n)\in K^n$ sao cho khi thay $x_1=\alpha_1,x_2=\alpha_2,...,x_n=\alpha_n$ thì đẳng thức đúng. Dễ thấy hệ phương trình <a href="#hepttttn">(3.2)</a> có một nghiệm là $(0,0,...,0)$.
+<span class="par"></span>
+Bài toán giải hệ phương trình <a href="#hepttt">(3.1)</a> chính là việc đi tìm tất cả các nghiệm của hệ. Khi đó tập tất cả các nghiệm của hệ <a href="#hepttt">(3.1)</a> được gọi là <em><strong>tập nghiệm</strong></em> của hệ <a href="#hepttt">(3.1)</a>. Hệ phương trình tuyến tính có thể có nghiệm duy nhất, có vô số nghiệm hoặc vô nghiệm.
+<span class="par"></span>
+<h2>Biểu diễn hệ phương trình bằng ma trận</h2>
+Xét hệ <a href="#hepttt">(3.1)</a>, đặt
+$A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	a_{m1}&amp;a_{12}&amp;\cdots&amp;a_{mn}
+\end{pmatrix},~x=\begin{bmatrix}
+x_1\\\cdots\\x_n
+\end{bmatrix}~\text{và}~b=\begin{bmatrix}
+b_1\\\cdots\\b_n
+\end{bmatrix},$
+khi đó hệ <a href="#hepttt">(3.1)</a> có thể viết lại dưới dạng
+&lt;span id="bdhept"&gt;&lt;/span&gt;$$Ax=b\tag{3.3}$$
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 3.1.3</p>
+Trong biểu thức <a href="#bdhept">(3.3)</a>, ma trận $A$ được gọi là <em><strong>ma trận hệ số của hệ phương trình</strong></em>; $x$ được gọi là <strong><em>cột ẩn</em></strong>; $b$ được gọi là <em><strong>cột hệ số tự do</strong></em>. Ma trận
+$$\overline{A}=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}&amp;b_1\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	a_{m1}&amp;a_{12}&amp;\cdots&amp;a_{mn}&amp;b_m
+\end{pmatrix}$$ được gọi là <em><strong>ma trận bổ sung</strong></em> của hệ phương trình.
+</div>
+<h2>Hệ phương trình Cramer</h2>
+<div class="env env-definition" id="dn-4"><p class="env-head">Định nghĩa 3.1.4</p>
+Hệ phương trình <a href="#hepttt">3.1</a> được gọi là <em><strong>hệ phương trình Cramer</strong></em> đối với các ẩn $x_1,x_2,...,x_n$ nếu số phương trình bằng số ẩn và ma trận hệ số là ma trận không suy biến. Tức là hệ phương trình tuyến tính có dạng
+&lt;span id="hecramer"&gt;&lt;/span&gt;$$\he{a_{11}x_1+a_{12}x_2+...+a_{1n}x_n=b_1\\
+	\cdots\cdots\\a_{n1}x_1+a_{n2}x_2+...+a_{nn}x_n=b_n}\tag{3.4}$$
+và $\det A\neq0$.
+</div>
+Hệ phương trình Cramer là hệ phương trình thường gặp trong chương trình phổ thông, vấn đề đặt ra ta cần tìm nghiệm của hệ (nếu có). Ta có
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 3.1.1  (Định lý Cramer)</p>
+Hệ phương trình <a href="#hecramer">(3.4)</a> luôn có nghiệm duy nhất, xác định bởi
+	$$x_j=\dfrac{\det A_j}{\det A}~j=\overline{1,n}$$
+trong đó $A_j$ là ma trận nhận được từ $A$ bằng cách bỏ cột thứ $j$ và thay bằng cột hệ số tự do
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Hệ <a href="#hecramer">(3.4)</a> được viết lại dưới dạng ma trận
+$$Ax=b\vs$$
+Vì $\det A\neq0$, do đó tồn tại ma trận nghịch đảo $A^{-1}$. Nhân hai vế của đẳng thức cho $A^{-1}$ ta được
+$$A^{-1}Ax=A^{-1}b\Leftrightarrow x=A^{-1}b$$
+Vậy
+$$\begin{bmatrix}
+	x_1\\x_2\\\cdots\\x_n
+\end{bmatrix}=\dfrac{1}{\det A}\begin{bmatrix}
+	A_{11}&amp;A_{21}&amp;\cdots&amp;A_{n1}\\A_{12}&amp;A_{22}&amp;\cdots&amp;A_{n2}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\A_{1n}&amp;A_{2n}&amp;\cdots&amp;A_{nn}
+\end{bmatrix}\begin{bmatrix}
+	b_1\\b_2\\\cdots\\b_n
+\end{bmatrix}$$
+Khi đó với mỗi $j=\overline{1,n}$ ta có
+	$$x_j=\dfrac{A_{j1}b_1+A_{j2}b_2+...+A_{jn}b_n}{\det A}=\dfrac{\det A_j}{\det A}.$$
+Định lý được chứng minh
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 3.1.1</p>
+	Giải hệ phương trình tuyến tính $\he{x_1+5x_2-3x_3=1\\2x_2-8x_2+7x_3=25\\-3x_1+10x_2+5x_3=-11}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét ma trận hệ số $$A=\begin{pmatrix}
+	1&amp;5&amp;-3\\2&amp;-8&amp;7\\-3&amp;10&amp;5
+\end{pmatrix}$$
+Nhận thấy $\det A=-253\neq0$, do đó hệ phương trình trên là hệ phương trình Cramer.<br>
+Áp dụng định lý Cramer, ta có nghiệm của hệ phương trình trên là
+$$\begin{aligned}
+	x_1=\dfrac{\begin{vmatrix}
+		1&amp;\hspace*{-.15cm}5&amp;-3\\25&amp;\hspace*{-.15cm}-8&amp;\hspace*{-.15cm}7\\-11&amp;\hspace*{-.15cm}10&amp;\hspace*{-.15cm}5
+	\end{vmatrix}}{\det A}=\dfrac{146}{23},~
+	x_2=\dfrac{\begin{vmatrix}
+		1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}-3\\-3&amp;\hspace*{-.15cm}25&amp;\hspace*{-.15cm}7\\-3&amp;\hspace*{-.15cm}-11&amp;\hspace*{-.15cm}5
+	\end{vmatrix}}{\det A}=-\dfrac{12}{253},~
+	x_3=\dfrac{\begin{vmatrix}
+		1&amp;\hspace*{-.15cm}5&amp;\hspace*{-.15cm}1\\2&amp;\hspace*{-.15cm}-8&amp;\hspace*{-.15cm}25\\-3&amp;\hspace*{-.15cm}10&amp;\hspace*{-.15cm}-11
+	\end{vmatrix}}{\det A}=\dfrac{431}{253}
+\end{aligned}$$
+Vậy hệ phương trình trên có nghiệm $(x_1,x_2,x_3) =\left(\dfrac{146}{23},-\dfrac{12}{253},\dfrac{431}{253}\right)$.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 3.1</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Áp dụng định lý Cramer giải các hệ phương trình tuyến tính sau:
+<div class="multicols">
+<ol class="alpha">
+<li> $\he{x+2y=2\\2x-y=1}$.
+</li><li> $\he{x_1-4x_2+3x_3=3\\3x_1+2x_2-3x_3=6\\5x_1-6x_2+9x_3=1}$.
+</li></ol>
+</div>
+<div class="multicols">
+<ol class="alpha" start="3">
+<li> $\he{2x+2y=5\\x-y=1}$.
+</li><li> $\he{x_1+5x_2-3x_1=1\\2x_1+8x_2+7x_3=14\\-4x_1+2x_2=3}$.
+</li></ol>
+</div>
+<ol class="alpha" start="5">
+<li> $\he{2x_1+2x_2-x_3+x_4=2\\4x_1+3x_2-x_3+2x_4=3\\8x_1+5x_2-3x_3+4x_4=6\\3x_1+3x_2-2x_3+2x_4=3}$.
+</li><li> $\he{4+2x_2-3x_3=-1\\-5x_1+2x_2+7x_3+x_4=-1\\x_1-8x_2+7x_4=2\\-2x_1+5x_2+6x_3-5x_4=4}$.
+</li><li> $\he{x_1+x_2+x_3+x_4+x_5=2\\x_1+2x_2+4x_3+8x_4+16x_5=-1\\x_1+3x_2+9x_3+27x_4+81x_5=-6\\x_1+4x_2+16x_3+64x_4+256x_5=-13\\x_1+5x_2+25x_3+125x_4+625x_5=-22}$.
+</li><li> $\he{x_1+3x_2=-7\\2x_1+x_2+3x_3=4\\2x_2+x_3+3x_4=-20\\2x_3+x_4+3x_5=-3\\2x_4+x_5=5}$.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Chứng minh rằng nếu $a_1a_2...a_n\neq0$ thì hệ phương trình tuyến tính
+$$\he{x_1+x_2+...+x_{n-1}+(1+a_1)x_n=0\\
+x_1+x_2+...+(1+a_2)x_{n-1}+x_n=0\\\cdots\cdots\\
+x_1+(1+a_{n-1})x_2+...+x_{n-1}+x_n=0\\
+(1+a_n)x_1+x_2+...+x_{n-1}+x_n=0}$$
+có nghiệm duy nhất.</li>
+</ol>

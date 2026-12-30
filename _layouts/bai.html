@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post dstt">
+  <header class="post-header">
+    <p class="post-meta">Chương {{ page.chuong }}. {{ page.ten_chuong }}</p>
+    <h1 class="post-title">{{ page.chuong }}.{{ page.muc }}. {{ page.title }}</h1>
+  </header>
+  <div class="post-layout" data-post-layout>
+    <aside class="post-toc" data-post-toc hidden aria-label="Mục lục"><div class="post-toc-title">Mục lục</div><nav data-toc-nav></nav></aside>
+    <div class="post-content prose" data-post-content>
+      <div class="proof-toolbar" data-proof-toolbar hidden><button type="button" class="proof-toggle-all" data-toggle-all-proofs>Mở tất cả chứng minh</button></div>
+      {{ content }}
+    </div>
+  </div>
+  <nav class="bai-nav" aria-label="Chuyển bài">
+    {% if page.truoc != "" %}<a href="{{ page.truoc | relative_url }}">Bài trước</a>{% else %}<span></span>{% endif %}
+    <a href="{{ '/' | relative_url }}">Danh sách chương</a>
+    {% if page.sau != "" %}<a href="{{ page.sau | relative_url }}">Bài tiếp theo</a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>

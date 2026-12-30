@@ -1,0 +1,482 @@
+---
+layout: "bai"
+title: "Cơ sở và số chiều của không gian vector"
+chuong: 4
+muc: 3
+ten_chuong: "Không gian vector"
+permalink: "/bai/4-3/"
+truoc: "/bai/4-2/"
+sau: "/bai/4-4/"
+---
+
+<div class="intro">
+<span class="tl"></span>Thông thường, khi nghiên cứu một không gian vector, sẽ rất phức tạp nếu đi nghiên cứu toàn bộ các phần tử trong đó. Do đó, ta cần xác định một tập $S\subseteq V$ sao cho thay vì nghiên cứu toàn bộ $V$, ta chỉ cần nghiên cứu $S$, ta sẽ có được các tính chất muốn có.
+<h2>Tổ hợp tuyến tính</h2>
+<div class="env env-definition" id="dntohoptt"><p class="env-head">Định nghĩa 4.3.1</p>
+Cho $V$ là một $K-$không gian vector và $S$ là một tập con khác rỗng của $V$. Vector $x\in V$ được gọi là một <em><strong>tổ hợp tuyến tính</strong></em> của $S$ nếu tồn tại $x_1,...,x_n\in S$ và $\lambda_1,...,\lambda_n\in K$ sao cho
+$$x=\lambda_1x_1+...+\lambda_nx_n=\sum\limits_{i=1}^n\lambda_ix_i$$
+Vector $x$ còn được gọi là <em><strong>biểu thị tuyến tính được</strong></em> qua hệ $S$.
+</div>
+Chú ý rằng trong định nghĩa <a href="#dntohoptt">4.3.1</a>, tập $S$ có thể hữu hạn hoặc vô hạn. Nếu $S=\{x_1,...,x_n\}$, khi đó ta có thể nói $x\in V$ là tổ hợp tuyến tính của $S$ nếu tồn tại $\lambda_1,...,\lambda_n\in K$ sao cho
+	$$x=\lambda_1x_1+...+\lambda_nx_n=\sum\limits_{i=1}^n\lambda_ix_i\vs$$
+Trong trường hợp $S$ tuỳ ý, khi đó
+	$$x=\sum\limits_{i\in I}\lambda_ix_i$$
+trong đó chỉ hữu hạn $\lambda_i\notin0$.
+<div class="env env-example" id="viduhesinh"><p class="env-head">Ví dụ 4.3.1</p>
+Xét $K-$không gian vector $K^n$. Xét tập $$S=\left\{e_i=(0,...,0,1,0,...,0)~|~1~\text{nằm ở vị trí}~i\right\}.$$ Khi đó mọi vector trong $K^n$ đều biểu thị tuyến tính được qua $S$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, với mọi $x=(x_1,x_2,...,x_n)\in K^n$, khi đó
+	$$x=x_1e_1+x_2e_2+...+x_ne_n$$
+Do đó mọi vector trong $K^n$ đều biểu thị tuyến tính được qua $S$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-2"><p class="env-head">Ví dụ 4.3.2</p>
+Trong $\R^3$, cho tập 
+$$S=\left\{u=(2,3,5),v=(3,7,8),w=(1,-6,1)\right\}.$$
+Hãy biểu thị tuyển tính (nếu có) vector $x=(7,-2,15)$ qua hệ $S$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Giả sử $x$ biểu thị tuyến tính được qua $u,v,w$, khi đó tồn tại $\lambda_1,\lambda_2,\lambda_3\in\R$ sao cho
+	$$\begin{aligned}
+		x&amp;=\lambda_1u+\lambda_2v+\lambda_3w\\
+		\Leftrightarrow(7,-2,15)&amp;=\lambda_1(2,3,5)+\lambda_2(3,7,8)+\lambda_3(1,-6,1)
+	\end{aligned}$$
+Khi đó ta có hệ 
+$$\he{2\lambda_1+3\lambda_2+\lambda_3=7\\3\lambda_1+7\lambda_2-6\lambda_3=-2\\5\lambda_1+8\lambda_2+\lambda_3=15}
+\Leftrightarrow\he{2\lambda_1+3\lambda_2+\lambda_3=7\\5\lambda_2-15\lambda_3=-25}$$
+Đặt $\lambda_3=\alpha$, khi đó hệ phương trình có tập nghiệm
+$$S=\left\{(11-3\alpha,-5+3\alpha,\alpha)\right\}$$
+Chọn $\alpha=0$, khi đó ta có một sự biểu thị tuyến tính
+$x=-4u-5v+0w$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Từ ví dụ trên, có thể thấy rằng sự biểu thị tuyến tính của một vector qua một hệ $S$ có thể không là duy nhất.
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 4.3.3</p>
+Trong $\R-$không gian $\R[x]$ các đa thức ẩn $x$ hệ số thực. Cho tập 
+$$S=\left\{p_1=x^3+1,p_2=-x^2,p_3=3x+1,p_4=1\right\}$$
+Hãy biểu thị (nếu có) vector $p=x^3$ qua hệ $S$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Giả sử $p$ biểu thị tuyến tính được qua $S$, khi đó tồn tại $\lambda_1,\lambda_2,\lambda_3,\lambda_4\in\R$ sao cho
+$$\begin{aligned}
+	p&amp;=\lambda_1p_1+\lambda_2p_2+\lambda_3p_3+\lambda_4p_4\\
+	\Leftrightarrow x^3&amp;=\lambda_1(x^3+1)+\lambda_2(-x^2)+\lambda_3(3x+1)+\lambda_4
+\end{aligned}$$
+Khi đó ta có hệ 
+$$\he{\lambda_1=1\\-\lambda_2=0\\3\lambda_3=0\\\lambda_1+\lambda_3+\lambda_4=0}
+\Leftrightarrow\he{\lambda_1=1\\\lambda_2=\lambda_3=0\\\lambda_4=-1}$$
+Vậy vector $p$ có sự biểu thị tuyến tính qua $S$ duy nhất dạng
+$p=p_1-p_4$.
+<span class="qed">□</span></details>
+<h2>Hệ sinh</h2>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 4.3.2</p>
+Cho $V$ là một $K-$không gian vector và $S$ là một tập con khác rỗng của $V$. Hệ vector $S$ được gọi là <em><strong>hệ sinh</strong></em> của $V$ nếu mọi vector $x\in V$ đều biểu thị tuyến tính được qua hệ $S$.
+</div>
+Hệ vector trong ví dụ <a href="#viduhesinh">4.3.1</a> là một hệ sinh của $K^n$. Thật vậy, với mọi $x\in K^n$, ta luôn có sự biểu thị tuyến tính
+	$$x=x_1e_1+x_2e_2+...+x_ne_n$$
+<div class="env env-example" id="vidu-4"><p class="env-head">Ví dụ 4.3.4</p>
+Xét $\R-$không gian vector $\R^2$. Chứng minh rằng hệ
+	$$S=\left\{u_1=(1,2),u_2=(3,6)\right\}\vs$$
+không là hệ sinh của $\R^2$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, xét vector $x=(3,4)$, giả sử ta có sự biểu thị tuyển tính qua $S$, khi đó tồn tại $\lambda_1,\lambda_2\in\R$ sao cho
+$$\begin{aligned}
+	x&amp;=\lambda_1u_1+\lambda_2u_2\\
+	(3,4)&amp;\lambda_1(1,2)+\lambda_2(3,6)
+\end{aligned}$$
+Khi đó ta có hệ $\he{\lambda_1+3\lambda_2=3\\2\lambda_1+6\lambda_2=4}$. Dễ thấy hệ phương trình trên vô nghiệm, do đó vector $x$ không biểu thị tuyến tính được thông qua $S$, hay $S$ không là hệ sinh của $\R^2$. 
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-5"><p class="env-head">Ví dụ 4.3.5</p>
+Xét $\R-$không gian vector $\R^2$. Chứng minh rằng hệ
+$$S=\left\{u_1=(1,2),u_2=(1,1)\right\}\vs$$
+là hệ sinh của $\R^2$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, xét vector $x=(x_1,x_2)$, giả sử ta có sự biểu thị tuyển tính qua $S$, khi đó tồn tại $\lambda_1,\lambda_2\in\R$ sao cho
+$$\begin{aligned}
+	x&amp;=\lambda_1u_1+\lambda_2u_2\\
+	(x,y)&amp;\lambda_1(1,2)+\lambda_2(1,1)
+\end{aligned}$$
+Khi đó ta có hệ 
+$$\he{\lambda_1+\lambda_2=x_1\\2\lambda_1+\lambda_2=x_2}\Leftrightarrow
+\he{\lambda_1=x_2-x_1\\\lambda_2=2x_1-x_2}$$ 
+Vậy với mỗi $x=(x_1,x_2)\in\R^2$, luôn có sự biểu thị tuyến tính
+$$x=(x_2-x_1)u_1+(2x_1-x_2)u_2$$
+Vậy $S$ là một hệ sinh của $\R^2$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Áp dụng kết quả của ví dụ <a href="#viduhesinh">4.3.1</a>, với $n=2$, $K=\R$, ta có một hệ sinh của $\R^2$ là $S'=\left\{e_1=(1,0),e_2=(0,2)\right\}$. Từ đó có thể thấy một không gian vector có thể có nhiều hệ sinh, và lực lượng các hệ sinh có thể không bằng nhau.
+<h2>Độc lập tuyến tính - phụ thuộc tuyến tính</h2>
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 4.3.3</p>
+Cho $V$ là một $K-$không gian vector và $S=\left\{x_1,x_2,...,x_n\right\}\subseteq V$. Hệ vector $S$ được gọi là <em><strong>độc lập tuyến tính</strong></em> nếu sự biểu thị tuyến tính
+$$\lambda_1x_1+\lambda_2x_2+...+\lambda_nx_n=\theta$$
+kéo theo $\lambda_1=\lambda_2=...=\lambda_n=0$.<br>
+Ngược lại, nếu tồn tại $\lambda_i\neq0$ thì hệ $S$ được gọi là <em><strong>phụ thuộc tuyến tính</strong></em>.
+</div>
+<div class="env env-example" id="vidu-6"><p class="env-head">Ví dụ 4.3.6</p>
+Hệ vector $S$ trong ví dụ <a href="#viduhesinh">4.3.1</a> là một hệ độc lập tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, xét biểu thị tuyến tính
+$$\begin{aligned}
+	&amp;\lambda_1e_1+\lambda_2e_2+...+\lambda_3e_3=\theta\\
+	\Leftrightarrow~&amp;\lambda_1(1,0,...,0)+\lambda_2(0,1,...,0)+...+\lambda_n(0,0,...,1)=(0,0,...,0)
+\end{aligned}$$
+Đẳng thức trên kéo theo $\lambda_1=\lambda_2=...=\lambda_n=0$, hay hệ $S$ là độc lập tuyến tính.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-7"><p class="env-head">Ví dụ 4.3.7</p>
+Cho $K-$không gian vector $V$, khi đó mọi hệ $S$ gồm một vector khác $\theta$ luôn độc lập tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét hệ gồm 1 vector $S=\{x\}$ với $x\in X$, dễ thấy 
+	$$\lambda x=\theta\Leftrightarrow\lambda=0$$
+Vậy hệ $S$ là độc lập tuyến tính.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Từ ví dụ trên, hệ gồm 1 vector chỉ phụ thuộc tuyến tính khi và chỉ khi vector đó là vector $\theta$. Định lý sau cho ta thấy tính chất đặc trưng của một hệ phụ thuộc tuyến tính.
+<div class="env env-theorem" id="dlydactrung"><p class="env-head">Định lý 4.3.1</p>
+Cho $V$ là một $K-$không gian vector và $S=\left\{x_1,x_2,...,x_n\right\}\subseteq V$. Hệ vector $S$ phụ thuộc tuyến tính khi và chỉ khi tồn tại một vector biểu thị được qua các vector còn lại.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="tu-nhan">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Xét sự biểu thị tuyến tính 
+	$$\lambda_1x_1+\lambda_2x_2+...+\lambda_nx_n=\theta$$
+	Vì hệ $S$ là phụ thuộc tuyến tính, nên tồn tại $k&gt;0$ các $\lambda_{i},\lambda_{i+1},...,\lambda_{i+k}$ khác $0$ sao cho đẳng thức trên xảy ra. Khi đó ta có
+	$$0x_1+0x_2+...+\lambda_{i}x_i+\lambda_{i+1}x_{i+1}+...+\lambda_{i+k}x_{i+k}+...+0x_n=\theta$$
+	Khi đó với $j\in\{i,i+1,...,i+k\}$ ta có
+	$$x_j=-\dfrac{1}{\lambda_{j}}\left(0x_1+...+\lambda_{j-1}x_{j-1}+\lambda_{j+1}x_{j+1}+...+\lambda_{i+k}x_{i+k}+...+0x_n\right)$$
+	Vậy $x_j$ biểu thị tuyến tính được thông qua $\{x_1,...,x_{j-1},x_{j+1},...,x_n\}$.
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Không mất tính tổng quát, giả sử $x_1$ biểu thị tuyến tính được thông qua $S\setminus\{x_1\}$, khi đó tồn tại $\lambda_{1},...,\lambda_{n-1}\in K$ sao cho
+	$$x_1=\lambda_{1}x_2+...+\lambda_{n-1}x_n\Rightarrow
+	x_1-\lambda_{1}x_2-...-\lambda_{n-1}x_n=\theta$$
+	Vậy hệ $S$ là phụ thuộc tuyến tính.
+</li></ul>
+Đính lý được chứng minh.
+<span class="qed">□</span></details>
+<h2>Cơ sở của không gian vector</h2>
+<div class="env env-definition" id="dn-4"><p class="env-head">Định nghĩa 4.3.4</p>
+Cho $V$ là một $K-$không gian vector và $S=\left\{x_1,x_2,...,x_n\right\}\subseteq V$. Hệ vector $S$ được gọi là <em><strong>cơ sở</strong></em> của $V$ nếu $S$ vừa là hệ sinh của $S$ vừa độc lập tuyến tính.
+</div>
+<div class="env env-example" id="vidu-8"><p class="env-head">Ví dụ 4.3.8</p>
+Hệ vector $S$ trong ví dụ <a href="#viduhesinh">4.3.1</a> là một cơ sở của không gian vector $K^n$ và được gọi là <em><strong>cơ sở chính tắc</strong></em> của $K^n$.
+</div>
+<div class="env env-example" id="vidu-9"><p class="env-head">Ví dụ 4.3.9</p>
+Xét $\R$ không gian vector $\R_2[x]$ gồm các đa thức hệ số thực có bậc bé hơn hoặc bằng 2. Khi đó hệ 
+$$S=\left\{p_1=x^2+1,p_2=x-2,p_3=1\right\}$$
+là một cơ sở của $\R_2[x]$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Để chứng minh $S$ là một cơ sở của $\R_2[x]$, ta cần chứng minh rằng $S$ độc lập tuyến tính và $S$ là hệ sinh của $\R_2[x]$.
+<ul class="">
+<li> Xét biểu thị tuyến tính
+$$\lambda_{1}p_1+\lambda_2p_2+\lambda_3p_3=\theta\Leftrightarrow
+\lambda_1(x^2+1)+\lambda_2(x-2)+\lambda_3=0$$
+Dễ dàng chứng minh được $\lambda_1=\lambda_2=\lambda_3=0$, hay hệ $S$ độc lập tuyến tính.
+</li><li> Với mỗi đa thức $p=ax^2+bx+c\in \R_2[x]$, ta có
+	$$\lambda_1(x^2+1)+\lambda_2(x-2)+\lambda_3=ax^2+bx+c$$
+	Khi đó ta có hệ
+	$$\he{\lambda_1=a\\\lambda_2=b\\\lambda_1-2\lambda_2+\lambda3=c}
+	\Leftrightarrow\he{\lambda_1=a\\\lambda_2=b\\\lambda_3=-a+2b+c}$$
+Do đó mỗi đa thức trong $\R_2[x]$ đều có sự biểu thị
+	$$p=ap_1+bp_2+(-a+2b+c)p_3$$
+	Hay $S$ là một hệ sinh của $\R_2[x]$.
+</li></ul>
+Vậy $S$ là một cơ sở của $\R_2[x]$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Trong ví dụ trên, ta có thể tìm được một cơ sở khác là $S'=\left\{x^2,x,1\right\}$, cơ sở này được gọi là cơ sở chính tắc của $\R_2[x]$. Hơn nữa, mỗi không gian vector có thể có nhiều cơ sở khác nhau.
+<span class="par"></span>
+Ta biết rằng mỗi không gian vector có thể có vô số hệ sinh, cũng như vô số hệ vector độc lập tuyến tính. Tuy nhiên không phải hệ sinh hay hệ độc lập tuyến tính nào cũng là một cơ sở của $V$. Định lý sau giúp ta xác định được điều kiện để một hệ sinh hay hệ độc lập tuyến tính là cơ sở.
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 4.3.2</p>
+Cho $S=\{u_1,u_2,...,u_n\}$ là một hệ hữu hạn các vector trong $K-$không gian vector $V$. Các phát biểu sau là tương đương:
+<ol class="">
+	<li> $S$ là một cơ sở của $V$,
+	</li><li> $S$ là hệ vector độc lập tuyến tính cực đại trong $V$,
+	</li><li> $S$ là hệ sinh cực tiểu của $V$.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li class="co-nhan"><strong>$1.\Rightarrow2.$</strong>  Giả sử tồn tại hệ độc lập tuyến tính chứa thực sự $S$ là $S'=\{u_1,u_2,...,u_n,x\}$.<br>
+	Theo giả thiết, vì $S$ là một cơ sở của $V$, do đó ta có sự biểu thị tuyến tính
+	$$x=\lambda_1u_1+...+\lambda_nu_n\Leftrightarrow x-\lambda_1u_1-...-\lambda_nu_n=\theta$$
+	Vậy hệ $S'=\{u_1,u_2,...,u_n,x\}$ trên là phụ thuộc tuyến tính, điều này mâu thuẫn với giả thiết.<br>
+	Vậy $S$ là hệ độc lập tuyến tính cực đại trong $V$.
+</li><li class="co-nhan"><strong>$2.\Rightarrow 3.$</strong>  Giả sử tồn tại một tập con $S'\subsetneq S$ là hệ sinh của $V$, khi đó tồn tại một vector $u_i$ trong $S$ sinh bởi hệ $S'$. Theo định lý <a href="#dlydactrung">4.3.1</a>, khi đó hệ $S$ là phụ thuộc tuyến tính, điều này mâu thuẫn với giả thiết. Vậy $S$ là hệ sinh cực tiểu của $V$.
+</li><li class="co-nhan"><strong>$3.\Rightarrow1.$</strong>  Vì $S$ là hệ sinh của $V$, để chứng minh $S$ là cơ sở, ta cần chứng minh $S$ độc lập tuyến tính.<br>
+	Giả sử ngược lại $S$ là hệ phụ thuộc tuyến tính, không mất tính tổng quát, giả sử tồn tại $\lambda_1,...,\lambda_k\neq0$, $1&lt;k\leq n$ thoả mãn
+	$$\begin{aligned}
+		&amp;\lambda_1x_1+...+\lambda_kx_k+0x_{k+1}+...+0x_n=0\\
+		\Leftrightarrow~&amp;x_1=-\dfrac{1}{\lambda_1}\left(\lambda_2x_2+...+\lambda_kx_k+0x_{k+1}+...+0x_n=0\right)
+	\end{aligned}$$
+	Vậy $x_1$ biểu thị tuyến tính được thông qua hệ $S\setminus\{1\}$, điều này mâu thuẫn với giả thiết $S$ là hệ sinh cực tiểu của $V$.<br>
+	Vậy $S$ độc lập tuyến tính, hay $S$ là cơ sở của $V$.
+</li></ul>
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<h2>Chiều của không gian vector</h2>
+Ta có bổ đề cơ bản sau đây
+<div class="env env-lemma" id="bodecoban"><p class="env-head">Bổ đề 4.3.1</p>
+Trong không gian vector $V$ cho hai hệ hữu hạn vector $S=\{u_1,...,u_m\}$ và $S'=\{u'_1,...,u'_n\}$. Nếu hệ $S$ độc lập tuyến tính và mỗi vector của $S$ đều biểu thị tuyến tính được qua hệ $S'$ thì $m\leq n$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Vì hệ $S$ biểu thị tuyến tính thông qua $S'$ nên
+$$\begin{aligned}
+	&amp;u_1=a_{11}u'_1+a_{21}u'_2+...+a_{n1}u'_n\\
+	&amp;u_2=a_{12}u'_1+a_{22}u'_2+...+a_{n2}u'_n\\
+	&amp;\cdots\cdots\\
+	&amp;u_m=a_{1m}u'_1+a_{2m}u'_2+...+a_{nm}u'_n
+\end{aligned}$$
+Xét hệ phương trình tuyến tính thuần nhât với $m$ ẩn $\lambda_1,...,\lambda_m$ có dạng
+$$\he{a_{11}\lambda_1+a_{12}\lambda_2+...+a_{1m}\lambda_m=0\\
+	a_{21}\lambda_1+a_{22}\lambda_2+...+a_{2m}\lambda_m=0\\
+	\cdots\cdots\\
+	a_{n1}\lambda_1+a_{n2}\lambda_2+...+a_{nm}\lambda_m=0}$$
+Nếu $m&gt;n$ thì hệ phương trình trên có số phương trình ít hơn số ẩn, so đó hệ luôn có nghiệm không tầm thường. Nhân phương trình thứ nhất với $u'_1$, phương trình thứ hai với $u'_2$,...,phương trình thứ $n$ với $u'_n$ rồi cộng lại với nhau ta được
+$$\lambda_1(a_{11}u'_1+...+a_{n1}u'_n)+...+\lambda_m(a_{1m}u'_1+...+a_{nm}u'_n)=0$$
+Khi đó
+$$\lambda_1u_1+...+\lambda_mu_m=0$$
+trong đó tồn tại $\lambda_i$ khác $0$. Điều này mâu thuẫn với giả thiết hệ $S$ độc lập tuyến tính. Vậy $m\leq n$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Áp dụng bổ đề trên với hai cơ sở $E_1$ gồm $m$ vector và $E_2$ gồm $n$ vector của một không gian vector $V$, khi đó$m\leq n$ và $n\leq m$, hay $m=n$. Từ đó ta có ngay hệ quả
+<div class="env env-corollary" id="hqua-1"><p class="env-head">Hệ quả 4.3.1</p>
+Mọi cơ sở hữu hạn trong một không gian vector $V$ đều có cùng lực lượng.
+</div>
+Hệ quả trên cho ta thấy rằng số vector trong mọi cơ sở của một không gian vector luôn là một đại lượng bất biến, từ đó ta có một định nghĩa như sau:
+<div class="env env-definition" id="dn-5"><p class="env-head">Định nghĩa 4.3.5</p>
+Cho $V$ là một $K-$không gian vector có một sơ sở hữu hạn. Số vector trong một cơ sở tuỳ ý của $V$ được gọi là <em><strong>số chiều</strong></em> của $V$, và ký hiệu là $\dim_KV$ hoặc $\dim V$.
+<span class="par"></span>
+Ta quy ước chiều của không gian $0$ là $0$.
+</div>
+<div class="env env-example" id="vidu-10"><p class="env-head">Ví dụ 4.3.10</p>
+Xét không gian vector $K^n$, khi đó $\dim K^n=n$ vì cơ sở chính tắc của $K^n$ gồm $n$ vector $e_i$.
+</div>
+<h2>Không gian con sinh bởi một hệ</h2>
+<div class="env env-theorem" id="kgiansinhboihe"><p class="env-head">Định lý 4.3.3</p>
+Trong không gian vector $V$, cho hệ vector $S=\{u_1,u_2,...,u_n\}$. Ký hiệu 
+$$L(S)=\langle S\rangle=\left\{\lambda_1u_1+\lambda_2u_2+...+\lambda_nu_n~|~\lambda_i\in K\right\}$$
+là tập tất cả các tổ hợp tuyến tính của $S$. Khi đó $L(S)$ lập thành một không gian con của $V$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Rõ ràng $\emptyset\neq L(S)\subseteq V$. Ta chứng minh $L(S)$ đóng kín với phép cộng và nhân với vô hướng.
+<span class="par"></span>
+Với mọi $x,y\in L(S)$, tồn lại bộ $\lambda_1,...,\lambda_n,\mu_1,...,\mu_n\in K$ sao cho
+$$x=\sum\limits_{i=1}^n\lambda_iu_i~\text{và}~y=\sum\limits_{i=1}^n\mu_iu_i$$
+Ta có
+$$x+y=\sum\limits_{i=1}^n\lambda_iu_i+\sum\limits_{i=1}^n\mu_iu_i
+=\sum\limits_{i=1}^n(\lambda_i+\mu_i)u_i$$
+Vì $\lambda_i+\mu_i\in K~\forall i=\overline{1,n}$, do đó $x+y\in L(S)$.<br>
+Với mọi $\alpha\in K$, ta có
+$$\alpha x=\alpha\sum\limits_{i=1}^n\lambda_iu_i =\sum\limits_{i=1}^n\alpha\lambda_iu_i\in L(S)$$
+Vậy $L(S)$ là một không gian con của $V$.
+<span class="qed">□</span></details>
+<div class="env env-definition" id="dnspan"><p class="env-head">Định nghĩa 4.3.6</p>
+	Tập $L(S)$ trong định lý <a href="#kgiansinhboihe">4.3.3</a> được gọi là <em><strong>không gian vector con sinh bởi hệ vector $S$</strong></em>.
+</div>
+<span class="par"></span>
+Trong định nghĩa <a href="#dnspan">4.3.6</a>, nếu $S$ là một hệ sinh của không gian vector $V$, khi đó dễ dàng kiểm tra được $L(S)=V$.
+<span class="par"></span>
+Ta biết rằng một không gian con của một không gian vector là một không gian vector, khi đó câu hỏi đặt ra là ta cần xác định số chiều và cơ sở của không gian con.
+<div class="env env-theorem" id="dl-4"><p class="env-head">Định lý 4.3.4</p>
+Cho $V$ là một $K-$không gian vector và $W$ là một không gian con của $V$. Khi đó $\dim W\leq\dim V$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Gọi $S=\{e_1,e_2,...,e_n\},S'=\{e_1',e_2',...,e'_m\}$ lần lượt là cơ sở của $V$ và $W$. Áp dụng bổ đề <a href="#bodecoban">4.3.1</a> ta có $m\leq n$. <br>
+Mặt khác, $\dim V=|S|=n,\dim W=|S'|=m$, do đó $\dim W\leq\dim V$.
+<span class="par"></span>
+Dấu $"$ xảy ra khi $W=V$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Nhận thấy tập $S$ luôn là hệ sinh của không gian $L(S)$, do đó bài toán tìm cơ sở của $L(S)$, ta chỉ cần xác định ra một tập con $E\subseteq S$ sao cho $E$ độc lập tuyến tính cực đại. Trước tiên, ta có một khái niệm sau đây
+<div class="env env-definition" id="rankS"><p class="env-head">Định nghĩa 4.3.7</p>
+Cho hệ vector $S=\{u_1,u_2,...,u_m\}$. Số vector độc lập tuyến tính tối đa có thể rút ra từ $S$ được gọi là <em><strong>hạng</strong></em> của $S$, ký hiệu là $\text{rank}(S)$.
+</div>
+Từ định nghĩa <a href="#rankS">4.3.7</a>, ta thấy rằng $\text{rank}S\leq m$, do đó hệ $S$ là độc lập tuyến tính khi và chỉ khi hạng của $S$ đúng bằng số vector của $S$, và ngược lại, $S$ phụ thuộc tuyến tính khi và chỉ khi $\text{rank}S&lt;m$.
+<div class="env env-theorem" id="dl-5"><p class="env-head">Định lý 4.3.5</p>
+Số chiều của không gian sinh bởi tập $S$ chính là hạng của $S$, hay $\dim L(S)=\text{rank}S$.
+</div>
+Từ định lý trên ta có ngay hệ quả sau:
+<div class="env env-corollary" id="hqua-2"><p class="env-head">Hệ quả 4.3.2</p>
+Trong không gian vector $n$ chiều, mọi hệ độc lập tuyến tính gồm $n$ vector đều là cơ sở.
+</div>
+Để xác định hạng của hệ vector, ta có chú ý dưới đây:
+<div class="env env-remark" id="chuy-1"><p class="env-head">Chú ý 4.3.1</p>
+Hạng của họ vector $S$ bằng số vector hàng khác không của ma trận bậc thang suy ra từ ma trận hàng các vector trong $S$ bằng phương pháp biến đổi sơ cấp hàng.
+</div>
+<div class="env env-example" id="vidu-11"><p class="env-head">Ví dụ 4.3.11</p>
+Xác định chiều và cơ sở của không gian sinh bởi hệ vector
+$$S=\left\{u_1=(1,-1,2),u_2=(2,1,3),u_3=(4,2,6)\right\}$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta có ma trận vector hàng của $S$ dạng	
+	$$A=\begin{pmatrix}
+		1&amp;-1&amp;2\\2&amp;1&amp;3\\4&amp;2&amp;6
+	\end{pmatrix}$$
+Bằng các phép biến đổi sơ cấp hàng, ta đưa $A$ về dạng bậc thang, ta được
+	$$B=\begin{pmatrix}
+		1&amp;-1&amp;2\\0&amp;3&amp;-1\\0&amp;0&amp;0
+	\end{pmatrix}$$
+Nhận thấy ma trận $B$ có $\text{rank}B=2$, do đó $\text{rank}S=2$, hay không gian sinh bởi $S$ có chiều bằng 2.<br>
+Để chọn được một cơ sở của $S$, ta cần chọn ra hệ gồm 2 vector độc lập tuyến tính trong $S$. Dễ dàng kiểm tra được hệ $\{u_1,u_2\}$ hoặc $\{u_1,u_3\}$ là cơ sở của $L(S)$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-12"><p class="env-head">Ví dụ 4.3.12</p>
+Xác định chiều và cơ sở của không gian con của $\R$ không gian $\R^4$.
+$$S=\left\{(a,b,c,0)~|~a=b+c,b,c\in\R\right\}$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta có
+$$\begin{aligned}
+	S&amp;=\left\{(a,b,c,0)~|~a=b+c,b,c\in\R\right\}\\
+	&amp;=\left\{(b+c,b,c,0)~|~b,c\in\R\right\}
+	=\left\{b(1,1,0,0)+c(1,0,1,0)~|~b,c\in\R\right\}
+\end{aligned}$$
+Vậy không gian con $S$ sinh bởi hai vector $u_1=(1,1,0,0),u_2=(1,0,1,0)$. Xét ma trận vector hàng và sử dụng phép biến đổi sơ cấp hàng ta được
+$$A=\begin{pmatrix}
+	1&amp;1&amp;0&amp;0\\1&amp;0&amp;1&amp;0
+\end{pmatrix}\rightarrow\begin{pmatrix}
+1&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;0
+\end{pmatrix}$$
+Vì $\text{rank}A=2$, do đó số chiều của $S$ là 2 và $S$ nhận hệ gồm $\{u_1,u_2\}$ làm cơ sở.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 4.3</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Trong $\R$ không gian vector $\R^3$, hãy biểu diễn các vector sau theo hệ gồm
+$$S=\left\{u_1=(1,3,0),u_2=(0,4,2),u_3=(0,8,4)\right\}.$$
+<div class="multicols">
+<ol class="alpha">
+	<li> $x=(1,3,5)$.
+	</li><li> $x=(6,-1,3)$.
+	</li><li> $x=(0,12,6)$.
+	</li><li> $x=(0,0,0)$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-2" value="2">Trong $\R$ không gian vector $\R[x]$ các đa thức hệ số thực, ẩn $x$. Hãy biểu thị các vector sau theo hệ 
+$$S=\left\{p_1=x^3+1,p_2=x^2,p_3=3x+1,p_4=1\right\}.$$
+<div class="multicols">
+<ol class="alpha">
+	<li> $p=x^3+x$.
+	</li><li> $p=2x^3-x+2$
+	</li><li> $p=x+1$.
+	</li><li> $p=4x^3-2x^2+3x-5$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-3" value="3">Kiểm tra mỗi vector $x\in\R^3$ dưới đây có là tổ hợp tuyến tính của các vector $u_1,u_2,u_3$.
+<ol class="alpha">
+<li> $x=(1,2,0),u_1=(1,2,-3),u_2=(2,5,-1)$, $u_3=(0,1,2)$.
+</li><li> $x=(0,2,1),u_1=(3,1,4),u_2=(0,1,-1)$, $u_3=(0,0,3)$.
+</li><li> $x=(0,0,0),u_1=(1,-2,0),u_2=(0,-3,1)$, $u_3=(1,-1,2)$.
+</li></ol></li>
+<li class="bt" id="bt-4" value="4">Xét $\R-$không gian các ma trận vuông cấp 2 $M_2(\R)$. Cho hệ 
+$$S=\left\{A=\begin{bmatrix}1&amp;2\\-1&amp;3\end{bmatrix}, B=\begin{bmatrix}0&amp;1\\2&amp;4\end{bmatrix},
+C=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\right\}.$$
+Hãy biểu diễn các ma trận sau thành tổ hợp tuyến tính của hệ $S$ (nếu có).
+<div class="multicols">
+<ol class="alpha">
+<li> $\begin{bmatrix}6&amp;3\\-1&amp;8\end{bmatrix}$.
+</li><li> $\begin{bmatrix}1&amp;7\\5&amp;1\end{bmatrix}$.
+</li><li> $\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}$.
+</li><li> $\begin{bmatrix}6&amp;-1\\-1&amp;-8\end{bmatrix}$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-5" value="5">Xét tính độc lập tuyến tính của các hệ vector trong $\R$ không gian vector $\R^3$ sau:
+<ol class="alpha">
+	<li> $u_1=(1,3,0),u_2=(1,1,1),u_3=(-1,2,-3)$.
+	</li><li> $u_1=(2,-2,1),u_2=(4,-4,2),u_3=(-1,1,0)$.
+	</li><li> $u_1=(2,1,1),u_2=(1,2,0)$, $u_3=(0,1,1)$.
+</li></ol></li>
+<li class="bt" id="bt-6" value="6">Xét tính độc lập tuyến tính của các hệ vector trong $\R$ không gian vector $\R_2[x]$ sau:
+<ol class="alpha">
+	<li> $p_1=2+x+4x^2,p_2=1-x-3x^2$, $p_3=5x^2+2x+3$.
+	</li><li> $p_1=2-x+4x^2,p_2=x^2+3x+6$, $p_3=-4x^2+10x+4$.
+	</li><li> $p_1=2+x+2x^2,p_2=3x^2,p_3=5x^2+2x$.
+</li></ol></li>
+<li class="bt" id="bt-7" value="7">Với giá trị nào của tham số $m$ thì hệ 
+$$\left\{u_1=(1,2,m),u_2=(1-m,5,4),u_3=(2,3,0)\right\}$$
+<ol class="alpha">
+	<li> độc lập tuyến tính?
+	</li><li> phụ thuộc tuyến tính?
+</li></ol></li>
+<li class="bt" id="bt-8" value="8">Trong $\R$ không gian vector $\R^3$. Chứng minh rằng các hệ vector sau đây là cơ sở:
+<ol class="alpha">
+	<li> $u_1=(0,3,1),u_2=(1,0,2),u_3=(0,1,0)$.
+	</li><li> $u_1=(2,1,1),u_2=(4,2,1),u_3=(0,1,1)$.
+	</li><li> $u_1=(-1,0,7),u_2=(3,-2,0)$, $u_3=(0,1,0)$.
+</li></ol></li>
+<li class="bt" id="bt-9" value="9">Trong $\R$ không gian vector $\R_2[x]$. Chứng minh rằng các hệ vector sau đây là cơ sở:
+<ol class="alpha">
+	<li> $1-7x,~x+x^2,~-1-3x+x^2$.
+	</li><li> $1+x+x^2,~x+x^2,~-2x^2$.
+	</li><li> $-4+x+3x^2,~2x^2+5x+6,~x^2-4x+1$.
+</li></ol></li>
+<li class="bt" id="bt-10" value="10">Trong $\R$ không gian vector $M_2(\R)$. Chứng minh rằng các hệ vector sau đây là cơ sở:
+<ol class="alpha">
+<li> $\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix},
+	\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix},
+	\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix},
+	\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}$.
+</li><li> $\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix},
+	\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix},
+	\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix},
+	\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}$.
+</li></ol></li>
+<li class="bt" id="bt-11" value="11">Trong $\R$ không gian vector $\R^3$. Xác định chiều và cơ sở của không gian con sinh bởi hệ các vector sau:
+<ol class="alpha">
+<li> $u_1=(2,-1,0),u_2=(1,1,0),u_3=(4,-2,0)$.
+</li><li> $u_1=(2,4,0),u_2=(1,3,4),u_3=(4,10,8)$.
+</li><li> $u_1=(2,5,0),u_2=(4,3,-1),u_3=(0,7,1)$.
+</li></ol></li>
+<li class="bt" id="bt-12" value="12">Trong $\R$ không gian vector $\R^4$. Cho hai không gian con $U$ sinh bởi $u_1=(2,-1,0,5)$ và $u_2=(0,-2,1,1)$ và $W$ sinh bởi $v_1=(4,-1,7,1),v_2=(5,0,3,-2)$.
+<ol class="alpha">
+	<li> Tìm số chiều và cơ sở của $U$.
+	</li><li> Tìm số chiều và cơ sở của $V$.
+	</li><li> Tìm số chiều và cơ sở của $U+V$.
+	</li><li> Tìm số chiều và cơ sở của $U\cap V$.
+</li></ol></li>
+<li class="bt" id="bt-13" value="13">Xét $\Q$ không gian vector $\Q[\sqrt{2}]$.
+<ol class="alpha">
+<li> Tìm số chiều và cơ sở của không gian con sinh bởi $1$.
+</li><li> Tìm số chiều và cơ sở của không gian con sinh bởi $\sqrt{2}$.
+</li><li> Chứng minh rằng $\Q[\sqrt{2}]=\langle1\rangle\oplus\langle\sqrt{2}\rangle$.
+</li></ol></li>
+<li class="bt" id="bt-14" value="14">Xét $\R$ không gian vector $\R^3$. Xác định số chiều và cơ sở của các không gian con sau:
+<ol class="alpha">
+	<li> $A=\left\{(x,0,0)~|~x\in\R\right\}$.
+	</li><li> $B=\left\{(x,y,0)~|~x,y\in\R\right\}$.
+	</li><li> $D=\left\{(x,y,z)~|~x,y,z\in\R,y=x+z\right\}$.
+	</li><li> $E=\left\{(x,x+5,y)~|~x,y\in\R\right\}$.
+	</li><li> $F=\left\{(x,y,z)~|~x,y,z\in\R,2x+y-z=0\right\}$.
+</li></ol></li>
+<li class="bt" id="bt-15" value="15">Xét $M_2(\R)$ là một $\R$ không gian vector. Xác định số chiều và cơ sở của các không gian con sau:
+<ol class="alpha">
+<li> $A=\left\{\left.\begin{pmatrix}
+	a&amp;b\\0&amp;0
+\end{pmatrix}\right|a,b\in\R\right\}$.
+</li><li> $B=\left\{\left.\begin{pmatrix}
+	a&amp;b\\-b&amp;a
+\end{pmatrix}\right|a,b\in\R\right\}$.
+</li></ol></li>
+<li class="bt" id="bt-16" value="16">Giả sử $S=\{e_1,e_2,...,e_n\}$ là một cơ sở của $K$ không gian vector $V$. Chứng minh rằng tập $S'=\{\lambda_1e_1,..,\lambda_ne_n\}$ với $0\neq\lambda_i\in K$ cũng là một cơ sở của $V$.</li>
+<li class="bt" id="bt-17" value="17">Xét $M_2(\R)$ là một $\R$ không gian vector. Xét hai không gian vector con
+$$\begin{aligned}
+	&amp;U=\left\{\left.\begin{bmatrix}
+		a&amp;b\\b&amp;c
+	\end{bmatrix}\right|a,b,c\in\R\right\}~\text{và}\\
+	&amp;V=\left\{\left.\begin{bmatrix}
+		0&amp;x\\-x&amp;0
+	\end{bmatrix}\right|x\in\R\right\}
+\end{aligned}$$
+<ol class="alpha">
+	<li> Tìm số chiều và cơ sở của $U$.
+	</li><li> Tìm số chiều và cơ sở của $V$.
+	</li><li> Chứng minh rằng $M_2(\R)=U\oplus V$.
+</li></ol></li>
+<li class="bt" id="bt-18" value="18">Hãy chứng minh vì sao các vector sau đây không lập thành một cơ sở của không gian tương ứng:
+<ol class="alpha">
+<li> $u_1=(1,2),u_2=(0,3),u_3=(2,7)$ trong $\R^2$.
+</li><li> $u_1=(-1,3,2),u_2=(1,0,2)$ trong $\R^3$.
+</li><li> $p_1=1+x+x^2,p_2=x$ trong $\R_2[x]$.
+</li><li> $A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}, B=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}, C=\begin{bmatrix}7&amp;1\\9&amp;2\end{bmatrix}$ trong $M_2(\R)$.
+</li></ol></li>
+</ol>

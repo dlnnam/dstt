@@ -1,0 +1,304 @@
+\section{Định thức của ma trận}
+\bddoan
+\subsection{Phép thế}
+\begin{dn}[label=dnphepthe]
+Cho tập hợp $X=\{1,2,...,n\}$. Một song ánh $f:X\to X$ được gọi là một \textit{\textbf{phép thế}} bậc $n$.
+\end{dn}
+Từ định nghĩa \ref{dnphepthe}, ta thấy rằng mỗi phép thế thực chất là một hoán vị của $n$ phần tử trong tập hợp $X$. Do đó người ta còn gọi phép thế là một hoán vị của $X$. Thông thường, ta thường ký hiệu một phép thế $f$ dạng
+\begin{equation}\label{phepthe}
+	f=\begin{pmatrix}
+		1&2&\cdots&n\\
+		f(1)&f(2)&\cdots&f(n)
+	\end{pmatrix}.
+\end{equation}
+Với $n\in\N$, đặt $S_n$ là tập tất cả các phép thế bậc $n$, dễ dàng kiểm tra được $S_n$ có $n!$ phần tử. Vì $f\in S_n$ là một song ánh nên phép thế có phép hợp thành ánh xạ.
+\begin{vidu}
+Xét hai phép thế $f=\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix}$ và $g=\begin{pmatrix}1&2&3&4\\3&1&2&4\end{pmatrix}$, xác định $gf$ và $fg$.
+\end{vidu}
+\begin{proof}	
+Ta có
+	$$\begin{aligned}
+		&gf=\begin{pmatrix}1&2&3&4\\1&2&4&3\end{pmatrix},
+		~~fg=\begin{pmatrix}1&2&3&4\\4&2&3&1\end{pmatrix}
+	\end{aligned}$$
+\end{proof}\vspace*{-.6cm}
+\begin{dl}[label=dlyphepthe]
+Tập $S_n$ các phép thế bậc $n$ với phép hợp thành ánh xạ lập thành một nhóm với đơn vị $e$ là phép thế đồng nhất, tức là
+$$e=\begin{pmatrix}1&2&\cdots&n\\1&2&\cdots&n\end{pmatrix}.$$
+\end{dl}
+\begin{proof}
+Vì phép hợp thành ánh xạ có tính chất kết hợp, do đó ta chỉ cần chứng minh $S_n$ với phép hợp thành chứa phần tử đơn vị và mỗi $f\in S_n$ đều có phần tử đối.\\
+Thật vậy, xét phép thế $e=\begin{pmatrix}1&2&\cdots&n\\1&2&\cdots&n\end{pmatrix}\in S_n$, với bất kỳ $f\in S_n$, ta dễ dàng kiểm tra được
+$$fe=ef=f$$
+Do đó $e$ là phần tử đơn vị trong $S_n$.\\
+Với mỗi $f\in S_n$, vì $f=\begin{pmatrix}
+	1&2&\cdots&n\\
+	f(1)&f(2)&\cdots&f(n)
+\end{pmatrix}$ là một song ánh nên $f$ có ánh xạ ngược $f^{-1}=\begin{pmatrix}
+f(1)&f(2)&\cdots&f(n)\\
+1&2&\cdots&n
+\end{pmatrix}\in S_n$, ta có
+$$ff^{-1}=f^{-1}f=e$$
+Do đó $S_n$ với phép hợp thành lập thành một nhóm.
+\end{proof}
+\begin{dn}
+Phép thế $f$ trên tập $X$ được gọ là một \textit{\textbf{xích}} $r$ phần tử nế nó có dạng
+$$f=\begin{pmatrix}
+	\cdots&i_1&\cdots&i_2&\cdots&\cdots&i_{r-1}&\cdots&i_r&\cdots\\
+	\cdots&i_2&\cdots&i_3&\cdots&\cdots&i_{r}&\cdots&i_1&\cdots
+\end{pmatrix},$$
+hay $$f(i_1)=i_2,f(i_2)=i_3,...,f(i_{r-1})=i_r,f(i_r)=i_1,f(i_j)=i_j$$ với mọi $j\notin\{1,2,...,r\}$. Khi đó phép thế $f$ được ký hiệu bởi
+$$f=\begin{pmatrix}
+	i_1&i_2&\cdots&i_r
+\end{pmatrix}$$
+\end{dn}
+Một phép thế có thể phân tích được thành tíc các xích độc lập nhau (hai xích có các phần tử giao nhau bằng rỗng), xét ví dụ
+\begin{vidu}[label=vdphepthe]
+Xét phép thể trong $S_{10}$
+$$f=\begin{pmatrix}
+	1&2&3&4&5&6&7&8&9&10\\
+	1&3&5&7&8&6&9&2&10&4\\
+\end{pmatrix},$$
+khi đó ta có thể biểu diễn $f$ dưới dạng tích các xích
+$$f=\begin{pmatrix}2&3&5&8\end{pmatrix}
+\begin{pmatrix}4&7&9&10\end{pmatrix}$$
+\end{vidu}
+\subsection{Nghịch thế - Dấu của phép thể}
+\begin{dn}
+Xét một phép thế $f\in S_n$. Khi đó cặp số $(f(i),f(j))$ được gọi là một \textit{\textbf{nghịch thế}} nếu $i<j$ nhưng $f(i)>f(j)$.
+\end{dn}
+Xét phép thế $f\in S_{10}$ trong ví dụ \ref{vdphepthe}, khi đó ta tìm được các cặp nghịch thế $(3~2),(5~2),(5~4),(7~6),(7~2),(7~4),(8~6),(8~2),(8~4),(6~2),(6~4),(9~2),(9~4),(10~4)$.
+\begin{dn}
+Xét phép thế $f\in S_n$, khi đó
+\begin{enumerate}
+\item Nếu số nghịch thế của $f$ là chẵn thì $f$ được gọi là \textit{\textbf{phép thế chẵn}}. Khi đó ta ký hiệu $\text{sign}(f)=1$, hay \textit{\textbf{dấu}} của $f$ bằng $1$.
+\item Nếu số nghịch thế của $f$ là lẻ thì $f$ được gọi là \textit{\textbf{phép thế lẻ}}. Khi đó ta ký hiệu $\text{sign}(f)=-1$, hay \textit{\textbf{dấu}} của $f$ bằng $-1$.
+\end{enumerate}
+\end{dn}
+Xét hai phép thế $f,g\in S_n$, khi đó
+$$\text{sign}(gf)=\text{sign}(g)\text{sign}(f)$$
+\subsection{Định thức của ma trận}
+\begin{dn}[label=dinhthuc]
+Cho ma trận vuông cấp $n$ $A=\left(a_{ij}\right)_{n\times n}$. Khi đó tổng
+	$$\sum\limits_{f\in S_n}\text{sign}(f)a_{1f(1)}a_{2f(2)}...a_{nf(n)}$$
+được gọi là \textit{\textbf{định thức}} của ma trận $A$, ký hiệu $|A|$ hoặc $\det A$.
+\end{dn}
+Từ định nghĩa \ref{dinhthuc}, ta thấy tổng trên có $n!$ hạng tử. Thấy rằng các số $a_{1f(1)},a_{2f(2)},...$, $a_{nf(n)}$ nằm trên các dòng và các cột khác nhau, hay nói cách khác giá trị của $\det A$ sẽ quét hết tất cả các phần tử của $A$.
+\begin{vidu}
+Xác định định thức của ma trận 
+$A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}$
+\end{vidu}
+\begin{proof}
+Xét nhóm các hoán vị $S_2$, khi đó
+	$$\begin{aligned}
+		&f=(1~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}=1.a_{11}.a_{22}\\
+		&f=(2~1)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}=(-1).a_{12}.a_{21}
+	\end{aligned}$$
+Vậy $\det A=\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}
+	=a_{11}.a_{22}-a_{12}.a_{21}$.
+\end{proof}
+\begin{vidu}
+Xác định định thức của ma trận 
+	$A=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\
+	a_{31}&a_{32}&a_{33}\end{pmatrix}$
+\end{vidu}
+\begin{proof}
+	Xét nhóm các hoán vị $S_3$, khi đó
+	$$\begin{aligned}
+		&f=e\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{11}.a_{22}.a_{33}\\
+		&f=(2~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{11}.a_{23}.a_{32}\\
+		&f=(1~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{12}.a_{21}.a_{33}\\
+		&f=(1~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{13}.a_{22}.a_{31}\\
+		&f=(1~3~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{13}.a_{21}.a_{32}\\
+		&f=(1~2~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{12}.a_{23}.a_{31}\\
+	\end{aligned}$$
+	Vậy $A\begin{aligned}[t]
+		&=\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\
+			a_{31}&a_{32}&a_{33}\end{vmatrix}\\
+		&=a_{11}a_{22}a_{33}+a_{13}a_{21}a_{32}+a_{12}a_{23}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31}
+	\end{aligned}$.
+\end{proof}
+\subsection{Tính chất của định thức}
+Cho ma trận vuông cấp $n$ $A=(a_{ij})_{n\times n}$. Khi đó ta có một số tính chất về ma trận như sau:
+\begin{enumerate}
+	\item Với $A^T$ là ma trận chuyển vị của $A$ thì $\det A^T=\det A$.
+	\item Nếu định thức có một hàng hoặc một cột nào đó là tổng hai số thì ta có thể phân tích thành tổng của hai định thức, tức là 
+	$$\begin{aligned}
+		A&=\begin{vmatrix}
+			a_{11}&a_{12}&\cdots&a_{1n}\\
+			\cdots&\cdots&\cdots&\cdots\\
+			a_{i1}+b_{i1}&a_{i2}+b_{i2}&\cdots&a_{in}+b_{in}\\
+			\cdots&\cdots&\cdots&\cdots\\
+			a_{n1}&a_{n2}&\cdots&a_{nn}\\
+		\end{vmatrix}\\
+		&=\begin{vmatrix}
+			a_{11}&a_{12}&\cdots&a_{1n}\\
+			\cdots&\cdots&\cdots&\cdots\\
+			a_{i1}&a_{i2}&\cdots&a_{in}\\
+			\cdots&\cdots&\cdots&\cdots\\
+			a_{n1}&a_{n2}&\cdots&a_{nn}\\
+		\end{vmatrix}+\begin{vmatrix}
+		a_{11}&a_{12}&\cdots&a_{1n}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		b_{i1}&b_{i2}&\cdots&b_{in}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		a_{n1}&a_{n2}&\cdots&a_{nn}\\
+		\end{vmatrix}
+	\end{aligned}$$
+\item Nếu mọi thành phần ở một dòng của định thức có thừa số chung $\alpha$ thì có thể đặt $\alpha$ ra ngoài dấu định thức, tức là 
+	$$A=\begin{vmatrix}
+		a_{11}&a_{12}&\cdots&a_{1n}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		\alpha a_{i1}&\alpha a_{i2}&\cdots&\alpha a_{in}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		a_{n1}&a_{n2}&\cdots&a_{nn}\\
+	\end{vmatrix}
+	=\alpha\begin{vmatrix}
+		a_{11}&a_{12}&\cdots&a_{1n}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		a_{i1}&a_{i2}&\cdots&a_{in}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		a_{n1}&a_{n2}&\cdots&a_{nn}\\
+	\end{vmatrix}$$
+\item Trong định thức nếu đổi chỗ hai dòng cho nhau thì định thức đổi dấu.
+\item Nếu định thức có hai hàng hoặc hai cột giống nhau thì định thức bằng $0$.
+\item Nếu định thức có hai dòng hoặc hai cột tương ứng tỉ lệ thì định thức bằng $0$.
+\item Nếu nhân một hàng (hoặc một cột) với một số $\alpha$ thì định thức được nhân thêm $\alpha$. Do đó $\det(\alpha A)=\alpha^n\det A$.
+\item Nếu nhân mỗi thành phần ở dòng thứ $i$ với một số $c$ rồi cộng vào thành phần cùng cột ở dòng thứ $k$ thì định thức mới bằng định thức ban đầu.
+\end{enumerate}
+\begin{vidu}
+Biết rằng $95,380,133,171$ chia hết cho $19$. Chứng minh rằng
+	$$\begin{vmatrix}
+		12&48&80&-45\\120&49&131&80\\150&19&-68&50\\45&-7&75&59
+	\end{vmatrix}$$
+	chia hết cho $19$.
+\end{vidu}
+\begin{proof}
+Cộng các cột vào cột thứ nhất, ta được định thức mới bằng định thức đã cho và bằng
+$$\begin{vmatrix}
+	12+48+80-45&48&80&-45\\120+49+131+80&49&131&80\\150+19-68+50&19&-68&50\\45-7+75+59&-7&75&59
+\end{vmatrix}=
+\begin{vmatrix}
+	95&48&80&-45\\380&49&131&80\\133&19&-68&50\\171&-7&75&59
+\end{vmatrix}$$
+Nhận thấy các phần tử ở cột thứ nhất đều chia hết cho $19$, do đó  định thức trên chia hết cho $19$.
+\end{proof}
+\begin{vidu}
+Chứng minh rằng
+	$$\begin{vmatrix}
+		b+c&c+a&a+b\\b'+c'&c'+a'&a'+b'\\b''+c''&c''+a''&a''+b''
+	\end{vmatrix}=2\begin{vmatrix}
+	a&b&c\\a'&b'&c'\\a''&b''&c''
+	\end{vmatrix}$$
+\end{vidu}
+\begin{proof}
+Nhân cột thứ nhất với $-1$ rồi cộng cột thứ hai và cột thứ ba của định thức, ta được
+$$\begin{vmatrix}
+	b+c&c+a&a+b\\b'+c'&c'+a'&a'+b'\\b''+c''&c''+a''&a''+b''
+\end{vmatrix}=
+\begin{vmatrix}
+	2a&c+a&a+b\\2a'&c'+a'&a'+b'\\2a''&c''+a''&a''+b''
+\end{vmatrix}=2\begin{vmatrix}
+	a&c+a&a+b\\a'&c'+a'&a'+b'\\a''&c''+a''&a''+b''
+\end{vmatrix}$$
+Lấy cột thứ nhất trừ cột hai và cột ba , khi đó
+$$\begin{vmatrix}
+	b+c&c+a&a+b\\b'+c'&c'+a'&a'+b'\\b''+c''&c''+a''&a''+b''
+\end{vmatrix}=2\begin{vmatrix}
+	a&c+a&a+b\\a'&c'+a'&a'+b'\\a''&c''+a''&a''+b''
+\end{vmatrix}
+=2\begin{vmatrix}
+	a&b&c\\a'&b'&c'\\a''&b''&c''
+\end{vmatrix}$$
+\end{proof}
+\hetdoan
+\btap
+\cau{Cho các phép thế trong $S_{6}$
+$$\begin{aligned}
+	&f=\begin{pmatrix}
+		1&2&3&4&5&6\\
+		4&2&6&5&1&3
+	\end{pmatrix}\\
+	&g=\begin{pmatrix}
+		1&2&3&4&5&6\\
+		1&2&6&3&5&4
+	\end{pmatrix}\\
+	&h=\begin{pmatrix}
+		1&2&3&4&5&6\\
+		4&2&5&1&3&6
+	\end{pmatrix}
+\end{aligned}$$
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Xác định $f^{-1},gf,hg,hgf$.
+\item Biểu diễn $f,g,h,gf,hg,hgf$ theo dạng tích các vòng xích.
+\item Các phép thế $f,g,h$ là phép thế chẵn hay phép thế lẻ? Xác định dấu của các phép thế trên.
+\end{enumerate}}
+\cau{Cho các phép thế trong $S_6$
+$$\begin{aligned}
+	&f=(1~3~2~6~4~5)\\
+	&g=(2~3~5)(1~6)\\
+	&h=(1~6~4)
+\end{aligned}$$
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Biểu diễn $f,g,h$ dưới dạng \eqref{phepthe}.
+\item Biểu diễn $gf,hg,hgf$ theo dạng tích các vòng xích.
+\item Các phép thế $f,g,h$ là phép thế chẵn hay phép thế lẻ? Xác định dấu của các phép thế trên.
+\end{enumerate}}
+\cau{Trong $S_{10}$, xét phép thế
+$$f=(1~2~3~4~5~6~7~8~9~10)$$
+Phép thế trên là phép thế chẵn hay lẻ?}
+\cau{Sử dụng định nghĩa, xác định định thức
+$$\begin{vmatrix}
+	a_{11}&a_{12}&a_{13}&a_{14}\\a_{21}&a_{2}&a_{23}&a_{24}\\
+	a_{31}&a_{32}&a_{33}&a_{34}\\a_{41}&a_{42}&a_{43}&a_{44}
+\end{vmatrix}.$$}
+\cau{Xác định các định thức sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $\begin{vmatrix}2&3\\1&5\end{vmatrix}$.
+	\item $\begin{vmatrix}\sin\alpha&\cos\alpha\\ -\cos\alpha&\sin\alpha\end{vmatrix}$.
+	\item $\begin{vmatrix}1&3-i\\1&i\end{vmatrix}$.
+	\item $\begin{vmatrix}1&1&1\\-1&0&1\\-1&-1&0\end{vmatrix}$.
+	\item $\begin{vmatrix}1&1&1\\1&2&3\\1&3&6\end{vmatrix}$.
+	\item $\begin{vmatrix}246&427&327\\1014&543&443\\-342&721&621\end{vmatrix}$.
+	\item $\begin{vmatrix}3&1&1&1\\1&3&1&1\\1&1&3&1\\1&1&1&3\end{vmatrix}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Chứng minh rằng định thức
+$\begin{vmatrix}
+	9&0&5&0\\0&3&8&0\\1&3&0&3\\0&0&7&1
+\end{vmatrix}$ chia hết cho $19$.}
+\cau{Không khai triển, hãy chứng minh các định thức sau bằng $0$.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textit{\alph*})]
+	\item $\begin{vmatrix}
+		3&0&7&9\\5&4&-3&2\\8&1&15&37\\2&4&-10&-7
+	\end{vmatrix}$.
+	\item $\begin{vmatrix}
+		6&1&9&12\\5&79&8&1\\30&-4&11&25\\48&-10&4&26
+	\end{vmatrix}$.
+\end{enumerate}	
+\end{multicols}}
+\cau{Không khai triển, chứng minh rằng
+$$\begin{vmatrix}
+	a&b&c&d\\b&c&d&a\\c&d&a&b\\\dfrac{a+b}{2}&\dfrac{b+c}{2}&\dfrac{c+d}{2}&\dfrac{d+a}{2}
+\end{vmatrix}=0$$}
+\cau{Tính định thức $\begin{vmatrix}
+		a&b&c\\b&c&a\\c&a&b
+\end{vmatrix}$ với $a,b,c$ là nghiệm của phương trình $-x^2+3x+5=0$.}
+\cau{Giải phương trình:
+$$\begin{vmatrix}
+	1-k&2&-2\\1&-k&3\\1&3&-k
+\end{vmatrix}=0$$}
+\cau{Tính định thức Vandermonde
+$$\begin{vmatrix}
+	1&a_1&a_1^2&\cdots&a_1^{n-1}\\1&a_2&a_2^2&\cdots&a_2^{n-1}\\
+	\cdots&\cdots&\cdots&\cdots&\cdots\\1&a_n&a_n^2&\cdots&a_n^{n-1}
+\end{vmatrix}$$}
+\cau{Không khai triển, chứng minh rằng
+$$\begin{vmatrix}
+	1&a&bc\\1&b&ac\\1&c&ab
+\end{vmatrix}=(b-a)(c-a)(c-b)$$}
+\cau{Chứng minh rằng nếu một ma trận vuông có một dòng hoặc một cột chỉ gồm số $0$ thì định thức của nó bằng $0$.}
+\cau{Chứng minh rằng định thức của ma trận tam giác trên hoặc ma trận tam giác dưới bằng tích các phần tử trên đường chéo chính.}
+\hetbt

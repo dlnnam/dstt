@@ -1,0 +1,312 @@
+---
+layout: "bai"
+title: "Định thức của ma trận"
+chuong: 2
+muc: 2
+ten_chuong: "Ma trận và Định thức"
+permalink: "/bai/2-2/"
+truoc: "/bai/2-1/"
+sau: "/bai/2-3/"
+---
+
+<div class="intro">
+<h2>Phép thế</h2>
+<div class="env env-definition" id="dnphepthe"><p class="env-head">Định nghĩa 2.2.1</p>
+Cho tập hợp $X=\{1,2,...,n\}$. Một song ánh $f:X\to X$ được gọi là một <em><strong>phép thế</strong></em> bậc $n$.
+</div>
+Từ định nghĩa <a href="#dnphepthe">2.2.1</a>, ta thấy rằng mỗi phép thế thực chất là một hoán vị của $n$ phần tử trong tập hợp $X$. Do đó người ta còn gọi phép thế là một hoán vị của $X$. Thông thường, ta thường ký hiệu một phép thế $f$ dạng
+&lt;span id="phepthe"&gt;&lt;/span&gt;$$f=\begin{pmatrix}
+		1&amp;2&amp;\cdots&amp;n\\
+		f(1)&amp;f(2)&amp;\cdots&amp;f(n)
+	\end{pmatrix}.\tag{2.1}$$
+Với $n\in\N$, đặt $S_n$ là tập tất cả các phép thế bậc $n$, dễ dàng kiểm tra được $S_n$ có $n!$ phần tử. Vì $f\in S_n$ là một song ánh nên phép thế có phép hợp thành ánh xạ.
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 2.2.1</p>
+Xét hai phép thế $f=\begin{pmatrix}1&amp;2&amp;3&amp;4\\2&amp;3&amp;4&amp;1\end{pmatrix}$ và $g=\begin{pmatrix}1&amp;2&amp;3&amp;4\\3&amp;1&amp;2&amp;4\end{pmatrix}$, xác định $gf$ và $fg$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>	
+Ta có
+	$$\begin{aligned}
+		&amp;gf=\begin{pmatrix}1&amp;2&amp;3&amp;4\\1&amp;2&amp;4&amp;3\end{pmatrix},
+		~~fg=\begin{pmatrix}1&amp;2&amp;3&amp;4\\4&amp;2&amp;3&amp;1\end{pmatrix}
+	\end{aligned}$$
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dlyphepthe"><p class="env-head">Định lý 2.2.1</p>
+Tập $S_n$ các phép thế bậc $n$ với phép hợp thành ánh xạ lập thành một nhóm với đơn vị $e$ là phép thế đồng nhất, tức là
+$$e=\begin{pmatrix}1&amp;2&amp;\cdots&amp;n\\1&amp;2&amp;\cdots&amp;n\end{pmatrix}.$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Vì phép hợp thành ánh xạ có tính chất kết hợp, do đó ta chỉ cần chứng minh $S_n$ với phép hợp thành chứa phần tử đơn vị và mỗi $f\in S_n$ đều có phần tử đối.<br>
+Thật vậy, xét phép thế $e=\begin{pmatrix}1&amp;2&amp;\cdots&amp;n\\1&amp;2&amp;\cdots&amp;n\end{pmatrix}\in S_n$, với bất kỳ $f\in S_n$, ta dễ dàng kiểm tra được
+$$fe=ef=f$$
+Do đó $e$ là phần tử đơn vị trong $S_n$.<br>
+Với mỗi $f\in S_n$, vì $f=\begin{pmatrix}
+	1&amp;2&amp;\cdots&amp;n\\
+	f(1)&amp;f(2)&amp;\cdots&amp;f(n)
+\end{pmatrix}$ là một song ánh nên $f$ có ánh xạ ngược $f^{-1}=\begin{pmatrix}
+f(1)&amp;f(2)&amp;\cdots&amp;f(n)\\
+1&amp;2&amp;\cdots&amp;n
+\end{pmatrix}\in S_n$, ta có
+$$ff^{-1}=f^{-1}f=e$$
+Do đó $S_n$ với phép hợp thành lập thành một nhóm.
+<span class="qed">□</span></details>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 2.2.2</p>
+Phép thế $f$ trên tập $X$ được gọ là một <em><strong>xích</strong></em> $r$ phần tử nế nó có dạng
+$$f=\begin{pmatrix}
+	\cdots&amp;i_1&amp;\cdots&amp;i_2&amp;\cdots&amp;\cdots&amp;i_{r-1}&amp;\cdots&amp;i_r&amp;\cdots\\
+	\cdots&amp;i_2&amp;\cdots&amp;i_3&amp;\cdots&amp;\cdots&amp;i_{r}&amp;\cdots&amp;i_1&amp;\cdots
+\end{pmatrix},$$
+hay $$f(i_1)=i_2,f(i_2)=i_3,...,f(i_{r-1})=i_r,f(i_r)=i_1,f(i_j)=i_j$$ với mọi $j\notin\{1,2,...,r\}$. Khi đó phép thế $f$ được ký hiệu bởi
+$$f=\begin{pmatrix}
+	i_1&amp;i_2&amp;\cdots&amp;i_r
+\end{pmatrix}$$
+</div>
+Một phép thế có thể phân tích được thành tíc các xích độc lập nhau (hai xích có các phần tử giao nhau bằng rỗng), xét ví dụ
+<div class="env env-example" id="vdphepthe"><p class="env-head">Ví dụ 2.2.2</p>
+Xét phép thể trong $S_{10}$
+$$f=\begin{pmatrix}
+	1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10\\
+	1&amp;3&amp;5&amp;7&amp;8&amp;6&amp;9&amp;2&amp;10&amp;4\\
+\end{pmatrix},$$
+khi đó ta có thể biểu diễn $f$ dưới dạng tích các xích
+$$f=\begin{pmatrix}2&amp;3&amp;5&amp;8\end{pmatrix}
+\begin{pmatrix}4&amp;7&amp;9&amp;10\end{pmatrix}$$
+</div>
+<h2>Nghịch thế - Dấu của phép thể</h2>
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 2.2.3</p>
+Xét một phép thế $f\in S_n$. Khi đó cặp số $(f(i),f(j))$ được gọi là một <em><strong>nghịch thế</strong></em> nếu $i&lt;j$ nhưng $f(i)&gt;f(j)$.
+</div>
+Xét phép thế $f\in S_{10}$ trong ví dụ <a href="#vdphepthe">2.2.2</a>, khi đó ta tìm được các cặp nghịch thế $(3~2),(5~2),(5~4),(7~6),(7~2),(7~4),(8~6),(8~2),(8~4),(6~2),(6~4),(9~2),(9~4),(10~4)$.
+<div class="env env-definition" id="dn-4"><p class="env-head">Định nghĩa 2.2.4</p>
+Xét phép thế $f\in S_n$, khi đó
+<ol class="">
+<li> Nếu số nghịch thế của $f$ là chẵn thì $f$ được gọi là <em><strong>phép thế chẵn</strong></em>. Khi đó ta ký hiệu $\text{sign}(f)=1$, hay <em><strong>dấu</strong></em> của $f$ bằng $1$.
+</li><li> Nếu số nghịch thế của $f$ là lẻ thì $f$ được gọi là <em><strong>phép thế lẻ</strong></em>. Khi đó ta ký hiệu $\text{sign}(f)=-1$, hay <em><strong>dấu</strong></em> của $f$ bằng $-1$.
+</li></ol>
+</div>
+Xét hai phép thế $f,g\in S_n$, khi đó
+$$\text{sign}(gf)=\text{sign}(g)\text{sign}(f)$$
+<h2>Định thức của ma trận</h2>
+<div class="env env-definition" id="dinhthuc"><p class="env-head">Định nghĩa 2.2.5</p>
+Cho ma trận vuông cấp $n$ $A=\left(a_{ij}\right)_{n\times n}$. Khi đó tổng
+	$$\sum\limits_{f\in S_n}\text{sign}(f)a_{1f(1)}a_{2f(2)}...a_{nf(n)}$$
+được gọi là <em><strong>định thức</strong></em> của ma trận $A$, ký hiệu $|A|$ hoặc $\det A$.
+</div>
+Từ định nghĩa <a href="#dinhthuc">2.2.5</a>, ta thấy tổng trên có $n!$ hạng tử. Thấy rằng các số $a_{1f(1)},a_{2f(2)},...$, $a_{nf(n)}$ nằm trên các dòng và các cột khác nhau, hay nói cách khác giá trị của $\det A$ sẽ quét hết tất cả các phần tử của $A$.
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 2.2.3</p>
+Xác định định thức của ma trận 
+$A=\begin{pmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{pmatrix}$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét nhóm các hoán vị $S_2$, khi đó
+	$$\begin{aligned}
+		&amp;f=(1~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}=1.a_{11}.a_{22}\\
+		&amp;f=(2~1)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}=(-1).a_{12}.a_{21}
+	\end{aligned}$$
+Vậy $\det A=\begin{vmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{vmatrix}
+	=a_{11}.a_{22}-a_{12}.a_{21}$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-4"><p class="env-head">Ví dụ 2.2.4</p>
+Xác định định thức của ma trận 
+	$A=\begin{pmatrix}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\
+	a_{31}&amp;a_{32}&amp;a_{33}\end{pmatrix}$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Xét nhóm các hoán vị $S_3$, khi đó
+	$$\begin{aligned}
+		&amp;f=e\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{11}.a_{22}.a_{33}\\
+		&amp;f=(2~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{11}.a_{23}.a_{32}\\
+		&amp;f=(1~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{12}.a_{21}.a_{33}\\
+		&amp;f=(1~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=(-1).a_{13}.a_{22}.a_{31}\\
+		&amp;f=(1~3~2)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{13}.a_{21}.a_{32}\\
+		&amp;f=(1~2~3)\Rightarrow\text{sign}(f)a_{1f(1)}a_{2f(2)}a_{3f(3)}=1.a_{12}.a_{23}.a_{31}\\
+	\end{aligned}$$
+	Vậy $A\begin{aligned}[t]
+		&amp;=\begin{vmatrix}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\
+			a_{31}&amp;a_{32}&amp;a_{33}\end{vmatrix}\\
+		&amp;=a_{11}a_{22}a_{33}+a_{13}a_{21}a_{32}+a_{12}a_{23}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31}
+	\end{aligned}$.
+<span class="qed">□</span></details>
+<h2>Tính chất của định thức</h2>
+Cho ma trận vuông cấp $n$ $A=(a_{ij})_{n\times n}$. Khi đó ta có một số tính chất về ma trận như sau:
+<ol class="">
+	<li> Với $A^T$ là ma trận chuyển vị của $A$ thì $\det A^T=\det A$.
+	</li><li> Nếu định thức có một hàng hoặc một cột nào đó là tổng hai số thì ta có thể phân tích thành tổng của hai định thức, tức là 
+	$$\begin{aligned}
+		A&amp;=\begin{vmatrix}
+			a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+			\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+			a_{i1}+b_{i1}&amp;a_{i2}+b_{i2}&amp;\cdots&amp;a_{in}+b_{in}\\
+			\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+			a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\\
+		\end{vmatrix}\\
+		&amp;=\begin{vmatrix}
+			a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+			\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+			a_{i1}&amp;a_{i2}&amp;\cdots&amp;a_{in}\\
+			\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+			a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\\
+		\end{vmatrix}+\begin{vmatrix}
+		a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		b_{i1}&amp;b_{i2}&amp;\cdots&amp;b_{in}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\\
+		\end{vmatrix}
+	\end{aligned}$$
+</li><li> Nếu mọi thành phần ở một dòng của định thức có thừa số chung $\alpha$ thì có thể đặt $\alpha$ ra ngoài dấu định thức, tức là 
+	$$A=\begin{vmatrix}
+		a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		\alpha a_{i1}&amp;\alpha a_{i2}&amp;\cdots&amp;\alpha a_{in}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\\
+	\end{vmatrix}
+	=\alpha\begin{vmatrix}
+		a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		a_{i1}&amp;a_{i2}&amp;\cdots&amp;a_{in}\\
+		\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+		a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\\
+	\end{vmatrix}$$
+</li><li> Trong định thức nếu đổi chỗ hai dòng cho nhau thì định thức đổi dấu.
+</li><li> Nếu định thức có hai hàng hoặc hai cột giống nhau thì định thức bằng $0$.
+</li><li> Nếu định thức có hai dòng hoặc hai cột tương ứng tỉ lệ thì định thức bằng $0$.
+</li><li> Nếu nhân một hàng (hoặc một cột) với một số $\alpha$ thì định thức được nhân thêm $\alpha$. Do đó $\det(\alpha A)=\alpha^n\det A$.
+</li><li> Nếu nhân mỗi thành phần ở dòng thứ $i$ với một số $c$ rồi cộng vào thành phần cùng cột ở dòng thứ $k$ thì định thức mới bằng định thức ban đầu.
+</li></ol>
+<div class="env env-example" id="vidu-5"><p class="env-head">Ví dụ 2.2.5</p>
+Biết rằng $95,380,133,171$ chia hết cho $19$. Chứng minh rằng
+	$$\begin{vmatrix}
+		12&amp;48&amp;80&amp;-45\\120&amp;49&amp;131&amp;80\\150&amp;19&amp;-68&amp;50\\45&amp;-7&amp;75&amp;59
+	\end{vmatrix}$$
+	chia hết cho $19$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Cộng các cột vào cột thứ nhất, ta được định thức mới bằng định thức đã cho và bằng
+$$\begin{vmatrix}
+	12+48+80-45&amp;48&amp;80&amp;-45\\120+49+131+80&amp;49&amp;131&amp;80\\150+19-68+50&amp;19&amp;-68&amp;50\\45-7+75+59&amp;-7&amp;75&amp;59
+\end{vmatrix}=
+\begin{vmatrix}
+	95&amp;48&amp;80&amp;-45\\380&amp;49&amp;131&amp;80\\133&amp;19&amp;-68&amp;50\\171&amp;-7&amp;75&amp;59
+\end{vmatrix}$$
+Nhận thấy các phần tử ở cột thứ nhất đều chia hết cho $19$, do đó  định thức trên chia hết cho $19$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vidu-6"><p class="env-head">Ví dụ 2.2.6</p>
+Chứng minh rằng
+	$$\begin{vmatrix}
+		b+c&amp;c+a&amp;a+b\\b'+c'&amp;c'+a'&amp;a'+b'\\b''+c''&amp;c''+a''&amp;a''+b''
+	\end{vmatrix}=2\begin{vmatrix}
+	a&amp;b&amp;c\\a'&amp;b'&amp;c'\\a''&amp;b''&amp;c''
+	\end{vmatrix}$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Nhân cột thứ nhất với $-1$ rồi cộng cột thứ hai và cột thứ ba của định thức, ta được
+$$\begin{vmatrix}
+	b+c&amp;c+a&amp;a+b\\b'+c'&amp;c'+a'&amp;a'+b'\\b''+c''&amp;c''+a''&amp;a''+b''
+\end{vmatrix}=
+\begin{vmatrix}
+	2a&amp;c+a&amp;a+b\\2a'&amp;c'+a'&amp;a'+b'\\2a''&amp;c''+a''&amp;a''+b''
+\end{vmatrix}=2\begin{vmatrix}
+	a&amp;c+a&amp;a+b\\a'&amp;c'+a'&amp;a'+b'\\a''&amp;c''+a''&amp;a''+b''
+\end{vmatrix}$$
+Lấy cột thứ nhất trừ cột hai và cột ba , khi đó
+$$\begin{vmatrix}
+	b+c&amp;c+a&amp;a+b\\b'+c'&amp;c'+a'&amp;a'+b'\\b''+c''&amp;c''+a''&amp;a''+b''
+\end{vmatrix}=2\begin{vmatrix}
+	a&amp;c+a&amp;a+b\\a'&amp;c'+a'&amp;a'+b'\\a''&amp;c''+a''&amp;a''+b''
+\end{vmatrix}
+=2\begin{vmatrix}
+	a&amp;b&amp;c\\a'&amp;b'&amp;c'\\a''&amp;b''&amp;c''
+\end{vmatrix}$$
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 2.2</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Cho các phép thế trong $S_{6}$
+$$\begin{aligned}
+	&amp;f=\begin{pmatrix}
+		1&amp;2&amp;3&amp;4&amp;5&amp;6\\
+		4&amp;2&amp;6&amp;5&amp;1&amp;3
+	\end{pmatrix}\\
+	&amp;g=\begin{pmatrix}
+		1&amp;2&amp;3&amp;4&amp;5&amp;6\\
+		1&amp;2&amp;6&amp;3&amp;5&amp;4
+	\end{pmatrix}\\
+	&amp;h=\begin{pmatrix}
+		1&amp;2&amp;3&amp;4&amp;5&amp;6\\
+		4&amp;2&amp;5&amp;1&amp;3&amp;6
+	\end{pmatrix}
+\end{aligned}$$
+<ol class="alpha">
+<li> Xác định $f^{-1},gf,hg,hgf$.
+</li><li> Biểu diễn $f,g,h,gf,hg,hgf$ theo dạng tích các vòng xích.
+</li><li> Các phép thế $f,g,h$ là phép thế chẵn hay phép thế lẻ? Xác định dấu của các phép thế trên.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Cho các phép thế trong $S_6$
+$$\begin{aligned}
+	&amp;f=(1~3~2~6~4~5)\\
+	&amp;g=(2~3~5)(1~6)\\
+	&amp;h=(1~6~4)
+\end{aligned}$$
+<ol class="alpha">
+<li> Biểu diễn $f,g,h$ dưới dạng <a href="#phepthe">(2.1)</a>.
+</li><li> Biểu diễn $gf,hg,hgf$ theo dạng tích các vòng xích.
+</li><li> Các phép thế $f,g,h$ là phép thế chẵn hay phép thế lẻ? Xác định dấu của các phép thế trên.
+</li></ol></li>
+<li class="bt" id="bt-3" value="3">Trong $S_{10}$, xét phép thế
+$$f=(1~2~3~4~5~6~7~8~9~10)$$
+Phép thế trên là phép thế chẵn hay lẻ?</li>
+<li class="bt" id="bt-4" value="4">Sử dụng định nghĩa, xác định định thức
+$$\begin{vmatrix}
+	a_{11}&amp;a_{12}&amp;a_{13}&amp;a_{14}\\a_{21}&amp;a_{2}&amp;a_{23}&amp;a_{24}\\
+	a_{31}&amp;a_{32}&amp;a_{33}&amp;a_{34}\\a_{41}&amp;a_{42}&amp;a_{43}&amp;a_{44}
+\end{vmatrix}.$$</li>
+<li class="bt" id="bt-5" value="5">Xác định các định thức sau:
+<div class="multicols">
+<ol class="alpha">
+	<li> $\begin{vmatrix}2&amp;3\\1&amp;5\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}\sin\alpha&amp;\cos\alpha\\ -\cos\alpha&amp;\sin\alpha\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}1&amp;3-i\\1&amp;i\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}1&amp;1&amp;1\\-1&amp;0&amp;1\\-1&amp;-1&amp;0\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;3&amp;6\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}246&amp;427&amp;327\\1014&amp;543&amp;443\\-342&amp;721&amp;621\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}3&amp;1&amp;1&amp;1\\1&amp;3&amp;1&amp;1\\1&amp;1&amp;3&amp;1\\1&amp;1&amp;1&amp;3\end{vmatrix}$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-6" value="6">Chứng minh rằng định thức
+$\begin{vmatrix}
+	9&amp;0&amp;5&amp;0\\0&amp;3&amp;8&amp;0\\1&amp;3&amp;0&amp;3\\0&amp;0&amp;7&amp;1
+\end{vmatrix}$ chia hết cho $19$.</li>
+<li class="bt" id="bt-7" value="7">Không khai triển, hãy chứng minh các định thức sau bằng $0$.
+<div class="multicols">
+<ol class="alpha">
+	<li> $\begin{vmatrix}
+		3&amp;0&amp;7&amp;9\\5&amp;4&amp;-3&amp;2\\8&amp;1&amp;15&amp;37\\2&amp;4&amp;-10&amp;-7
+	\end{vmatrix}$.
+	</li><li> $\begin{vmatrix}
+		6&amp;1&amp;9&amp;12\\5&amp;79&amp;8&amp;1\\30&amp;-4&amp;11&amp;25\\48&amp;-10&amp;4&amp;26
+	\end{vmatrix}$.
+</li></ol>	
+</div></li>
+<li class="bt" id="bt-8" value="8">Không khai triển, chứng minh rằng
+$$\begin{vmatrix}
+	a&amp;b&amp;c&amp;d\\b&amp;c&amp;d&amp;a\\c&amp;d&amp;a&amp;b\\\dfrac{a+b}{2}&amp;\dfrac{b+c}{2}&amp;\dfrac{c+d}{2}&amp;\dfrac{d+a}{2}
+\end{vmatrix}=0$$</li>
+<li class="bt" id="bt-9" value="9">Tính định thức $\begin{vmatrix}
+		a&amp;b&amp;c\\b&amp;c&amp;a\\c&amp;a&amp;b
+\end{vmatrix}$ với $a,b,c$ là nghiệm của phương trình $-x^2+3x+5=0$.</li>
+<li class="bt" id="bt-10" value="10">Giải phương trình:
+$$\begin{vmatrix}
+	1-k&amp;2&amp;-2\\1&amp;-k&amp;3\\1&amp;3&amp;-k
+\end{vmatrix}=0$$</li>
+<li class="bt" id="bt-11" value="11">Tính định thức Vandermonde
+$$\begin{vmatrix}
+	1&amp;a_1&amp;a_1^2&amp;\cdots&amp;a_1^{n-1}\\1&amp;a_2&amp;a_2^2&amp;\cdots&amp;a_2^{n-1}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\1&amp;a_n&amp;a_n^2&amp;\cdots&amp;a_n^{n-1}
+\end{vmatrix}$$</li>
+<li class="bt" id="bt-12" value="12">Không khai triển, chứng minh rằng
+$$\begin{vmatrix}
+	1&amp;a&amp;bc\\1&amp;b&amp;ac\\1&amp;c&amp;ab
+\end{vmatrix}=(b-a)(c-a)(c-b)$$</li>
+<li class="bt" id="bt-13" value="13">Chứng minh rằng nếu một ma trận vuông có một dòng hoặc một cột chỉ gồm số $0$ thì định thức của nó bằng $0$.</li>
+<li class="bt" id="bt-14" value="14">Chứng minh rằng định thức của ma trận tam giác trên hoặc ma trận tam giác dưới bằng tích các phần tử trên đường chéo chính.</li>
+</ol>

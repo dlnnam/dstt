@@ -1,0 +1,169 @@
+\section{Các cấu trúc đại số cơ bản}
+\bddoan
+\subsection{Phép toán hai ngôi}
+\begin{dn}
+Cho tập hợp $X\neq\emptyset$. Một ánh xạ $f:X\times X\to X$ được gọi là một \textit{\textbf{phép toán hai ngôi}}, hay còn gọi là phép toán.
+\end{dn}
+Để biểu thị $f(x,y)$, người ta thường ký hiệu bởi $xfy$. Các ký hiệu ta thường dùng nhiều nhất là dấu $+$ và $.$, do đó ta có thể viết $x+y,x.y$ hoặc $x+y,xy$. Để thuận tiện, ta thường ký hiệu phép toán bởi $x*y$.
+\begin{vidu}
+\begin{enumerate}
+	\item Phép cộng và phép nhân các số trên tập hợp số $\N,\Z,\Q,\R,\C$ là các phép toán. Phép trừ không phải là phép toán trong $\N$, tuy nhiên nó là phép toán trên $\Z$.
+	\item Phép luỹ thừa trong $\N^*$ là một phép toán.
+\end{enumerate}
+\end{vidu}
+Ta xét tập các số nguyên $\Z$, khi đó thấy rằng phép cộng trên $\Z$ có tính chất giao hoán: $a+b=b+a$, có tính kết hợp: $(a+b)+c=a+(b+c)$, đặc biệt $a+0=0+a=a$. Dựa trên các đặc điểm đó, khi xét một phép toán $*$, ta có các định nghĩa sau:
+\begin{dn}
+Cho phép toán $*$ trên tập hợp $X$, khi đó
+\begin{enumerate}
+\item Phép toán $*$ có tính chất \textit{\textbf{giao hoán}} nếu với mọi $x,y\in X$, khi đó\vs
+	$$x*y=y*x\vs$$
+\item Phép toán $*$ có tính chất \textit{\textbf{kết hợp}} nếu với mọi $x,y,z\in X$, khi đó\vs
+$$(x*y)*z=x*(y*z)\vs$$
+\item Phép toán $*$ có \textit{\textbf{phần tử đơn vị}} $e$ nếu $e\in X$ và với mọi $x\in X$, khi đó \vs
+$$x*e=e*x=x\vs$$
+\item Phần tử $x$ được gọi là \textit{\textbf{khả nghịch}} nếu tồn tại $x'\in X$ sao cho \vs
+$$x*x'=x'*x=e\vs$$
+với $e$ là phần tử đơn vị. Phần tử $x'$ được gọi là \textit{\textbf{phần tử nghịch đảo}}
+\end{enumerate}
+\end{dn}
+\begin{dl}
+Một phép toán $*$ có nhiều nhất một phần tử đơn vị.
+\end{dl}
+\begin{proof}
+Giả sử $e$ và $e'$ là hai phần tử đơn vị của $*$, khi đó
+	$$e=e*e'=e'*e=e'$$
+Do đó $*$ có nhiều nhất một phần tử đơn vị.
+\end{proof}
+\subsection{Nửa nhóm}
+\begin{dn}
+Cho tập hợp $X$ cùng phép toán $*$. Khi đó $X$ cùng với phép toán $*$ (ký hiệu $(X,*)$) được gọi là một \textit{\textbf{nửa nhóm}} nếu phép toán $*$ có tính chất kết hợp.
+
+Nếu $*$ có đơn vị thì $X$ được gọi là \textit{\textbf{vị nhóm}}.
+
+Nếu $*$ có tính chất giao hoán thì $X$ được gọi là \textit{\textbf{nửa nhóm Abel}}.
+\end{dn}
+Từ định nghĩa, có thể thấy các tập hợp số $\N,\Z,\Q,\R$ cùng phép toán cộng lập thành nhóm vị nhóm giao hoán. Tuy nhiên, $(\Z,-)$ không là nửa nhóm.
+\subsection{Nhóm}
+\begin{dn}[label=dnnhom]
+Cho tập hợp $G$ cùng phép toán $*$, khi đó $(G,*)$ lập thành một \textit{\textbf{nhóm}} nếu thoả mãn các điều kiện:
+\begin{enumerate}
+\item Phép toán $*$ có tính chất kết hợp.
+\item Phép toán $*$ có đơn vị $e$.
+\item Mọi phần tử trong $G$ đều có nghịch đảo.
+\end{enumerate}
+\end{dn}
+Ta có thể thấy tập hợp các số nguyên $\Z$ cùng phép toán cộng lập thành một nhóm, tuy nhiên $\Z$ với phép toán nhân không lập thành một nhóm vì phần tử $0$ không có nghịch đảo. 
+
+Nếu phép toán $*$ trên $G$ có tính chất giao hoán, ta gọi $G$ là một \textit{\textbf{nhóm giao hoán}} hoặc \textit{\textbf{nhóm Abel}}.
+\begin{vidu}
+Xét tập hợp
+$$\Z[\sqrt{2}]=\{a+b\sqrt{2}~|~a,b\in\Z\}$$
+Khi đó $\Z[\sqrt{2}]$ với phép toán cộng các số thông thường lập thành một nhóm.
+\end{vidu}
+\begin{proof}
+Để chứng minh $(\Z[\sqrt{2}],+)$ lập thành một nhóm, ta cần chứng minh $\Z[\sqrt{2}]$ thoả mãn các điều kiện trong định nghĩa \ref{dnnhom}. 
+
+Thật vậy, với mọi $x,y,z\in\Z[\sqrt{2}]$, khi đó tồn tại $x_1,x_2,y_1,y_2,z_1,z_2\in\Z$ sao cho
+$$x=x_1+x_2\sqrt{2},~y=y_1+y_2\sqrt{2},~z=z_1+z_2\sqrt{2}$$
+Ta có
+$$\begin{aligned}
+	(x+y)+z&=\left(x_1+x_2\sqrt{2}+y_1+y_2\sqrt{2}\right)+z_1+z_2\sqrt{2}\\
+	&=(x_1+y_1)+z_1+\left((x_2+y_2)+z_2\right)\sqrt{2}\\
+	&=x_1+(y_1+z_1)+\left(x_2+(y_2+z_2)\right)\sqrt{2}=x+(y+z)
+\end{aligned}$$
+Vậy phép toán $+$ trên $\Z[\sqrt{2}]$ có tính chất kết hợp.
+
+Thấy rằng $0=0+0\sqrt{2}\in\Z[\sqrt{2}]$ và
+$$x+0=x_1+x_2\sqrt{2}+0+0\sqrt{2}=0+0\sqrt{2}+x_1+x_2\sqrt{2}=0+x=x$$
+Vậy $0$ là phần tử đơn vị của $\Z[\sqrt{2}]$.
+
+Với mỗi $x=x_1+x_2\sqrt{2}\in\Z[\sqrt{2}]$, đặt $-x=(-x_1)+(-x_2)\sqrt{2}$, dễ thấy $-x\in\Z[\sqrt{2}]$ và
+$$x+(-x)=(x_1+x_2\sqrt{2})+\left((-x_1)+(-x_2)\sqrt{2}\right)
+=0+0\sqrt{2}=(-x)+x=0$$
+Do đó $-x$ là phần tử đối của $x$.
+
+Vậy $(\Z[\sqrt{2}],+)$ lập thành một nhóm. 
+\end{proof}
+
+Hơn nữa, dễ dàng kiểm tra được phép cộng trên $\Z[\sqrt{2}]$ có tính chất giao hoán, nên $(\Z[\sqrt{2}],+)$ là một nhóm Abel.
+\begin{dl}
+Trong nhóm $G$, mỗi phần tử $x\in G$ có duy nhất một phần tử nghịch đảo.
+\end{dl}
+\begin{proof}
+Giả sử $x'$ và $x''$ là hai phần tử nghịch đảo của $x\in G$, khi đó
+$$x'=x'e=x'(xx'')=(x'x)x''=ex''=x''$$
+Vậy $x'=x''$ hay phần tử nghịch đảo của $x$ là duy nhất.
+\end{proof}
+
+Bởi tính duy nhất của phần tử nghịch đảo trong $G$, ta thường ký hiệu $x^{-1}$ đối với phép nhân là phần tử nghịch đảo của phần tử $x$, và $-x$ đối với phép cộng, và còn gọi là \textit{\textbf{phần tử đối}}.
+\begin{dl}
+Trong một nhóm, luật giản ước trái, phải được thực hiện, tức là
+$$xy=xz\Rightarrow y=z~\text{hoặc}~yx=zx\Rightarrow y=z$$
+với mọi $x,y,z\in G$
+\end{dl}
+\begin{proof}
+Xét đẳng thức
+$$xy=xz$$
+vì $x\in G$, do đó tồn tại $x^{-1}$, nhân $x^{-1}$ vào bên trái đẳng thức, ta được
+$$x^{-1}xy=x^{-1}xz\Leftrightarrow(x^{-1}x)y=(x^{-1}x)z\Leftrightarrow
+ey=ez\Leftrightarrow y=z$$ 
+Vậy luật giản ước trái được thực hiện.
+
+Tương tự ta chứng minh được luật giản ước phải.
+\end{proof}
+
+Nếu $G$ là một nhóm Abel, nếu luật giản ước trái được thực hiện thì luật giản ước phải cũng được thực hiện, khi đó ta nói luật giản ước được thực hiện.
+\subsection{Vành}
+\begin{dn}
+Cho $R$ là một tập hợp khác rỗng, trên $R$ trang bị hai phép toán cộng và nhân
+	$$\begin{aligned}
+		(+):&~R\times R\to \R,~(x,y)\mapsto x+y\\
+		(.):&~R\times R\to \R,~(x,y)\mapsto xy:=x.y
+	\end{aligned}$$
+Khi đó $(R,+,.)$ lập thành một vành nếu thoả mãn các điều kiện sau:
+\begin{enumerate}
+\item $(R,+)$ lập thành một nhóm Abel,
+\item Phép nhân trên $R$ có tính chất kết hợp,
+\item Phép nhân phân phối với phép cộng:
+$$\begin{aligned}
+	&(x+y)z=xz+yz\\
+	&x(y+z)=xy+xz
+\end{aligned}$$
+với mọi $x,y,z\in R$.
+\end{enumerate}
+\end{dn}
+Ta gọi $R$ là \textit{\textbf{vành giao hoán}} nếu phép nhân trên $R$ có tính chất giao hoán, $R$ là \textit{\textbf{vành có đơn vị}} nếu phép nhân trên $R$ có đơn vị. Ta thường ký hiệu đơn vị của phép cộng trên $R$ là $0$, và đơn vị của phép nhân trên $R$ là $1$. 
+
+Các cấu trúc $(\Z,+,.),(\Q,+,.),(\R,+,.)$ là các vành giao hoán, có đơn vị $1$.
+\subsection{Miền nguyên}
+\begin{dn}
+Cho $R$ là một vành giao hoán có đơn vị. Ta nói $R$ là một \textit{\textbf{miền nguyên}} nếu
+$$ab=0\Rightarrow a=0~\text{hoặc}~b=0$$
+\end{dn}
+Các vành $\Z,\Q,\R$ với phép nhân và cộng các số thông thường là các miền nguyên.
+\subsection{Trường}
+\begin{dn}
+Cho $R$ là một vành giao hoán có đơn vị, nhiều hơn một phần tử. Ta nói $R$ là một \textit{\textbf{trường}} nếu mọi phần tử khác $0$ đều khả nghịch.
+\end{dn}
+Các vành $\Q,\R$ với phép nhân và cộng các số thông thường là các trường, tuy nhiên vành $\Z$ không là trường vì $\Z$ chỉ có $-1$ và $1$ khả nghịch.
+\hetdoan
+\btap
+\cau{Lấy ví dụ về nửa nhóm mà không phải nhóm.}
+\cau{Chứng minh rằng tập các căn bậc 3 các số thực khác không với phép nhân lập thành một nhóm.}
+\cau{Chứng minh rằng tập các số hữu tỉ có dạng $2^n$ với $n\in\Z$ với phép nhân lập thành một nhóm.}
+\cau{Chứng minh tập
+$$\Q[\sqrt{3}]=\left\{a+b\sqrt{3}~|~a,b\in\Q,ab\neq0\right\}$$
+với phép nhân lập thành một nhóm.}
+\cau{Trên tập số hữu tỉ $\Q$, xét phép toán $*$ như sau:
+$$x*y=x+y+xy$$
+với $x,y\in\Q$. Chứng minh tập $\Q\setminus\{-1\}$ với phép toán $*$ lập thành một nhóm.}
+\cau{Cho $X=\Z\times\Z$, trên $X$ ta xác định hai phép toán 
+$$\begin{aligned}
+	(a,b)+(c,d)&=(a+c,b+d)\\
+	(a,b)(c,d)&=(ac,bd)
+\end{aligned}$$
+Chứng minh $X$ với hai phép toán trên lập thành một vành giao hoán, có đơn vị.}
+\cau{Chứng minh rằng
+$$A=\left\{a+b\sqrt{2}~|~a,b\in\Q\right\}$$
+với hai phép cộng và nhân các số thông thường là một trường.}
+\hetbt

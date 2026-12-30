@@ -1,0 +1,247 @@
+---
+layout: "bai"
+title: "Ma trận nghịch đảo"
+chuong: 2
+muc: 4
+ten_chuong: "Ma trận và Định thức"
+permalink: "/bai/2-4/"
+truoc: "/bai/2-3/"
+sau: "/bai/2-5/"
+---
+
+<div class="intro">
+<h2>Định nghĩa</h2>
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 2.4.1</p>
+Cho $A$ là ma trận vuông cấp $n$. Ma trận $A$ được gọi là <em><strong>khả nghịch</strong></em> nếu tồn tại một ma trận vuông $B$ sao cho
+$$AB=BA=I$$.
+Ma trận $B$ được gọi là <em><strong>ma trận nghịch đảo</strong></em> của ma trận $A$.
+</div>
+Dễ dàng thấy rằng ma trận đơn vị $I_n$ luôn là ma trận khả nghịch và ma trận nghịch đảo của $I$ là $I$.
+<div class="env env-example" id="vdmatrankn1"><p class="env-head">Ví dụ 2.4.1</p>
+Cho ma trận $A=\begin{pmatrix}
+	1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3
+\end{pmatrix}$, khi đó $B=\begin{pmatrix}
+1&amp;0&amp;0\\0&amp;\dfrac{1}{2}&amp;0\\0&amp;0&amp;\dfrac{1}{3}
+\end{pmatrix}$ là ma trận nghịch đảo của $A$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, ta dễ dàng kiểm tra được
+$$\begin{aligned}
+	AB=\begin{pmatrix}
+		1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3
+	\end{pmatrix}\begin{pmatrix}
+		1&amp;0&amp;0\\0&amp;\dfrac{1}{2}&amp;0\\0&amp;0&amp;\dfrac{1}{3}
+	\end{pmatrix}
+	&amp;=\begin{pmatrix}
+		1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1
+	\end{pmatrix}\\
+	&amp;=\begin{pmatrix}
+		1&amp;0&amp;0\\0&amp;\dfrac{1}{2}&amp;0\\0&amp;0&amp;\dfrac{1}{3}
+	\end{pmatrix}\begin{pmatrix}
+		1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3
+	\end{pmatrix}=BA=I_3
+\end{aligned}$$
+Do đó $B$ là ma trận nghịch đảo của ma trận $A$.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vdmatrankn2"><p class="env-head">Ví dụ 2.4.2</p>
+Ma trận $A=\begin{pmatrix}
+	a&amp;b\\0&amp;0
+\end{pmatrix}$ luôn không khả nghịch.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Vì hàng 2 của ma trận $A$ chỉ chứa $0$, do đó không thể xác định được ma trận $B$ sao cho $AB=BA=I_2$.
+<span class="qed">□</span></details>
+<h2>Điều kiện tồn tại ma trận nghịch đảo</h2>
+Từ ví dụ <a href="#vdmatrankn1">2.4.1</a>, vấn đề đặt ra là nếu ma trận $A$ tồn tại ma trận nghịch đảo thì sẽ tồn tại bao nhiêu ma trận nghịch đảo, hay ma trận đó có duy nhất. Khi đó ta có định lý
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 2.4.1</p>
+	Ma trận nghịch đảo của một ma trận nếu có là duy nhất.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Giả sử ma trận $A$ có hai ma trận nghịch đảo lần lượt là $B$ và $C$. Khi đó $AB=BA=I$ và $AC=CA=I$, ta có
+	$$B=BI=B(AC)=BAC=(BA)C=IC=C$$
+	Vậy $B=C$.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Vì mỗi ma trận nếu có ma trận nghịch đảo thì ma trận đó là duy nhất, do đó ma trận nghịch đảo của ma trận $A$ được ký hiệu là $A^{-1}$.
+<span class="par"></span>
+Quay lại ví dụ <a href="#vdmatrankn2">2.4.2</a>, không phải ma trận vuông nào cũng khả nghịch, do đó ta cần xác định điều kiện kiểm tra xem ma trận có khả nghịch hay không. Khi đó ta có
+<div class="env env-theorem" id="dkmtnghichdao"><p class="env-head">Định lý 2.4.2</p>
+Cho ma trận vuông $A$. Khi đó ma trận $A$ khả nghịch khi và chỉ khi $\det A$ khác $0$, hay ta nói $A$ không suy biến.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="tu-nhan">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Xét ma trận khả nghịch $A$ có ma trận nghịch đảo $A^{-1}$, khi đó
+$$AA^{-1}=I\Rightarrow\det(AA^{-1})=\det I=1\Leftrightarrow\det A.\det A^{-1}=1$$
+Khi đó dễ dàng suy ra $\det A\neq0$.
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Đặt $E_i~(1\leq i\leq n)$ là ma trận vuông cấp $n$ mà phần tử $a_{ii}=1$, còn lại bằng $0$.<br>[5pt]
+Xét ma trận vuông $A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
+\end{pmatrix}$, khai triển định thức $A$ theo dòng $i$ ta được
+$$\det A=a_{i1}A_{i1}+a_{i2}A_{i2}+...+a_{in}A_{in}$$
+Xét ma trận 
+$$\begin{aligned}
+	&amp;\det A.I=\det A.E_1+...+\det A.I_n\\
+	\Leftrightarrow~&amp;\det A.I=\left(a_{11}A_{11}+...+a_{1n}A_{1n}\right)E_1+...+\left(a_{n1}A_{n1}+...+a_{nn}A_{nn}\right)E_n
+\end{aligned}$$
+Đặt $A'=\begin{bmatrix}
+	A_{11}&amp;A_{21}&amp;\cdots&amp;A_{n1}\\
+	A_{12}&amp;A_{22}&amp;\cdots&amp;A_{n2}\\
+	\dots&amp;\cdots&amp;\cdots\\
+	A_{1n}&amp;A_{2n}&amp;\cdots&amp;A_{nn}
+\end{bmatrix}$, khi đó đẳng thức trên có thể viết lại dưới dạng
+$$\det A.I=AA'E_1+...+AA'E_n=AA'\Leftrightarrow A'\left(\dfrac{1}{\det A}A'\right)=I$$
+Do đó $A$ khả nghịch và $A^{-1}=\dfrac{1}{\det A}\begin{bmatrix}
+	A_{11}&amp;A_{21}&amp;\cdots&amp;A_{n1}\\
+	A_{12}&amp;A_{22}&amp;\cdots&amp;A_{n2}\\
+	\dots&amp;\cdots&amp;\cdots\\
+	A_{1n}&amp;A_{2n}&amp;\cdots&amp;A_{nn}
+\end{bmatrix}$
+</li></ul>
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<div class="env env-corollary" id="hqua-1"><p class="env-head">Hệ quả 2.4.1</p>
+	Nếu $A$ là ma trận khả nghịch thì $A^T$ cũng khả nghịch.
+</div>
+Tiếp theo, ta sẽ trình bày các phương pháp xác định ma trận nghịch đảo của một ma trận khả nghịch.
+<h2>Phương pháp dùng phần phụ đại số</h2>
+Quay lại định lý <a href="#dkmtnghichdao">2.4.2</a>, từ phép chứng minh điều kiện đủ, ta thấy rằng nếu ma trận $A$ khả nghịch thì ma trận nghịch đảo của nó được xác định bởi
+$$A^{-1}=\dfrac{1}{\det A}\begin{bmatrix}
+	A_{11}&amp;A_{21}&amp;\cdots&amp;A_{n1}\\
+	A_{12}&amp;A_{22}&amp;\cdots&amp;A_{n2}\\
+	\dots&amp;\cdots&amp;\cdots\\
+	A_{1n}&amp;A_{2n}&amp;\cdots&amp;A_{nn}
+\end{bmatrix},$$
+trong đó $A_{ij}$ là phần phụ đại số của phần tử $a_{ij}$. Phương pháp trên được gọi là <em><strong>phương pháp dùng phần phụ đại số</strong></em>.
+<div class="env env-example" id="vidu-3"><p class="env-head">Ví dụ 2.4.3</p>
+	Tìm ma trận nghịch đảo của ma trận $A=\begin{pmatrix}
+		1&amp;2&amp;0\\0&amp;1&amp;-1\\3&amp;1&amp;6
+	\end{pmatrix}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Ta có $\det A=1\neq0$, do đó ma trận $A$ khả nghịch. Ta xác định các phần phụ đại số.
+$$\begin{aligned}
+	&amp;A_{11}=(-1)^{2}\begin{vmatrix}1&amp;-1\\1&amp;6\end{vmatrix}=7,~
+	A_{12}=(-1)^{3}\begin{vmatrix}0&amp;-1\\3&amp;6\end{vmatrix}=-3,~
+	A_{13}=(-1)^{4}\begin{vmatrix}0&amp;1\\3&amp;1\end{vmatrix}=-3\\[5pt]
+	&amp;A_{21}=(-1)^{3}\begin{vmatrix}2&amp;0\\1&amp;6\end{vmatrix}=-12,~
+	A_{22}=(-1)^{4}\begin{vmatrix}1&amp;0\\3&amp;6\end{vmatrix}=6,~
+	A_{23}=(-1)^{4}\begin{vmatrix}1&amp;2\\3&amp;1\end{vmatrix}=5\\[5pt]
+	&amp;A_{31}=(-1)^{4}\begin{vmatrix}2&amp;0\\1&amp;-1\end{vmatrix}=-2,~
+	A_{32}=(-1)^{5}\begin{vmatrix}1&amp;0\\1&amp;-1\end{vmatrix}=1,~
+	A_{33}=(-1)^{6}\begin{vmatrix}1&amp;2\\0&amp;1\end{vmatrix}=1
+\end{aligned}$$
+Vậy $A^{-1}=\dfrac{1}{\det A}\begin{bmatrix}
+	A_{11}&amp;A_{21}&amp;A_{31}\\A_{12}&amp;A_{22}&amp;A_{32}\\A_{13}&amp;A_{23}&amp;A_{33}
+\end{bmatrix}=\begin{bmatrix}7&amp;-12&amp;-2\\-3&amp;6&amp;1\\-3&amp;5&amp;1\end{bmatrix}.$
+<span class="qed">□</span></details>
+<h2>Phương pháp Gauss - Jordan</h2>
+Xét ma trận $A$ không suy biến, để xác định ma trận nghịch đảo $A^{-1}$ bằng phương pháp biến đổi sơ cấp hàng, ta thực hiện theo các bước:
+<ul class="tu-nhan">
+<li class="co-nhan"><strong>Bước 1:</strong>  Lập ma trận cỡ $n\time 2n$ có dạng
+$$B=\left(A~|~I\right),$$
+tức là viết vào bên phải $A$ một ma trận đơn vị cùng cấp với $A$.
+</li><li class="co-nhan"><strong>Bước 2:</strong>  Sử dụng phương pháp biến đổi sơ cấp hàng, đưa ma trận $B$ về dạng
+$$B'=\left(I~|~A'\right)$$
+</li><li class="co-nhan"><strong>Bước 3:</strong>  Ma trận $A^{-1}=A'$.
+</li></ul>
+<div class="env env-example" id="vidu-4"><p class="env-head">Ví dụ 2.4.4</p>
+	Tìm ma trận nghịch đảo của ma trận $A=\begin{pmatrix}
+		1&amp;2&amp;0\\0&amp;1&amp;-1\\3&amp;1&amp;6
+	\end{pmatrix}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Viết vào bên phải ma trận $A$ ma trận $I_3$, sử dụng phương pháp biến đổi hàng ta được
+$$\begin{aligned}
+\left(A,I\right)
+&amp;=\begin{pmatrix}1&amp;2&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;0&amp;1&amp;0\\3&amp;1&amp;6&amp;0&amp;0&amp;1\end{pmatrix}
+\rightarrow\begin{pmatrix}
+	1&amp;2&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;0&amp;0&amp;1\\0&amp;-5&amp;6&amp;-3&amp;0&amp;1
+\end{pmatrix}\\
+&amp;\rightarrow\begin{pmatrix}
+	1&amp;2&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;-3&amp;5&amp;1
+\end{pmatrix}
+\rightarrow\begin{pmatrix}
+	1&amp;2&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;-3&amp;6&amp;1\\0&amp;0&amp;1&amp;-3&amp;5&amp;1
+\end{pmatrix}\\
+&amp;\rightarrow\begin{pmatrix}
+	1&amp;0&amp;0&amp;7&amp;-12&amp;-2\\0&amp;1&amp;0&amp;-3&amp;6&amp;1\\0&amp;0&amp;1&amp;-3&amp;5&amp;1
+\end{pmatrix}
+\end{aligned}$$
+Vậy $A^{-1}=\begin{pmatrix}
+	7&amp;-12&amp;-2\\-3&amp;6&amp;1\\-3&amp;5&amp;1
+\end{pmatrix}$.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 2.4</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1"><span id="btmtnd1"></span>Tìm ma trận nghịch đảo (nếu có) của các ma trận sau bằng phương pháp dùng phần bù đại số
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$a)$</strong>  $\begin{pmatrix}1&amp;3\\2&amp;6\end{pmatrix}$.
+</li><li class="co-nhan"><strong>$b)$</strong>  $\begin{pmatrix}2&amp;-1\\4&amp;3\end{pmatrix}$.
+</li></ol>
+</div>
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$c)$</strong>  $\begin{pmatrix}0&amp;1&amp;2\\3&amp;5&amp;0\\1&amp;0&amp;-1\end{pmatrix}$.
+</li><li class="co-nhan"><strong>$d)$</strong>  $\begin{pmatrix}2&amp;1&amp;0\\0&amp;3&amp;-4\\0&amp;0&amp;5\end{pmatrix}$.
+</li><li class="co-nhan"><strong>$e)$</strong>  $\begin{pmatrix}1&amp;2&amp;3\\1&amp;3&amp;4\\1&amp;4&amp;4\end{pmatrix}$.
+</li><li class="co-nhan"><strong>$f)$</strong>  $\begin{pmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\0&amp;1&amp;1\end{pmatrix}$.
+</li></ol>
+</div>
+<div class="multicols">
+<ol class="">
+<li class="co-nhan"><strong>$g)$</strong>  $\begin{pmatrix}
+	1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}1\\1&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}-1&amp;\hspace*{-.15cm}2\\1&amp;\hspace*{-.15cm}-1&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}1\\1&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}2
+\end{pmatrix}$.
+</li><li class="co-nhan"><strong>$h)$</strong>  $\begin{pmatrix}
+	1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}1\\1&amp;\hspace*{-.15cm}3&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}2\\1&amp;\hspace*{-.15cm}2&amp;\hspace*{-.15cm}-1&amp;\hspace*{-.15cm}1\\5&amp;\hspace*{-.15cm}9&amp;\hspace*{-.15cm}1&amp;\hspace*{-.15cm}6
+\end{pmatrix}$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-2" value="2">Làm lại bài tập <a href="#btmtnd1">1</a> bằng phương pháp Gauss - Jordan</li>
+<li class="bt" id="bt-3" value="3">Xác định ma trận $X$ thoả mãn điều kiện
+$$\begin{pmatrix}
+	0&amp;1&amp;2\\3&amp;5&amp;0\\1&amp;0&amp;-1
+\end{pmatrix}.X=\begin{pmatrix}
+0&amp;3&amp;6\\6&amp;18&amp;-20\\20&amp;1&amp;-5
+\end{pmatrix}$$</li>
+<li class="bt" id="bt-4" value="4">Xác định ma trận $X$ thoả mãn điều kiện
+$$X.\begin{pmatrix}
+	0&amp;3&amp;6\\6&amp;18&amp;-20\\20&amp;1&amp;-5
+\end{pmatrix}=\begin{pmatrix}
+0&amp;1&amp;2\\3&amp;5&amp;0\\1&amp;0&amp;-1
+\end{pmatrix}$$</li>
+<li class="bt" id="bt-5" value="5">Tìm điều kiện để ma trận hệ số thực
+$$A=\begin{pmatrix}
+	a&amp;b\\c&amp;d
+\end{pmatrix}$$
+khả nghịch. Với điều kiện đó, hãy xác định ma trận nghịch đảo của $A$.</li>
+<li class="bt" id="bt-6" value="6">Chứng minh rằng nếu $a$ và $b$ là các số hữu tỉ không đồng thời bằng không thì ma trận
+$$A=\begin{pmatrix}
+	a&amp;b\\2b&amp;a
+\end{pmatrix}$$ khả nghịch.</li>
+<li class="bt" id="bt-7" value="7">Tìm điều kiện để một ma trận đường chéo cấp $n$ khả nghịch. Với điều kiện đó, hãy xác định ma trận nghịch đảo của nó.</li>
+<li class="bt" id="bt-8" value="8">Cho hai ma trận khả nghịch cùng cấp $A$ và $B$. Chứng minh rằng $AB$ cũng khả nghịch và $(AB)^{-1}=B^{-1}A^{-1}$.</li>
+<li class="bt" id="bt-9" value="9">Cho ma trận khả nghịch $A$. Chứng minh rằng $A^T$ khả nghịch và $\left(A^T\right)^{-1}=\left(A^{-1}\right)^T$.</li>
+<li class="bt" id="bt-10" value="10">Cho $A$ và $B$ là các ma trận không suy biến. Chứng minh các mệnh đề sau là tương đương:
+<ul class="">
+<li class="co-nhan"><strong>$i)$</strong>  $AB=BA$,
+</li><li class="co-nhan"><strong>$ii)$</strong>  $AB^{-1}=B^{-1}A$,
+</li><li class="co-nhan"><strong>$iii)$</strong>  $A^{-1}B=BA^{-1}$,
+</li><li class="co-nhan"><strong>$iv)$</strong>  $A^{-1}B^{-1}=B^{-1}A^{-1}$.
+</li></ul></li>
+<li class="bt" id="bt-11" value="11">Cho ma trận vuông cấp $n$ $A$ thoả mãn $$A^2-3A+I=0.$$ Chứng minh rằng $A$ khả nghịch, tìm $A^{-1}$.</li>
+<li class="bt" id="bt-12" value="12">Chứng minh rằng nếu $A$ là ma trận luỹ linh thì ma trận $I+A$ và $I-A$ khả nghịch.</li>
+<li class="bt" id="bt-13" value="13">Cho $A,B$ là hai ma trận vuông cấp $n$ thoả mãn 
+$$A=BPB^{-1},$$
+với $P$ là một ma trận đường chéo. Chứng minh rằng
+$$A^k=BP^kB^{-1},~k\in\N$$</li>
+<li class="bt" id="bt-14" value="14">Hai ma trận vuông cấp $n$ $A$ và $B$ được gọi là đồng dạng nếu tồn tại ma trận khả nghịch $P$ sao cho
+$$A=PBP^{-1}$$
+Chứng minh rằng khi đó $A^2$ và $B^2$ đồng dạng nhau.</li>
+<li class="bt" id="bt-15" value="15">Với mối $n\in\N$, cho ma trận
+$$A=\begin{bmatrix}
+	1-n&amp;-n\\n&amp;1+n
+\end{bmatrix}.$$
+Chứng minh $A_nA_m=A_{n+m}$, từ đó $A^{-1}_n=A_{-n}$.</li>
+</ol>

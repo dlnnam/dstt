@@ -1,0 +1,41 @@
+\section{Không gian nghiệm của hệ phương trình tuyến tính thuần nhất}
+\bddoan
+\subsection{Không gian nghiệm của hệ phương trình tuyến tính thuần nhất}
+\begin{dl}[label=dlnghiem]
+	Xét phương trình tuyến tính thuần nhất \eqref{hepttttn}, khi đó tập nghiệm $S$ của hệ \eqref{hepttttn} lập thành một không gian của của $K-$không gian vector $K^n$ và $\dim_KS=n-r$, trong đó $n$ là số ẩn và $r$ là hạng của ma trận hệ số.
+\end{dl}
+\begin{dn}
+	Mỗi cơ sở của không gian nghiệm $S$ được gọi là một \textit{\textbf{hệ nghiệm cơ bản}} của hệ phương trình tuyến tính thuần nhất \eqref{hepttttn}
+\end{dn}
+Ta xét một ví dụ cơ bản dưới đây:
+\begin{vidu}
+Xác định số chiều và một cơ sở của không gian nghiệm của hệ 
+$$\he{x_1-3x_2+x_3=0\\2x_1-6x_2+x_3=0\\3x_1-9x_2+3x_3=0}$$
+\end{vidu}
+\begin{proof}
+Ma trận hệ số của hệ có dạng $A=\begin{pmatrix}
+		1&-3&1\\2&-6&1\\3&-9&3
+	\end{pmatrix}$\\
+Ta đưa ma trận $A$ về dạng ma trận bậc thang bằng phương pháp biến đổi sơ cấp hàng, ta được
+$$A=\begin{pmatrix}1&-3&1\\2&-6&1\\3&-9&3\end{pmatrix}\rightarrow
+	\begin{pmatrix}1&-3&1\\0&0&2\\0&0&0\end{pmatrix}$$
+Hệ phương trình đã cho tương đương với
+$$\he{x_1-3x_2+x_3=0\\x_3=0}$$
+Đặt $x_2=\alpha$, khi đó ta có tập nghiệm của hệ phương trình có dạng
+$$S=\left\{(3\alpha,\alpha,0)~|~\alpha\in\R\right\}
+	=\left\{\alpha(3,1,0)~|~\alpha\in\R\right\}$$
+Vậy không gian nghiệm của hệ trên có chiều bằng $1$ và một cơ sở, hệ nghiệm cơ bản có thể chọn là $\{e=(3,1,0)\}$.
+\end{proof}
+\hetdoan
+\btap
+\cau{Xác định số chiều và một cơ sở của không gian nghiệm của các hệ sau:
+\begin{enumerate}[label*=\textit{\alph*})]
+\item $\he{2x_1+x_2+3x_3=0\\x_1+2x_2=0\\x_2+x_3=0}$.
+\item $\he{3x_1+x_2+2x_3=0\\4x_1+5x_3=0\\x_1-3x_2+4x_3=0}$.
+\item $\he{3x_1+x_2+x_3+x_4=0\\5x_1-x_2+x_3-x_4=0}$.
+\item $\he{2x_1-4x_2+x_3-x_4=0\\x_1-5x_2+2x_3=0\\-2x_2-2x_3-x_4=0\\x_1+3x_2+x_4=0}$.
+\item $\he{x_1+x_2+x_3=0\\3x_1+2x_2-x_3=0\\2x_1-4x_2+x_3=0\\4x_1+8x_2-3x_3=0\\2x_2+x_2-2x_3=0}$.
+\item $\he{2x_1-x_3-x_4+3x_5=0\\2x_1-x_2-x_3-5x_4+5x_5=0\\x_3-2x_4-x_5=0\\2x_1+x_2+x_3-7x_4-x_5=0}$.
+\item $\he{x_1+x_2-x_3-2x_4=0\\-3x_1-4x_2+7x_3+9x_4=0\\-x_2+6x_3+2x_4=0\\x_1+x_2+x_3-\dfrac{5}{2}x_4=0\\-2x_1-3x_2+6x_3+7x_4=0}$.
+\end{enumerate}}
+\hetbt

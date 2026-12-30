@@ -1,0 +1,84 @@
+\section{Trường số phức $\C$}
+\bddoan
+\tl Trong quá trình hình thành và phát triển tập hợp số, việc mở rộng tập hợp số giúp ta tìm được nghiệm của các phương trình đại số. Tuy nhiên không phải mọi tập số đểu thoả mãn có nghiệm. Ta xét phương trình
+$$x^2+1=0\Leftrightarrow x^2=-1$$
+Rõ ràng không tồn tại số thực $\alpha$ nào thoả mãn là nghiệm của phương trình trên, do đó để giải phương trình này, buộc ta phải mở rộng hệ thống số, hay cần tìm căn bậc hai của một số âm.
+\subsection{Xây dựng trường số phức $\C$}
+Xét tích Descartes $\C=\R\times\R=\left\{(a,b)~|~a,b\in\R\right\}$. Trên $\C$, ta xác định phép toán cộng và nhân như sau:
+$$\begin{aligned}
+	(a,b)+(c,d)&:=(a+c,b+d)\\
+	(a,b)(c,d)&:=(ac-bd,ad+bc)
+\end{aligned}$$
+Với hai phép toán xác định như trên, tập $\C$ lập thành một trường với phần tử không là $(0,0)$, phần tử đơn vị $(1,0)$.
+\begin{dn}
+Trường $\C$ xác định như trên được gọi là \textit{\textbf{trường số phức}} và mỗi phần tử của $\C$ được gọi là một \textit{\textbf{số phức}}.
+\end{dn}
+Ta xét ánh xạ từ $\C$ đến mặt phẳng $Oxy$ thoả mãn $(a,b)\mapsto(a,b)$, rõ ràng ánh xạ trên là một song ánh, do đó với mỗi số phức $C$, ta có duy nhất một điểm $M$ trên mặt phẳng $Oxy$. Do đó ta thấy rằng tập số phức $\C$ lấp đày mặt phẳng $Oxy$. Mặt phẳng $Oxy$ được gọi là \textit{\textbf{mặt phẳng phức}}, trong đó trục $Ox$ được gọi là \textit{\textbf{trục thực}} và trục $Oy$ được gọi là \textit{\textbf{trục ảo}}.
+\subsection{Dạng đại số của số phức}
+Xét ánh xạ 
+$$\begin{aligned}
+	f:\R&\to\C\\
+	a&\mapsto(a,0).
+\end{aligned}$$
+Rõ ràng $f(a)=f(b)\Leftrightarrow(a,0)=(b,0)\Leftrightarrow a=b$, do đó $f$ là một đơn cấu, khi đó mỗi $a\in\R$ có duy nhất một ảnh $f(a)=(a,0)$ nên ta có thể đồng nhất mỗi $a$ với $(a,0)$. Khi đó ta thấy rằng $\R$ chính là một tập con của số phức $\C$.
+
+Ký hiệu $i=(0,1)$, khi đó
+$$i^2=(0,1)(0,1)=(0.0-1.1,0.1+1.0)=(-1,0)=-1$$
+Với mỗi số phức $z=(a,b)$, khi đó $z$ có sự biểu diễn
+$$(a,b)=(a,0)+(0,b)=(a,0)+(b,0)(0,1)=a+bi,$$
+trong đó $a$ được gọi là \textit{\textbf{phần thực}} của $z$, ký hiệu $\Re z$, $b$ được gọi là \textit{\textbf{phần ảo}} của $z$ và ký hiệu $\Im z$. Từ cách xây dựng đó
+$$\C=\left\{a+bi~|~a,b\in\R,i^2=-1\right\}$$
+
+Như vậy ta thấy rằng số phức $i$ là nghiệm của phương trình $x^2+1=0$, hay trường số phức $\C$ xây dựng thoả mãn mọi phương trình đều có nghiệm trên nó.
+\subsection{Dạng lượng giác của số phức $\C$}
+Xét số phức $z=a+bi\neq0$, ta viết lại
+$$z=a+bi=\sqrt{a^2+b^2}\left(\dfrac{a}{\sqrt{a^2+b^2}}+\dfrac{b}{\sqrt{a^2+b^2}}i\right)$$
+Đặt $|z|=\sqrt{a^2+b^2},\cos\varphi=\dfrac{a}{\sqrt{a^2+b^2}},\sin\varphi=\dfrac{b}{\sqrt{a^2+b^2}}$, khi đó $z$ được viết lại
+$$z=|z|\left(\cos\varphi+i\sin\varphi\right).$$
+\begin{dn}
+Xét số phức $z=a+bi$, khi đó
+\begin{enumerate}
+	\item Giá trị $|z|=\sqrt{a^2+b^2}$ được gọi là \textit{\textbf{module}} của số phức $z$.
+	\item Góc $\varphi$ định nghĩa trên được gọi là \textit{\textbf{argument}} của số phức $z$.
+\end{enumerate}
+\end{dn}
+Như vậy, hai số phức $z_1=|z_1|\left(\cos\varphi+i\sin\varphi\right)$ và $z_2=|z_2|\left(\cos\theta+i\sin\theta\right)$ bằng nhau khi và chỉ khi chúng có cùng module và argument của chúng sai khác một bội của $2\pi$.
+
+Xét hai số phức $z_1=|z_1|\left(\cos\varphi+i\sin\varphi\right)$ và $z_2=|z_2|\left(\cos\theta+i\sin\theta\right)$, ta có
+$$\begin{aligned}
+	&\begin{aligned}
+		z_1z_2&=|z_1|\left(\cos\varphi+\sin\varphi i\right)|z_2|\left(\cos\theta+i\sin\theta\right)\\
+		&=|z_1||z_2|\left(\cos(\varphi+\theta)+i\sin(\varphi+\theta)\right)\\[5pt]
+		\dfrac{z_1}{z_1}&=\dfrac{|z_1|\left(\cos\varphi+\sin\varphi i\right)}{|z_2|\left(\cos\theta+i\sin\theta\right)}
+		=\dfrac{|z_1|}{|z_2|}\left(\cos(\varphi-\theta)+i\sin(\varphi-\theta)\right)
+	\end{aligned}
+\end{aligned}$$
+Bằng cách quy nạp, khi đó ta có định lý sau:
+\begin{dl}[title=Định lý \thetcbcounter~(Công thức Moivre)]
+Với $z=|z|\left(\cos\varphi+i\sin\varphi\right)$, khi đó 
+$$z^n=|z|^n\left(\cos n\varphi+i\sin n\varphi\right),~\forall n\in\Z$$
+\end{dl}
+Ứng dụng công thức Moivre xác định căn bậc $n$ của một số phức $z=|z|\left(\cos\varphi+i\sin\varphi\right)$. Giả sử $u=|u|\left(\cos\theta+i\sin\theta\right)$ là một căn bậc $n$ của $z$, ta có
+$$u^n=z\Leftrightarrow|u|^n\left(\cos n\theta+i\sin n\theta\right)=|z|\left(\cos\varphi+i\sin\varphi\right)$$
+Do đó
+$$\he{|u|^n=|z|\\n\theta=\varphi+k2\pi,~k\in\Z}
+\Leftrightarrow\he{|u|=\sqrt[n]{|z|}\\\theta=\dfrac{\varphi}{n}+k\dfrac{2\pi}{n},~k\in\Z}$$
+Vậy
+$$\sqrt[n]{z}=\sqrt[n]{|z|}\left(\cos\left(\dfrac{\varphi}{n}+k\dfrac{2\pi}{n}\right)+i\sin\left(\dfrac{\varphi}{n}+k\dfrac{2\pi}{n}\right)\right),~k\in\Z$$
+\subsection{Số phức liên hợp}
+\begin{dn}
+Xét số phức $z=a+bi$, khi đó số phức $a-bi$ được gọi là \textit{\textbf{liên hợp}} của $z$ và ký hiệu $\overline{z}$. Như vậy
+$$\overline{z}=a-bi$$
+\end{dn}
+Ta dễ dàng kiểm tra được các tính chất sau đây
+\begin{multicols}{2}
+\begin{enumerate}
+	\item $\overline{\overline{z}}=z$.
+	\item $z+\overline{z}=2\Re z$.
+	\item $\overline{z+z'}=\overline{z}+\overline{z'}$.
+	\item $z.\overline{z}=|z|^2$.
+	\item $\overline{z.z'}=\overline{z}.\overline{z'}$.
+	\item $\overline{\left(\dfrac{z}{z'}\right)}=\dfrac{\overline{z}}{\overline{z'}}$.
+\end{enumerate}
+\end{multicols}
+\hetdoan

@@ -1,0 +1,20 @@
+.dstt .env::before, .dstt .env-proof::after { content: none !important; }
+.dstt .env { margin: 1.3rem 0; padding: .2rem 0 .2rem 1rem; border: 0; border-left: 3px solid var(--navy); background: none; }
+.env-head { font-weight: 700; color: var(--navy); margin: 0 0 .3rem; }
+.dstt .env-theorem, .dstt .env-lemma, .dstt .env-corollary, .dstt .env-proposition { background: var(--bg-alt); padding-right: .8rem; }
+.dstt .env-example { border-left-color: var(--rule); }
+.dstt .env-proof { border-left: 1px dashed var(--muted); }
+.env-proof summary { cursor: pointer; font-weight: 700; }
+.qed { display: block; text-align: right; }
+.par { display: block; height: .8rem; }
+.tl { display: inline-block; width: 1.5rem; }
+ol.alpha { list-style: lower-alpha; }
+.co-nhan, .tu-nhan { list-style: none; }
+.multicols { columns: 2 16rem; } .multicols li { break-inside: avoid; }
+.center { text-align: center; }
+img.hinh { display: block; margin: 1rem auto; width: min(100%, 26rem); background: #fff; padding: .5rem; }
+.dstt .katex-display { overflow-x: auto; overflow-y: hidden; }
+.bai-tap li.bt { margin-bottom: .9rem; }
+.goi-y { font: .85rem var(--sans); margin-left: .5rem; cursor: pointer; background: none; color: var(--link); border: 1px solid var(--rule); border-radius: 4px; }
+.bai-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 2rem 0; }
+#q { width: 100%; max-width: 30rem; font: 1rem var(--sans); padding: .5rem; }

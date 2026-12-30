@@ -1,0 +1,504 @@
+\section{Vector riêng, giá trị riêng, chéo hoá ma trận}
+\bddoan
+\subsection{Toán tử tuyến tính}
+Ta xét một loại ánh xạ tuyến tính sai:
+\begin{dn}
+	Cho $K-$không gian vector $V$. Ánh xạ tuyến tính từ $V$ vào $V$ được gọi là \textit{\textbf{toán tử tuyến tính}} (phép biến đổi tuyến tính) của $V$.
+\end{dn}
+Xét một cơ sở $E$ của $V$, khi đó dễ dàng thấy rằng ma trận của toán tử tuyến tính $f:V\to V$ là một ma trận vuông cỡ $n$, với $n=\dim_KV$. Tương tự với ánh xạ tuyến tính, toán tử tuyến tính có tất cả các tính chất của ánh xạ tuyến tính.
+\subsection{Không gian con bất biến}
+\begin{dn}[label=dnkgbb]
+Cho $V$ là một $K-$không gian vector và $f:V\to V$ là một toán tử tuyến tính. Không gian con $U$ được gọi là \textit{\textbf{không gian bất biến}} đối với $f$ nếu $f(U)\subseteq U$.
+\end{dn}
+Từ định nghĩa \ref{dnkgbb}, không gian $0$ và $V$ là các không gian bất biến của $f$ và được gọi là \textit{\textbf{không gian bất biến tầm thường}} của $f$. Ta xét các không gian bất biến không tầm thường sau:
+\begin{vidu}[label=kgcbb]
+Cho $f:V\to V$ là một toán tử tuyến tính, khi đó $\text{Ker}f,\text{Im}f$ là các không gian bất biến đối với $f$.
+\end{vidu}
+\begin{proof}
+Thật vậy, ta có
+$$\begin{aligned}
+	&f(\text{Ker}f)=\left\{f(x)~|~x\in\text{Ker}f\right\}=\{\theta_V\}\subseteq\text{Ker}f.\\
+	&f(\text{Im}f)=\left\{f(y)~|~y\in\text{Im}f\right\}=\{f(f(x))~|~x\in V\}\subseteq\text{Im}f
+\end{aligned}$$
+Vậy $\text{Ker}f,\text{Im}f$ là các không gian bất biến đối với $f$.
+\end{proof}
+
+Từ ví dụ \ref{kgcbb}, câu hỏi đặt ra rằng toán tử tuyến tính $f$ còn không gian con bất biến nào hay không? Tiêu chuẩn sau giúp ta kiểm tra không gian bất biến.
+\begin{dl}
+Không gian con $U$ của $V$ là không gian bất biến khi và chỉ khi ảnh của hệ sinh của $U$ nằm trong $U$.
+\end{dl}
+\begin{proof}
+Theo định nghĩa \ref{dnkgbb}, điều kiện đủ của định lý là hiển nhiên. Ta sẽ chứng minh điều kiện cần của định lý.
+
+Gọi $S$ là một hệ sinh tuỳ ý của $U$, theo giả thiết $f(S)\subseteq U$. Giả sử $x$ là vector nằm trong $U$, vì $S$ là một hệ sinh của $U$ nên $x$ là một tổ hợp tuyến tính của $S$, do đó $f(x)$ cũng là một tổ hợp tuyến tính của $f(S)$, hay $f(x)\in U$. Do đó $U$ là không gian bất biến đối với $f$.
+\end{proof}
+\subsection{Giá trị riêng và vector riêng của ánh xạ tuyến tính}
+Ta xét một không gian con đơn giản của $V$, đó là không gian con sinh bởi một phần tử $x$, có dạng
+$$U_x=\{ax~|~a\in K\}$$
+Cho $f:V\to V$ là một toán tử tuyến tính, định lý dưới đây giúp ta xác định được điều kiện của $f$ để $U_x$ là không gian bất biến.
+\begin{dl}[label=gtr]
+$U_x$ là không gian bất biến khi và chỉ khi tồn tại $\lambda\in K$ sao cho $f(x)=\lambda x$.
+\end{dl}
+\begin{proof}
+\begin{itemize}
+\item[$(\Rightarrow)$] Giả sử $U_x$ là không gian bất biến của toán tử tuyến tính $f:V\to V$. Theo định nghĩa, khi đó
+	$$f(U_x)\subseteq U_x\Rightarrow\{af(x)~|~a\in K\}\subseteq U_x$$
+	Điều này chứng tỏ tồn tại $\lambda\in K$ sao cho $f(x)=\lambda x$.
+\item[$(\Leftarrow)$] Điều ngược lại của định lý là hiển nhiên.
+\end{itemize}
+\end{proof}
+\begin{dn}
+Cho toán tử tuyến tính $f:V\to V$. Giá trị $\lambda\in K$ được gọi là \textit{\textbf{giá trị riêng}} của $f$ nếu tồn tại một vector $x\neq\theta$ sao cho $f(x)=\lambda x$. Vector $x\neq 0$ được gọi là \textit{\textbf{vector riêng}} ứng với giá trị riêng $\lambda$.
+\end{dn}
+\begin{vidu}
+Cho $V$ là một $K-$không gian vector, khi đó toán tử tuyến tính $id_V$ chỉ có duy nhất giá trị riêng là $1$ và mọi vector khác $\theta$ đều là vector riêng.
+\end{vidu}
+\begin{proof}
+Xét ánh xạ đồng nhất $id_V:V\to V,x\mapsto x$, ta sẽ chứng minh rằng $1$ là giá trị riêng của $id_V$. Thật vậy, với mọi $x\neq \theta$, ta có
+$$id_V(x)=x=1.x$$
+Do đó $1$ là giá trị riêng và mọi vector khác $\theta$ đều là vector riêng.
+
+Giả sử $\lambda$ là một giá trị riêng của $id_V$, khi đó với mọi $x\neq\theta$
+$$id_V(x)=\lambda x\Leftrightarrow 1.x=\lambda x\Leftrightarrow \lambda=1$$
+Vậy $id_V$ chỉ có duy nhất giá trị riêng là $1$.
+\end{proof}
+\begin{vidu}
+Cho toán tử tuyến tính $f:\R^2\to \R^2$ và $A=\begin{bmatrix}
+	3&0\\8&-1
+\end{bmatrix}$ là ma trận của $f$ đối với cơ sở nào đó. Chứng minh rằng $3$ là một giá trị riêng của $f$ và $x$ có toạ độ $(2,4)$ với cơ sở đó là vector riêng.
+\end{vidu}
+\begin{proof}
+Thật vậy, rõ ràng $x\neq\theta$. Ta có
+$$A.[x]=\begin{bmatrix}3&0\\8&-1\end{bmatrix}\begin{bmatrix}2\\4\end{bmatrix}
+=\begin{bmatrix}6\\12\end{bmatrix}=3\begin{bmatrix}2\\4\end{bmatrix}$$
+Vậy $3$ là giá trị riêng và $x=(2,4)$ là một vector riêng.
+\end{proof}
+
+Vấn đề đặt ra nếu $\lambda$ là một giá trị riêng của $f$ thì vector riêng ứng với giá trị riêng đó có là duy nhất. Ta có định lý dưới đây:
+\begin{dl}
+Cho $f:V\to V$ là một toán tử tuyến tính và $\lambda$ là giá trị riêng của $f$. Khi đó nếu $x$ là một vector riêng thì $\alpha x$ với $\alpha\neq0$ cũng là một vector riêng của $f$.
+\end{dl}
+\begin{proof}
+	Vì $x$ là một vector trị riêng ứng với giá trị riêng $\lambda$, do đó $x\neq\theta$. Vậy với mọi $\alpha\neq0$ thì $\alpha x\neq\theta$. Ta có\vs
+	$$f(\alpha x)=\alpha f(x)=\alpha\lambda x=\lambda(\alpha x)\vs$$
+	Do đó $\alpha x$ là một vector riêng ứng với $\lambda$.
+\end{proof}
+
+Đặt $V_\lambda$ là tập tất cả các vector riêng ứng với giá trị riêng $\lambda$ và vector $\theta$, khi đó dễ dàng chứng minh được $V_\lambda$ là một không gian con của $V$, và được gọi là \textit{\textbf{không gian riêng}} ứng với giá trị riêng $\lambda$. \vs
+\subsection{Vector riêng, giá trị riêng của ma trận}
+Tiếp theo ta sẽ đi xây dựng thuật toán để xác định giá trị riêng, vector riêng và không gian riêng của một toán tử tuyến tính $f$. Tương tự với giá trị riêng của một ánh xạ tuyến tính, ta có định nghĩa sau
+\begin{dn}
+Cho $A$ là ma trận vuông cấp $n$, số $\lambda$ được gọi là \textit{\textbf{giá trị riêng của $A$}} nếu phương trình
+$$Ax=\lambda x,~x\in K^n$$
+có nghiệm khác $(0,0,...,0)$. Khi đó nghiệm $x\neq\theta$ được gọi là \textit{\textbf{vector riêng}} ứng với giá trị riêng $\lambda$.
+\end{dn}
+Để xác định giá trị riêng của ma trận vuông cấp $n$ $A$, ta xác định $\lambda$ thoả mãn
+$$Ax=\lambda x\Leftrightarrow (A-\lambda I_n)x=0$$
+trong đó $I_n$ là ma trận đơn vị cấp $n$. Nhận thấy hệ phương trình trên là hệ phương trình thuần nhất có nghiệm khác tầm thường, do đó điều kiện cần và đủ là
+$$\left|A-\lambda I\right|=0$$
+Nhận thấy phương trình trên giúp ta xác định các giá trị riêng của $A$. Từ đó ta có một số khái niệm sau:
+\begin{dn}
+Cho $A$ là ma trận vuông cấp $n$, khi đó
+\begin{enumerate}
+	\item Ma trận $A-\lambda I$ được gọi là \textit{\textbf{ma trận đặc trưng}} của $A$.
+	\item Đa thức $\left|A-\lambda I\right|$ được gọi là \textit{\textbf{đa thức đặc trưng}} của $A$.
+	\item Phương trình $\left|A-\lambda I\right|=0$ được gọi là \textit{\textbf{phương trình đặc trưng}} của $A$.
+\end{enumerate}
+\end{dn}
+Nhận thấy không gian nghiệm của phương trình 
+$$(A-\lambda I)x=0$$
+chính là không gian riêng ứng với giá trị riêng $\lambda$. Số chiều của không gian nghiệm chính là số chiều của không gian riêng và một nghiệm khác $\theta$ chính là một vector riêng ứng với giá trị riêng $\lambda$.
+\begin{vidu}
+Tìm các giá trị riêng và không gian riêng của ma trận 
+$$A=\begin{bmatrix}
+	1&2&-2\\1&0&3\\1&3&0
+\end{bmatrix}$$
+\end{vidu}
+\begin{proof}
+Ta có ma trận đặc trưng của $A$
+	$$A-\lambda I=\begin{bmatrix}
+		1-\lambda&2&-2\\1&-\lambda&3\\1&3&-\lambda
+	\end{bmatrix}$$
+Phương trình đặc trưng của ma trận $A$
+	$$\begin{aligned}
+		\left|A-\lambda I\right|=0\Leftrightarrow
+		\begin{bmatrix}
+			1-\lambda&2&-2\\1&-\lambda&3\\1&3&-\lambda
+		\end{bmatrix}=0
+		&\Leftrightarrow(\lambda+3)(\lambda^2-4\lambda+3)=0\\
+		&\Leftrightarrow\hoac{\lambda=-3\\\lambda=1\\\lambda=3}
+	\end{aligned}$$
+\begin{itemize}
+\item Với $\lambda=-3$, khi đó ta có hệ phương trình 
+$$\begin{bmatrix}
+	4&2&-2\\1&3&3\\1&3&3
+\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+=\begin{bmatrix}0\\0\\0\end{bmatrix}
+\Leftrightarrow\he{4x_1+2x_2-2x_3=0\\10x_2+14x_3=0}$$
+Đặt $x_3=\alpha$, khi đó tập nghiệm của hệ phương trình ứng là không gian riêng ứng với $\lambda=-3$ là
+$$V_{\lambda=-3}=\left\{\left.\left(\dfrac{6}{5}\alpha,-\dfrac{7}{5}\alpha,\alpha\right)\right| \alpha\in\R\right\}$$
+Hơn nữa, ta có thể chỉ ra một vector riêng ứng với $\lambda=-3$ là $(6,-7,5)$.
+\item Với $\lambda=1$, khi đó ta có hệ phương trình 
+$$\begin{bmatrix}
+	0&2&-2\\1&-1&3\\1&3&-1
+\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+=\begin{bmatrix}0\\0\\0\end{bmatrix}
+\Leftrightarrow\he{2x_2-2x_3=0\\x_1-x_2+3x_3=0\\x_2-x_3=0}$$
+Đặt $x_3=\alpha$, khi đó tập nghiệm của hệ phương trình ứng là không gian riêng ứng với $\lambda=1$ là
+$$V_{\lambda=1}=\left\{\left.\left(-2\alpha,\alpha,\alpha\right)\right| \alpha\in\R\right\}$$
+Hơn nữa, ta có thể chỉ ra một vector riêng ứng với $\lambda=1$ là $(-2,1,1)$.
+\item Với $\lambda=3$, khi đó ta có hệ phương trình 
+$$\begin{bmatrix}
+	-2&2&-2\\1&-3&3\\1&3&-3
+\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+=\begin{bmatrix}0\\0\\0\end{bmatrix}
+\Leftrightarrow\he{-2x_1+2x_2-2x_3=0\\-4x_2+4x_3=0}$$
+Đặt $x_3=\alpha$, khi đó tập nghiệm của hệ phương trình ứng là không gian riêng ứng với $\lambda=3$ là
+$$V_{\lambda=3}=\left\{\left.\left(0,\alpha,\alpha\right)\right| \alpha\in\R\right\}$$
+Hơn nữa, ta có thể chỉ ra một vector riêng ứng với $\lambda=3$ là $(0,1,1)$.
+\end{itemize}
+\end{proof}
+\begin{dl}
+Cho $f:V\to V$ là một toán tử tuyến tính và $A$ là ma trận của $f$ đối với một cơ sở $E$ nào đó của $V$. Khi đó:
+\begin{enumerate}
+\item Giá trị riêng của $f$ chính là giá trị riêng của $A$.
+\item Vector $x$ là vector riêng của $f$ ứng với giá trị riêng $\lambda$ khi và chỉ khi ma trận toạ độ cột $[x]_B$ là vector riêng của $A$ ứng với giá trị riêng $\lambda$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{enumerate}
+\item Với $A$ là ma trận của $f$ với cơ sở $E$, khi đó
+$$\begin{bmatrix}f(x)\end{bmatrix}_E=A\left[x\right]_E$$
+Giả sử $\lambda$ là một giá trị riêng của $f$, khi đó $f(x)=\lambda x$, vậy
+$$\begin{bmatrix}f(x)\end{bmatrix}_E=A\left[x\right]_E\Leftrightarrow
+\left[\lambda x\right]_E=A[\lambda]_E
+\Leftrightarrow\lambda[x]_E=A[x]_E$$
+Điều này chứng tỏ $\lambda$ cũng là giá trị riêng của $A$.
+\item Điều này suy ra trực tiếp từ 1.
+\end{enumerate}
+Định lý được chứng minh.
+\end{proof}
+
+Định lý trên cho ta biết được mối liên hệ giữa giá trị riêng của ma trận $A$ với giá trị riêng của toán tử tuyến tính $f$, vấn đề nếu đổi cơ sở $E$ sang $E'$, khi đó giá trị riêng ma trận của $f$ với cơ sở $E'$ có thay đổi không. 
+\begin{dl}[label=dldcs]
+Cho $f:V\to V$ là một toán tử tuyến tính, $E$ và $E'$ là hai cơ sở của $V$. Gọi $A$ là ma trận của $f$ đối với cơ sở $E$ và $B$ là ma trận của $f$ đối với cơ sở $E'$. Khi đó
+$$B=P^{-1}AP,$$
+trong đó $P$ là ma trận đổi cơ sở từ $E$ sang $E'$.
+\end{dl}
+\begin{proof}
+Với $A$ là ma trận của $f$ đối với cơ sở $E$, khi đó
+$$\left[f(x)\right]_E=A\left[x\right]_E$$
+Với $B$ là ma trận của $f$ đối với cơ sở $E'$, khi đó
+$$\left[f(x)\right]_{E'}=B\left[x\right]_{E'}$$
+Gọi $P$ là ma trận đổi cơ sở từ $E$ sang $E'$, khi đó ta có
+$$\left[f(x)\right]_E=P\left[f(x)\right]_{E'}~\text{và}~\left[x\right]_E=P\left[x\right]_E'$$
+Từ đó ta có $B=P^{-1}AP$.
+\end{proof}
+
+Giả sử $A$ và $B$ là hai ma trận của $f$ đối với cơ sở $E$ và $E'$, khi đó ta có
+$$\left|B-\lambda I\right|=\left|P^{-1}AP-\lambda P^{-1}P\right|
+=\left|P^{-1}(A-\lambda I)P\right|=\left|A-\lambda I\right|$$
+Điều này chứng minh được hệ quả
+\begin{hqua}
+Cho $f:V\to V$ là một toán tử tuyến tính, khi đó giá trị riêng của $f$ là nghiệm của phương trình
+$$\left|A-\lambda I\right|=0$$
+với $A$ là ma trận của $f$ đối với cơ sở tuỳ ý.
+\end{hqua}
+Thuật toán xác định giá trị riêng, vector riêng và không gian riêng của toán tử tuyến tính $f:V\to V$ như sau:
+\begin{description}
+\item[\color{red!50!black}\itshape Bước 1:] Tìm ma trận $A$ của $f$ đối với cơ sở tuỳ ý, ta thường chọn cơ sở chính tắc.
+\item[\color{red!50!black}\itshape Bước 2:] Giải phương trình đặc trưng $\left|A-\lambda I\right|=0$, khi đó các nghiệm $\lambda\in K$ chính là các giá trị riêng của $f$.
+\item[\color{red!50!black}\itshape Bước 3:] Tìm vector riêng của ma trận $A$, khi đó vector $x$ có toạ độ cột $[x]$ là vector riêng của $A$ ứng với giá trị riêng $\lambda$ là một vector riêng của $f$.
+\end{description}
+\begin{vidu}
+Xét $\R$ không gian vector $\R_2[x]$, cho toán tử tuyến tính $f:\R_2[x]\to \R_2[x]$ xác định bởi
+$$f(ax^2+bx+c)=5ax^2+(3b-2c)x+(3c-2b)$$
+Xác định các giá trị riêng, vector riêng và không gian riêng của $f$.
+\end{vidu}
+\begin{proof}
+Xét cơ sở chính tắc $E=\{p_1=1,p_2=x,p_3=x^2\}$, khi đó ma trận của toán tử $f$ là
+$$A=\begin{bmatrix}
+	3&-2&0\\-2&3&0\\0&0&5 
+\end{bmatrix}$$
+Xét ma trận đặc trưng của $A$
+$$A-\lambda I=\begin{bmatrix}3-\lambda&-2&0\\-2&3-\lambda&0\\0&0&5-\lambda \end{bmatrix}$$
+Phương trình đặc trưng của $A$
+$$\begin{aligned}
+	\left|A-\lambda I\right|=0
+	\Leftrightarrow\begin{vmatrix}3-\lambda&-2&0\\-2&3-\lambda&0\\0&0&5-\lambda \end{vmatrix}=0
+	\Leftrightarrow(5-\lambda)^2(\lambda-1)=0\Leftrightarrow\hoac{\lambda=5\\\lambda=1}
+\end{aligned}$$
+\begin{itemize}
+\item Với $\lambda=5$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}-2&-2&0\\-2&-2&0\\0&0&0 \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+	=\begin{bmatrix}0\\0\\0\end{bmatrix}
+	\Leftrightarrow -2x_1-2x_2=0$$
+	Đặt $x_3=\alpha,x_2=\beta$, khi đó tập nghiệm của hệ phương trình ứng là không gian riêng ứng với $\lambda=5$ là
+	$$V_{\lambda=5}=\left\{(-\beta,\beta,\alpha)~|~\alpha,\beta\in\R\right\}
+	=\left\{\beta(-1,1,0)+\alpha(0,0,1)~|~\alpha,\beta\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=5}$ sinh bởi hai vector có toạ độ $(-1,1,0)$ và $(0,0,1)$, hay vector có dạng
+	$$q_1=x-1~\text{và}~q_2=x^2$$
+	Dễ thấy $q_1,q_2$ độc lập tuyến tính nên $\{q_1,q_2\}$ là một cơ sở của $V_{\lambda=5}$.\\
+	Ta có thể chỉ ra được vector riêng ứng với $\lambda=5$ là $q_1=x+1$ và $q_2=x^2$.
+\item Với $\lambda=1$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}2&-2&0\\-2&2&0\\0&0&4 \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+	=\begin{bmatrix}0\\0\\0\end{bmatrix}
+	\Leftrightarrow\he{2x_1-2x_2=0\\x_3=0}$$
+	Đặt $x_2=\alpha$, khi đó tập nghiệm của hệ phương trình ứng là không gian riêng ứng với $\lambda=1$ là
+	$$V_{\lambda=1}=\left\{(\alpha,\alpha,0)~|~\alpha,\beta\in\R\right\}
+	=\left\{\alpha(1,1,0)~|~\alpha\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=1}$ sinh bởi vector có toạ độ $(1,1,0)$hay vector có dạng
+	$$q_3=x+1$$
+	Rõ ràng $\{q_3\}$ là một cơ sở của $V_{\lambda=1}$.
+	Ta có thể chỉ ra được vector riêng ứng với $\lambda=1$ là $q_3=x+1$.
+\end{itemize}
+\tl Vậy toán tử tuyến tính $f$ có hai giá trị riêng là $\lambda=5$ và $\lambda=1$, không gian riêng ứng với giá trị riêng $\lambda=5$ có một cơ sở là $\{x-1,x^2\}$, không gian riêng ứng với giá trị riêng $\lambda=1$ có một cơ sở là $\{x+1\}$.
+\end{proof}
+\subsection{Chéo hoá ma trận}
+Ta biết rằng ma trận của một toán tử tuyến tính $f:V\to V$ phụ thuộc vào cơ sở $E$ của không gian $V$. Việc xác định các giá trị như giá trị riêng, không gian riêng của toán tử tuyến tính $f$ thông qua ma trận của $f$, do đó ta mong muốn tìm một cơ sở sao cho ma trận $A$ là đơn giản nhất, thường có nhiều số $0$ nhất hoặc có dạng đường chéo. Bài toán đặt ra liệu có thể tìm được một cơ sở $E$ sao cho $A$ có dạng đường chéo không?
+
+Giả sử $A$ và $B$ là hai ma trận của toán tử tuyến tính $f$ đối với cơ sở $E$ và $E'$, theo định lý \ref{dldcs}, khi đó ta luôn có đẳng thức
+$$B=P^{-1}AP$$
+trong đó $P$ là ma trận chuyển cơ sở từ $E$ sang $E'$. Khi đó bài toán trên trở thành sự tồn tại của phép đổi toạ độ nào sao cho ma trận $f$ với cơ sở mới là ma trận đường chéo. Từ đó ta có khái niệm sau:
+\begin{dn}[label=mtdd]
+Cho $A$ và $B$ là hai ma trận vuông cấp $n$. Ta nói ma trận $A$ \textit{\textbf{đồng dạng}} với ma trận $B$ nếu tồn tại ma trận vuông khả nghịch $P$ sao cho
+	$$P^{-1}AP$$
+\end{dn}
+Từ định nghĩa \ref{mtdd}, ta có thể thấy quan hệ đồng dạng giữa các ma trận là một quan hệ tương đương trên tập các ma trận vuông cùng cấp. Hơn nữa nếu ma trận $A$ và $B$ đồng dạng nhau thì chúng có cùng định thức.
+\begin{dn}
+Cho $A$ là ma trận vuông cấp $n$. Nếu tồn tại ma trận khả nghịch $P$ sao cho
+	$$P^{-1}AP$$
+là ma trận đường chéo thì ma trận $A$ được gọi là \textit{\textbf{chéo hoá được}}, còn ma trận $P$ được gọi là \textit{\textbf{cái làm chéo hoá}} ma trận $A$.
+\end{dn}
+Tiếp theo, ta sẽ tìm điều kiện để kiểm tra một ma trận có chéo hoá được hay không.
+\begin{dl}
+Ma trận vuông cấp $n$ chéo hoá được khi và chỉ khi nó có $n$ vector riêng độc lập tuyến tính.
+\end{dl}
+\begin{proof}
+\begin{itemize}[wide=.5cm]
+\item[$(\Rightarrow)$] Giả sử $A$ chéo là ma trận vuông cấp $n$ chéo hoá được và cái chéo hoá $P$ có dạng
+$$P=\begin{bmatrix}
+	e_{11}&e_{12}&\cdots&e_{1n}\\
+	e_{21}&e_{22}&\cdots&e_{2n}\\
+	\cdots&\cdots&\cdots&\cdots\\
+	e_{n1}&e_{n2}&\cdots&e_{nn}\\
+\end{bmatrix}$$
+Khi đó tồn tại ma trận đường chéo $B$ sao cho
+	$$B=P^{-1}AP=\begin{bmatrix}
+		\lambda_1&0&\cdots&0\\0&\lambda_2&\cdots&0\\
+		\cdots&\cdots&\cdots&\cdots\\0&0&\cdots&\lambda_n\\
+	\end{bmatrix}\Rightarrow PB=AP$$
+Đặt $e_1,e_2,...,e_n$ lần lượt là các vector cột của $P$, khi đó ta được
+$$\begin{bmatrix}
+	\lambda_1e_{11}&\lambda_2e_{12}&\cdots&\lambda_ne_{1n}\\
+	\lambda_1e_{21}&\lambda_2e_{22}&\cdots&\lambda_ne_{2n}\\
+	\cdots&\cdots&\cdots&\cdots\\
+	\lambda_1e_{n1}&\lambda_2e_{n2}&\cdots&\lambda_ne_{nn}\\
+\end{bmatrix}=\left[\lambda_1e_1~~\lambda_2e_2~~\cdots~~\lambda_ne_n\right]$$
+Lại có $AP=A[e_1~~e_2~~\cdots~~e_n]=[Ae_1~~Ae_2~~\cdots~~Ae_n]$. Đồng nhất hai vế ta được
+$$Ae_1=\lambda_1 e_1,Ae_2=\lambda_2 e_2,...,Ae_n=\lambda_n e_n$$
+Vì $P$ là ma trận khả nghịch nên các vector $e_i\neq\theta$, do đó $\lambda_i$ là các giá trị riêng của $A$ và $e_i$ là các vector riêng tương ứng với giá trị riêng $\lambda_i$. Hơn nữa, do $P$ khả nghịch nên $e_1,...,e_n$ độc lập tuyến tính. Ma trận vuông cấp $n$ chéo hoá được thì nó có $n$ vector riêng độc lập tuyến tính.
+\item[$(\Leftarrow)$] Giả sử ma trận $A$ có $n$ vector riêng độc lập tuyến tính $e_1,e_2,...,e_n$ lần lượt ứng với các giá trị riêng $\lambda_1,\lambda_2,...,\lambda_n$. Giả sử
+$$P=\begin{bmatrix}
+	e_{11}&e_{12}&\cdots&e_{1n}\\
+	e_{21}&e_{22}&\cdots&e_{2n}\\
+	\cdots&\cdots&\cdots&\cdots\\
+	e_{n1}&e_{n2}&\cdots&e_{nn}\\
+\end{bmatrix}$$
+là ma trận ứng vector cột của $e_1,...,e_n$.\\
+Lại có
+$$Ae_1=\lambda_1e_1,Ae_2=\lambda_2e_2,...,Ae_n=\lambda_ne_n,$$ do đó ta có
+$$\begin{aligned}
+	AP=A[e_1~~e_2~~\cdots~~e_n]&=[Ae_1~~Ae_2~~\cdots~~Ae_n]\\
+	&=[\lambda_1e_1~~\lambda_2e_2~~\cdots~~\lambda_ne_n]\\
+	&=\begin{bmatrix}
+		\lambda_1e_{11}&\lambda_2e_{12}&\cdots&\lambda_ne_{1n}\\
+		\lambda_1e_{21}&\lambda_2e_{22}&\cdots&\lambda_ne_{2n}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		\lambda_1e_{n1}&\lambda_2e_{n2}&\cdots&\lambda_ne_{nn}\\
+	\end{bmatrix}\\
+	&=\begin{bmatrix}
+		e_{11}&e_{12}&\cdots&e_{1n}\\
+		e_{21}&e_{22}&\cdots&e_{2n}\\
+		\cdots&\cdots&\cdots&\cdots\\
+		e_{n1}&e_{n2}&\cdots&e_{nn}\\
+	\end{bmatrix}\begin{bmatrix}
+	\lambda_1&0&\cdots&0\\0&\lambda_2&\cdots&0\\
+	\cdots&\cdots&\cdots&\cdots\\0&0&\cdots&\lambda_n\\
+	\end{bmatrix}
+	=PB,
+\end{aligned}$$
+trong đó $B$ là ma trận đường chéo là các giá trị riêng trên đường chéo chính. Vì $e_1,..,e_n$ độc lập tuyến tính nên $P$ khả nghịch, khi đó
+$$B=P^{-1}AP$$
+Vậy $A$ chéo hoá được.
+\end{itemize}
+Định lý được chứng minh.
+\end{proof}
+\begin{hqua}
+	Nếu ma trận vuông cấp $n$ có $n$ giá trị riêng phân biệt thì nó luôn chéo hoá được.
+\end{hqua}
+Thấy rằng nếu ma trận $A$ chéo hoá được, khi đó $P^{-1}AP$ là ma trận đường chéo với $\lambda_1,...,\lambda_n$ là các phần tử trên đường chéo chính tương ứng là giá trị riêng của $A$, và $P$ là ma trận cột các vector riêng ứng với giá trị riêng $\lambda_i$.
+
+Vậy nếu ma trận $A$ của một toán tử tuyến tính $f$ chéo hoá được thì ta luôn tìm được một cơ sở của $V$ sao cho ma trận đối với cơ sở đó có dạng đường chéo.
+
+Thuật toán chéo hoá ma trận vuông cấp $n$ $A$ chéo hoá được như sau:
+\begin{description}
+	\item[\color{red!50!black}\itshape Bước 1:] Tìm $n$ vector riêng độc lập tuyến tính $e_1,...,e_n$ của $A$.
+	\item[\color{red!50!black}\itshape Bước 2:] Viết ma trận toạ độ cột $P$ của hệ vector $e_1,...,e_n$. Ma trận $P$ chính là cái chéo hoá $A$.
+	\item[\color{red!50!black}\itshape Bước 3:] Ma trận $P^{-1}AP$ là ma trận đường chéo đồng dạng với $A$ và
+	$$P^{-1}AP=\begin{bmatrix}
+		\lambda_1&0&\cdots&0\\0&\lambda_2&\cdots&0\\
+		\cdots&\cdots&\cdots&\cdots\\0&0&\cdots&\lambda_n\\
+	\end{bmatrix},$$
+	trong đó $\lambda_i$ là giá trị riêng ứng với vector riêng $p_i$ trong $P$.
+\end{description}
+\begin{vidu}
+Ma trận 
+$$A=\begin{bmatrix}
+	2&1&0\\3&2&0\\0&0&4
+\end{bmatrix}$$
+có chéo hoá được không? Nếu có hãy chéo hoá ma trận $A$.
+\end{vidu}
+\begin{proof}
+Xét phương trình đặc trưng của $A$:
+$$\begin{aligned}
+	\left|A=\lambda I\right|=0\Leftrightarrow
+	\begin{vmatrix}
+		2-\lambda&1&0\\3&2-\lambda&0\\0&0&4-\lambda
+	\end{vmatrix}=0&\Leftrightarrow(4-\lambda)(\lambda^2-4\lambda+1)=0\\
+	&\Leftrightarrow\hoac{\lambda=4\\\lambda=2\pm\sqrt{3}}
+\end{aligned}$$
+Vì $A$ có 3 giá trị riêng phân biệt nên $A$ chéo hoá được.
+\begin{itemize}
+\item Với $\lambda=4$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}-2&1&0\\3&-2&0\\0&0&0 \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+	=\begin{bmatrix}0\\0\\0\end{bmatrix}
+	\Leftrightarrow\he{-2x_1+x_2=0\\3x_1-2x_2=0}$$
+	Vậy không gian riêng ứng với $\lambda=4$ là
+	$$V_{\lambda=4}=\left\{(0,0,\alpha)~|~\alpha,\beta\in\R\right\}
+	=\left\{\alpha(0,0,1)~|~\alpha,\beta\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=4}$ có một cơ sở là $\{e_1=(0,0,1)\}$.
+\item Với $\lambda=2-\sqrt{3}$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}\sqrt{3}&1&0\\3&\sqrt{3}&0\\0&0&2+\sqrt{3} \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+	=\begin{bmatrix}0\\0\\0\end{bmatrix}
+	\Leftrightarrow\he{\sqrt{3}x_1+x_2=0\\(2+\sqrt{3})x_3=0}$$
+	Đặt $x_1=\alpha$, không gian riêng ứng với $\lambda=2-\sqrt{3}$ là
+	$$V_{\lambda=2-\sqrt{3}}=\left\{(\alpha,\sqrt{3}\alpha,0)~|~\alpha\in\R\right\}=\left\{\alpha(1,-\sqrt{3},0)~|~\alpha,\beta\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=2-\sqrt{3}}$ có một cơ sở là $\{e_2=(1,-\sqrt{3},0)\}$.
+\item Với $\lambda=2+\sqrt{3}$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}-\sqrt{3}&1&0\\3&-\sqrt{3}&0\\0&0&2-\sqrt{3} \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+	=\begin{bmatrix}0\\0\\0\end{bmatrix}
+	\Leftrightarrow\he{-\sqrt{3}x_1+x_2=0\\(2-\sqrt{3})x_3=0}$$
+	Đặt $x_1=\alpha$, không gian riêng ứng với $\lambda=2-\sqrt{3}$ là
+	$$V_{\lambda=2+\sqrt{3}}=\left\{(\alpha,\sqrt{3}\alpha,0)~|~\alpha\in\R\right\}=\left\{\alpha(1,\sqrt{3},0)~|~\alpha\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=2+\sqrt{3}}$ có một cơ sở là $\{e_3=(1,\sqrt{3},0)\}$.
+\end{itemize}
+Vậy $A$ có 3 vector riêng độc lập tuyến tính là $\{e_1,e_2,e_3\}$, do đó cái làm chéo hoá $A$ là
+$$P=\begin{bmatrix}
+	0&1&1\\0&-\sqrt{3}&\sqrt{3}\\1&0&0
+\end{bmatrix}$$
+Vậy ma trận $A$ đồng dạng với ma trận đường chéo
+$$P^{-1}AP=\begin{bmatrix}4&0&0\\0&2-\sqrt{3}&0\\0&0&2+\sqrt{3} \end{bmatrix}$$
+\end{proof}
+\begin{vidu}
+Cho $f:\R^2\to\R^2$ là một toán tử tuyến tính xác định bởi
+	$$f(x_1,x_2)=(3x_1+4x_2,2x_1+x_2)$$
+Hãy xác định một cơ sở sao cho ma trận của $f$ có dạng đường chéo.
+\end{vidu}
+\begin{proof}
+Xét cơ sở chính tắc $E=\{e_1=(1,0),e_2=(0,1)\}$, khi đó ma trận của $f$ với cơ sở $E$ là
+$$A=\begin{bmatrix}3&4\\2&1\end{bmatrix}$$
+Xét phương trình đặc trưng của $A$
+$$\left|A-\lambda I\right|=0\Leftrightarrow
+\begin{vmatrix}3-\lambda&4\\2&1-\lambda\end{vmatrix}=0\Leftrightarrow\lambda^2-4\lambda-5=0\Leftrightarrow\hoac{\lambda=-1\\\lambda=5}$$
+Vậy ma trận $A$ luôn chéo hoá được, tức luôn tồn tại một cơ sở trong $\R^2$ sao cho ma trận của $f$ có dạng đường chéo.
+\begin{itemize}
+\item Với $\lambda=-1$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}4&4\\2&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}
+	=\begin{bmatrix}0\\0\end{bmatrix}
+	\Leftrightarrow4x_1+4x_2=0$$
+	Vậy không gian riêng ứng với $\lambda=-1$ là
+	$$V_{\lambda=-1}=\left\{(\alpha,-\alpha)~|~\alpha\in\R\right\}
+	=\left\{\alpha(1,-1)~|~\alpha\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=2}$ có một cơ sở là $\{e_1=(1,-2)\}$.
+\item Với $\lambda=5$, khi đó ta có hệ phương trình 
+	$$\begin{bmatrix}-2&4\\2&-4\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}
+	=\begin{bmatrix}0\\0\end{bmatrix}
+	\Leftrightarrow-2x_1+4x_2=0$$
+	Vậy không gian riêng ứng với $\lambda=5$ là
+	$$V_{\lambda=5}=\left\{(2\alpha,\alpha)~|~\alpha\in\R\right\}
+	=\left\{\alpha(2,1)~|~\alpha\in\R\right\}$$
+	Do đó không gian riêng $V_{\lambda=5}$ có một cơ sở là $\{e_2=(2,1)\}$.
+\end{itemize}
+Vậy ma trận $P=\begin{bmatrix}1&2\\-1&1\end{bmatrix}$ là ma trận chuyển cơ sở từ $E$ sang $E'$, do đó ta xác định được cơ sở $E'$ có dạng
+$$E'=\left\{e'_1=(1,-1),e'_2=(2,1)\right\}$$
+\end{proof}\vs
+\hetdoan
+\btap
+\cau{Tìm các giá trị riêng và cơ sở của không gian riêng của các ma trận sau:
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $\begin{bmatrix}3&0\\8&-1\end{bmatrix}$.
+	\item $\begin{bmatrix}3&-1\\1&1\end{bmatrix}$.
+	\item $\begin{bmatrix}2&0\\1&0\end{bmatrix}$.
+	\item $\begin{bmatrix}3&-4\\-2&2\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),start=5]
+	\item $\begin{bmatrix}2&-1&2\\5&3&3\\-1&0&2\end{bmatrix}$.
+	\item $\begin{bmatrix}3&5&6\\-4&4&0\\2&1&2\end{bmatrix}$.
+	\item $\begin{bmatrix}4&-5&2\\5&-7&3\\6&-9&4\end{bmatrix}$.
+	\item $\begin{bmatrix}4&-5&7\\1&-4&9\\-4&0&5\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),start=9]
+	\item $\begin{bmatrix}1&0&0&0\\0&0&0&0\\0&0&0&0\\1&0&0&1\end{bmatrix}$.
+	\item $\begin{bmatrix}1&0&0&0\\2&2&3&1\\0&1&1&1\\0&0&2&1\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Tìm các giá trị riêng và cơ sở của không gian riêng của toán tử tuyến tính $f:\R^2\to\R^2$ xác định bởi
+$$f(x_1,x_2)=(x_1+x_2,7x_1+2x_2)$$}
+\cau{Tìm các giá trị riêng và cơ sở của không gian riêng của toán tử tuyến tính $f:\R^3\to\R^3$ xác định bởi
+	$$f(x_1,x_2,x_3)=(3x_1+x_2,x_1+x_2,-2x_1+x_2+3x_3)$$}
+\cau{Tìm các giá trị riêng và cơ sở của không gian riêng của toán tử tuyến tính $f:\R_2[x]\to\R_2[x]$ xác định bởi
+$$\begin{aligned}
+	&f(ax^2+bx+c)\\
+	=~&(c-2a)x^2-(b+8a)x+(5c+6b+2a)
+\end{aligned}$$}
+\cau{Tìm các giá trị riêng và cơ sở của không gian riêng của toán tử tuyến tính $f:M_2(\R)\to M_2(\R)$ xác định bởi
+$$\begin{aligned}
+	f\begin{pmatrix}
+		a&b\\c&d
+	\end{pmatrix}=\begin{pmatrix}
+	3a-2b&-2a+3b\\5c&0
+	\end{pmatrix}
+\end{aligned}$$}
+\cau{Các ma trận sau có chéo hoá được không, nếu có hãy chéo hoá nó:
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $\begin{pmatrix}3&5\\0&-1\end{pmatrix}$.
+	\item $\begin{pmatrix}1&7\\-4&5\end{pmatrix}$.
+\end{enumerate}
+\end{multicols}
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),start=3]
+	\item $\begin{pmatrix}2&-2&0\\-2&1&-2\\0&-2&0\end{pmatrix}$.
+	\item $\begin{pmatrix}1&1&0\\1&1&0\\0&0&2\end{pmatrix}$.
+\end{enumerate}
+\end{multicols}
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),start=5]
+	\item $\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$.
+	\item $\begin{pmatrix}1&0&0&0\\2&0&1&1\\0&0&1&1\\3&2&0&0\end{pmatrix}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Tìm một cơ sở của toán tử tuyến tính $f:\R^2\to\R^2$ xác định bởi
+	$$f(x_1,x_2)=(2x_1+x_2,x_1+2x_2)$$
+để ma trận của $f$ có dạng đường chéo.}
+\cau{Tìm một cơ sở của toán tử tuyến tính $f:\R^3\to\R^3$ xác định bởi
+	$f(x_1,x_2,x_3)=(x_1+2x_2-3x_3,-x_1-3x_2+4x_3,2x_1+x_2-x_3)$
+để ma trận của $f$ có dạng đường chéo.}
+\cau{Cho $A=\begin{bmatrix}1&0\\-1&2\end{bmatrix}$. Tính $A^{10}$.}
+\hetbt

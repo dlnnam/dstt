@@ -1,0 +1,23 @@
+# ===== Thông tin chung =====
+title: Đại số tuyến tính
+tagline: "Học Đại số tuyến tính."
+description: Bài giảng, ví dụ, bài tập và trợ giảng AI môn Đại số tuyến tính.
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+
+# TODO: sửa hai dòng dưới cho đúng repository của bạn.
+#  - Repo dạng <user>.github.io : url = https://<user>.github.io, baseurl = ""
+#  - Repo dự án (vd. ca-notes)  : url = https://<user>.github.io, baseurl = "/ca-notes"
+url: "https://duonglengocnam2001.github.io"
+baseurl: "/tailieu"
+
+github_username: duonglengocnam2001
+
+# ===== Chatbot =====
+chat_endpoint: ""   # dán địa chỉ Cloudflare Worker, xem chat-worker/HUONG-DAN.md
+
+collections:
+  bai: { output: true }
+plugins: [jekyll-sitemap, jekyll-seo-tag]
+sass: { style: compressed }
+exclude: [chat-worker, tools, README.md, BAO-CAO.md, Gemfile, Gemfile.lock, vendor]

@@ -1,0 +1,51 @@
+---
+layout: "bai"
+title: "Hệ phương trình tuyến tính thuần nhất"
+chuong: 3
+muc: 3
+ten_chuong: "Hệ phương trình tuyến tính"
+permalink: "/bai/3-3/"
+truoc: "/bai/3-2/"
+sau: "/bai/4-1/"
+---
+
+<div class="intro">
+<span class="par"></span>
+<h2>Nghiệm của hệ phương trình tuyến tính thuần nhất</h2>
+Xét hệ phương trình tuyến tính thuần nhất <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> có ma trận hệ số $A$ và mà trận bổ sung $\overline{A}$. Dễ dàng thấy rằng $\text{rank}A=\text{rank}\overline{A}$, do đó hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> luôn có nghiệm và nhận $(0,0,...,0)$ làm nghiệm. Nghiệm này được gọi là <em><strong>nghiệm tầm thường</strong></em>.
+<ol class="">
+	<li> Nếu $\text{rank}A=n$, khi đó hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> luôn tương đương với một hệ Cramer với $n$ nghiệm, do đó hệ chỉ có duy nhất nghiệm tầm thường.
+	</li><li> Nếu $\text{rank}A=r&lt;n$, khi đó hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> có vô số nghiệm phụ thuộc vào $n-r$ tham số, hay nói cách khác hệ có nghiệm không tâm thường.
+</li></ol>
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 3.3.1</p>
+Giải hệ phương trình tuyến tính thuần nhất
+	$\he{x_1+2x_2+3x_3+5x_4=0\\[-3pt]2x_1+3x_2+4x_3+6x_4=0\\[-3pt]3x_1+4x_2+5x_3+7x_4=0\\[-3pt]x_1-2x_3+3x_3-4x_4=0}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét ma trận hệ số
+$$A=\begin{bmatrix}
+	1&amp;2&amp;3&amp;5\\2&amp;3&amp;4&amp;6\\3&amp;4&amp;5&amp;7\\1&amp;-2&amp;3&amp;-4
+\end{bmatrix}\rightarrow\begin{bmatrix}
+	1&amp;2&amp;3&amp;5\\0&amp;1&amp;2&amp;4\\0&amp;0&amp;6&amp;1\\0&amp;0&amp;0&amp;0
+\end{bmatrix}$$
+Nhận thấy $\text{rank}A=3$, do đó hệ phương trình có vô số nghiệm phụ thuộc theo $1$ tham số. Đặt $x_3=\alpha$, khi đó hệ phương trình đã cho tương đương với hệ
+$$\he{x_1+2x_2+3\alpha+5x_5=0\\x_2+2\alpha+x_4=0\\6\alpha+x_4=0}\Leftrightarrow\he{x_1=-19\alpha\\x_2=4\alpha\\x_4=-6\alpha}$$
+Vậy tập nghiệm của hệ phương trình có dạng
+$S=\left\{(-19\alpha,4\alpha,\alpha,-6\alpha)~|~\alpha\in\R\right\}.$
+<span class="qed">□</span></details>
+<h2>Liên hệ giữa hệ phương trình tuyến tính tổng quát và thuần nhất</h2>
+Xét hệ phương trình tổng quát <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a> 
+$$\sum\limits_{j=1}^na_{ij}x_i=b_i,~i=\overline{1,m}$$
+và hệ phương trình tuyến tính thuần nhất <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> liên kết với <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a>:
+$$\sum\limits_{j=1}^na_{ij}x_i=0,~i=\overline{1,m}$$
+Giả sử rằng hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a> có một nghiệm là $\lambda=(\lambda_1,..,\lambda_n)$ và hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> có một nghiệm là $u=(u_1,...,u_n)$, khi đó ta có:
+<ol class="">
+	<li> $\lambda+u=(\lambda_1+u_1,...,\lambda_n+u_n)$ cũng là một nghiệm của hệ phương trình tổng quát <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a>.
+	</li><li> Nếu hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a> có một nghiệm là $\mu=(\mu_1,...,\mu_n)$ thì $\mu-\lambda=(\mu_1-\lambda_1,...,\mu_n-\lambda_n)$ cũng là một nghiệm của hệ phương trình tuyến tính <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a>.
+	</li><li> Nếu đặt $N$ là tập nghiệm của hệ phương trình tuyến tính thuần nhất <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a> thì tập
+	$$\lambda+N=\left\{\lambda+u~|~u\in N\right\}$$
+	là tập nghiệm của hệ phương trình <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a>.
+</li></ol>
+<span class="par"></span>
+Từ đó có thể thấy rằng để giải một hệ phương trình tuyến tính thuần nhất <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a>, ta chỉ cần tìm một nghiệm của hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a> và tập nghiệm của hệ phương trình tuyến tính thuần nhất liên kết. Hay nói cách khác, có một tương ứng $1-1$ giữa tập nghiệm của hệ <a href="{{ '/bai/3-1/' | relative_url }}#hepttt">(3.1)</a> và hệ phương trình tuyến tính liên kêt <a href="{{ '/bai/3-1/' | relative_url }}#hepttttn">(3.2)</a>.
+</div>

@@ -1,0 +1,176 @@
+\section{Không gian vector con}
+\bddoan
+\subsection{Không gian vector con}
+\begin{dn}[label=kgvtcon]
+Cho $V$ là một $K-$không gian vector và $W$ là một tập con khác rỗng của $V$. Khi đó $W$ được gọi là \textit{\textbf{không gian vector con}} của $V$ (hoặc \textit{\textbf{không gian con}} của $V$) nếu $W$ cũng là một $K-$không gian vector với hai phép toán trên $V$.
+\end{dn}
+Từ định nghĩa \ref{kgvtcon}, có thể thấy rằng việc kiểm tra một tập con $W$ của $V$ là một không gian con hay không là việc quay lại kiểm tra 8 tiên đề trong định nghĩa \ref{dnkgvt}. Vì vậy việc xác định tương đối mất thời gian, do đó ta cần xác định một điều kiện dễ dàng hơn.
+\begin{dl}
+Cho $V$ là một $K-$không gian vector và $W\neq\emptyset$ là một tập con của $V$. $W$ là một không gian con của $V$ khi và chỉ khi các điều kiện sau thoả mãn:
+\begin{enumerate}
+	\item $x+y\in W$ với mọi $x,y\in W$.
+	\item $\theta\in W$ với $\theta$ là vector không của $V$.
+	\item $\alpha x\in W$ với mọi $x\in W,\alpha\in K$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{description}
+\item[$(\Rightarrow)$] Với $W$ là không gian con của $V$, khi đó điều kiện 1. và 3. là hiển nhiên. Giả sử $\theta_W$ là vector không của $W$, khi đó với mọi $x\in W$ ta có $\theta_W+x=x$. Mặt khác $x=x+\theta$, do đó
+	$$x+\theta_W=x+\theta\Rightarrow\theta_W=\theta$$
+\item[$(\Leftarrow)$] Giả sử $W$ thoả mãn các điều kiện của giả thiết, rõ ràng $W\neq\emptyset$ và $W$ thoả mãn các tiên đề trong định nghĩa của không gian vector trừ điều kiện tồn tại phần tử không và phần tử đối. Điều này là hiển nhiên vì\vs 
+$$\theta_W+x=x=\theta+x\Rightarrow\theta_W=\theta\in W\vs$$
+và \vs
+$$-x=(-1)x\in W.\vs$$
+\end{description}
+\end{proof}
+
+Vậy một tập $W\neq\emptyset$ là một không gian con của $K-$không gian vector $V$ khi và chỉ khi $W$ đóng kín với phép cộng và phép nhân với vô hướng.
+\begin{vidu}[label=kgctamthuong]
+Xét $V$ là một $K-$không gian vector, khi đó $V$ luôn có hai không gian vector con là $\{\theta\}$ và chính nó.
+\end{vidu}
+\begin{proof}
+$V$ là một $K-$không gian vector, do đó $V$ cũng chính là không gian con của chính nó. Ta chứng minh rằng $\{\theta\}$ là không gian con của $V$.\\
+Thật vậy, với mọi $x,y\in\{\theta\}, \alpha\in K$, ta có
+$$x+y=\theta+\theta=\theta\in\{\theta\}~\text{và}~\alpha x=\alpha\theta=\theta\in\{\theta\}$$
+Vậy $\{\theta\}$ là một không gian con của $V$.
+\end{proof}
+
+Hai không gian con trong ví dụ \ref{kgctamthuong} được gọi là các không gian con tầm thường của một không gian vector $V$. Ta thường ký hiệu $\{\theta\}=0$ và gọi là \textit{\textbf{không gian con không}}.
+\begin{vidu}[label=trucox]
+Xét $\R^2$ là một $\R$ không gian vector. Trên $\R$ xét tập
+	$$V=\left\{(x,0)~|~x\in\R\right\}$$
+khi đó $V$ là môt không gian con của $\R^2$.
+\end{vidu}
+\begin{proof}
+Dễ thấy $(0,0)\in V$, do đó $V\neq\emptyset$. Ta chứng minh rằng $V$ đóng kín với phép cộng và nhân với vô hướng. Với mọi $x=(x,0),y=(y,0)\in V,\alpha\in\R$, ta có
+$$\begin{aligned}
+	&x+y=(x,0)+(y,0)=(x+y,0)\in V\\
+	&\alpha x=\alpha(x,0)=(\alpha x,0)\in V
+\end{aligned}\vs$$
+Vậy $V$ là không gian con của $\R^2$.
+\end{proof}
+
+Hình ảnh trực quan của $\R^2$ là mặt phẳng Descartes $Oxy$, và tập $V$ trong ví dụ \ref{trucox} là trục $Oy$. Tương tự, ta có thể định nghĩa trục $Ox$\vs
+		$$U=\left\{(0,x)~|~x\in\R\right\}\vs$$
+cũng là một không gian con của $\R^2$.
+\subsection{Giao của các không gian con}
+\begin{dl}
+Cho $V$ là một $K-$không gian vector và $V_1,V_2$ là các không gian con của $V$. Khi đó $V_1\cap V_2$ cũng là một không gian con của $V$.
+\end{dl}
+\begin{proof}
+Vì $V_1,V_2$ là các không gian con của $V$ nên $\theta\in V_1$ và $\theta\in V_2$, do đó $\theta\in V_1\cap V_2$, hay $V_1\cap V_2\neq\emptyset$.\\
+Với mọi $x,y\in V_1\cap V_2,\alpha\in K$, khi đó $x_1,x_2\in V_1,x_1,x_2\in V_2$. Ta có
+$$\begin{aligned}
+	x_1+x_2\in V_1,x_1+x_2\in V_2&\Rightarrow x_1+x_2\in V_1\cap V_2\\
+	\alpha x_1\in V_1,\alpha x_1\in V_2&\Rightarrow \alpha x_1\in V_1\cap V_2
+\end{aligned}$$
+Vậy $V_1\cap V_2$ là một không gian con của $V$.
+\end{proof}
+
+Từ định lý trên, ta có thể tổng quát trở thành: Cho $V$ là một $K-$không gian vector. khi đó giao một họ tuỳ ý các không gian con của $V$ cũng là một không gian con của $V$, tức là nếu $\left\{V_i\right\}_{i\in I}$ là họ các không gian con của $V$ thì\vs
+$$\bigcap\limits_{i\in I}I_i\vs$$
+cũng là một không gian con của $V$.
+\begin{vidu}[label=giaohaikgc]
+Xét các không gian con của $\R^2$:
+	$$V_1=\left\{(0,x)~|~x\in\R\right\}~\text{và}~V_2=\left\{(x,0)~|~x\in\R\right\}$$
+Khi đó $V_1\cap V_2=\{(0,0)\}=0$.
+\end{vidu}
+Chú ý rằng hợp của hai không gian con cơ bản không phải là một không gian con. Thật vậy, xét ví dụ \ref{giaohaikgc}, khi đó $V_1\cup V_2$ không đóng kín với phép cộng vì $(1,0)+(0,1)=(1,1)\notin V_1\cup V_2$.
+\subsection{Tổng trực tiếp của các không gian con}
+\begin{dl}[label=kgtong]
+Cho $V$ là một $K-$không gian vector và $V_1,V_2$ là hai không gian con của $V$. Đặt
+$$V_1+V_2=\left\{x_1+x_2~|~x_1\in V_1,x_2\in V_2\right\}.$$
+Khi đó $V_1+V_2$ là một không gian con của $V$.
+\end{dl}
+\begin{proof}
+Vì $\theta\in V_1,\theta\in V_2$, khi đó $\theta=\theta+\theta\in V_1+V_2$, hay $\emptyset\neq V_1+V_2\subseteq V$.
+
+Với $x,y\in V_1+V_2$ và $\alpha\in K$, khi đó tồn tại $x_1,y_1\in V_1,x_2,y_2\in V_2$ thoả mãn
+$$x=x_1+x_2~\text{và}~y=y_1+y_2$$
+Ta có
+$$\begin{aligned}
+	&x+y=(x_1+y_1)+(x_2+y_2)=(x_1+x_2)+(y_1+y_2)\in V_1+V_2\\
+	&\alpha x=\alpha(x_1+y_1)=\alpha x_1+\alpha y_1\in V_1+V_2
+\end{aligned}$$
+Vậy $V_1+V_2$ là một không gian con của $V$.
+\end{proof}
+\begin{dn}
+Không gian con $V_1+V_2$ trong định nghĩa \ref{kgtong} được gọi là \textit{\textbf{tổng}} của các không gian con $V_1+V_2$.
+\end{dn}
+Ta có thể tổng quát trở thành: Cho $V$ là một $K-$không gian vector và $\left\{V_i\right\}_{i\in I}$ là họ các không gian con của $V$. Khi đó\vs
+$$\sum\limits_{i\in I}V_i=\left\{\sum\limits_{i\in I}x_i~|~x_i\in V_i,i\in I~\text{chỉ có hữu hạn}~x_1\neq\theta\right\}\vs$$
+cũng là một không gian con của $V$ và gọi là tổng của họ các không gian con $\left\{V_i\right\}_{i\in I}$.
+\begin{vidu}[label=kgiantong]
+Xét hai không gian con $V_1,V_2$ trong ví dụ \ref{giaohaikgc}, khi đó
+$$V_1+V_2=\left\{(x,0)+(0,y)~|~x,y\in\R\right\}=\R^2$$
+\end{vidu}
+\begin{dl}[label=dltonghaikgc]
+Cho $V_1$ và $V_2$ là các không gian con của không gian vector $V$. Khi đó $V=V_1+V_2$ khi và chỉ khi mỗi $x\in V$ đều có sự biểu diễn dưới dạng $x=x_1+x_2$ với $x_1\in V_1,x_2\in V_2$.
+\end{dl}
+\begin{proof}
+\begin{description}[leftmargin=0cm]
+\item[$(\Rightarrow)$] Điều này suy ra trực tiếp từ định nghĩa.
+\item[$(\Leftarrow)$] Với mỗi $x\in V$, khi đó tồn tại $x_1\in V_1,x_2\in V_2$ sao cho\vs $$x=x_1+x_2\in V_1+V_2,\vs$$ do đó $x\in V_1+V_2$, hay $V\subseteq V_1+V_2$.\\	
+Với mỗi $y\in V_1+V_2$, khi đó tồn tại $y_1\in V_1,y_2\in V_2$ sao cho\vs
+	$$y=y_1+y_2\vs$$
+Từ giả thiết, khi đó $\exists x\in X$ sao cho $x=y_1+y_2$, hay $y=x\in V$. Do đó $V_1+V_2\subseteq V$.\\
+Vậy $V=V_1+V_2$,
+\end{description}
+\end{proof}
+
+Ta xét một trường hợp đặc biệt của tổng hai không gian con của $V$ như sau:
+\begin{dn}
+Cho $V$ là một $K-$không gian vector và $V_1,V_2$ là hai không gian con của $V$. Khi đó tổng $V_1+V_2$ được gọi là \textit{\textbf{tổng trực tiếp}} nếu $V_1\cap V_2=0$. Khi đó ta ký hiệu $V_1\oplus V_2$ thay cho $V_1+V_2$.
+\end{dn}
+Tổng quát trở thành: Cho $V$ là một $K-$không gian vector và $\left\{V_i\right\}_{i\in I}$ là họ các không gian con của $V$. Khi đó $\sum\limits_{i\in I}V_i$ được gọi là tổng trực tiếp, ký hiệu $\bigoplus\limits_{i\in I}V_i$ nếu $V_i\cap V_j=0$ với mọi $i\neq j$.
+
+Không gian con trong ví dụ \ref{kgiantong} là tổng trực tiếp của $V_1$ và $V_2$, do đó $V_1\oplus V_2=\R^2$.
+\begin{dl}
+Cho $V_1$ và $V_2$ là các không gian con của không gian vector $V$. Khi đó $V=V_1\oplus V_2$ khi và chỉ khi mỗi $x\in V$ đều có sự biểu diễn duy nhất dưới dạng $x=x_1+x_2$ với $x_1\in V_1,x_2\in V_2$.
+\end{dl}
+\begin{proof}
+Từ định lý \ref{dltonghaikgc}, ta chỉ cần chứng minh sự biểu diễn là duy nhất.\\
+Giả sử với mỗi $x\in V$, tồn tại hai sự biểu diễn 
+$$x=x_1+x_2=y_1+y_2\Rightarrow x_1-y_1=x_2-y_2$$
+với $x_1,y_1\in V_1,x_2,y_2\in V_2$. Dễ thấy $x_1-y_1,x_2-y_2\in V_1\cap V_2$.\\
+Lại có $V=V_1\oplus V_2$, do đó $V_1\cap V_2=0$, hay $x_1=y_1,x_2=y_2$. Do đó sự biểu diễn là duy nhất. 
+\end{proof}
+\hetdoan
+\btap
+\cau{Xét $\R$ không gian vector $\R^3$. Các tập dưới đây có phải là không gian con của $\R^3$ không?
+\begin{enumerate}[label*={\itshape{\alph*}})]
+\item $A=\left\{(x,0,0)~|~x\in\R\right\}$.
+\item $B=\left\{(x,y,0)~|~x,y\in\R\right\}$.
+\item $C=\left\{(x,y,1)~|~x,y\in\R\right\}$.
+\item $D=\left\{(x,y,z)~|~x,y,z\in\R,y=x+z\right\}$.
+\item $E=\left\{(x,x+5,y)~|~x,y\in\R\right\}$.
+\item $F=\left\{(x,y,z)~|~x,y,z\in\R,2x+y-z=0\right\}$.
+\end{enumerate}}
+\cau{Xét $M_2(\R)$ là một $\R$ không gian vector. Các tập dưới đây có phải là không gian con của $M_2(\R)$ không?
+\begin{enumerate}[label*={\itshape{\alph*}})]
+\item $A=\left\{\left.\begin{pmatrix}
+	a&b\\0&0
+\end{pmatrix}\right|a,b\in\R\right\}$.
+\item $B=\left\{\left.\begin{pmatrix}
+	a&b\\-b&a
+\end{pmatrix}\right|a,b\in\R\right\}$.
+\item $C=\left\{\left.\begin{pmatrix}
+	a&b\\c&d
+\end{pmatrix}\right|a,b,c,d\in\Z\right\}$.
+\item $D=\left\{A=(a_{ij})_{2\times2}\in M_2(\R)~|~\det A=0\right\}$.
+\end{enumerate}}
+\cau{Xét $P_2$ là một $\R$ không gian vector. Các tập dưới đây có phải là không gian con của $P_2$ không?
+\begin{enumerate}[label*={\itshape{\alph*}}),wide=.5cm]
+	\item Tập các đa thức dạng $ax^2$.
+	\item Tập các đa thức dạng $ax^2+b$.
+	\item Tập các đa thức dạng $ax^2+bx+c$ trong đó $a,b,c$ thoả mãn $a+b+c=0$..
+\end{enumerate}}
+\cau{Xét $\R^3$ là một $\R$ không gian vector. Xác định $A+B,A\cap B$ trong đó
+$$\begin{aligned}
+	&A=\left\{(x,2x,0)~|~x\in\R\right\}\\
+	\text{và}~&B=\left\{(x,y,x-y)~|~x,y\in\R\right\}.
+\end{aligned}$$}
+\cau{Cho $K-$không gian vector $V$ và $W$ là một không gian con của $V$. Khi đó tập $U=V\setminus W$ có là không gian con của $V$ không?}
+\cau{Cho $K-$không gian vector $V$ và $U,V_1,V_2$ là các không gian con của $V$. Chứng minh rằng
+$$(U\cap V_1)+(U\cap V_2)\subseteq U\cap(V_1+V_2)$$}
+\hetbt

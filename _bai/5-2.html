@@ -1,0 +1,216 @@
+---
+layout: "bai"
+title: "Ảnh và hạt nhân của ánh xạ tuyến tính"
+chuong: 5
+muc: 2
+ten_chuong: "Ánh xạ tuyến tính"
+permalink: "/bai/5-2/"
+truoc: "/bai/5-1/"
+sau: "/bai/5-3/"
+---
+
+<div class="intro">
+<h2>Ảnh và hạt nhân</h2>
+Để tìm hiểu về ảnh và hạt nhân của ánh xạ tuyến tính, ta có định lý dưới đây:
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 5.2.1</p>
+Cho $f:V\to W$ là ánh xạ tuyến tính. Khi đó
+<ol class="">
+	<li> Ảnh của không gian con của $V$ là không gian con của $W$. Tức là nếu $U\subseteq V$ là không gian con thì $f(U)$ là không gian con của $W$.
+	</li><li> Tạo ảnh của không gian con của $W$ là không gian con của $V$. Tức là nếu $U'\subseteq W$ là không gian con thì $f^{-1}(U')$ là không gian con của $V$.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ol class="">
+<li> Xét không gian con $U\subseteq V$, ta có 
+	$$f(U)=\left\{f(x)~|~x\in U\right\}$$
+	Vì $\theta_V\in W$ nên $\theta_W=f(\theta_V)\in f(U)$, do đó $\emptyset\neq f(U)\subseteq W$. Với $y_1,y_2\in f(U)$, khi đó tồn tại $x_1,x_2\in U$ sao cho $y_1=f(x_1),y_2=f(x_2)$, ta có
+	$$y_1+y_2=f(x_1)+f(x_2)=f(x_1+x_2)$$
+	Vì $V$ là không gian con nên $x_1+x_2\in V$, do đó $y_1+y_2=f(x_1+x_2)\in f(U)$.<br>
+	Với $y\in f(U),\lambda\in K$, khi đó tồn tại $x\in U$ sao cho $y=f(x)$, ta có 
+	$$\lambda y=\lambda f(x)=f(\lambda x)$$
+	Vì $V$ là không gian con nên $\lambda x\in V$, do đó $\lambda y=f(\lambda x)\in f(U)$.<br>
+	Vậy $f(U)$ là một không gian con của $W$.
+</li><li> Xét không gian con $U'\subseteq W$, ta có
+	$$f^{-1}(U')=\left\{x\in V~|~f(x)\in U'\right\}$$
+	Dễ thấy $\theta_W\in U'$, nên $\theta_V\in f^{-1}(\theta_W)\subseteq f^{-1}(U')$, do đó $f^{-1}(U')\subseteq V$.<br>
+	Với $x,y\in f^{-1}(U')$, khi đó $f(x),f(y)\in U'$, ta có
+	$$f(x)+f(y)=f(x+y)\in U'\Rightarrow x+y\in f^{-1}(U')$$
+	Với $x\in f^{-1}(U'),\lambda\in K$ ta có
+	$$\lambda f(x)=f(\lambda x)\in U'\Rightarrow\lambda x\in f^{-1}(U')$$
+	Vậy $f^{-1}(U')$ là không gian con của $V$.
+</li></ol>
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Ta biết rằng $V$ cũng là một không gian con của chính nó và $\{\theta_W\}$ là không gian con của $W$, do đó $f(V),f^{-1}(\theta_W)$ là các không gian con tương ứng của $W$ và $V$. Từ đó ta có định nghĩa sau:
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 5.2.1</p>
+Cho $f:V\to W$ là ánh xạ tuyến tính. Khi đó
+<ol class="">
+	<li> $\text{Im}f=f(V)=\left\{f(x)~|~x\in V\right\}$ được gọi là <em><strong>ảnh</strong></em> của ánh xạ tuyến tính $f$.
+	</li><li> $\text{Ker}f=f^{-1}(\theta_W)=\left\{x\in V~|~f(x)=\theta_W\right\}$ được gọi là <em><strong>hạt nhân</strong></em> của ánh xạ tuyến tính $f$.
+</li></ol>
+</div>
+<div class="env env-example" id="kif"><p class="env-head">Ví dụ 5.2.1</p>
+Cho ánh xạ tuyến tính $\R^3\to\R^3$ xác định bởi
+$$f(x_1,x_2,x_3)=(x_1,x_1+x_2,x_1+x_3)\vs$$
+Xác định $\text{Im}f$ và $\text{Ker}f$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li> $\begin{aligned}[t]
+	\text{Ker}f&amp;=\left\{x\in\R^3~|~f(x)=\theta\right\}\\
+	&amp;=\left\{(x_1,x_2,x_3)\in\R^3~|~(x_1,x_1+x_2,x_1+x_3)=(0,0,0)\right\}\\
+	&amp;=\left\{(x_1,x_2,x_3)\in\R^3~|~x_1=0,x_1+x_2=0,x_1+x_3=0\right\}=\{(0,0,0)\}=0
+\end{aligned}$<br>[5pt]
+	Vậy $\text{Ker}f$ là không gian không.
+</li><li> $\begin{aligned}[t]
+	\text{Im}f&amp;=\left\{f(x)\in\R^3~|~x\in\R^3\right\}\\
+	&amp;=\left\{(x_1,x_1+x_2,x_1+x_3)\in\R^3~|~(x_1,x_2,x_3)\in\R^3\right\}\\
+	&amp;=\left\{x_1(1,1,1)+x_2(0,1,0)+x_3(0,0,1)\in\R^3~|~(x_1,x_2,x_3)\in\R^3\right\}
+\end{aligned}$<br>[5pt]
+	Vậy $\text{Im}f$ là không gian sinh bởi hệ $\{(1,1,1),(0,1,0),(0,0,1)\}$.
+</li></ul>
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 5.2.2</p>
+Cho $f:V\to W$ là một ánh xạ tuyến tính. Khi đó
+<ol class="">
+	<li> $f$ là toàn cấu khi và chỉ khi $\text{Im}f=W$.
+	</li><li> $f$ là đơn cấu khi và chỉ khi $\text{Ker}f=0$.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ol class="">
+<li> Ta chứng minh rằng $W\subseteq \text{Im}f$, $\text{Im}f\subseteq W$ là hiển nhiên.<br>
+	Với mọi $y\in W$, vì $f$ toàn cấu nên tồn tại $x\in V$ sao cho $f(x)=y$, do đó $y\in\text{Im}f$, hay $W\subseteq\text{Im f}$.
+<span class="par"></span>
+	Điều ngược lại của mệnh đề là hiển nhiên.
+</li><li><ul class="">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Giả sử $x\in\text{Ker}f$, khi đó
+	$$f(x)=f(\theta_V)=\theta_W$$
+	Vì $f$ là đơn cấu nên $x=\theta_V$, hay $\text{Ker}f=\{\theta_V\}=0$.
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Với $x_1,x_2\in V$ sao cho $f(x_1)=f(x_2)$, khi đó
+	$$f(x_1)-f(x_2)=\theta_W\Leftrightarrow f(x_1-x_2)=\theta_W$$
+	Do đó $x_1-x_2\in\text{Ker}f=\{\theta_V\}$, vậy $x_1-x_2=\theta_V\Leftrightarrow x_1=x_2$ hay $f$ đơn cấu.
+</li></ul>
+</li></ol>
+<span class="qed">□</span></details>
+<h2>Hạng và số khuyết của ánh xạ tuyến tính</h2>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 5.2.2</p>
+Cho ánh xạ tuyến tính $f:V\to W$. Khi đó
+<ol class="">
+	<li> $\dim\text{Im}f$ được gọi là <em><strong>hạng</strong></em> của ánh xạ tuyến tính $f$.
+	</li><li> $\dim\text{Ker}f$ được gọi là <em><strong>số khuyết</strong></em> của ánh xạ tuyến tính $f$.
+</li></ol>
+</div>
+Các không gian con trong ví dụ <a href="#kif">5.2.1</a>, khi đó ta xác định được số khuyết của ánh xạ tuyến tính $f$ là $\dim\text{Ker}f=0$ và hạng của ánh xạ tuyến tính $f$ là $\dim\text{Im}f=3$.
+<span class="par"></span>
+Định lý sau nói về mối liên hệ giữa hạng và số khuyết của một ánh xạ tuyến tính $f$.
+<div class="env env-theorem" id="dlsochieu"><p class="env-head">Định lý 5.2.3</p>
+Cho ánh xạ tuyến tính $f:V\to W$. Khi đó
+$$\dim\text{Ker}f+\dim\text{Im}f=\dim V$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Nếu $\dim\text{Ker}f=\dim V$, khi đó $f$ là đồng cấu tầm thường, do đó $\text{Im}f=0$, hay $\dim\text{Im}f=0$. Khi đó
+	$$\dim\text{Ker}f+\dim\text{Im}f=\dim V\vs$$
+<span class="par"></span>
+Nếu $\dim\text{Ker}f=0$, khi đó $f$ là một đơn cấu. Giả sử $E=\{e_1,...,e_n\}$ là một cơ sở của $V$, khi đó 
+	$$\text{Im}f=\left(f(x)~|~x\in V\right)
+	=\left\{\lambda_1f(e_1)+...+\lambda_nf(e_n)~|~x=\lambda_1e_1+...+\lambda_ne_n\right\}$$
+Vậy $\{f(e_1),...,f(e_n)\}$ là một hệ sinh của $\text{Im}f$. Dễ dàng chứng minh được với $f$ đơn cấu thì $\{f(e_1),...,f(e_n)\}$ độc lập tuyến tính, do đó $\{f(e_1),...,f(e_n)\}$ là một cơ sở của $\text{Im}f$, hay $\dim\text{Im}f=n$. Vậy
+$$\dim\text{Ker}f+\dim\text{Im}f=\dim V\vs$$
+<span class="par"></span>
+Ta xét trường hợp $1\leq \dim\text{Ker}f=k&lt;n$. Giả sử $E=\{e_1,...,e_k\}$ là một cơ sở của $\text{Ker}f$, khi đó $E$ độc lập tuyến tính, ta luôn luôn bổ sung được thêm $n-l$ vector $e_{k+1},...,e_n$ sao cho 
+$$E'=\{e_1,...,e_k,e_{k+1},...,e_n\}$$
+lập thành một cơ sở của $V$.
+<span class="par"></span>
+Với mỗi $x\in V$, ta có sự biểu thị tuyến tính
+$$x=\lambda_1e_1+...+\lambda_ke_k+\lambda_{k+1}e_{k+1}+...+\lambda_ne_n$$
+Khi đó
+$$\begin{aligned}
+	f(x)&amp;=\lambda_1f(e_1)+...+\lambda_kf(e_k)+\lambda_{k+1}f(e_{k+1})+...+\lambda_nf(e_n)\\
+	&amp;=\lambda_{k+1}f(e_{k+1})+...+\lambda_nf(e_n)\in\text{Im}f.
+\end{aligned}$$
+Điều này chứng minh được $\{f(e_{k+1}),...,f(e_n)\}$ là một hệ sinh của $\text{Im}f$.
+<span class="par"></span>
+Tiếp theo, ta sẽ chứng minh rằng $\{f(e_{k+1}),...,f(e_n)\}$ độc lập tuyến tính.
+<span class="par"></span>
+Xét sự biểu thị tuyến tính
+$$\begin{aligned}
+	\lambda_{k+1}f(e_{k+1})+...+\lambda_nf(e_n)=\theta_W
+	\Leftrightarrow f(\lambda_{k+1}e_{k+1}+...+\lambda_ne_n)=\theta_V
+\end{aligned}$$
+Do đó $\lambda_{k+1}e_{k+1}+...+\lambda_ne_n\in\text{Ker}f$, hay tồn tại bộ $\lambda_1,...,\lambda_k$ sao cho
+$$\begin{aligned}
+	\lambda_1e_1+...+\lambda_ke_k=\lambda_{k+1}e_{k+1}+...+\lambda_ne_n\\
+	\lambda_1e_1+...+\lambda_ke_k-\lambda_{k+1}e_{k+1}-...-\lambda_ne_n=\theta_V
+\end{aligned}$$
+Vì $E'$ là một cơ sở của $V$ nên $\lambda_i=0\forall~i=\overline{1,n}$, do đó hệ $\{f(e_{k+1}),...,f(e_n)\}$ độc lập tuyến tính. Vậy $\dim\text{Im}f=n-k$.
+Do đó $$\dim\text{Ker}f+\dim\text{Im}f=k+(n-k)=n=\dim$$
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Ta có thể kiểm tra định lý trên bởi ví dụ <a href="#kif">5.2.1</a>, khi đó
+$$\dim\text{Ker}f+\dim\text{Im}f=0+3=3=\dim\R^3$$
+<div class="env env-theorem" id="dldcangcau"><p class="env-head">Định lý 5.2.4</p>
+Hai không gian vector hữu hạn chiều đẳng cấu với nhau khi và chỉ khi chúng có cùng số chiều. Tức là $\dim V=\dim W$ khi và chỉ khi $V\cong W$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Xét ánh xạ tuyến tính $f:V\to W$. Vì $V\cong W$ nên $f$ là đơn cấu và toàn cấu, do đó $\dim\text{Ker}f=0$ và $\text{Im}f=W$. Áp dụng định lý <a href="#dlsochieu">5.2.3</a>, ta có
+$$\dim\text{Ker}f+\dim W=\dim V\Leftrightarrow\dim W=\dim V$$
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Gọi $E=\{e_1,...,e_n\}$ và $E'=\{e'_1,...,e'_n\}$ lần lượt là cơ sở của $V$ và $W$. Theo đinh lý <a href="{{ '/bai/5-1/' | relative_url }}#xdaxtt">5.1.3</a>, khi đó tồn tại duy nhất ánh xạ tuyến tính $f:V\to W$ sao cho $f(e_i)=e'_i~\forall i=\overline{1,n}$.<br>
+Dễ dàng chứng minh được ánh xạ $f$ xác định như trên là đẳng cấu, do đó $V\cong W$.
+</li></ul>
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Từ định lý <a href="#dldcangcau">5.2.4</a>, ta có thể thấy rằng mọi không gian vector $n$ chiều đều đẳng cấu với không gian vector thực $\R^n$, do đó việc nghiên cứu không gian $\R^n$ vô cùng quan trọng.
+</div>
+<h2 id="bai-tap">Bài tập 5.2</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Xét $\R$ không gian vector $\R^2$. Tìm $\text{Im}f,\text{Ker}f$ của các ánh xạ tuyến tính $f:\R^2\to\R^2$ dưới đây
+<ol class="alpha">
+	<li> $f(x,y)=(x,0)$.
+	</li><li> $f(x,y)=(y,x)$.
+	</li><li> $f(x,y)=(2x,x+y)$.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Xét $\R$ không gian vector $\R^3$ và $\R^2$. Tìm $\text{Im}f,\text{Ker}f$ của các ánh xạ tuyến tính $f:\R^2\to\R^2$ dưới đây
+<ol class="alpha">
+	<li> $f(x,y,z)=(x,y+z)$.
+	</li><li> $f(x,y,z)=(x,z)$.
+	</li><li> $f(x,y,z)=(x,x+y+z)$.
+</li></ol></li>
+<li class="bt" id="bt-3" value="3">Xét $\R$ không gian vector $M_2(\R)$.  Ánh xạ $f:M_2(\R)\to\R$ xác định dưới đây có là ánh xạ tuyến tính không?
+<ol class="alpha">
+	<li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=a+d$.
+	</li><li> $f\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=2a-b$.
+</li></ol></li>
+<li class="bt" id="bt-4" value="4">Xét $\R$ không gian vector $\R_2[x],\R_3[x]$. Xét ánh xạ $f:\R_2[x]\to\R_3[x],f(p(x))=xp(x)$.
+<ol class="alpha">
+	<li> Chứng minh rằng $f$ là ánh xạ tuyến tính.
+	</li><li> Tìm $\text{Im}f,\text{Ker}f$.
+</li></ol></li>
+<li class="bt" id="bt-5" value="5">Cho ánh xạ $f:\R^3\to\R^3$ với $\R^3$ là $\R$ không gian vector, xác định bởi
+$$f(x_1,x_2,x_3)=(x_1,x_1-x_2,x_1+x_2-x_3)$$
+<ol class="alpha">
+	<li> Chứng minh rằng $f$ là ánh xạ tuyến tính.
+	</li><li> Tìm $\text{Im}f,\text{Ker}f$.
+	</li><li> Tìm hạng và số khuyết của ánh xạ tuyến tính trên.
+</li></ol></li>
+<li class="bt" id="bt-6" value="6">Cho $V$ là $K$ không gian vector $n$ chiều. Tìm hạng và số khuyết của các ánh xạ tuyến tính $f:V\to V$ xác định trong các trường hợp:
+<ol class="alpha">
+	<li> $f=id_V$.
+	</li><li> $f$ là đồng cấu tầm thường ($f=\theta_V$ với mọi $x$).
+	</li><li> $f(x)=\lambda x~(\lambda\neq0)$ với mọi $x\in V$.
+</li></ol></li>
+<li class="bt" id="bt-7" value="7">Cho $f:V\to U$ và $g:V\to W$ là hai ánh xạ tuyến tính. Xét ánh xạ tuyến tính
+	$$\begin{aligned}
+		\varphi:V&amp;\to U\times W,\\ x&amp;\mapsto\varphi(x)=\left(f(x),g(x)\right)
+	\end{aligned}$$
+Chứng minh rằng $\text{Ker}\varphi=\text{Ker}f\cap\text{Ker}g$.</li>
+<li class="bt" id="bt-8" value="8">Cho $f:V\to W$ là một ánh xạ tuyến tính và $W\subseteq V$ là không gian con. Ký hiệu $f|_U$ là ánh xạ hạn chế của $f$ lên $W$. Tìm $\text{Ker}f|_U,\text{Im}f|_U$ thông qua $f$.</li>
+<li class="bt" id="bt-9" value="9">Cho $f:V\to W$ là một ánh xạ tuyến tính. Chứng minh rằng
+<ol class="alpha">
+	<li> $f$ toàn cấu khi và chỉ khi hạng của $f=\dim W$.
+	</li><li> $f$ đơn cấu khi và chỉ khi hạng của $f=\dim V$.
+</li></ol></li>
+</ol>

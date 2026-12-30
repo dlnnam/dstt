@@ -1,0 +1,179 @@
+---
+layout: "bai"
+title: "Các cấu trúc đại số cơ bản"
+chuong: 1
+muc: 2
+ten_chuong: "Ánh xạ"
+permalink: "/bai/1-2/"
+truoc: "/bai/1-1/"
+sau: "/bai/1-3/"
+---
+
+<div class="intro">
+<h2>Phép toán hai ngôi</h2>
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 1.2.1</p>
+Cho tập hợp $X\neq\emptyset$. Một ánh xạ $f:X\times X\to X$ được gọi là một <em><strong>phép toán hai ngôi</strong></em>, hay còn gọi là phép toán.
+</div>
+Để biểu thị $f(x,y)$, người ta thường ký hiệu bởi $xfy$. Các ký hiệu ta thường dùng nhiều nhất là dấu $+$ và $.$, do đó ta có thể viết $x+y,x.y$ hoặc $x+y,xy$. Để thuận tiện, ta thường ký hiệu phép toán bởi $x*y$.
+<div class="env env-example" id="vidu-1"><p class="env-head">Ví dụ 1.2.1</p>
+<ol class="">
+	<li> Phép cộng và phép nhân các số trên tập hợp số $\N,\Z,\Q,\R,\C$ là các phép toán. Phép trừ không phải là phép toán trong $\N$, tuy nhiên nó là phép toán trên $\Z$.
+	</li><li> Phép luỹ thừa trong $\N^*$ là một phép toán.
+</li></ol>
+</div>
+Ta xét tập các số nguyên $\Z$, khi đó thấy rằng phép cộng trên $\Z$ có tính chất giao hoán: $a+b=b+a$, có tính kết hợp: $(a+b)+c=a+(b+c)$, đặc biệt $a+0=0+a=a$. Dựa trên các đặc điểm đó, khi xét một phép toán $*$, ta có các định nghĩa sau:
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 1.2.2</p>
+Cho phép toán $*$ trên tập hợp $X$, khi đó
+<ol class="">
+<li> Phép toán $*$ có tính chất <em><strong>giao hoán</strong></em> nếu với mọi $x,y\in X$, khi đó
+	$$x*y=y*x\vs$$
+</li><li> Phép toán $*$ có tính chất <em><strong>kết hợp</strong></em> nếu với mọi $x,y,z\in X$, khi đó
+$$(x*y)*z=x*(y*z)\vs$$
+</li><li> Phép toán $*$ có <em><strong>phần tử đơn vị</strong></em> $e$ nếu $e\in X$ và với mọi $x\in X$, khi đó 
+$$x*e=e*x=x\vs$$
+</li><li> Phần tử $x$ được gọi là <em><strong>khả nghịch</strong></em> nếu tồn tại $x'\in X$ sao cho 
+$$x*x'=x'*x=e\vs$$
+với $e$ là phần tử đơn vị. Phần tử $x'$ được gọi là <em><strong>phần tử nghịch đảo</strong></em>
+</li></ol>
+</div>
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 1.2.1</p>
+Một phép toán $*$ có nhiều nhất một phần tử đơn vị.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Giả sử $e$ và $e'$ là hai phần tử đơn vị của $*$, khi đó
+	$$e=e*e'=e'*e=e'$$
+Do đó $*$ có nhiều nhất một phần tử đơn vị.
+<span class="qed">□</span></details>
+<h2>Nửa nhóm</h2>
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 1.2.3</p>
+Cho tập hợp $X$ cùng phép toán $*$. Khi đó $X$ cùng với phép toán $*$ (ký hiệu $(X,*)$) được gọi là một <em><strong>nửa nhóm</strong></em> nếu phép toán $*$ có tính chất kết hợp.
+<span class="par"></span>
+Nếu $*$ có đơn vị thì $X$ được gọi là <em><strong>vị nhóm</strong></em>.
+<span class="par"></span>
+Nếu $*$ có tính chất giao hoán thì $X$ được gọi là <em><strong>nửa nhóm Abel</strong></em>.
+</div>
+Từ định nghĩa, có thể thấy các tập hợp số $\N,\Z,\Q,\R$ cùng phép toán cộng lập thành nhóm vị nhóm giao hoán. Tuy nhiên, $(\Z,-)$ không là nửa nhóm.
+<h2>Nhóm</h2>
+<div class="env env-definition" id="dnnhom"><p class="env-head">Định nghĩa 1.2.4</p>
+Cho tập hợp $G$ cùng phép toán $*$, khi đó $(G,*)$ lập thành một <em><strong>nhóm</strong></em> nếu thoả mãn các điều kiện:
+<ol class="">
+<li> Phép toán $*$ có tính chất kết hợp.
+</li><li> Phép toán $*$ có đơn vị $e$.
+</li><li> Mọi phần tử trong $G$ đều có nghịch đảo.
+</li></ol>
+</div>
+Ta có thể thấy tập hợp các số nguyên $\Z$ cùng phép toán cộng lập thành một nhóm, tuy nhiên $\Z$ với phép toán nhân không lập thành một nhóm vì phần tử $0$ không có nghịch đảo. 
+<span class="par"></span>
+Nếu phép toán $*$ trên $G$ có tính chất giao hoán, ta gọi $G$ là một <em><strong>nhóm giao hoán</strong></em> hoặc <em><strong>nhóm Abel</strong></em>.
+<div class="env env-example" id="vidu-2"><p class="env-head">Ví dụ 1.2.2</p>
+Xét tập hợp
+$$\Z[\sqrt{2}]=\{a+b\sqrt{2}~|~a,b\in\Z\}$$
+Khi đó $\Z[\sqrt{2}]$ với phép toán cộng các số thông thường lập thành một nhóm.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Để chứng minh $(\Z[\sqrt{2}],+)$ lập thành một nhóm, ta cần chứng minh $\Z[\sqrt{2}]$ thoả mãn các điều kiện trong định nghĩa <a href="#dnnhom">1.2.4</a>. 
+<span class="par"></span>
+Thật vậy, với mọi $x,y,z\in\Z[\sqrt{2}]$, khi đó tồn tại $x_1,x_2,y_1,y_2,z_1,z_2\in\Z$ sao cho
+$$x=x_1+x_2\sqrt{2},~y=y_1+y_2\sqrt{2},~z=z_1+z_2\sqrt{2}$$
+Ta có
+$$\begin{aligned}
+	(x+y)+z&amp;=\left(x_1+x_2\sqrt{2}+y_1+y_2\sqrt{2}\right)+z_1+z_2\sqrt{2}\\
+	&amp;=(x_1+y_1)+z_1+\left((x_2+y_2)+z_2\right)\sqrt{2}\\
+	&amp;=x_1+(y_1+z_1)+\left(x_2+(y_2+z_2)\right)\sqrt{2}=x+(y+z)
+\end{aligned}$$
+Vậy phép toán $+$ trên $\Z[\sqrt{2}]$ có tính chất kết hợp.
+<span class="par"></span>
+Thấy rằng $0=0+0\sqrt{2}\in\Z[\sqrt{2}]$ và
+$$x+0=x_1+x_2\sqrt{2}+0+0\sqrt{2}=0+0\sqrt{2}+x_1+x_2\sqrt{2}=0+x=x$$
+Vậy $0$ là phần tử đơn vị của $\Z[\sqrt{2}]$.
+<span class="par"></span>
+Với mỗi $x=x_1+x_2\sqrt{2}\in\Z[\sqrt{2}]$, đặt $-x=(-x_1)+(-x_2)\sqrt{2}$, dễ thấy $-x\in\Z[\sqrt{2}]$ và
+$$x+(-x)=(x_1+x_2\sqrt{2})+\left((-x_1)+(-x_2)\sqrt{2}\right)
+=0+0\sqrt{2}=(-x)+x=0$$
+Do đó $-x$ là phần tử đối của $x$.
+<span class="par"></span>
+Vậy $(\Z[\sqrt{2}],+)$ lập thành một nhóm. 
+<span class="qed">□</span></details>
+<span class="par"></span>
+Hơn nữa, dễ dàng kiểm tra được phép cộng trên $\Z[\sqrt{2}]$ có tính chất giao hoán, nên $(\Z[\sqrt{2}],+)$ là một nhóm Abel.
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 1.2.2</p>
+Trong nhóm $G$, mỗi phần tử $x\in G$ có duy nhất một phần tử nghịch đảo.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Giả sử $x'$ và $x''$ là hai phần tử nghịch đảo của $x\in G$, khi đó
+$$x'=x'e=x'(xx'')=(x'x)x''=ex''=x''$$
+Vậy $x'=x''$ hay phần tử nghịch đảo của $x$ là duy nhất.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Bởi tính duy nhất của phần tử nghịch đảo trong $G$, ta thường ký hiệu $x^{-1}$ đối với phép nhân là phần tử nghịch đảo của phần tử $x$, và $-x$ đối với phép cộng, và còn gọi là <em><strong>phần tử đối</strong></em>.
+<div class="env env-theorem" id="dl-3"><p class="env-head">Định lý 1.2.3</p>
+Trong một nhóm, luật giản ước trái, phải được thực hiện, tức là
+$$xy=xz\Rightarrow y=z~\text{hoặc}~yx=zx\Rightarrow y=z$$
+với mọi $x,y,z\in G$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét đẳng thức
+$$xy=xz$$
+vì $x\in G$, do đó tồn tại $x^{-1}$, nhân $x^{-1}$ vào bên trái đẳng thức, ta được
+$$x^{-1}xy=x^{-1}xz\Leftrightarrow(x^{-1}x)y=(x^{-1}x)z\Leftrightarrow
+ey=ez\Leftrightarrow y=z$$ 
+Vậy luật giản ước trái được thực hiện.
+<span class="par"></span>
+Tương tự ta chứng minh được luật giản ước phải.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Nếu $G$ là một nhóm Abel, nếu luật giản ước trái được thực hiện thì luật giản ước phải cũng được thực hiện, khi đó ta nói luật giản ước được thực hiện.
+<h2>Vành</h2>
+<div class="env env-definition" id="dn-5"><p class="env-head">Định nghĩa 1.2.5</p>
+Cho $R$ là một tập hợp khác rỗng, trên $R$ trang bị hai phép toán cộng và nhân
+	$$\begin{aligned}
+		(+):&amp;~R\times R\to \R,~(x,y)\mapsto x+y\\
+		(.):&amp;~R\times R\to \R,~(x,y)\mapsto xy:=x.y
+	\end{aligned}$$
+Khi đó $(R,+,.)$ lập thành một vành nếu thoả mãn các điều kiện sau:
+<ol class="">
+<li> $(R,+)$ lập thành một nhóm Abel,
+</li><li> Phép nhân trên $R$ có tính chất kết hợp,
+</li><li> Phép nhân phân phối với phép cộng:
+$$\begin{aligned}
+	&amp;(x+y)z=xz+yz\\
+	&amp;x(y+z)=xy+xz
+\end{aligned}$$
+với mọi $x,y,z\in R$.
+</li></ol>
+</div>
+Ta gọi $R$ là <em><strong>vành giao hoán</strong></em> nếu phép nhân trên $R$ có tính chất giao hoán, $R$ là <em><strong>vành có đơn vị</strong></em> nếu phép nhân trên $R$ có đơn vị. Ta thường ký hiệu đơn vị của phép cộng trên $R$ là $0$, và đơn vị của phép nhân trên $R$ là $1$. 
+<span class="par"></span>
+Các cấu trúc $(\Z,+,.),(\Q,+,.),(\R,+,.)$ là các vành giao hoán, có đơn vị $1$.
+<h2>Miền nguyên</h2>
+<div class="env env-definition" id="dn-6"><p class="env-head">Định nghĩa 1.2.6</p>
+Cho $R$ là một vành giao hoán có đơn vị. Ta nói $R$ là một <em><strong>miền nguyên</strong></em> nếu
+$$ab=0\Rightarrow a=0~\text{hoặc}~b=0$$
+</div>
+Các vành $\Z,\Q,\R$ với phép nhân và cộng các số thông thường là các miền nguyên.
+<h2>Trường</h2>
+<div class="env env-definition" id="dn-7"><p class="env-head">Định nghĩa 1.2.7</p>
+Cho $R$ là một vành giao hoán có đơn vị, nhiều hơn một phần tử. Ta nói $R$ là một <em><strong>trường</strong></em> nếu mọi phần tử khác $0$ đều khả nghịch.
+</div>
+Các vành $\Q,\R$ với phép nhân và cộng các số thông thường là các trường, tuy nhiên vành $\Z$ không là trường vì $\Z$ chỉ có $-1$ và $1$ khả nghịch.
+</div>
+<h2 id="bai-tap">Bài tập 1.2</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Lấy ví dụ về nửa nhóm mà không phải nhóm.</li>
+<li class="bt" id="bt-2" value="2">Chứng minh rằng tập các căn bậc 3 các số thực khác không với phép nhân lập thành một nhóm.</li>
+<li class="bt" id="bt-3" value="3">Chứng minh rằng tập các số hữu tỉ có dạng $2^n$ với $n\in\Z$ với phép nhân lập thành một nhóm.</li>
+<li class="bt" id="bt-4" value="4">Chứng minh tập
+$$\Q[\sqrt{3}]=\left\{a+b\sqrt{3}~|~a,b\in\Q,ab\neq0\right\}$$
+với phép nhân lập thành một nhóm.</li>
+<li class="bt" id="bt-5" value="5">Trên tập số hữu tỉ $\Q$, xét phép toán $*$ như sau:
+$$x*y=x+y+xy$$
+với $x,y\in\Q$. Chứng minh tập $\Q\setminus\{-1\}$ với phép toán $*$ lập thành một nhóm.</li>
+<li class="bt" id="bt-6" value="6">Cho $X=\Z\times\Z$, trên $X$ ta xác định hai phép toán 
+$$\begin{aligned}
+	(a,b)+(c,d)&amp;=(a+c,b+d)\\
+	(a,b)(c,d)&amp;=(ac,bd)
+\end{aligned}$$
+Chứng minh $X$ với hai phép toán trên lập thành một vành giao hoán, có đơn vị.</li>
+<li class="bt" id="bt-7" value="7">Chứng minh rằng
+$$A=\left\{a+b\sqrt{2}~|~a,b\in\Q\right\}$$
+với hai phép cộng và nhân các số thông thường là một trường.</li>
+</ol>

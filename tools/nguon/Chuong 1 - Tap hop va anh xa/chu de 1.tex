@@ -1,0 +1,329 @@
+\chapter{Ánh xạ}
+\section{Ánh xạ}
+\bddoan
+\tl Ánh xạ là một khái niệm quan trọng và cơ bản của toán học. Nhờ vào ánh xạ, chúng ta có thể xác định được các mối quan hệ giữa các phần tử trong một tập hợp hoặc trên hai tập hợp tuỳ ý. \\
+\tl Ánh xạ được sử dụng hầu hết trong các ngành khoa học tự nhiên nói chung và ngành nghiên cứu toán học nói riêng. \\
+\tl Khi hiểu rõ khái niệm này, chúng ta có thể vận dụng nó để tư duy cũng như phút huy trong học tập hay cuộc sống.
+\subsection{Định nghĩa và một số ký hiệu cơ bản}
+\begin{dn}[label=dnanhxa]
+	Cho $A$ và $B$ là các tập hợp, một \textit{\textbf{ánh xạ}} $f$ từ $X$ đến $Y$, ký hiệu $f:A\to B$ là một quy tắc cho tương ứng mỗi phần tử $x\in X$ với duy nhất một phần tử $y\in Y$. Ta viết
+	$$\begin{aligned}
+		f:X&\to Y\\x&\mapsto y=f(x)
+	\end{aligned}$$
+\end{dn}
+Trong định nghĩa \ref{dnanhxa}, phần tử $y=f(x)$ được gọi là \textit{\textbf{ảnh}} của phần tử $x$ qua ánh xạ $f$; phần tử $x$ được gọi là \textit{\textbf{tạo ảnh}} của phần tử $y$ bởi ánh xạ $f$; tập $X$ được gọi là \textit{\textbf{tập nguồn}}; tập $Y$ được gọi là \textit{\textbf{tập đích}}.\\
+\tl Vậy một tương ứng $f:X\to Y$ là một ánh xạ khi và chỉ khi mỗi phần tử thuộc tập nguồn $X$ \textit{\textbf{đều có một và chỉ một ảnh}} thuộc tập đích $Y$.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+	\tkzDefPoints{0/0/x, 7/0/y}
+	\tkzDrawSegments[-latex](x,y)
+	\tkzLabelSegment[above](x,y){$f$}
+	\node[right] at(y) {$y=f(x)$};
+	\tkzLabelPoints[left](x)
+	\draw[line width=.5pt] (x) ellipse(1.5cm and 1.4cm);
+	\node[centered] at($(x)+(0,.9)$) {$X$};
+	\draw[line width=.5pt] (y) ellipse(2.2cm and 1.8cm);
+	\node[centered] at($(y)+(0,1.1)$) {$Y$};
+\end{tikzpicture}\\
+Ánh xạ $f:X\to Y$
+\end{center}
+\begin{vidu}[label=vdax1]
+	Tương ứng $f:\R^+\to\R,x\mapsto y=\lg x$ là một ánh xạ.
+\end{vidu}
+\begin{proof}
+	Thật vậy, giả sử với mỗi $x\in\R^+$ thoả mãn $y_1=\lg x$ và $y_2=\lg x$, khi đó dễ dàng thấy rằng $$y_1=\lg x=y_2$$
+	Vậy $f$ là một ánh xạ.
+\end{proof}
+\begin{vidu}[label=vdax2]
+	Tương ứng\vs $$\begin{aligned}
+		f:&\R^2\to\R\\
+		(a;b)&\mapsto a
+	\end{aligned}\vs$$ là một ánh xạ.
+\end{vidu}
+\begin{proof}
+	Với mỗi $x\in\R^2$, tồn tại $a,b\in\R$ sao cho $x=(a;b)$. Giả sử $y_1,y_2$ tương ứng với $x$ qua $f$, khi đó
+	$$y_1=a=y_2$$
+	Vậy $f$ là một ánh xạ.
+\end{proof}
+\begin{vidu}[label=vdax3]
+Cho tập $X=\{1;2;3\}$. Xét tương ứng $f:X\to X$ thoả mãn các điều kiện:\vs
+$$\begin{aligned}
+	1\mapsto2,
+	2\mapsto3,
+	3\mapsto1
+\end{aligned}\vs$$
+Khi đó tương ứng đặt như trên là một ánh xạ.
+\end{vidu}
+\begin{vidu}[label=vdax4]
+	Cho $X$ là một tập hợp, tương ứng $id_{X}:X\to X,x\mapsto x$ là một ánh xạ và được gọi là \textit{\textbf{ánh xạ đồng nhất}} trên tập $X$.
+\end{vidu}
+\tl Từ các ví dụ \ref{vdax1},\ref{vdax2}, ta thấy rằng khái niệm hàm số đã gặp ở phổ thông là một trường hợp đặc biệt của ánh xạ. Các hàm số thường gặp ở phổ thông là các ánh xạ mà tập nguồn và đích là tập hợp số thực $\R$ hoặc một tập con của $\R$.
+\begin{vidu}
+Xét tập các số hữu tỉ $\Q=\left\{\left.\dfrac{a}{b}\right|a,b\in\Z,b\neq0\right\}$, khi đó hai số hữu tỉ $\dfrac{a}{b}$ và $\dfrac{c}{d}$ bằng nhau khi và chỉ khi $ad-bc=0$. Xét tương ứng $$\begin{aligned}
+	f:\Q&\to\Z\\\dfrac{a}{b}&\mapsto ab
+\end{aligned}$$
+Tương ứng trên không phải là ánh xạ.
+\end{vidu}
+\noindent\begin{proof}
+Thật vậy, xét $x=\dfrac{1}{2}=\dfrac{2}{4}$, khi đó
+$$f(x)=f\left(\dfrac{1}{2}\right)=2\neq8=f\left(\dfrac{2}{4}\right)=f(x)$$
+Vậy phần tử $x$ qua tương ứng $f$ cho 2 giá trị khác nhau, hay $f$ không là ánh xạ.
+\end{proof}
+\subsection{Đồ thị của một ánh xạ}
+Để xây dựng khái niệm đồ thị của một ánh xạ, ta xây dựng khái niệm sau:
+\begin{dn}
+	Cho $A_1,A_2,...,A_n$ là một họ các tập hợp. Tập hợp các bộ $n$ phần tử $(x_1,x_2,...,x_n)$ với $x_i\in A,i=\overline{1,n}$ được gọi là \textit{\textbf{tích}} $Descartes$ các tập hợp $A_1,...,A_n$ và ký hiệu là $A_1\times...\times A_n$. Nếu các tập hơn đều là một tập hợp $A$ thì $A\times...\times A$ ($n$ lần) còn được ký hiệu là $A^n$ và gọi là \textit{\bfseries luỹ thừa bậc $n$} của tập $A$.
+\end{dn}
+Các ví dụ cơ bản và thường gặp nhất là tập $\R^2$ hoặc $\R^3$ là tập các điểm trong mặt phẳng (không gian). Mỗi phần tử thuộc $\R^2$ hoặc $\R^3$ là các điểm có toạ độ tương ứng trong một hệ toạ độ Descartes của mặt phẳng (không gian).
+\begin{dn}
+Giả sử $f:X\to Y$ là một ánh xạ. Tập con của $X\times Y$\vs
+$$\mathbb{G}_f=\left\{(x,f(x))|x\in X\right\}\vs$$
+được gọi là \textit{\textbf{đồ thị của ánh xạ $f$.}}
+\end{dn}
+Khái niệm đồ thị của ánh xạ là một khái niệm tổng quát cho khái niệm đồ thị hàm số đã học trong chương trình phổ thông. Như vậy, khi cho một ánh xạ $f:X\to Y$, ta xác định được một tập con $\mathbb{G}_f$ của tích $X\times Y$ thoả mãn với mỗi $x$, tồn tại duy nhất bộ $(x,f(x))\in\mathbb{G}_f$. Ngược lại, mỗi tập con $\mathbb{G}_f$ của $X\times Y$, ta luôn xác định được một ánh xạ $f:X\to Y$ mà đồ thị của $f$ là $\mathbb{G}_f$.
+\subsection{Ánh xạ bằng nhau, ánh xạ hạn chế}
+\begin{dn}
+Cho $f:X\to Y$ và $g:X\to Y$ là hai ánh xạ. Ta nói \textit{\textbf{ánh xạ $f$ bằng ánh xạ $g$}}, ký hiệu $f=g$ nếu $f(x)=g(x)$ với mọi $x\in X$.
+\end{dn}
+\begin{vidu}
+Xét ánh xạ $f:\R\to\R:x\mapsto(x-1)(x-2)$ và ánh xạ $g:\R\to\R,x\mapsto x^2-3x+2$, khi đó dễ dàng kiểm tra được $f=g$.
+\end{vidu}
+Trong quá trình nghiên cứu, đôi khi việc xác định toàn bộ các phần từ trong tập nguồn thường khó khăn hoặc không cần thiết, thay vào đó chỉ cần xác định ảnh của các phần tử trong một tập con nào đó của tập nguồn, từ đó dẫn đến khải niệm sau đây:
+\begin{dn}[label=dnaxhc]
+Cho ánh xạ $f:X\to Y$ và một tập con $A$ của $X$. Khi đó tương ứng\vs $$\begin{aligned}
+g:A&\to Y\\x&\mapsto g(x)=f(x)
+\end{aligned}\vs$$ là một ánh xạ và được gọi là \textit{\textbf{ánh xạ hạn chế}} của ánh xạ $f$ lên $A$, ký hiệu $g:=f|_A$.
+\end{dn}
+Từ định nghĩa \ref{dnaxhc}, ánh xạ $f$ còn được gọi là \textit{\textbf{ánh xạ mở rộng}} của $g$ lên $A$.
+
+Ví dụ dễ thấy nhất của ánh xạ hạn chế lên một tập $A$ là bài toán xét hàm số trên một tập con của tập xác định $\mathcal{D}$ thường gặp trong chương trình phổ thông.
+\subsection{Ảnh và tạo ảnh}
+\begin{dn}[label=anhvataoanh]
+Cho $f:X\to Y$ là một ánh xạ, $A\subseteq X$ và $Y\subseteq Y$. Khi đó
+\begin{enumerate}
+\item Tập hợp
+	$$f(A)=\left\{f(x)~|~x\in A\right\}\subseteq Y$$
+	được gọi là \textit{\textbf{ảnh}} của $A$.  
+\item Tập hợp
+	$$f^{-1}(B)=\left\{x\in A~|~f(x)\in B\right\}\subseteq X$$
+	được gọi là \textit{\textbf{tạo ảnh toàn phần}} của $B$ bởi ánh xạ $f$.  
+\end{enumerate}
+\end{dn}
+Từ định nghĩa \ref{anhvataoanh}, có thể thấy rằng ảnh của một tập $A$ thực chất là một ánh xạ từ $A$ đến $f(A)$. Nếu $A=X$ thì tập $f(X)$ được gọi là ảnh của ánh xạ $f$, và ký hiệu bởi $\text{Im}f$ thay vì $f(X)$. Dễ thấy $f^{-1}(Y)=X$.
+\begin{vidu}
+Xét ánh xạ $f:\R\to\R^3,x\mapsto x^3$, hãy xác định $f(1),f^{-1}(1),f\left([1;3]\right)$ và $f^{-1}([1;2])$.
+\end{vidu}
+\begin{proof}
+\begin{itemize}
+\item $f(1)=1^3=1$.
+\item $f^{-1}(1)=\left\{x\in\R|f(x)=1\right\}
+	=\left\{x\in\R|x^3=1\right\}={1}$.
+\item $f\left([1;3]\right)=\left\{f(x)|x\in[1;3]\right\}=[1;27]$.
+\item $f^{-1}\left([1;2]\right)
+	=\left\{x\in\R|f(x)\in[1;2]\right\}=\left[1;\sqrt[3]{2}\right]$.
+\end{itemize}
+\end{proof}\vs
+\begin{dl}
+Cho ánh xạ $f:X\to Y$ và $A,B$ lần lượt là tập con của $X$ và $Y$. Khi đó
+\begin{enumerate}
+	\item $A\subseteq f^{-1}\left(f(A)\right)$.
+	\item $f\left(f^{-1}(B)\right)\subseteq B$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+Điều này là hiển nhiên.
+\end{proof}
+\subsection{Đơn ánh - Toàn ánh - song ánh}
+Xét phần tử $y\in Y$, khi đó tạo ảnh của $y$ bởi $f$:
+$$f^{-1}(y)=\left\{x\in X~|~f(x)=y\right\},$$
+có thể thấy rằng tập $f^{-1}(y)$ có thể rỗng, 1 phần tử hoặc nhiều hơn 1 phần tử. Dựa vào số tạo ảnh của phần tử $y$, khi đó ta có các loại ánh xạ sau:
+\newpage\begin{dn}[label=dncacloaiax]
+Cho ánh xạ $f:X\to Y$, khi đó
+\begin{itemize}
+	\item Ánh xạ $f$ được gọi là \textit{\textbf{đơn ánh}} nếu $f(x)=f(x')$ thì $x=x'$.
+	\item Ánh xạ $f$ được gọi là \textit{\textbf{toàn ánh}} nếu với mọi $y\in X$ đều tồn tại $x\in X$ sao cho $f(x)=y$.
+	\item Ánh xạ $f$ được gọi là \textit{\textbf{song ánh}} nếu nó vừa đơn ánh vừa toàn ánh.
+\end{itemize}
+\end{dn}
+Định nghĩa \ref{dncacloaiax} có thể phát biểu dựa trên cơ sở tạo ảnh của một phần tử như sau:
+\begin{itemize}
+	\item Ánh xạ $f$ được gọi là đơn ánh nếu mối phần tử $y\in Y$ có không quá một tạo ảnh.
+	\item Ánh xạ $f$ được gọi là toàn ánh nếu mối phần tử $y\in Y$ có  tạo ảnh.
+	\item Ánh xạ $f$ được gọi là song ánh nếu nó vừa đơn ánh vừa toàn ánh.
+\end{itemize}
+\tl Các ví dụ \ref{vdax1}, \ref{vdax4} là các ví dụ về đơn ánh; các ví dụ \ref{vdax2} và \ref{vdax3} là các ví dụ về toàn ánh. Hơn nữa, ta thấy rằng ánh xạ ở ví dụ \ref{vdax1} và \ref{vdax4} cũng toàn ánh, do đó nó là song ánh. Để thấy rằng tập nguồn và tập đích sẽ ảnh hưởng đến tính chất của ánh xạ, ta xét ví dụ dưới đây:
+\begin{vidu}
+Xét ánh xạ $f:X\to Y,x\mapsto x^2$, khi đó
+\begin{enumerate}
+	\item Nếu $X=Y=\R$, khi đó ánh xạ $f$ không đơn ánh và không toàn ánh, do đó $f$ không song ánh.
+	\item Nếu $X=\R^+\cup\{0\},Y=\R$, khi đó $f$ là đơn ánh nhưng không toàn ánh.
+	\item Nếu $X=\R,Y=\R^+\cup\{0\}$, khi đó $f$ là toàn ánh nhưng không đơn ánh.
+	\item Nếu $X=\R^+\cup\{0\},Y=\R^+\cup\{0\}$, khi đó $f$ là một song ánh.
+\end{enumerate}
+\end{vidu}
+\begin{proof}
+\begin{enumerate}
+\item Xét ánh xạ $f:\R\mapsto\R,x\mapsto x^2$, thấy rằng $f(1)=f(-1)=1$, do đó $f$ không đơn ánh.\\
+	Nhận thấy $f^{-1}(-1)=\left\{x\in\R|x^2=-1\right\}=\emptyset$, do đó $f$ không toàn ánh.
+\item Xét ánh xạ $f:\R^+\cup\{0\}\mapsto\R,x\mapsto x^2$, giả sử tồn tại $x_1,x_2\in\R^+\cup\{0\}$ sao cho 
+	$$f(x_1)=f(x_2)\Leftrightarrow x_1^2=x_2^2\Leftrightarrow x_1=x_2,$$
+	do đó $f$ đơn ánh. Lập luận tương tự ý $1.$, ta được $f$ không toàn ánh.
+\item Xét ánh xạ $f:\R\mapsto\R^+\cup\{0\},x\mapsto x^2$, với mỗi $y\geq0$, tồn tại $x=\pm\sqrt{y}$ thoả mãn $$f(x)=\left(\pm\sqrt{y}\right)^2=y,$$
+	do đó $f$ toàn ánh. Lập luận tương tự ý $1.$, ta được $f$ không đơn ánh.
+\item Lập luận tương tự ý $2.,3.$, ta được $f$ là song ánh.
+\end{enumerate}
+\end{proof}
+\subsection{Ánh xạ hợp thành}
+Xét hai ánh xạ $f:X\to Y$ và $g:Y\to Z$, khi đó vấn đề đặt ra rằng ta có thể xây dựng được một ánh xạ mới đi từ $X\to Z$ bằng việc thực hiện liên tiếp các ánh xạ $f$ và $g$ không? Từ đó định nghĩa ánh xạ hợp thành được đưa ra
+\begin{dn}
+Cho hai ánh xạ $f:X\to Y$ và $g:Y\to Z$. Một tương ứng 
+	$$\begin{aligned}
+		h:X&\to Z\\
+		x&\mapsto h(x)=g\left(f(x)\right)
+	\end{aligned}$$
+	là một ánh xạ và được gọi là \textit{\textbf{ánh xạ hợp thành}} của ánh xạ $f$ và ánh xạ $g$, ký hiệu $g\circ f$ hoặc $gf$.
+\end{dn}
+Ví dụ điển hình cho ánh xạ hợp thành là hàm số hợp thường gặp ở bậc phổ thông. Dễ dàng kiểm tra được rằng ánh xạ hợp thành không có tính chất giao hoán, tức $gf\neq fg$.
+\begin{dl}
+	Phép hợp thành ánh xạ có tính chất kết hợp, nghĩa là với các ánh xạ $f:X\to Y,g:Y\to Z, h:Z\to T$, khi đó
+	$$(hg)f=h(gf)$$ 
+\end{dl}
+\begin{proof}
+	Thật vậy, với mọi $x\in X$, khi đó
+	$$\left((hg)f\right)(x)=(hg)\left(f(x)\right)=h\left(g\left(f(x)\right)\right)=h\left(gf(x)\right)=h(gf)$$
+	Định lý được chứng minh.
+\end{proof}
+\begin{dl}
+Cho ánh xạ $f:X\to Y$, khi đó $fid_X=id_Yf=f$.
+\end{dl}
+\begin{proof}
+	Với mọi $x\in X$ ta có
+	$$\left(fid_X\right)(x)=f\left(id_X(x)\right)=f(x)=id_Y\left(f(x)\right)=id_Yf$$
+	Định lý được chứng minh.
+\end{proof}
+\begin{dl}
+Cho các ánh xạ $f:X\to Y$ và $g:Y\to Z$, khi đó
+\begin{enumerate}
+	\item Nếu $f$ và $g$ là đơn ánh thì $gf$ cũng là đơn ánh.
+	\item Nếu $f$ và $g$ là toàn ánh thì $gf$ cũng là toàn ánh.
+	\item Nếu $f$ và $g$ là song ánh thì $gf$ cũng là song ánh.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{enumerate}
+\item Để chứng minh $gf$ đơn ánh, ta cần chỉ ra rằng với $x,x'$ thoả mãn $gf(x)=gf(x')$ thì $x=x'$.\\
+	Thật vậy, với $x,x'\in X$ thoả mãn $gf(x)=gf(x')$, kết hợp giả thiết $g,f$ là đơn ánh, ta có
+	$$gf(x)=gf(x')\Leftrightarrow g\left(f(x)\right)=g\left(f(x')\right)
+	\Leftrightarrow g(x)=g(x')\Leftrightarrow x=x'$$
+\item Để chứng minh $gf$ toàn ánh, ta cần chứng minh rằng với mọi $z\in Z$, tồn tại $x\in X$ sao cho $gf(x)=z$.\\
+	Vì $g$ toàn ánh, do đó với $z\in Z$, tồn tại $y\in Y$ sao cho $g(y)=z$.\\
+	Vì $f$ toàn ánh, do đó với $y\in Y$, tồn tại $x\in X$ sao cho $f(x)=y$.\\
+	Khi đó $gf(x)=g\left(f(x)\right)=g(y)=z$, hay $gf$ toàn ánh.
+\item  Điều này là hệ quả trực tiếp của $1$ và $2$.
+\end{enumerate}
+Định lý được chứng minh.
+\end{proof}
+\subsection{Ánh xạ nghịch đảo}
+Xét các ánh xạ $f:X\to Y$ và $g:Y\to X$, khi đó ánh xạ hợp thành $gf:X\to X$ và $fg:Y\to Y$. Vấn đề quan tâm là khi nào hai ánh xạ này là ánh xạ đồng nhất của $X$ và $Y$, tức $gf=id_X$ và $fg=ig_Y$.
+\begin{dn}[label=dnaxnd]
+Một ánh xạ $g:Y\to X$ được gọi là \textit{\textbf{ánh xạ nghịch đảo}} của ánh xạ $f:X\to Y$ nếu thoả mãn
+$$gf=1_X~\text{và}~fg=1_Y.$$
+\end{dn}
+Từ định nghĩa \ref{dnaxnd}, nếu $g$ là ánh xạ nghịch đảo của $f$ thì $f$ cũng là ánh xạ nghịch đảo của $g$. Hơn nữa nếu $X=Y$ thì $f$ cũng có thể là ánh xạ nghịch đảo của chính nó.
+\begin{vidu}
+	Xét ánh xạ $f:\R^2\to \R^2,(a,b)\mapsto(b,a)$, khi đó
+	$$ff(a,b)=f(b,a)=a,b.$$
+	Do đó $f$ cũng là nghịch đảo của $f$.
+\end{vidu}
+Không phải ánh xạ nào cũng có nghịch đảo. Điều kiện để một ánh xạ có ánh xạ nghịch đảo được thể hiện ở định lý dưới đây:
+\begin{dl}
+Ánh xạ $f$ có ánh xạ nghịch đảo khi và chỉ khi $f$ là một song ánh.
+\end{dl}
+\begin{proof}
+\begin{itemize}
+\item[$(\Rightarrow)$] Giả sử $g$ là ánh xạ ngược của $f$. Với $x,x'\in X$ thoả mãn $f(x)=f(x')$, ta có
+$$x=gf(x)=g\left(f(x)\right)=g(f(x'))=gf(x')=x'.\vs$$
+	Do đó $f$ là một đơn ánh.\\
+	Với mọi $y\in Y$, khi đó 
+	$y=fg(y)=f\left(g(y)\right).$
+	Do đó $f$ là một toàn ánh, hay $f$ là song ánh.
+\item[$(\Leftarrow)$] Giả sử $f$ là một song ánh, khi đó với mỗi $y\in Y$ có duy nhất một tạo ảnh $x\in X$, ta định nghĩa ánh xạ $$g:Y\to X,y\mapsto x=f^{-1}(y)$$
+Dễ dàng kiểm tra được $g$ là ánh xạ nghịch đảo của $f$.
+\end{itemize}
+\end{proof}
+
+\tl Xét một ánh xạ $f$ có ánh xạ nghịch đảo là $g$. Khi đó câu hỏi đặt ra liệu rằng $f$ còn ánh xạ nghịch đảo nào khác ngoài $g$ không?
+\begin{dl}
+	Ánh xạ nghịch đảo của một ánh xạ (nếu có) là duy nhất.
+\end{dl}
+\begin{proof}
+Xét ánh xạ $f:X\to Y$ có ánh xạ nghịch đảo $g:Y\to X$ và $g':Y\to X$. Ta chứng minh rằng $g=g'$.\\
+Thật vậy, ta có
+$$gf=1_X~\text{và}~fg'=1_Y,$$
+do đó
+$$g=g1_Y=g\left(fg'\right)=\left(gf\right)g'=1_Xg'=g'$$
+Vậy $g=g'$, hay ánh xạ nghịch đảo của $f$ là duy nhất.
+\end{proof}
+
+Như vậy, nếu ánh xạ $f:X\to Y$ có ánh xạ ngược thì ánh xạ đó là duy nhất và xác định bởi
+$$g:Y\to X, y\mapsto x=f^{-1}(y)$$
+Ánh xạ $g$ thường được ký hiệu bởi $f^{-1}$, do đó $f^{-1}:Y\to X, y\mapsto x=f^{-1}(x)$.
+\begin{dl}
+Nếu $f:X\to Y$ và $g:Y\to Z$ là hai song ánh thì
+$$(gf)^{-1}=f^{-1}g^{-1}.$$
+\end{dl}
+\begin{proof}
+	Vì $f,g$ là các song ánh nên $f,g$ đều có nghịch đảo lần luợt là $f^{-1}$ và $g^{-1}$. Hơn nữa $gf$ là song ánh và có nghịch đảo là $(gf)^{-1}$. Ta có
+	$$\begin{aligned}
+		&gf\left(f^{-1}g^{-1}\right)=g\left(ff^{-1}\right)g^{-1}=gg^{-1}=1_Z\\
+		&\left(f^{-1}g^{-1}\right)gf=f^{-1}\left(g^{-1}g\right)f=f^{-1}f=1_X
+	\end{aligned}$$
+	Do đó $\left(gf\right)^{-1}=f^{-1}g^{-1}$.
+\end{proof}
+\hetdoan
+\btap
+\cau{Đặt $T$ là tập các tam giác và $O$ là tập các đường tròn. 
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item  Quy tắc đặt mỗi tam giác với đường tròn ngoại tiếp của nó có phải là ánh xạ từ $T$ đến $O$ không?
+\item Quy tắc đặt tương ứng mỗi đường tròn với tam giác nội tiếp nó có là ánh xạ từ $O$ đến $T$ không?
+\end{enumerate}}
+\cau{Xét tương ứng 
+$$\begin{aligned}
+	f:\Q&\to \Q,\dfrac{a}{b}&\mapsto \dfrac{5a}{3b}
+\end{aligned}.$$
+Tương ứng $f$ có phải là ánh xạ không?}
+\cau{Biểu diễn hình học của các tập $A\times B$ với $A=B=\Z$. Tập $A\times B$ có phải là đồ thị của một ánh xạ từ $\R$ đến $\R$ không?}
+\cau{Giả sử $f:X\to Y$ là một ánh xạ, $A$ và $B$ là hai tập con của $X$, $C$ và $D$ là hai tập con của $Y$. Chứng minh rằng:
+\begin{enumerate}[label*=\textit{\alph*})]
+\item $f\left(A\cup B\right)=f(A)\cup f(B)$.
+\item $f\left(A\cap B\right)=f(A)\cap f(B)$.
+\item $f^{-1}\left(C\cup D\right)=f^{-1}(C)\cup f^{-1}(D)$.
+\item $f^{-1}\left(C\cap D\right)=f^{-1}(C)\cap f^{-1}(D)$.
+\item $f(X)\setminus f(A)\subset f\left(X\setminus A\right)$.
+\item $f^{-1}\left(Y\setminus C\right)=X\setminus f^{-1}(C)$.
+\end{enumerate}}
+\cau{Cho ánh xạ $$\begin{aligned}
+		f:\R&\to\R\\x&\mapsto x^2-2x+1.
+\end{aligned}$$
+Xác định $f(0),f(1),f^{-1}(1),f^{-1}(-1),f\left([0;1]\right)$ và $f^{-1}\left((1;4)\right)$.} 
+\cau{Cho ánh xạ $$\begin{aligned}
+	f:\R&\to\R\\x&\mapsto x^2-5x+6.
+\end{aligned}$$
+Xác định $\text{Im}f$.}
+\cau{Cho ánh xạ\vs $$\begin{aligned}
+	f:\R&\to\R\\x&\mapsto \dfrac{x-2}{x^2+1}
+\end{aligned}\vs$$
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Chứng minh rằng $f$ không đơn ánh và không toàn ánh.
+\item Tìm $f^{-1}(2)$ và $f^{-1}\left([-1;0]\right)$.
+\end{enumerate}}
+\cau{Cho ánh xạ\vs $$\begin{aligned}
+	f:\C&\to\C\\a+bi&\mapsto a-bi.
+\end{aligned}\vs$$ Chứng minh rằng $f$ là song ánh.}
+\cau{Cho hai ánh xạ $f:X\to Y$ và $g:Y\to Z$. Xét ánh xạ tích $h=gf$. Chứng minh rằng:
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+\item Nếu $h$ là đơn ánh thì $f$ là đơn ánh, nếu thêm $f$ toàn ánh thì $g$ là đơn ánh.
+\item Nếu $h$ là toàn ánh thì $g$ là toàn ánh, nếu thêm $g$ đơn ánh thì $f$ là toàn ánh.
+\end{enumerate}}
+\cau{Cho hai song ánh $f:X\to Y$ và $g:A\to Z$. Chứng minh tồn tại một song ánh từ $Y$ đến $Z$.}
+\hetbt

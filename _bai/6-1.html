@@ -1,0 +1,181 @@
+---
+layout: "bai"
+title: "Dạng song tuyến tính"
+chuong: 6
+muc: 1
+ten_chuong: "Dạng song tuyến tính, dạng toàn phương"
+permalink: "/bai/6-1/"
+truoc: "/bai/5-4/"
+sau: "/bai/6-2/"
+---
+
+<span class="par"></span>
+<div class="intro">
+Trong chương này, ta luôn xét $V$ là một $\R$ không gian vector hữu hạn chiều.
+<h2>Dạng song tuyến tính</h2>
+<div class="env env-definition" id="dn-1"><p class="env-head">Định nghĩa 6.1.1</p>
+Cho $V$ là một không gian vector. Một ánh xạ $\varphi:V\times V\to\R$ thoả mãn các điều kiện:
+<ol class="">
+	<li> $\varphi(x+x',y)=\varphi(x,y)+\varphi(x',y)$,
+	</li><li> $\varphi(x,y+y')=\varphi(x,y)+\varphi(x,y')$,
+	</li><li> $\varphi(\lambda x,y)=\lambda\varphi(x,y)=\varphi(x,\lambda y)$,
+</li></ol>
+với mọi $x,x',y,y'\in V$, $\lambda\in\R$, được gọi là một <em><strong>dạng song tuyến tính</strong></em>.
+</div>
+Có thể thấy rằng, dạng song tuyến tính $\varphi$ khi cố định một biến thì $\varphi$ là một ánh xạ tuyến tính đổi với biến còn lại. 
+<div class="env env-example" id="vd1"><p class="env-head">Ví dụ 6.1.1</p>
+Xét ánh xạ 
+$$\begin{aligned}
+	\varphi:\R^3\times\R^3&amp;\to\R\\
+	((x_1,x_2,x_3),(y_1,y_2,y_3))&amp;\mapsto x_1y_1+x_2y_2+x_3y_3
+\end{aligned}$$
+Khi đó $\varphi$ là một dạng song tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với mọi $x=(x_1,x_2,x_3),x'=(x'_1,x'_2,x'_3),y=(y_1,y_2,y_3)\in\R^2$, ta có
+	$$\begin{aligned}
+		\varphi(x+x',y)
+		&amp;=\varphi((x_1+x'_1,x_2+x'_2,x_3+x'_3),(y_1,y_2,y_3))\\
+		&amp;=(x_1+x'_1)y_1+(x_2+x'_2)y_2+(x_3+x'_3)y_3\\
+		&amp;=x_1y_1+x_2y_2+x_3y_3+x'_1y_1+x'_2y_2+x'_3y_3=\varphi(x,y)+\varphi(x',y)
+	\end{aligned}$$
+Hoàn toàn tương tự ta chứng minh được $\varphi(x,y+y')=\varphi(x,y)+\varphi(x,y')$.
+<span class="par"></span>
+Với mọi $x=(x_1,x_2,x_3),y=(y_1,y_2,y_3)\in\R^2,\lambda\in\R$, ta có
+$$\begin{aligned}
+	\varphi(\lambda x,y)
+	&amp;=\varphi((\lambda x_1,\lambda x_2,\lambda x_3),(y_1,y_2,y_3))\\
+	&amp;=(\lambda x_1)y_1+(\lambda x_2)y_2+(\lambda x_3)y_3\\
+	&amp;=x_1(\lambda y_1)+x_2(\lambda y_2)+x_3(\lambda y_3)\\
+	&amp;=\lambda(x_1y_1+x_2y_2+x_3y_3)
+	=\varphi(x,\lambda y)=\lambda\varphi(x,y)
+\end{aligned}$$
+Vậy $\varphi$ là một dạng song tuyến tính.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Có thể thấy dạng song tuyến tính xác định trong ví dụ <a href="#vd1">6.1.1</a> chính là tích vô hướng thường gặp trong chương trình phổ thông.
+<div class="env env-example" id="vd2"><p class="env-head">Ví dụ 6.1.2</p>
+Xét ánh xạ 
+$$\begin{aligned}
+	\varphi:\R_n[x]\times\R_n[x]&amp;\to\R\\
+	(p(x),q(x))&amp;\mapsto\tp_0^1p(x)q(x)dx.
+\end{aligned}$$
+Khi đó $\varphi$ là một dạng song tuyến tính.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với $p_1(x),p_2(x),q(x)\in\R_n[x]$, ta có
+$$\begin{aligned}
+	\varphi(p_1(x)+p_2(x),q(x))=\tp_0^1(p_1(x)+p_2(x))q(x)dx
+	&amp;=\tp_0^1p_1(x)q(x)+\tp_0^1p_2(x)q(x)\\
+	&amp;=\varphi(p_1(x),q(x))+\varphi(p_2(x),q(x)).
+\end{aligned}$$
+Hoàn toàn tương tự ta được với mọi $q_1(x),q_2(x),p(x)\in\R_n[x]$, khi đó
+	$$\varphi(p(x),q_1(x))+\varphi(p(x),q_2(x)).$$
+Với $p(x),q(x)\in\R_n[x],\lambda\in\R$, ta có
+$$\begin{aligned}
+	\varphi(\lambda p(x),q(x))&amp;=\tp_0^1\left[\lambda p(x)\right]q(x)dx
+	=\tp_0^1p(x)\left[\lambda q(x)\right]dx\\
+	&amp;=\lambda\tp_0^1p(x)q(x)dx=\varphi(p(x),\lambda q(x))=\lambda\varphi(p(x),q(x))
+\end{aligned}$$
+Vậy $\varphi$ là một dạng song tuyến tính.
+<span class="qed">□</span></details>
+<h2>Dạng song tuyến tính đối xứng</h2>
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 6.1.2</p>
+Dạng song tuyến tính $\varphi:V\times V\to\R$ được gọi là <em><strong>đối xứng</strong></em> nếu
+$$\varphi(x,y)=\varphi(y,x)$$
+với mọi $x,y\in V$.
+</div>Các dạng song tuyến tính trong ví dụ <a href="#vd1">6.1.1</a> và <a href="#vd2">6.1.2</a> đều là các dạng song tuyến tính đối xứng.
+<h2>Sự xác định dạng song tuyến tính</h2>
+Tương tự với sự xác định một ánh xạ tuyến tính, định lý sau giúp ta xác định một dạng song tuyến tính
+<div class="env env-theorem" id="dlxacdinhdangstt"><p class="env-head">Định lý 6.1.1</p>
+Cho $V$ là một không gian vector $n$ chiều với cơ sở $E=\{e_1,...,e_n\}$ và bộ $n^2$ số thực $\{a_{ij}\},{i=\overline{1,n}},{j=\overline{1,n}}$. Khi đó tồn tại duy nhất một dạng song tuyến tính $\varphi:V\times V\to\R$ sao cho $\varphi(e_i,e_j)=a_{ij}$ với mọi $i=\overline{1,n},j=\overline{1,n}$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với mỗi $x,y\in V$, khi đó ta có
+$$x=x_1e_1+...+x_ne_n~\text{và}~y=y_1e_1+...+y_ne_n$$
+Ta xác định một ánh xạ $\varphi:V\times V\to\R$ như sau
+$$\varphi(x,y)=\sum\limits_{i,j=1}^nx_iy_ja_{ij}$$
+Dễ dàng kiểm tra được rằng ánh xạ $\varphi$ xác định như trên là một dạng song tuyến tính, thoả mãn $\varphi(e_i,e_j)=a_{ij}$.
+<span class="par"></span>
+Giả sử tồn tại dạng song tuyến tính $\varPhi:V\times V\to\R$ xác định $\varPhi(e_i,e_j)=a_{ij}$, khi đó
+$$\varPhi(x,y)=\varPhi\left(\sum\limits_{i=1}^nx_ie_i,\sum\limits_{j=1}^ny_je_j\right)=\sum\limits_{i,j=1}^nx_iy_ja_{ij}=\varphi(x,y)$$
+Vậy dạng song tuyến tính xác định như trên là duy nhất.
+<span class="qed">□</span></details>
+<h2>Ma trận của dạng song tuyến tính</h2>
+Cho $V$ là một không gian vector $n$ chiều và $E={e_1,...,e_n}$ là một cơ sở tuỳ ý của $V$. Ta xét ma trận vuông cấp $n\times n$ 
+$$A=\begin{pmatrix}
+	a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\
+	a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\
+	\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\
+	a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
+\end{pmatrix}$$
+với $a_{ij}=\varphi(e_i,e_j)$ xác định trong định lý <a href="#dlxacdinhdangstt">6.1.1</a>.
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 6.1.3</p>
+Ma trận $A$ xác định trên được gọi là <em><strong>ma trận của dạng song tuyến tính $\varphi$</strong></em>.
+</div>
+Giả sử $A$ là ma trận của dạng song tuyến tính $\varphi$ với cơ sở $E$, kết hợp kết quả của định lý <a href="#dlxacdinhdangstt">6.1.1</a>, ta có thể biểu thị một dạng song tuyến tính dạng
+$$\varphi(x,y)=\sum\limits_{i,j=1}^nx_iy_ja_{ij}=[x]^TA[y]
+=[y]^TA[x]$$
+trong đó $[x],[y]$ là toạ độ cột của $x,y$ theo cơ sở $E$ và biểu thức trên được gọi là <em><strong>biểu thức toạ độ</strong></em> của dạng song tuyến tính ứng với cơ sở $E$..
+<div class="env env-example" id="vd3"><p class="env-head">Ví dụ 6.1.3</p>
+Xét dạng song tuyến tính $\varphi:\R^3\times\R^3\to\R$ xác định bởi
+$$\varphi(x,y)=2x_1y_1+x_1y_2-x_2y_3-3x_3y_3$$
+trong đó $x=(x_1,x_2,x_3),y=(y_1,y_2,y_3)$. Xác định ma trận của $\varphi$ đối với cơ sở chính tắc.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét cơ sở chính tắc $E=\{e_1=(1,0,0),e_2=(0,1,0),e_3=(0,0,1)\}$. Khi đó ta có
+	$$\begin{aligned}
+		&amp;a_{11}=\varphi(e_1,e_1)=2,~a_{12}=\varphi(e_1,e_2)=1,~a_{13}=\varphi(e_1,e_3)=0\\
+		&amp;a_{21}=\varphi(e_2,e_1)=0,~a_{22}=\varphi(e_1,e_2)=0,~a_{23}=\varphi(e_1,e_3)=-1\\
+		&amp;a_{31}=\varphi(e_1,e_1)=0,~a_{32}=\varphi(e_1,e_2)=0,~a_{33}=\varphi(e_3,e_3)=-3\\
+	\end{aligned}$$
+Vậy ma trận của $\varphi$ đối với cơ sở chính tắc có dạng
+$A=\begin{pmatrix}
+	2&amp;1&amp;0\\0&amp;0&amp;-1\\0&amp;0&amp;-3
+\end{pmatrix}.$
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 6.1.2</p>
+Cho $V$ là một không gian vector $n$ chiều, $E=\{e_1,...,e_n\}$ và $E'=\{e'_1,...,e'_n\}$ là hai cơ sở của $E$ và $\varphi:V\times V\to\R$ là một dạng song tuyến tính. Gọi $A$ và $B$ lần lượt là ma trận của $\varphi$ theo cơ sở $E$ và $E'$, khi đó
+$$B=P^TAP,$$
+trong đó $P$ là ma trận đổi toạ độ từ $E$ sang $E'$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Với $A,B$ lần lượt là ma trận của $\varphi$ theo cơ sở $E$ và $E'$, khi đó
+$$\varphi(x,y)=[x]^T_EA[y]_E=[x]^T_{E'}B[y]_{E'}$$
+Với $P$ là ma trận đổi toạ độ từ $E$ sang $E'$, ta có
+$$[x]_E=P[x]_{E'}~\text{và}~[y]_E=P[y]_{E'}$$
+Kết hợp hai đẳng thức ta có điều cần chứng minh.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 6.1</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Xét ánh xạ $\varphi:\R^3\times\R^3\to\R$ có phải dạng song tuyến tính không? Nếu có hãy xác định ma trận của $\varphi$ đối với cơ sở chính tắc của $\R^3$. Trong đó $x=(x_1,x_2,x_3),y=(y_1,y_2,y_3)$.
+<ol class="alpha">
+<li> $\varphi(x,y)=x_1y_2-3x_1y_2+4x_2y_2-x_3y_3$.
+</li><li> $\varphi(x,y)=2x_1y_1+x_2^2-x_3y_2$.
+</li><li> $\varphi(x,y)=x_1y_2-x_2y_1+x_2y_3-x_1y_3+x_2y_2$.
+</li><li> $\varphi(x,y)=x_2y_1+5x_1y_3-6x_3y_2+4x_3^2$.
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Cho ma trận $A$ là ma trận của một dạng song tuyến tính $\varphi$ trên $\R^3$. Với $x=(x_1,x_2,x_3),y=(y_1,y_2,y_3)$. Hãy xác định $\varphi$ trong các trường hợp sau:
+<div class="multicols">
+<ol class="alpha">
+<li> $\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}$.
+</li><li> $\begin{bmatrix}4&amp;0&amp;1\\-1&amp;3&amp;0\\5&amp;0&amp;2\end{bmatrix}$.
+</li><li> $\begin{bmatrix}0&amp;4&amp;1\\0&amp;2&amp;3\\1&amp;1&amp;1\end{bmatrix}$.
+</li><li> $\begin{bmatrix}1&amp;2&amp;0\\2&amp;-3&amp;4\\0&amp;5&amp;1\end{bmatrix}$.
+</li></ol>
+</div></li>
+<li class="bt" id="bt-3" value="3">Cho dạng song tuyến tính $\varphi:\R^3\times\R^3\to\R$ có ma trận đổi với cơ sở $E=\{e_1=(1,0,1)$, $e_2=(0,1,1),e_3=(1,1,0)\}$ là
+$$A=\begin{pmatrix}
+	0&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;1&amp;0
+\end{pmatrix}$$
+Hãy tìm ma trận của $\varphi$ đối với cơ sở $E'=\{e'_1=(1,1,1)$, $e'_2=(1,1,0),e'_3=(1,0,0)\}$.</li>
+<li class="bt" id="bt-4" value="4">Cho $f,g$ là hai ánh xạ tuyến tính từ $V$ vào $\R$. Xét ánh xạ $h:V\times V\to\R$ xác định bởi
+$$h(x,y)=f(x)g(y)$$
+Chứng minh rằng $h$ là một dạng song tuyến tính.</li>
+<li class="bt" id="bt-5" value="5">Ký hiệu $L(V)$ là tập tất cả các dạng song tuyến tính trên $V$. Trên $L(V)$ ta xác định hai phép toán
+$$\begin{aligned}
+	(f+g)(x,y):=f(x,y)+g(x,y),\\
+	(\alpha f)(x,y):=\alpha f(x,y),
+\end{aligned}$$
+với $f,g\in L(V),\alpha\in \R$. Chứng minh $L(V)$ với hai phép toán trên lập thành một $\R$ không gian vector.</li>
+</ol>

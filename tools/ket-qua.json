@@ -1,0 +1,39 @@
+{
+ "stats": {
+  "src": {
+   "dn": 71,
+   "dl": 59,
+   "bode": 1,
+   "hqua": 8,
+   "tinhchat": 2,
+   "chuy": 2,
+   "vidu": 80,
+   "proof": 114,
+   "tikzpicture": 1,
+   "tikzcd": 1,
+   "cau": 163
+  },
+  "web": {
+   "dn": 71,
+   "dl": 59,
+   "bode": 1,
+   "hqua": 8,
+   "tinhchat": 2,
+   "chuy": 2,
+   "vidu": 80,
+   "proof": 114,
+   "cau": 163,
+   "tikzpicture": 1,
+   "tikzcd": 1
+  }
+ },
+ "files": 22,
+ "pages": 22,
+ "chapters": 6,
+ "missing": [],
+ "dups": [
+  "toado"
+ ],
+ "leftovers": [],
+ "figs": 2
+}

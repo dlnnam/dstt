@@ -1,0 +1,201 @@
+    \section{Toạ độ vector}
+\bddoan
+Khi xác định một không gian vector $V$, khi xác định một cơ sở $E$ nào đó dẫn đến khái niệm \textit{\textbf{toạ độ vector}} trên $V$. Trong mục này, chúng ta sẽ tìm hiểu về khái niệm toạ độ của vector, giúp ta thấy được rằng hình ảnh toạ độ vector $x\in V$ tương tự như toạ độ trong không gian $\R^n$ thường gặp ở bậc phổ thông.
+\subsection{Toạ độ vector}
+Để xây dựng khái niệm toạ độ vector, ta có một định lý dưới đây:
+\begin{dl}[label=toado]
+Cho $K-$không gian vector $V$ và $E=\{e_1,e_2,...,e_n\}$ là một cơ sở nào đó của $V$. Khi đó với mỗi $x\in V$, sự biểu thị tuyến tính $x$ qua cơ sở $E$ là duy nhất. Tức tồn tại duy nhất $\lambda_1,\lambda_2,...,\lambda_n\in K$ sao cho 
+$$x=\lambda_1e_1+\lambda_2e_2+...+\lambda_ne_n.$$
+\end{dl}
+\begin{proof}
+Giả sử vector $x$ có hai sự biểu thị tuyến tính là
+$$\begin{aligned}
+	x=\lambda_1e_1+\lambda_2e_2+...+\lambda_ne_n=\mu_1e_1+\mu_2e_2+...+\mu_ne_n
+\end{aligned}$$
+với $\lambda_1,...\lambda_n,\mu_1,...,\mu_n\in K$, khi đó
+$$(\lambda_1-\mu_1)e_1+(\lambda_2-\mu_2)e_2+...+(\lambda_n-\mu_n)e_n=\theta$$
+Mặt khác, vì $E$ là cơ sở của $V$, nên $E$ độc lập tuyến tính, do dó
+$$\lambda_1-\mu_1=\lambda_2-\mu_2=...\lambda_n-\mu_n=0\Leftrightarrow\lambda_i=\mu_i~\forall i=\overline{1,n}$$
+Định lý được chứng minh.
+\end{proof}
+
+Từ định lý \ref{toado}, khi đó ánh xạ $x\mapsto(\lambda_1,...,\lambda_n)$ xác định tương ứng $1-1$, do đó ta có thể sử dụng bộ $(\lambda_1,...,\lambda_n)$ để biểu thị cho một vector $x$ trong $V$. Từ đó dẫn đến khải niệm sau đây:
+\begin{dn}[label=toado]
+Bộ $(\lambda_1,...,\lambda_n)$ trong định lý \ref{toado} được gọi là \textit{\textbf{toạ độ vector $x$ đối với cơ sở $E$.}}
+\end{dn}
+Từ định nghĩa \ref{toado}, có thể thấy toạ độ của một vector $x$ trong $V$ đối với một cơ sở $E$ nào đó cho ta bộ $(\lambda_1,...,\lambda_n)\in K^n$, do đó có thể thấy rằng phép đặt tương ứng mỗi vector trong $V$ với một bộ toạ độ tương ứng là một ánh xạ từ $V$ vào $K^n$ với $n=\dim_KV$, và được gọi là \textit{\textbf{ánh xạ toạ độ}} xác định bởi cơ sở $E$. Ánh xạ này ta sẽ nghiên cứu trong chương 5.
+
+Thông thường, người ta thường ký hiệu toạ độ của vector $x\in V$ với cơ sở $E$ dưới dạng ma trận toạ độ cột cỡ $n\times1$, dạng
+$$[x]_E=\begin{bmatrix}
+	x_1\\x_2\\\cdots\\x_n
+\end{bmatrix}$$
+\begin{vidu}
+Xét $\R$ không gian vector $\R^3$, cho cơ sở \vs
+$$E=\left\{e_1=(-1,0,7),e_2=(3,-2,0),e_3=(0,1,0)\right\}.$$
+Tìm toạ độ vector $x=(2,-1,7)$ đối với cơ sở $E$.
+\end{vidu}
+\begin{proof}
+Gọi $(x_1,x_2,x_3)$ là toạ độ của $x$ đối với cơ sở $E$, khi đó
+$$x=x_1e_1+x_2e_2+x_3e_3$$
+Khi đó ta có hệ
+$$\he{-x_1+3x_2=2\\-2x_2+x_3=-1\\7x_1=3}\Leftrightarrow\he{x_1=1\\x_2=1\\x_3=1}$$
+Vậy $[x]_E=\begin{bmatrix}1\\1\\1\end{bmatrix}$.
+\end{proof}
+\begin{vidu}[label=vdtoado]
+Xét $\R$ không gian vector $\R_2[x]$, cho cơ sở
+$$E=\left\{p_1=x^2+x+2,p_2=2x^2+x,p_3=3x^2+2x+2\right\}$$
+Tìm toạ độ của vector $P(x)=8x^2+5x+4$ đối với cơ sở $E$.
+\end{vidu}
+\begin{proof}
+Gọi $(x_1,x_2,x_3)$ là toạ độ của $x$ đối với cơ sở $E$, khi đó
+	$$P(x)=x_1p_1+x_2p_2+x_3p_3$$
+Khi đó ta có hệ
+	$$\he{x_1+2x_2+3x_3=8\\x_1+x_2+2x_3=5\\2x_1+2x_2=4}\Leftrightarrow\he{x_1=1\\x_2=2\\x_3=1}$$
+Vậy $\left[P(x)\right]_E=\begin{bmatrix}1\\2\\1\end{bmatrix}$.
+\end{proof}
+
+Xét lại ví dụ \ref{vdtoado} đối với cơ sở $E'$ là cơ sở chính tắc, khi đó $[x]_{E'}=\begin{bmatrix}8\\5\\4\end{bmatrix}$. Do đó mỗi vector trong $V$ có toạ độ khác nhau đối với các cơ sở khác nhau.
+
+Vấn đề đặt ra ở đây, nếu ta biết toạ độ của một vector $x\in V$ đối với cơ sở $E$ là $[x]_B$, khi đó đối với cơ sở $E'$ thì toạ độ $[x]_{E'}$ được xác định như thế nào? Bài toán tương đương với việc đi tìm liên hệ giữa $[x]_E$ và $[x]_{E'}$.
+\subsection{Ma trận chuyển cơ sở}
+\begin{dn}
+Ma trận vuông $P$ thoả mãn
+$$[x]_B=P[x]_{B'}$$
+được gọi là \textit{\textbf{ma trận chuyển cơ sở}} từ $B$ sang $B'$.
+\end{dn}
+Ta sẽ đi xây dựng ma trận $P$. Trước hết, với hai cơ sở $E=\{e_1,...,e_n\}$ và $E'=\{e'_1,...,e'_n\}$, khi đó ta có sự biểu diễn $e'_i$ đối với cơ sở $E$ như sau:
+$$\begin{aligned}
+	&e'_1=a_{11}e_1+a_{21}e_2+...+a_{n1}e_n\\
+	&\cdots\cdots\\
+	&e'_n=a_{1n}e_1+a_{2n}e_2+...+a_{nn}e_n
+\end{aligned}$$
+Tức là
+$$[e'_1]_B=\begin{bmatrix}a_{11}\\a_{21}\\\cdots\\a_{1n}\end{bmatrix},
+[e'_2]_B=\begin{bmatrix}a_{12}\\a_{22}\\\cdots\\a_{12}\end{bmatrix},...,
+[e'_n]_B=\begin{bmatrix}a_{1n}\\a_{2n}\\\cdots\\a_{nn}\end{bmatrix}$$
+Xét vector $x$ với cơ sở $E$, ta có\vs
+$$x=x_1e_1+x_2e_2+...+x_ne_n$$
+Đối với cơ sở $E'$ ta được
+\begin{align*}
+	x&=x'_1e'_1+x'_2e'_2+...+x'_ne'_n\\
+	&=x'_1(a_{11}e_1+a_{21}e_2+...+a_{n1}e_n)+...+x'_n(a_{1n}e_1+a_{2n}e_2+...+a_{nn}e_n)\\
+	&=(x'_1a_{11}+x'_2a_{12}+...+x'_na_{1n})e_1+...+(x'_1a_{n1}+x'_2a_{n2}+...+x'_na_{1n})e_n
+\end{align*}
+Đồng nhất hệ số từ hai đẳng thức ta được
+$$\begin{aligned}
+	&x_1=x'_1a_{11}+x'_2a_{12}+...+x'_na_{1n}\\
+	&\cdots\cdots\\
+	&x_n=x'_1a_{n1}+x'_2a_{n2}+...+x'_na_{nn}
+\end{aligned}$$
+Đặt $P=\begin{bmatrix}
+	a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\
+	\cdots&\cdots&\cdots&\cdots\\a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{bmatrix}$, khi đó ta viết lại dưới dạng\vs
+\begin{equation}\label{ptdoibien}
+	[x]_E=P[x]_{E'}
+\end{equation}
+Vậy ma trận chuyển cơ sở từ $E$ sang $E'$ có dạng
+$$P=\begin{bmatrix}
+	a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\
+	\cdots&\cdots&\cdots&\cdots\\a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{bmatrix}$$
+Hay ma trận $P$ thu được chính là toạ độ cột của $n$ vector trong cơ sở $E'$ đối với cơ sở $E$.
+\begin{dl}
+Nếu $P$ là ma trận chuyển cơ sở từ $E$ sang $E'$ thì
+\begin{enumerate}
+	\item $P$ khả nghịch (tức $P$ không suy biến).
+	\item $P^{-1}$ là ma trận chuyển cơ sở từ $E'$ sang $E$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+\begin{enumerate}
+\item Giả sử $P$ suy biến, tức $\det A=0$, xét hệ phương trình tuyến tính với ẩn $x$.\vs
+	$$\theta=Px\vs$$
+	trong đó $\theta$ là vector $0$. \\
+	Vì $P$ suy biến, do đó hệ phương trình trên có nghiệm không tầm thường, hay hệ $E'$ phụ thuộc tuyến tính, điều này mâu thuẫn giả thiết $E'$ là cơ sở. Vậy ma trận $P$ không suy biến.
+\item Với $P$ không suy biến, khi đó $P^{-1}$ tồn tại. Nhân $P^{-1}$ vào bên trái đẳng thức \ref{ptdoibien} ta được\vs
+$$P^{-1}[x]_B=P^{-1}P[x]_{B'}\Leftrightarrow P^{-1}[x]_B=[x]_{B'}$$
+Điều này chứng tỏ $P^{-1}$ là ma trận đổi biến từ cơ sở $E'$ sang $E$.
+\end{enumerate}
+Định lý được chứng minh.
+\end{proof}
+\newpage\begin{vidu}
+Trong $\R^2$, xét hai cơ sở
+$$E=\{e_1=(1,0),e_2=(0,1)\}~\text{và}~E'=\{e'_1=(1,1),e'_2=(3,-1)\}$$
+Biết vector $x$ có toạ độ $(1,2)$ đối với cơ sở $E$. Tìm $[x]_{E'}$.
+\end{vidu}
+\begin{proof}
+Trước tiên, ta tìm ma trận đổi toạ độ từ $E$ sang $E'$. Dễ dàng xác định được
+	$$P=\begin{bmatrix}
+		1&3\\1&-1
+	\end{bmatrix}$$
+Khi đó ta được
+$$[x]_E=P[x]_{E'}
+\Leftrightarrow\begin{bmatrix}1\\2\end{bmatrix}
+=\begin{bmatrix}1&3\\1&-1\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}
+\Rightarrow\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}\dfrac{1}{4}&\dfrac{3}{4}\\[5pt]\dfrac{1}{4}&-\dfrac{1}{4}\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}\dfrac{7}{4}\\[5pt]-\dfrac{1}{4}\end{bmatrix}$$
+Vậy $[x]_{E'}=\begin{bmatrix}\dfrac{7}{4}\\[5pt]-\dfrac{1}{4}\end{bmatrix}$.
+\end{proof}
+\hetdoan
+\vspace*{.5cm}
+\btap
+\cau{Trong $\R$ không gian vector $\R^2$, hãy xác định toạ độ vector $x$ trong cơ sở $S=\{u_1,u_2\}$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $x=(1,3),u_1=(0,1),u_2=(1,1)$.
+	\item $x=(2,-4),u_1=(1,3),u_2=(-2,4)$.
+	\item $x=(1,1),u_1=(0,2),u_2=(1,-3)$.
+\end{enumerate}}
+\cau{Trong $\R$ không gian vector $\R^3$, hãy xác định toạ độ vector $x$ trong cơ sở $S=\{u_1,u_2,u_3\}$ trong các trường hợp sau:
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $x=(2,-12,3),u_1=(1,0,0),u_2=(0,1,0)$, $u_3=(3,1,1)$
+	\item $x=(1,3,2),u_1=(0,1,0),u_2=(1,1,0)$, $u_3=(0,0,1)$.
+	\item $x=(2,-1,3),u_1=(1,3,2),u_2=(-2,4,1)$, $u_3=(0,1,0)$.
+\end{enumerate}}
+\cau{Trong $\R$ không gian vector $\R_3[x]$, cho cơ sở gồm 4 vector $p_1=1,p_2=x+1,p_3=x^2+1,p_4=x^3+1$. Xác định toạ độ các vector sau trong cơ sở trên:
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $P(x)=3x^2+5x-1$
+	\item $P(x)=-x^3+4x+2$.
+	\item $P(x)=6x^3+2x^2-7x$.
+\end{enumerate}}
+\cau{Trong $\R$ không gian vector $M_2(\R)$, xét cơ sở gồm 4 vector
+$$\begin{pmatrix}3&6\\3&-6\end{pmatrix},
+\begin{pmatrix}0&-1\\-1&0\end{pmatrix},
+\begin{pmatrix}0&-8\\-12&-4\end{pmatrix},
+\begin{pmatrix}1&0\\-1&2\end{pmatrix}$$
+Xác định toạ độ các vector sau trong cơ sở trên:
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*})]
+	\item $\begin{pmatrix}0&8\\-12&4\end{pmatrix}$.
+	\item $\begin{pmatrix}1&-2\\-2&8\end{pmatrix}$.
+\end{enumerate}
+\end{multicols}}
+\cau{Trong $K$ không gian vector $V$ cho hai cơ sở $E=\{e_1,e_2,e_3,e_4\}$ và $E'=\{e'_1,e'_2,e'_3,e'_4\}$, trong đó
+$$\begin{aligned}
+	&e'_1=5e_1-3e_2+4e_4\\
+	&e'_2=e_1+7e_2-3e_3\\
+	&e'_3=6e_6-e_4\\
+	&e'_4=e_1+5e_4
+\end{aligned}$$
+Xác định mà trận chuyển cơ sở từ $E$ sang $E'$. Biết vector $x$ có toạ độ $(1,2,3,4)$ đối với cơ sở $E$, xác định toạ độ của $x$ đối với cơ sở $E'$.}
+\cau{Trong $\R$ không gian vector $\R^4$ cho hệ gồm các vector $u_1=(1,2,0,0),u_2=(1,1,2,0)$, $u_3=(0,1,1,2),u_4=(0,0,1,1)$.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+	\item Chứng minh $Ẻ=\{u_1,u_2,u_3,u_4\}$ lập thành một cơ sở của $\R^4$.
+	\item Tìm ma trận chuyển từ cơ sở chính tắc sang cơ sở $E$.
+	\item Biết vector $x$ có toạ độ $(4,3,2,1)$ với cơ sở $E$. Xác định toạ độ của $x$ đối với cơ sở chính tắc.
+	\item Tìm toạ độ của vector $y=(0,1,0,-2)$ đối với cơ sở $E$.
+\end{enumerate}}
+\cau{Trong $\R$ không gian vector $\R_3[x]$ có cơ sở gồm 4 vector $p_1=1,p_2=x+1,p_3=x^2+1,p_4=x^3+1$.
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+	\item Tìm ma trận chuyển từ cơ sở chính tắc sang cơ sở trên.
+	\item Biết vector $x$ có toạ độ $(1,-1,1,-1)$ với cơ sở trên. Xác định toạ độ của $x$ đối với cơ sở chính tắc.
+	\item Tìm toạ độ của vector $P(x)=4-3x+5x^2+x^3$ đối với cơ sở trên.
+\end{enumerate}}
+\cau{Cho $V$ là không gian sinh bởi hai hàm số $f_1=\sin x$ và $f_2=\cos x$. 
+\begin{enumerate}[label*=\textit{\alph*}),wide=.5cm]
+	\item Tìm số chiều và một cơ sở $E$ của $V$.
+	\item Chứng minh rằng $g_1=2\sin x+\cos x$ và $g_2=3\cos x$ tạo thành một cơ sở $E'$ của $V$.
+	\item Cho vector $h=2\sin x-5\cos x$, tìm toạ độ của vector $h$ với cơ sở $E$.
+	\item Tìm toạ độ của vector $h$ với cơ sở $E'$ thông qua ma trận chuyển từ cơ sở $E$ sang $E'$.
+\end{enumerate}}
+\hetbt

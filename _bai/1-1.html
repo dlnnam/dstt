@@ -1,0 +1,330 @@
+---
+layout: "bai"
+title: "Ánh xạ"
+chuong: 1
+muc: 1
+ten_chuong: "Ánh xạ"
+permalink: "/bai/1-1/"
+truoc: ""
+sau: "/bai/1-2/"
+---
+
+<span class="par"></span>
+<div class="intro">
+<span class="tl"></span>Ánh xạ là một khái niệm quan trọng và cơ bản của toán học. Nhờ vào ánh xạ, chúng ta có thể xác định được các mối quan hệ giữa các phần tử trong một tập hợp hoặc trên hai tập hợp tuỳ ý. <br>
+<span class="tl"></span>Ánh xạ được sử dụng hầu hết trong các ngành khoa học tự nhiên nói chung và ngành nghiên cứu toán học nói riêng. <br>
+<span class="tl"></span>Khi hiểu rõ khái niệm này, chúng ta có thể vận dụng nó để tư duy cũng như phút huy trong học tập hay cuộc sống.
+<h2>Định nghĩa và một số ký hiệu cơ bản</h2>
+<div class="env env-definition" id="dnanhxa"><p class="env-head">Định nghĩa 1.1.1</p>
+	Cho $A$ và $B$ là các tập hợp, một <em><strong>ánh xạ</strong></em> $f$ từ $X$ đến $Y$, ký hiệu $f:A\to B$ là một quy tắc cho tương ứng mỗi phần tử $x\in X$ với duy nhất một phần tử $y\in Y$. Ta viết
+	$$\begin{aligned}
+		f:X&amp;\to Y\\x&amp;\mapsto y=f(x)
+	\end{aligned}$$
+</div>
+Trong định nghĩa <a href="#dnanhxa">1.1.1</a>, phần tử $y=f(x)$ được gọi là <em><strong>ảnh</strong></em> của phần tử $x$ qua ánh xạ $f$; phần tử $x$ được gọi là <em><strong>tạo ảnh</strong></em> của phần tử $y$ bởi ánh xạ $f$; tập $X$ được gọi là <em><strong>tập nguồn</strong></em>; tập $Y$ được gọi là <em><strong>tập đích</strong></em>.<br>
+<span class="tl"></span>Vậy một tương ứng $f:X\to Y$ là một ánh xạ khi và chỉ khi mỗi phần tử thuộc tập nguồn $X$ <em><strong>đều có một và chỉ một ảnh</strong></em> thuộc tập đích $Y$.
+<div class="center">
+<img class="hinh" src="{{ '/assets/img/hinh-1.svg' | relative_url }}" alt="Hình vẽ: ánh xạ f từ X đến Y"><br>
+Ánh xạ $f:X\to Y$
+</div>
+<div class="env env-example" id="vdax1"><p class="env-head">Ví dụ 1.1.1</p>
+	Tương ứng $f:\R^+\to\R,x\mapsto y=\lg x$ là một ánh xạ.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Thật vậy, giả sử với mỗi $x\in\R^+$ thoả mãn $y_1=\lg x$ và $y_2=\lg x$, khi đó dễ dàng thấy rằng $$y_1=\lg x=y_2$$
+	Vậy $f$ là một ánh xạ.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vdax2"><p class="env-head">Ví dụ 1.1.2</p>
+	Tương ứng $$\begin{aligned}
+		f:&amp;\R^2\to\R\\
+		(a;b)&amp;\mapsto a
+	\end{aligned}\vs$$ là một ánh xạ.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Với mỗi $x\in\R^2$, tồn tại $a,b\in\R$ sao cho $x=(a;b)$. Giả sử $y_1,y_2$ tương ứng với $x$ qua $f$, khi đó
+	$$y_1=a=y_2$$
+	Vậy $f$ là một ánh xạ.
+<span class="qed">□</span></details>
+<div class="env env-example" id="vdax3"><p class="env-head">Ví dụ 1.1.3</p>
+Cho tập $X=\{1;2;3\}$. Xét tương ứng $f:X\to X$ thoả mãn các điều kiện:
+$$\begin{aligned}
+	1\mapsto2,
+	2\mapsto3,
+	3\mapsto1
+\end{aligned}\vs$$
+Khi đó tương ứng đặt như trên là một ánh xạ.
+</div>
+<div class="env env-example" id="vdax4"><p class="env-head">Ví dụ 1.1.4</p>
+	Cho $X$ là một tập hợp, tương ứng $id_{X}:X\to X,x\mapsto x$ là một ánh xạ và được gọi là <em><strong>ánh xạ đồng nhất</strong></em> trên tập $X$.
+</div>
+<span class="tl"></span>Từ các ví dụ <a href="#vdax1">1.1.1</a>,<a href="#vdax2">1.1.2</a>, ta thấy rằng khái niệm hàm số đã gặp ở phổ thông là một trường hợp đặc biệt của ánh xạ. Các hàm số thường gặp ở phổ thông là các ánh xạ mà tập nguồn và đích là tập hợp số thực $\R$ hoặc một tập con của $\R$.
+<div class="env env-example" id="vidu-5"><p class="env-head">Ví dụ 1.1.5</p>
+Xét tập các số hữu tỉ $\Q=\left\{\left.\dfrac{a}{b}\right|a,b\in\Z,b\neq0\right\}$, khi đó hai số hữu tỉ $\dfrac{a}{b}$ và $\dfrac{c}{d}$ bằng nhau khi và chỉ khi $ad-bc=0$. Xét tương ứng $$\begin{aligned}
+	f:\Q&amp;\to\Z\\\dfrac{a}{b}&amp;\mapsto ab
+\end{aligned}$$
+Tương ứng trên không phải là ánh xạ.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Thật vậy, xét $x=\dfrac{1}{2}=\dfrac{2}{4}$, khi đó
+$$f(x)=f\left(\dfrac{1}{2}\right)=2\neq8=f\left(\dfrac{2}{4}\right)=f(x)$$
+Vậy phần tử $x$ qua tương ứng $f$ cho 2 giá trị khác nhau, hay $f$ không là ánh xạ.
+<span class="qed">□</span></details>
+<h2>Đồ thị của một ánh xạ</h2>
+Để xây dựng khái niệm đồ thị của một ánh xạ, ta xây dựng khái niệm sau:
+<div class="env env-definition" id="dn-2"><p class="env-head">Định nghĩa 1.1.2</p>
+	Cho $A_1,A_2,...,A_n$ là một họ các tập hợp. Tập hợp các bộ $n$ phần tử $(x_1,x_2,...,x_n)$ với $x_i\in A,i=\overline{1,n}$ được gọi là <em><strong>tích</strong></em> $Descartes$ các tập hợp $A_1,...,A_n$ và ký hiệu là $A_1\times...\times A_n$. Nếu các tập hơn đều là một tập hợp $A$ thì $A\times...\times A$ ($n$ lần) còn được ký hiệu là $A^n$ và gọi là <em> luỹ thừa bậc $n$</em> của tập $A$.
+</div>
+Các ví dụ cơ bản và thường gặp nhất là tập $\R^2$ hoặc $\R^3$ là tập các điểm trong mặt phẳng (không gian). Mỗi phần tử thuộc $\R^2$ hoặc $\R^3$ là các điểm có toạ độ tương ứng trong một hệ toạ độ Descartes của mặt phẳng (không gian).
+<div class="env env-definition" id="dn-3"><p class="env-head">Định nghĩa 1.1.3</p>
+Giả sử $f:X\to Y$ là một ánh xạ. Tập con của $X\times Y$
+$$\mathbb{G}_f=\left\{(x,f(x))|x\in X\right\}\vs$$
+được gọi là <em><strong>đồ thị của ánh xạ $f$.</strong></em>
+</div>
+Khái niệm đồ thị của ánh xạ là một khái niệm tổng quát cho khái niệm đồ thị hàm số đã học trong chương trình phổ thông. Như vậy, khi cho một ánh xạ $f:X\to Y$, ta xác định được một tập con $\mathbb{G}_f$ của tích $X\times Y$ thoả mãn với mỗi $x$, tồn tại duy nhất bộ $(x,f(x))\in\mathbb{G}_f$. Ngược lại, mỗi tập con $\mathbb{G}_f$ của $X\times Y$, ta luôn xác định được một ánh xạ $f:X\to Y$ mà đồ thị của $f$ là $\mathbb{G}_f$.
+<h2>Ánh xạ bằng nhau, ánh xạ hạn chế</h2>
+<div class="env env-definition" id="dn-4"><p class="env-head">Định nghĩa 1.1.4</p>
+Cho $f:X\to Y$ và $g:X\to Y$ là hai ánh xạ. Ta nói <em><strong>ánh xạ $f$ bằng ánh xạ $g$</strong></em>, ký hiệu $f=g$ nếu $f(x)=g(x)$ với mọi $x\in X$.
+</div>
+<div class="env env-example" id="vidu-6"><p class="env-head">Ví dụ 1.1.6</p>
+Xét ánh xạ $f:\R\to\R:x\mapsto(x-1)(x-2)$ và ánh xạ $g:\R\to\R,x\mapsto x^2-3x+2$, khi đó dễ dàng kiểm tra được $f=g$.
+</div>
+Trong quá trình nghiên cứu, đôi khi việc xác định toàn bộ các phần từ trong tập nguồn thường khó khăn hoặc không cần thiết, thay vào đó chỉ cần xác định ảnh của các phần tử trong một tập con nào đó của tập nguồn, từ đó dẫn đến khải niệm sau đây:
+<div class="env env-definition" id="dnaxhc"><p class="env-head">Định nghĩa 1.1.5</p>
+Cho ánh xạ $f:X\to Y$ và một tập con $A$ của $X$. Khi đó tương ứng $$\begin{aligned}
+g:A&amp;\to Y\\x&amp;\mapsto g(x)=f(x)
+\end{aligned}\vs$$ là một ánh xạ và được gọi là <em><strong>ánh xạ hạn chế</strong></em> của ánh xạ $f$ lên $A$, ký hiệu $g:=f|_A$.
+</div>
+Từ định nghĩa <a href="#dnaxhc">1.1.5</a>, ánh xạ $f$ còn được gọi là <em><strong>ánh xạ mở rộng</strong></em> của $g$ lên $A$.
+<span class="par"></span>
+Ví dụ dễ thấy nhất của ánh xạ hạn chế lên một tập $A$ là bài toán xét hàm số trên một tập con của tập xác định $\mathcal{D}$ thường gặp trong chương trình phổ thông.
+<h2>Ảnh và tạo ảnh</h2>
+<div class="env env-definition" id="anhvataoanh"><p class="env-head">Định nghĩa 1.1.6</p>
+Cho $f:X\to Y$ là một ánh xạ, $A\subseteq X$ và $Y\subseteq Y$. Khi đó
+<ol class="">
+<li> Tập hợp
+	$$f(A)=\left\{f(x)~|~x\in A\right\}\subseteq Y$$
+	được gọi là <em><strong>ảnh</strong></em> của $A$.  
+</li><li> Tập hợp
+	$$f^{-1}(B)=\left\{x\in A~|~f(x)\in B\right\}\subseteq X$$
+	được gọi là <em><strong>tạo ảnh toàn phần</strong></em> của $B$ bởi ánh xạ $f$.  
+</li></ol>
+</div>
+Từ định nghĩa <a href="#anhvataoanh">1.1.6</a>, có thể thấy rằng ảnh của một tập $A$ thực chất là một ánh xạ từ $A$ đến $f(A)$. Nếu $A=X$ thì tập $f(X)$ được gọi là ảnh của ánh xạ $f$, và ký hiệu bởi $\text{Im}f$ thay vì $f(X)$. Dễ thấy $f^{-1}(Y)=X$.
+<div class="env env-example" id="vidu-7"><p class="env-head">Ví dụ 1.1.7</p>
+Xét ánh xạ $f:\R\to\R^3,x\mapsto x^3$, hãy xác định $f(1),f^{-1}(1),f\left([1;3]\right)$ và $f^{-1}([1;2])$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li> $f(1)=1^3=1$.
+</li><li> $f^{-1}(1)=\left\{x\in\R|f(x)=1\right\}
+	=\left\{x\in\R|x^3=1\right\}={1}$.
+</li><li> $f\left([1;3]\right)=\left\{f(x)|x\in[1;3]\right\}=[1;27]$.
+</li><li> $f^{-1}\left([1;2]\right)
+	=\left\{x\in\R|f(x)\in[1;2]\right\}=\left[1;\sqrt[3]{2}\right]$.
+</li></ul>
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dl-1"><p class="env-head">Định lý 1.1.1</p>
+Cho ánh xạ $f:X\to Y$ và $A,B$ lần lượt là tập con của $X$ và $Y$. Khi đó
+<ol class="">
+	<li> $A\subseteq f^{-1}\left(f(A)\right)$.
+	</li><li> $f\left(f^{-1}(B)\right)\subseteq B$.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Điều này là hiển nhiên.
+<span class="qed">□</span></details>
+<h2>Đơn ánh - Toàn ánh - song ánh</h2>
+Xét phần tử $y\in Y$, khi đó tạo ảnh của $y$ bởi $f$:
+$$f^{-1}(y)=\left\{x\in X~|~f(x)=y\right\},$$
+có thể thấy rằng tập $f^{-1}(y)$ có thể rỗng, 1 phần tử hoặc nhiều hơn 1 phần tử. Dựa vào số tạo ảnh của phần tử $y$, khi đó ta có các loại ánh xạ sau:
+<div class="env env-definition" id="dncacloaiax"><p class="env-head">Định nghĩa 1.1.7</p>
+Cho ánh xạ $f:X\to Y$, khi đó
+<ul class="">
+	<li> Ánh xạ $f$ được gọi là <em><strong>đơn ánh</strong></em> nếu $f(x)=f(x')$ thì $x=x'$.
+	</li><li> Ánh xạ $f$ được gọi là <em><strong>toàn ánh</strong></em> nếu với mọi $y\in X$ đều tồn tại $x\in X$ sao cho $f(x)=y$.
+	</li><li> Ánh xạ $f$ được gọi là <em><strong>song ánh</strong></em> nếu nó vừa đơn ánh vừa toàn ánh.
+</li></ul>
+</div>
+Định nghĩa <a href="#dncacloaiax">1.1.7</a> có thể phát biểu dựa trên cơ sở tạo ảnh của một phần tử như sau:
+<ul class="">
+	<li> Ánh xạ $f$ được gọi là đơn ánh nếu mối phần tử $y\in Y$ có không quá một tạo ảnh.
+	</li><li> Ánh xạ $f$ được gọi là toàn ánh nếu mối phần tử $y\in Y$ có  tạo ảnh.
+	</li><li> Ánh xạ $f$ được gọi là song ánh nếu nó vừa đơn ánh vừa toàn ánh.
+</li></ul>
+<span class="tl"></span>Các ví dụ <a href="#vdax1">1.1.1</a>, <a href="#vdax4">1.1.4</a> là các ví dụ về đơn ánh; các ví dụ <a href="#vdax2">1.1.2</a> và <a href="#vdax3">1.1.3</a> là các ví dụ về toàn ánh. Hơn nữa, ta thấy rằng ánh xạ ở ví dụ <a href="#vdax1">1.1.1</a> và <a href="#vdax4">1.1.4</a> cũng toàn ánh, do đó nó là song ánh. Để thấy rằng tập nguồn và tập đích sẽ ảnh hưởng đến tính chất của ánh xạ, ta xét ví dụ dưới đây:
+<div class="env env-example" id="vidu-8"><p class="env-head">Ví dụ 1.1.8</p>
+Xét ánh xạ $f:X\to Y,x\mapsto x^2$, khi đó
+<ol class="">
+	<li> Nếu $X=Y=\R$, khi đó ánh xạ $f$ không đơn ánh và không toàn ánh, do đó $f$ không song ánh.
+	</li><li> Nếu $X=\R^+\cup\{0\},Y=\R$, khi đó $f$ là đơn ánh nhưng không toàn ánh.
+	</li><li> Nếu $X=\R,Y=\R^+\cup\{0\}$, khi đó $f$ là toàn ánh nhưng không đơn ánh.
+	</li><li> Nếu $X=\R^+\cup\{0\},Y=\R^+\cup\{0\}$, khi đó $f$ là một song ánh.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ol class="">
+<li> Xét ánh xạ $f:\R\mapsto\R,x\mapsto x^2$, thấy rằng $f(1)=f(-1)=1$, do đó $f$ không đơn ánh.<br>
+	Nhận thấy $f^{-1}(-1)=\left\{x\in\R|x^2=-1\right\}=\emptyset$, do đó $f$ không toàn ánh.
+</li><li> Xét ánh xạ $f:\R^+\cup\{0\}\mapsto\R,x\mapsto x^2$, giả sử tồn tại $x_1,x_2\in\R^+\cup\{0\}$ sao cho 
+	$$f(x_1)=f(x_2)\Leftrightarrow x_1^2=x_2^2\Leftrightarrow x_1=x_2,$$
+	do đó $f$ đơn ánh. Lập luận tương tự ý $1.$, ta được $f$ không toàn ánh.
+</li><li> Xét ánh xạ $f:\R\mapsto\R^+\cup\{0\},x\mapsto x^2$, với mỗi $y\geq0$, tồn tại $x=\pm\sqrt{y}$ thoả mãn $$f(x)=\left(\pm\sqrt{y}\right)^2=y,$$
+	do đó $f$ toàn ánh. Lập luận tương tự ý $1.$, ta được $f$ không đơn ánh.
+</li><li> Lập luận tương tự ý $2.,3.$, ta được $f$ là song ánh.
+</li></ol>
+<span class="qed">□</span></details>
+<h2>Ánh xạ hợp thành</h2>
+Xét hai ánh xạ $f:X\to Y$ và $g:Y\to Z$, khi đó vấn đề đặt ra rằng ta có thể xây dựng được một ánh xạ mới đi từ $X\to Z$ bằng việc thực hiện liên tiếp các ánh xạ $f$ và $g$ không? Từ đó định nghĩa ánh xạ hợp thành được đưa ra
+<div class="env env-definition" id="dn-8"><p class="env-head">Định nghĩa 1.1.8</p>
+Cho hai ánh xạ $f:X\to Y$ và $g:Y\to Z$. Một tương ứng 
+	$$\begin{aligned}
+		h:X&amp;\to Z\\
+		x&amp;\mapsto h(x)=g\left(f(x)\right)
+	\end{aligned}$$
+	là một ánh xạ và được gọi là <em><strong>ánh xạ hợp thành</strong></em> của ánh xạ $f$ và ánh xạ $g$, ký hiệu $g\circ f$ hoặc $gf$.
+</div>
+Ví dụ điển hình cho ánh xạ hợp thành là hàm số hợp thường gặp ở bậc phổ thông. Dễ dàng kiểm tra được rằng ánh xạ hợp thành không có tính chất giao hoán, tức $gf\neq fg$.
+<div class="env env-theorem" id="dl-2"><p class="env-head">Định lý 1.1.2</p>
+	Phép hợp thành ánh xạ có tính chất kết hợp, nghĩa là với các ánh xạ $f:X\to Y,g:Y\to Z, h:Z\to T$, khi đó
+	$$(hg)f=h(gf)$$ 
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Thật vậy, với mọi $x\in X$, khi đó
+	$$\left((hg)f\right)(x)=(hg)\left(f(x)\right)=h\left(g\left(f(x)\right)\right)=h\left(gf(x)\right)=h(gf)$$
+	Định lý được chứng minh.
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dl-3"><p class="env-head">Định lý 1.1.3</p>
+Cho ánh xạ $f:X\to Y$, khi đó $fid_X=id_Yf=f$.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Với mọi $x\in X$ ta có
+	$$\left(fid_X\right)(x)=f\left(id_X(x)\right)=f(x)=id_Y\left(f(x)\right)=id_Yf$$
+	Định lý được chứng minh.
+<span class="qed">□</span></details>
+<div class="env env-theorem" id="dl-4"><p class="env-head">Định lý 1.1.4</p>
+Cho các ánh xạ $f:X\to Y$ và $g:Y\to Z$, khi đó
+<ol class="">
+	<li> Nếu $f$ và $g$ là đơn ánh thì $gf$ cũng là đơn ánh.
+	</li><li> Nếu $f$ và $g$ là toàn ánh thì $gf$ cũng là toàn ánh.
+	</li><li> Nếu $f$ và $g$ là song ánh thì $gf$ cũng là song ánh.
+</li></ol>
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ol class="">
+<li> Để chứng minh $gf$ đơn ánh, ta cần chỉ ra rằng với $x,x'$ thoả mãn $gf(x)=gf(x')$ thì $x=x'$.<br>
+	Thật vậy, với $x,x'\in X$ thoả mãn $gf(x)=gf(x')$, kết hợp giả thiết $g,f$ là đơn ánh, ta có
+	$$gf(x)=gf(x')\Leftrightarrow g\left(f(x)\right)=g\left(f(x')\right)
+	\Leftrightarrow g(x)=g(x')\Leftrightarrow x=x'$$
+</li><li> Để chứng minh $gf$ toàn ánh, ta cần chứng minh rằng với mọi $z\in Z$, tồn tại $x\in X$ sao cho $gf(x)=z$.<br>
+	Vì $g$ toàn ánh, do đó với $z\in Z$, tồn tại $y\in Y$ sao cho $g(y)=z$.<br>
+	Vì $f$ toàn ánh, do đó với $y\in Y$, tồn tại $x\in X$ sao cho $f(x)=y$.<br>
+	Khi đó $gf(x)=g\left(f(x)\right)=g(y)=z$, hay $gf$ toàn ánh.
+</li><li>  Điều này là hệ quả trực tiếp của $1$ và $2$.
+</li></ol>
+Định lý được chứng minh.
+<span class="qed">□</span></details>
+<h2>Ánh xạ nghịch đảo</h2>
+Xét các ánh xạ $f:X\to Y$ và $g:Y\to X$, khi đó ánh xạ hợp thành $gf:X\to X$ và $fg:Y\to Y$. Vấn đề quan tâm là khi nào hai ánh xạ này là ánh xạ đồng nhất của $X$ và $Y$, tức $gf=id_X$ và $fg=ig_Y$.
+<div class="env env-definition" id="dnaxnd"><p class="env-head">Định nghĩa 1.1.9</p>
+Một ánh xạ $g:Y\to X$ được gọi là <em><strong>ánh xạ nghịch đảo</strong></em> của ánh xạ $f:X\to Y$ nếu thoả mãn
+$$gf=1_X~\text{và}~fg=1_Y.$$
+</div>
+Từ định nghĩa <a href="#dnaxnd">1.1.9</a>, nếu $g$ là ánh xạ nghịch đảo của $f$ thì $f$ cũng là ánh xạ nghịch đảo của $g$. Hơn nữa nếu $X=Y$ thì $f$ cũng có thể là ánh xạ nghịch đảo của chính nó.
+<div class="env env-example" id="vidu-9"><p class="env-head">Ví dụ 1.1.9</p>
+	Xét ánh xạ $f:\R^2\to \R^2,(a,b)\mapsto(b,a)$, khi đó
+	$$ff(a,b)=f(b,a)=a,b.$$
+	Do đó $f$ cũng là nghịch đảo của $f$.
+</div>
+Không phải ánh xạ nào cũng có nghịch đảo. Điều kiện để một ánh xạ có ánh xạ nghịch đảo được thể hiện ở định lý dưới đây:
+<div class="env env-theorem" id="dl-5"><p class="env-head">Định lý 1.1.5</p>
+Ánh xạ $f$ có ánh xạ nghịch đảo khi và chỉ khi $f$ là một song ánh.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+<ul class="">
+<li class="co-nhan"><strong>$(\Rightarrow)$</strong>  Giả sử $g$ là ánh xạ ngược của $f$. Với $x,x'\in X$ thoả mãn $f(x)=f(x')$, ta có
+$$x=gf(x)=g\left(f(x)\right)=g(f(x'))=gf(x')=x'.\vs$$
+	Do đó $f$ là một đơn ánh.<br>
+	Với mọi $y\in Y$, khi đó 
+	$y=fg(y)=f\left(g(y)\right).$
+	Do đó $f$ là một toàn ánh, hay $f$ là song ánh.
+</li><li class="co-nhan"><strong>$(\Leftarrow)$</strong>  Giả sử $f$ là một song ánh, khi đó với mỗi $y\in Y$ có duy nhất một tạo ảnh $x\in X$, ta định nghĩa ánh xạ $$g:Y\to X,y\mapsto x=f^{-1}(y)$$
+Dễ dàng kiểm tra được $g$ là ánh xạ nghịch đảo của $f$.
+</li></ul>
+<span class="qed">□</span></details>
+<span class="par"></span>
+<span class="tl"></span>Xét một ánh xạ $f$ có ánh xạ nghịch đảo là $g$. Khi đó câu hỏi đặt ra liệu rằng $f$ còn ánh xạ nghịch đảo nào khác ngoài $g$ không?
+<div class="env env-theorem" id="dl-6"><p class="env-head">Định lý 1.1.6</p>
+	Ánh xạ nghịch đảo của một ánh xạ (nếu có) là duy nhất.
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+Xét ánh xạ $f:X\to Y$ có ánh xạ nghịch đảo $g:Y\to X$ và $g':Y\to X$. Ta chứng minh rằng $g=g'$.<br>
+Thật vậy, ta có
+$$gf=1_X~\text{và}~fg'=1_Y,$$
+do đó
+$$g=g1_Y=g\left(fg'\right)=\left(gf\right)g'=1_Xg'=g'$$
+Vậy $g=g'$, hay ánh xạ nghịch đảo của $f$ là duy nhất.
+<span class="qed">□</span></details>
+<span class="par"></span>
+Như vậy, nếu ánh xạ $f:X\to Y$ có ánh xạ ngược thì ánh xạ đó là duy nhất và xác định bởi
+$$g:Y\to X, y\mapsto x=f^{-1}(y)$$
+Ánh xạ $g$ thường được ký hiệu bởi $f^{-1}$, do đó $f^{-1}:Y\to X, y\mapsto x=f^{-1}(x)$.
+<div class="env env-theorem" id="dl-7"><p class="env-head">Định lý 1.1.7</p>
+Nếu $f:X\to Y$ và $g:Y\to Z$ là hai song ánh thì
+$$(gf)^{-1}=f^{-1}g^{-1}.$$
+</div>
+<details class="env env-proof" data-collapsible-proof><summary>Chứng minh</summary>
+	Vì $f,g$ là các song ánh nên $f,g$ đều có nghịch đảo lần luợt là $f^{-1}$ và $g^{-1}$. Hơn nữa $gf$ là song ánh và có nghịch đảo là $(gf)^{-1}$. Ta có
+	$$\begin{aligned}
+		&amp;gf\left(f^{-1}g^{-1}\right)=g\left(ff^{-1}\right)g^{-1}=gg^{-1}=1_Z\\
+		&amp;\left(f^{-1}g^{-1}\right)gf=f^{-1}\left(g^{-1}g\right)f=f^{-1}f=1_X
+	\end{aligned}$$
+	Do đó $\left(gf\right)^{-1}=f^{-1}g^{-1}$.
+<span class="qed">□</span></details>
+</div>
+<h2 id="bai-tap">Bài tập 1.1</h2><ol class="bai-tap">
+<li class="bt" id="bt-1" value="1">Đặt $T$ là tập các tam giác và $O$ là tập các đường tròn. 
+<ol class="alpha">
+<li>  Quy tắc đặt mỗi tam giác với đường tròn ngoại tiếp của nó có phải là ánh xạ từ $T$ đến $O$ không?
+</li><li> Quy tắc đặt tương ứng mỗi đường tròn với tam giác nội tiếp nó có là ánh xạ từ $O$ đến $T$ không?
+</li></ol></li>
+<li class="bt" id="bt-2" value="2">Xét tương ứng 
+$$\begin{aligned}
+	f:\Q&amp;\to \Q,\dfrac{a}{b}&amp;\mapsto \dfrac{5a}{3b}
+\end{aligned}.$$
+Tương ứng $f$ có phải là ánh xạ không?</li>
+<li class="bt" id="bt-3" value="3">Biểu diễn hình học của các tập $A\times B$ với $A=B=\Z$. Tập $A\times B$ có phải là đồ thị của một ánh xạ từ $\R$ đến $\R$ không?</li>
+<li class="bt" id="bt-4" value="4">Giả sử $f:X\to Y$ là một ánh xạ, $A$ và $B$ là hai tập con của $X$, $C$ và $D$ là hai tập con của $Y$. Chứng minh rằng:
+<ol class="alpha">
+<li> $f\left(A\cup B\right)=f(A)\cup f(B)$.
+</li><li> $f\left(A\cap B\right)=f(A)\cap f(B)$.
+</li><li> $f^{-1}\left(C\cup D\right)=f^{-1}(C)\cup f^{-1}(D)$.
+</li><li> $f^{-1}\left(C\cap D\right)=f^{-1}(C)\cap f^{-1}(D)$.
+</li><li> $f(X)\setminus f(A)\subset f\left(X\setminus A\right)$.
+</li><li> $f^{-1}\left(Y\setminus C\right)=X\setminus f^{-1}(C)$.
+</li></ol></li>
+<li class="bt" id="bt-5" value="5">Cho ánh xạ $$\begin{aligned}
+		f:\R&amp;\to\R\\x&amp;\mapsto x^2-2x+1.
+\end{aligned}$$
+Xác định $f(0),f(1),f^{-1}(1),f^{-1}(-1),f\left([0;1]\right)$ và $f^{-1}\left((1;4)\right)$.</li> 
+<li class="bt" id="bt-6" value="6">Cho ánh xạ $$\begin{aligned}
+	f:\R&amp;\to\R\\x&amp;\mapsto x^2-5x+6.
+\end{aligned}$$
+Xác định $\text{Im}f$.</li>
+<li class="bt" id="bt-7" value="7">Cho ánh xạ $$\begin{aligned}
+	f:\R&amp;\to\R\\x&amp;\mapsto \dfrac{x-2}{x^2+1}
+\end{aligned}\vs$$
+<ol class="alpha">
+<li> Chứng minh rằng $f$ không đơn ánh và không toàn ánh.
+</li><li> Tìm $f^{-1}(2)$ và $f^{-1}\left([-1;0]\right)$.
+</li></ol></li>
+<li class="bt" id="bt-8" value="8">Cho ánh xạ $$\begin{aligned}
+	f:\C&amp;\to\C\\a+bi&amp;\mapsto a-bi.
+\end{aligned}\vs$$ Chứng minh rằng $f$ là song ánh.</li>
+<li class="bt" id="bt-9" value="9">Cho hai ánh xạ $f:X\to Y$ và $g:Y\to Z$. Xét ánh xạ tích $h=gf$. Chứng minh rằng:
+<ol class="alpha">
+<li> Nếu $h$ là đơn ánh thì $f$ là đơn ánh, nếu thêm $f$ toàn ánh thì $g$ là đơn ánh.
+</li><li> Nếu $h$ là toàn ánh thì $g$ là toàn ánh, nếu thêm $g$ đơn ánh thì $f$ là toàn ánh.
+</li></ol></li>
+<li class="bt" id="bt-10" value="10">Cho hai song ánh $f:X\to Y$ và $g:A\to Z$. Chứng minh tồn tại một song ánh từ $Y$ đến $Z$.</li>
+</ol>
+

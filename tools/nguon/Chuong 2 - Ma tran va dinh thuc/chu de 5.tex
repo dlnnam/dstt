@@ -1,0 +1,156 @@
+\section{Hạng của ma trận}
+\bddoan
+\subsection{Định nghĩa}
+\begin{dn}[label=dnrank]
+Cho ma trận $A=(a_{ij})_{m\times n}$. Số nguyên không âm $r$ thoả mãn tồn tại một định thức con cấp $r$ của $A$ khác $0$ và mọi định thức con cấp lớn hơn $r$ (nếu có) đều bằng $0$ được gọi là \textit{\textbf{hạng}} của ma trận $A$, ký hiệu $\text{rank}A$.
+\end{dn}
+Ta xét một ma trận đặc biệt như sau:
+$$A=\begin{bmatrix}
+	a_{11}&\cdots&a_{1r}&\cdots&a_{1n}\\
+	\cdots&\cdots&\cdots&\cdots&\cdots\\
+	0&\cdots&a_{rr}&\cdots&a_{rn}\\
+	0&\cdots&0&\cdots&0\\
+	\cdots&\cdots&\cdots&\cdots&\cdots\\
+	0&\cdots&0&\cdots&0\\
+\end{bmatrix}_{m\times n},$$
+trong đó $a_{11},a_{22},...,a_{rr}\neq0$. 
+\begin{vidu}[label=vdurank]
+	$\text{rank}A=r$ với $A$ là ma trận trên.
+\end{vidu}
+\begin{proof}
+Dễ thấy $$\begin{vmatrix}
+	a_{11}&\cdots&a_{1r}\\
+	\cdots&\cdots&\cdots\\
+	0&\cdots&a_{rr}
+\end{vmatrix}=a_{11}a_{12}...a_{rr}\neq0$$ và mọi ma trận con cấp lớn hơn $r$ đều có một hàng chỉ có số $0$ nên định thức của nó luôn bằng $0$.\\
+Vậy hạng của ma trận $A$ bằng $r$.
+\end{proof}
+
+Ta thấy rằng ma trận $A$ và ma trận chuyển vị của nó luôn liên kết với nhau, ví dụ $\det A=\det A^T,\left(A^T\right)^{-1}=\left(A^{-1}\right)^T$, vậy hạng của $A$ và $A^T$ có liên hệ được với nhau không? 
+\begin{dl}
+Với $A$ là ma trận cỡ $m\times n$, khi đó $\text{rank}A=\text{rank}A^T$.
+\end{dl}
+\begin{proof}
+	Dễ thấy ta luôn có một tương ứng $1-1$ giữa các ma trận con cấp $r$ của ma trận $A$ và $A^T$. Vì $\det A_r=\det A_r^T$, do đó tập các định thức con cấp $r$ của $A$ và $A^T$ là một. Vậy $\text{rank}A=\text{rank}A^T$.
+\end{proof}
+
+Từ định nghĩa \ref{dnrank}, ta dễ dàng thấy rằng $\text{rank}A_{m\times n}\leq\min\left\{m,n\right\}$.
+\subsection{Phương pháp xác định hạng của ma trận bằng định thức con}
+Để xác định hạng của một ma trận, ta cần xác định số nguyên không âm $r$ thoả mãn định nghĩa \ref{dnrank}. Dễ dàng thấy rằng nếu định thức của ma trận con cấp $k$ bằng $0$ thì mọi định thức của ma trận con cấp lớn hơn $k$ cũng bằng $0$, từ đó ta xây dựng được phương pháp tính hạng của ma trận $A$ như sau:
+\begin{description}[leftmargin=0cm]	\item[\hspace*{.5cm}\itshape\color{red!50!black}Bước 1:] Xác định một ma trận con cấp $r$ thoả mãn $D_r\neq0$.
+\item[\hspace*{.5cm}\itshape\color{red!50!black}Bước 2:] Xác định tất cả các định thức con cấp $r+1$ chứa $D$. Khi đó
+\begin{itemize}[leftmargin=1.5cm]
+	\item Nếu tất cả các định thức này đều bằng $0$ thì $\text{rank}A=r$.
+	\item Nếu tồn tại một định thức con cấp $r+1$ khác $0$, ta tiếp tục tính tất cả các định thức con cấp $r+2$ chứa định thức con này và tiếp tục quá trình.
+\end{itemize}
+\end{description}
+\begin{vidu}
+Xác định hạng của ma trận 
+$$A=\begin{pmatrix}
+	2&-1&3&-2&4\\4&-2&5&1&7\\2&-1&1&8&2
+\end{pmatrix}$$
+\end{vidu}
+\begin{proof}
+Ta nhận xét rằng $\text{rank}A_{3\times5}\leq3$.
+\begin{itemize}
+	\item Có một định thức con cấp hai $D_2=\begin{vmatrix}
+		-1&3\\-2&5
+	\end{vmatrix}=1\neq0$.
+	\item Xét các định thức con cấp 3 chứa $D_2$, khi đó thấy rằng
+	$$D_3=\begin{vmatrix}
+		2&-1&3\\4&-2&5\\2&-1&1
+	\end{vmatrix}=0,~D'_3=\begin{vmatrix}
+	-1&3&-2\\-2&5&1\\-1&1&8
+	\end{vmatrix}=0,~D''_3=\begin{vmatrix}
+	-1&3&4\\-2&5&7\\-1&1&2
+	\end{vmatrix}=0\vs$$
+\end{itemize}
+Vậy $\text{rank}A=2$.
+\end{proof}\vs
+
+Nhận thấy phương pháp sử dụng định thức con khá phức tạp khi cấp của ma trận lớn, do đó ta cần xác định một phương pháp đơn giản hơn để giải quyết bài toán tìm hạng.\vs
+\subsection{Phương pháp xác định hạng của ma trận bằng Gauss - Jordan}
+\begin{dn}
+Ma trận $A$ cỡ $m\times n$ được gọi là \textit{\textbf{ma trận bậc thang}} nếu với mọi $i=1,...,m$ thoả mãn các điều kiện sau:
+\begin{enumerate}
+	\item Nếu hàng thứ $i$ của $A$ bằng $0$ thì tất cả các hàng tiếp theo đều bằng $0$.
+	\item Nếu phần tử khác $0$ đầu tiên của hàng thứ $i$ nằm ở cột thứ $j$ thì phần tử khác $0$ đầu tiên của hàng thứ $i+1$ nằm ở cột thứ $k$ với $k>j$.
+\end{enumerate}
+\end{dn}
+Ma trận $A$ trong ví dụ \ref{vdurank} là một ma trận bậc thang. Một ví dụ đặc trưng hơn của ma trận bậc thang là ma trận tam giác trên.
+
+Từ định lý \ref{dltamgiactren}, ta biết rằng mọi ma trận vuông đều có thể sử dụng các phép biến đổi sơ cấp để chuyển về dạng tam giác trên, do đó với ma trận bất kỳ, ta có định lý
+\begin{dl}
+	Mọi ma trận đều đưa được về ma trận bậc thang nhờ biến đổi sơ cấp hàng.
+\end{dl}
+Vì các phép biến đổi hàng không làm thay đổi định thức của một ma trận vuông, do đó nó không làm thay đổi định thức của các ma trận con cấp $r$ của ma trận $A$ bất kỳ, từ đó ta có định lý:
+\begin{dl}[label=dlrankquamtbacthang]
+	Các phép biến đổi sơ cấp hàng không làm thay đổi hạng của ma trận.
+\end{dl}
+Định lý \ref{dlrankquamtbacthang} là cơ sở để xác định hạng của ma trận $A$ bằng phương pháp Gauss - Jordan, như sau:
+\begin{description}[leftmargin=0cm]		
+	\item[\hspace*{.5cm}\itshape\color{red!50!black}Bước 1:] Dùng phép biến đổi sơ cấp hàng, đưa ma trận $A$ về ma trận bậc thang $B$.
+	\item[\hspace*{.5cm}\itshape\color{red!50!black}Bước 2:] Hạng của $A$ chính là hạng của $B$ và là số hàng khác $0$ của $B$.
+\end{description}
+\begin{vidu}
+	Xác định hạng của ma trận \vs
+	$$A=\begin{pmatrix}
+		2&-1&3&-2&4\\4&-2&5&1&7\\2&-1&1&8&2
+	\end{pmatrix}$$
+\end{vidu}
+\begin{proof}
+	Sử dụng phương pháp Gauss - Jordan, ta được
+	$$\begin{pmatrix}
+		2&-1&3&-2&4\\4&-2&5&1&7\\2&-1&1&8&2
+	\end{pmatrix}
+	\rightarrow\begin{pmatrix}
+		2&-1&3&-2&4\\0&0&-1&5&-1\\0&0&-2&10&-2
+	\end{pmatrix}
+	\rightarrow\begin{pmatrix}
+		2&-1&3&-2&4\\0&0&-1&5&-1\\0&0&0&0&0
+	\end{pmatrix}$$
+Vậy $\text{rank}A=2$.
+\end{proof}
+\hetdoan
+\btap
+\cau{Tìm hạng của ma các ma trận sau:\vs
+\begin{multicols}{2}
+\begin{enumerate}[label*=\textit{\alph*}),leftmargin=.5cm]
+\item $\begin{bmatrix}2&1&3\\1&-2&0\\4&5&6\end{bmatrix}$.
+\item $\begin{bmatrix}4&0&-1\\2&3&2\\5&7&2\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}\vs
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=.5cm]
+\item[$c)$]$\begin{bmatrix}2&-1&3&4&5\\-1&2&6&4&0\\0&6&4&8&9\end{bmatrix}$.
+\item[$d)$] $\begin{bmatrix}
+	3&-1&0&4\\0&5&0&-7\\1&4&6&0\\0&0&-2&5
+\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}
+\begin{multicols}{2}\vs
+\begin{enumerate}[label*=\textit{\alph*}),leftmargin=.5cm]
+\item[$e)$] $\begin{bmatrix}
+	0&9&-2&-3\\0&-9&0&3\\1&4&5&2\\0&3&-2&-1
+\end{bmatrix}$.
+\item[$f)$] $\begin{bmatrix}
+	1&0&1&0&1\\0&1&0&1&0\\2&1&0&2&1\\0&1&0&1&0
+\end{bmatrix}$.
+\end{enumerate}
+\end{multicols}
+%\begin{enumerate}[leftmargin=.5cm]
+%\item[$h)$]	$\begin{bmatrix}
+%	4&3&-5&2&3\\8&6&-7&4&2\\4&3&-8&2&7\\4&3&1&2&-5\\8&6&-1&4&-6
+%\end{bmatrix}$
+%\end{enumerate}
+}
+\cau{Tìm hạng của ma trận sau theo tham số $m$
+$$\begin{bmatrix}
+	1&1&1&1\\2&3&1&4\\-1&1&0&2\\2&2&3&m
+\end{bmatrix}.\vs$$}
+\cau{Tìm hạng của ma trận sau theo tham số $m$
+$$\begin{bmatrix}
+	1&&1&1\\2&3&4&1\\3&4&6&6\\4&4&m+4&m+7
+\end{bmatrix}.\vs$$}
+\cau{Chứng minh rằng phép biến đổi sơ cấp cột không làm thay đổi hạng của ma trận.}
+\hetbt

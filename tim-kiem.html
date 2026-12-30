@@ -1,0 +1,21 @@
+---
+layout: page
+title: Tìm kiếm
+permalink: /tim-kiem/
+math: false
+---
+<input id="q" type="search" placeholder="Ví dụ: không gian con" aria-label="Từ khoá">
+<ul id="kq" class="plain-list" aria-live="polite"></ul>
+<script>
+(function(){
+var q=document.getElementById('q'),kq=document.getElementById('kq'),data=[];
+function n(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+function run(){var k=n(q.value.trim());kq.textContent='';if(!k)return;
+ var r=data.filter(function(d){return n(d.t+' '+d.x).indexOf(k)>=0;}).slice(0,50);
+ r.forEach(function(d){var li=document.createElement('li'),a=document.createElement('a');a.href="{{ site.baseurl }}"+d.u;a.textContent=d.t;li.appendChild(a);
+  var i=Math.max(0,n(d.x).indexOf(k)-60),p=document.createElement('p');p.textContent=d.x.slice(i,i+180);li.appendChild(p);kq.appendChild(li);});
+ if(!r.length)kq.textContent='Không tìm thấy. Thử từ khoá ngắn hơn.';}
+fetch("{{ '/assets/search.json' | relative_url }}").then(function(r){return r.json();}).then(function(d){data=d;q.value=new URLSearchParams(location.search).get('q')||'';run();});
+q.addEventListener('input',run);
+})();
+</script>
