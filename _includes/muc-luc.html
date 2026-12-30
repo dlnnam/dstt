@@ -1,4 +1,0 @@
-{% assign ds = site.pages | where: "grade", include.grade | sort: "order" %}
-{% assign groups = ds | group_by: "chapter_title" %}
-{% for c in groups %}<h3>Chương: {{ c.name }}</h3>
-<ol>{% for p in c.items %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ol>{% endfor %}
