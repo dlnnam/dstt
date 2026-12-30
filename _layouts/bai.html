@@ -1,7 +1,12 @@
 ---
 layout: default
 ---
-<article class="post dstt">
+<div class="khung">
+<details class="ds"><summary>Danh sách bài học</summary><nav aria-label="Giáo trình">
+{% assign ds = site.bai | sort: "permalink" %}{% for c in site.data.chuong %}<p>Chương {{ c.so }}. {{ c.ten }}</p>{% for b in ds %}{% if b.chuong == c.so %}<a href="{{ b.url | relative_url }}"{% if b.url == page.url %} aria-current="page"{% endif %}>{{ b.chuong }}.{{ b.muc }}. {{ b.title }}</a>{% endif %}{% endfor %}{% endfor %}
+</nav></details>
+<script>if(matchMedia('(min-width:1000px)').matches)document.querySelector('.ds').open=true;</script>
+<article class="post">
   <header class="post-header">
     <p class="post-meta">Chương {{ page.chuong }}. {{ page.ten_chuong }}</p>
     <h1 class="post-title">{{ page.chuong }}.{{ page.muc }}. {{ page.title }}</h1>
@@ -19,3 +24,4 @@ layout: default
     {% if page.sau != "" %}<a href="{{ page.sau | relative_url }}">Bài tiếp theo</a>{% else %}<span></span>{% endif %}
   </nav>
 </article>
+</div>
